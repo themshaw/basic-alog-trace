@@ -1,0 +1,124 @@
+{
+  "id": "partition-equal-subset-sum",
+  "number": 416,
+  "title": "分割等和子集",
+  "englishTitle": "Partition Equal Subset Sum",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 12,
+  "minutes": 35,
+  "description": "给定正整数数组，判断能否把所有元素分成两组，使两组和相等。每个输入元素必须且只能属于一组。\n\n题号参考：https://leetcode.com/problems/partition-equal-subset-sum/",
+  "constraints": [
+    "1 ≤ nums.length ≤ 100；每个值 1..100。",
+    "dp 中用 1/0 展示可达/不可达。"
+  ],
+  "story": "天平两边总重量相等，等价于先挑出恰好占总重量一半的一组。每件物品只能拿一次，用背包容量记录哪些重量可以凑到。",
+  "intuition": "总和为奇数立即失败；否则目标为 sum/2。dp[a] 表示已处理元素能否凑出 a，dp[0]=true。 对每个值 v，从目标倒着到 v 更新 dp[a]=dp[a]||dp[a-v]，防止同一物品重复使用。 全部元素处理完，dp[target] 就是答案。",
+  "invariant": "处理一个元素时倒序更新，因此 dp[a-v] 仍属于处理该元素之前的状态。",
+  "walkthrough": [
+    {
+      "title": "先检查总和",
+      "text": "总和为奇数立即失败；否则目标为 sum/2。dp[a] 表示已处理元素能否凑出 a，dp[0]=true。"
+    },
+    {
+      "title": "倒序更新容量",
+      "text": "对每个值 v，从目标倒着到 v 更新 dp[a]=dp[a]||dp[a-v]，防止同一物品重复使用。"
+    },
+    {
+      "title": "读取目标状态",
+      "text": "全部元素处理完，dp[target] 就是答案。"
+    }
+  ],
+  "hints": [
+    "总和为奇数立即失败；否则目标为 sum/2。dp[a] 表示已处理元素能否凑出 a，dp[0]=true。",
+    "对每个值 v，从目标倒着到 v 更新 dp[a]=dp[a]||dp[a-v]，防止同一物品重复使用。",
+    "处理一个元素时倒序更新，因此 dp[a-v] 仍属于处理该元素之前的状态。"
+  ],
+  "pitfalls": [
+    "正序更新会让同一个数字在一轮里被使用多次。",
+    "总和为偶数只是必要条件，并不保证存在所需子集。"
+  ],
+  "complexity": {
+    "time": "O(nS)",
+    "space": "O(S)",
+    "explanation": "S 为总和的一半；每个物品更新一次容量表。"
+  },
+  "functionName": "partitionEqualSubsetSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func partitionEqualSubsetSum(nums []int) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func partitionEqualSubsetSum(nums []int) bool {\n\ttrace(\"开始：总和为奇数立即失败；否则目标为 sum/2。dp[a] 表示已处理元素能否凑出 a，dp[0]=true。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) bool {\n\tsum := 0\n\tfor _, v := range nums {\n\t\tsum += v\n\t}\n\tif sum%2 == 1 {\n\t\treturn false\n\t}\n\ttarget := sum / 2\n\tdp := make([]int, target+1)\n\tdp[0] = 1\n\tfor _, v := range nums {\n\t\tfor a := target; a >= v; a-- {\n\t\t\tif dp[a-v] == 1 {\n\t\t\t\tdp[a] = 1\n\t\t\t}\n\t\t}\n\t\ttrace(\"倒序更新，当前数字最多使用一次\", map[string]any{\"array\": dp, \"variables\": map[string]any{\"value\": v, \"target\": target}})\n\t}\n\treturn dp[target] == 1\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      1,
+      5,
+      11,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          5,
+          11,
+          5
+        ]
+      },
+      "expected": true,
+      "name": "可取十一作为一组"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "expected": false,
+      "name": "总和奇数"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          3,
+          5
+        ]
+      },
+      "expected": false,
+      "name": "总和偶数但不可达"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "一边一个"
+    }
+  ],
+  "quiz": {
+    "question": "处理一个数 v 时，为什么容量要倒序？",
+    "options": [
+      "让较大元素优先",
+      "让总和变成偶数",
+      "防止同一元素在本轮被重复使用"
+    ],
+    "answer": 2,
+    "explanation": "倒序读取的 dp[a-v] 尚未被当前元素更新，保证 0/1 使用限制。"
+  }
+}

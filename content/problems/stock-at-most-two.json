@@ -1,0 +1,144 @@
+{
+  "id": "stock-at-most-two",
+  "number": 123,
+  "title": "买卖股票的最佳时机 III",
+  "englishTitle": "Best Time to Buy and Sell Stock III",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1123,
+  "minutes": 40,
+  "description": "最多完成两次买入卖出交易；同一时刻最多持有一股，不能交叠交易，返回最大利润。",
+  "story": "交易结束时手里有股票和没有股票，是两种不同的财务状态；今天的选择由昨天的状态转移而来。",
+  "intuition": "把至多两次交易拆成第一次持有、第一次卖出、第二次持有、第二次卖出四个状态。",
+  "invariant": "每个状态都是处理完当前天并处于相应交易阶段时可以拥有的最大净现金。",
+  "walkthrough": [
+    {
+      "title": "建立四状态",
+      "text": "买入状态设为极小值，卖出状态为0。"
+    },
+    {
+      "title": "按天更新",
+      "text": "买入扣钱、卖出加钱，保留不操作的选项。"
+    },
+    {
+      "title": "返回第二次卖出",
+      "text": "至多两次包含一次或零次的最优收益。"
+    }
+  ],
+  "hints": [
+    "买入状态设为极小值，卖出状态为0。",
+    "把至多两次交易拆成第一次持有、第一次卖出、第二次持有、第二次卖出四个状态。"
+  ],
+  "pitfalls": [
+    "未先卖出就开启第二笔买入会违反只持一股。",
+    "把两次最高价差直接相加可能让交易时间重叠。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每天只更新四个有限状态。"
+  },
+  "constraints": [
+    "0≤天数≤10000；价格在0到100000之间"
+  ],
+  "functionName": "stockAtMostTwo",
+  "parameters": [
+    {
+      "name": "prices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func stockAtMostTwo(prices []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func stockAtMostTwo(prices []int) int {\n\ttrace(\"开始：买入状态设为极小值，卖出状态为0。\", map[string]any{\"array\": prices})\n\tanswer := solve(prices)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(prices []int) int {\n\tb1, b2, s1, s2 := -int(1e15), -int(1e15), 0, 0\n\tfor i := range prices {\n\t\tp := prices[i]\n\t\tob1, os1, ob2, os2 := b1, s1, b2, s2\n\t\tb1 = max(ob1, -p)\n\t\ts1 = max(os1, ob1+p)\n\t\tb2 = max(ob2, os1-p)\n\t\ts2 = max(os2, ob2+p)\n\t\ttrace(\"使用昨天的四个状态，分别比较今天操作或等待\", map[string]any{\"array\": prices, \"active\": []int{i}, \"variables\": map[string]any{\"首次持有\": b1, \"首次卖出\": s1, \"二次持有\": b2, \"二次卖出\": s2}})\n\t}\n\treturn s2\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "prices": [
+      3,
+      3,
+      5,
+      0,
+      0,
+      3,
+      1,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "prices": [
+          3,
+          3,
+          5,
+          0,
+          0,
+          3,
+          1,
+          4
+        ]
+      },
+      "expected": 6,
+      "name": "两次交易"
+    },
+    {
+      "input": {
+        "prices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "合并上涨"
+    },
+    {
+      "input": {
+        "prices": [
+          7,
+          6,
+          4,
+          3,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "不交易"
+    },
+    {
+      "input": {
+        "prices": []
+      },
+      "expected": 0,
+      "name": "没有天数"
+    },
+    {
+      "input": {
+        "prices": [
+          2,
+          1,
+          4,
+          5,
+          2,
+          9,
+          7
+        ]
+      },
+      "expected": 11,
+      "name": "两段获利"
+    }
+  ],
+  "quiz": {
+    "question": "理解「买卖股票的最佳时机 III」时，哪条性质支撑这套解法？",
+    "options": [
+      "每个状态都是处理完当前天并处于相应交易阶段时可以拥有的最大净现金。",
+      "未先卖出就开启第二笔买入会违反只持一股。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "把至多两次交易拆成第一次持有、第一次卖出、第二次持有、第二次卖出四个状态。 每个状态都是处理完当前天并处于相应交易阶段时可以拥有的最大净现金。"
+  }
+}

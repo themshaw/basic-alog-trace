@@ -1,0 +1,135 @@
+{
+  "id": "sum-of-subarray-minimums",
+  "number": 907,
+  "title": "子数组的最小值之和",
+  "englishTitle": "Sum of Subarray Minimums",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10907,
+  "description": "给定正整数数组，将所有非空连续子数组的最小值相加，结果对 1000000007 取模。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [3,1,2,4] 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "用单调递增栈记录未结算的下标。遇到不大于栈顶的元素时弹出并计算贡献。",
+  "invariant": "弹出下标 j 时，新的栈顶是左边严格更小值，当前位置是右边首个小于等于值。两侧可选长度相乘即归属 j 的区间数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [3,1,2,4]。用单调递增栈记录未结算的下标。遇到不大于栈顶的元素时弹出并计算贡献。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "弹出下标 j 时，新的栈顶是左边严格更小值，当前位置是右边首个小于等于值。两侧可选长度相乘即归属 j 的区间数。第 3 步结束时，ans = 7，i-j = 1，j = 3，l = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 17。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [11,81,94,43,3] 时，答案为 444。两侧一严一松，才能让相同的最小值只贡献一次。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "用单调递增栈记录未结算的下标。遇到不大于栈顶的元素时弹出并计算贡献。"
+  ],
+  "pitfalls": [
+    "两侧一严一松，才能让相同的最小值只贡献一次。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "用单调递增栈记录未结算的下标。遇到不大于栈顶的元素时弹出并计算贡献。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func sumOfSubarrayMinimums(arr []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func sumOfSubarrayMinimums(arr []int) int {\n\ttrace(\"开始：用单调递增栈记录未结算的下标。遇到不大于栈顶的元素时弹出并计算贡献。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tst := []int{-1}\n\t\tans := 0\n\t\tfor i := 0; i <= len(arr); i++ {\n\t\t\tfor len(st) > 1 && (i == len(arr) || arr[st[len(st)-1]] >= arr[i]) {\n\t\t\t\tj := st[len(st)-1]\n\t\t\t\tst = st[:len(st)-1]\n\t\t\t\tl := st[len(st)-1]\n\t\t\t\tans = (ans + arr[j]*(j-l)*(i-j)) % 1000000007\n\t\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，左界 = %v，i-j = %v\", j, l, i-j), map[string]any{\"variables\": map[string]any{\"j\": j, \"l\": l, \"i-j\": i - j, \"ans\": ans}, \"array\": arr})\n\t\t\t}\n\t\t\tst = append(st, i)\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：弹出下标 j 时，新的栈顶是左边严格更小值，当前位置是右边首个小于等于值。两侧可选长度相乘即归属 j 的区间数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumOfSubarrayMinimums",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      3,
+      1,
+      2,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          3,
+          1,
+          2,
+          4
+        ]
+      },
+      "expected": 17,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          11,
+          81,
+          94,
+          43,
+          3
+        ]
+      },
+      "expected": 444,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 12,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "7",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "弹出下标 j 时，新的栈顶是左边严格更小值，当前位置是右边首个小于等于值。两侧可选长度相乘即归属 j 的区间数。前一步 ans = 7，这一步 i-j = 2，j = 2，l = 1，ans = 11。"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "maximum-difference-between-node-and-ancestor",
+  "number": 1026,
+  "title": "节点与其祖先之间的最大差值",
+  "englishTitle": "Maximum Difference Between Node and Ancestor",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11026,
+  "description": "给定至少两个节点的二叉树，求任意节点与其某个祖先节点数值之差的最大绝对值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [8,3,10,1,6,null,14,null,null,4,7,13] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "递归向下携带当前路径的最大值和最小值，每层更新全局最大跨度。",
+  "invariant": "同一条根路径上的任意两个不同节点都具有祖先关系，最大绝对差必然发生在两个极值之间。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [8,3,10,1,6,null,14,null,null,4,7,13]。递归向下携带当前路径的最大值和最小值，每层更新全局最大跨度。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "同一条根路径上的任意两个不同节点都具有祖先关系，最大绝对差必然发生在两个极值之间。第 3 步结束时，ans = 5，hi = 8，lo = 3，p.Val = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [5,1,10] 时，答案为 5。左右子树的值不能直接互相比较，极值要按分支分别传递。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "递归向下携带当前路径的最大值和最小值，每层更新全局最大跨度。"
+  ],
+  "pitfalls": [
+    "左右子树的值不能直接互相比较，极值要按分支分别传递。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "递归向下携带当前路径的最大值和最小值，每层更新全局最大跨度。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func maximumDifferenceBetweenNodeAndAncestor(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumDifferenceBetweenNodeAndAncestor(root *TreeNode) int {\n\ttrace(\"开始：递归向下携带当前路径的最大值和最小值，每层更新全局最大跨度。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tans := 0\n\t\tvar walk func(*TreeNode, int, int)\n\t\twalk = func(p *TreeNode, lo, hi int) {\n\t\t\tif p == nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tlo = min(lo, p.Val)\n\t\t\thi = max(hi, p.Val)\n\t\t\tans = max(ans, hi-lo)\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，lo = %v，hi = %v\", p.Val, lo, hi), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"lo\": lo, \"hi\": hi, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\twalk(p.Left, lo, hi)\n\t\t\twalk(p.Right, lo, hi)\n\t\t}\n\t\twalk(root, root.Val, root.Val)\n\t\treturn ans\n\t}()\n\ttrace(\"完成：同一条根路径上的任意两个不同节点都具有祖先关系，最大绝对差必然发生在两个极值之间。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumDifferenceBetweenNodeAndAncestor",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      8,
+      3,
+      10,
+      1,
+      6,
+      null,
+      14,
+      null,
+      null,
+      4,
+      7,
+      13
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          8,
+          3,
+          10,
+          1,
+          6,
+          null,
+          14,
+          null,
+          null,
+          4,
+          7,
+          13
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          5,
+          1,
+          10
+        ]
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          null,
+          9
+        ]
+      },
+      "expected": 8,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          9,
+          1,
+          4
+        ]
+      },
+      "expected": 8,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "7",
+      "5",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "同一条根路径上的任意两个不同节点都具有祖先关系，最大绝对差必然发生在两个极值之间。前一步 ans = 5，这一步 hi = 8，lo = 1，p.Val = 1，ans = 7。"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "replace-elements-with-greatest-element-on-right-side",
+  "number": 1299,
+  "title": "将每个元素替换为右侧最大元素",
+  "englishTitle": "Replace Elements with Greatest Element on Right Side",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11299,
+  "description": "将一个正整数数组的每一项替换成它右侧所有数的最大值，末项替换为 −1。返回更新后的数组。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [17,18,5,4,6,1] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "从右往左扫，把已经见过的最大值写到当前位置。",
+  "invariant": "写入前，最大值只覆盖严格位于当前位置右侧的原始数字。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [17,18,5,4,6,1]。从右往左扫，把已经见过的最大值写到当前位置。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "写入前，最大值只覆盖严格位于当前位置右侧的原始数字。第 5 步结束时，best = 6，i = 2，x = 5。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 [18,6,6,6,1,-1]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [400] 时，答案为 [-1]。先保存原值，再更新最大值，不能让当前位置自己参与比较。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "从右往左扫，把已经见过的最大值写到当前位置。"
+  ],
+  "pitfalls": [
+    "先保存原值，再更新最大值，不能让当前位置自己参与比较。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从右往左扫，把已经见过的最大值写到当前位置。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func replaceElementsWithGreatestElementOnRightSide(arr []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func replaceElementsWithGreatestElementOnRightSide(arr []int) []int {\n\ttrace(\"开始：从右往左扫，把已经见过的最大值写到当前位置。\", map[string]any{\"array\": arr})\n\tanswer := func() []int {\n\t\tbest := -1\n\t\tfor i := len(arr) - 1; i >= 0; i-- {\n\t\t\tx := arr[i]\n\t\t\tarr[i] = best\n\t\t\tbest = max(best, x)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，当前最优 = %v\", i, x, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"best\": best}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn arr\n\t}()\n\ttrace(\"完成：写入前，最大值只覆盖严格位于当前位置右侧的原始数字。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "replaceElementsWithGreatestElementOnRightSide",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      17,
+      18,
+      5,
+      4,
+      6,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          17,
+          18,
+          5,
+          4,
+          6,
+          1
+        ]
+      },
+      "expected": [
+        18,
+        6,
+        6,
+        6,
+        1,
+        -1
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          400
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        -1
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          4,
+          4,
+          4
+        ]
+      },
+      "expected": [
+        4,
+        4,
+        -1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        2,
+        1,
+        -1
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 best 的值是多少？",
+    "options": [
+      "18",
+      "6",
+      "19"
+    ],
+    "answer": 0,
+    "explanation": "写入前，最大值只覆盖严格位于当前位置右侧的原始数字。前一步 best = 6，这一步 i = 1，x = 18，best = 18。"
+  }
+}

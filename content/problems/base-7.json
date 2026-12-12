@@ -1,0 +1,109 @@
+{
+  "id": "base-7",
+  "number": 504,
+  "title": "七进制数",
+  "englishTitle": "Base 7",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10504,
+  "description": "把绝对值不超过一千万的整数 num 写成七进制字符串，负数保留负号。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = 100 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "取绝对值后不断对七求余，把得到的各位倒过来。",
+  "invariant": "每次除以七都会移去已经处理的最低位，余数就是这一位应填的数字。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = 100。取绝对值后不断对七求余，把得到的各位倒过来。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每次除以七都会移去已经处理的最低位，余数就是这一位应填的数字。第 2 步结束时，n = 14，r = 2。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"202\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = -7 时，答案为 \"-10\"。零要单独返回一个零字符，负号在倒序之前放到末尾。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "取绝对值后不断对七求余，把得到的各位倒过来。"
+  ],
+  "pitfalls": [
+    "零要单独返回一个零字符，负号在倒序之前放到末尾。"
+  ],
+  "complexity": {
+    "time": "O(log(|n|+2))",
+    "space": "O(log(|n|+2))",
+    "explanation": "取绝对值后不断对七求余，把得到的各位倒过来。按这一路径，时间为 O(log(|n|+2))，辅助空间为 O(log(|n|+2))。"
+  },
+  "starterCode": "func convertToBase7(num int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func convertToBase7(num int) string {\n\ttrace(\"开始：取绝对值后不断对七求余，把得到的各位倒过来。\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tanswer := func() string {\n\t\tif num == 0 {\n\t\t\treturn \"0\"\n\t\t}\n\t\tn := num\n\t\tif n < 0 {\n\t\t\tn = -n\n\t\t}\n\t\ta := []byte{}\n\t\tfor n > 0 {\n\t\t\tr := n % 7\n\t\t\ta = append(a, byte(r)+48)\n\t\t\tn /= 7\n\t\t\ttrace(fmt.Sprintf(\"右界 = %v，规模 = %v\", r, n), map[string]any{\"variables\": map[string]any{\"r\": r, \"n\": n}})\n\t\t}\n\t\tif num < 0 {\n\t\t\ta = append(a, 45)\n\t\t}\n\t\tfor i, j := 0, len(a)-1; i < j; i, j = i+1, j-1 {\n\t\t\ta[i], a[j] = a[j], a[i]\n\t\t}\n\t\treturn string(a)\n\t}()\n\ttrace(\"完成：每次除以七都会移去已经处理的最低位，余数就是这一位应填的数字。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "convertToBase7",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": 100
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 100
+      },
+      "expected": "202",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": -7
+      },
+      "expected": "-10",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": 0
+      },
+      "expected": "0",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "num": 6
+      },
+      "expected": "6",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "num": 49
+      },
+      "expected": "100",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 r 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "每次除以七都会移去已经处理的最低位，余数就是这一位应填的数字。前一步 r = 2，这一步 n = 2，r = 0。"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "number-of-common-factors",
+  "number": 2427,
+  "title": "公因子的数目",
+  "englishTitle": "Number of Common Factors",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12427,
+  "description": "给定两个正整数，求它们的正公因子数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 a = 12，b = 6 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先辗转相除求最大公因数，再成对枚举它的因子。",
+  "invariant": "所有公共因子恰好是最大公因数的因子。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "a = 12，b = 6。先辗转相除求最大公因数，再成对枚举它的因子。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "所有公共因子恰好是最大公因数的因子。第 2 步结束时，a = 6，ans = 2，i = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "a = 25，b = 10 时，答案为 2。完全平方数的平方根只能计一次。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先辗转相除求最大公因数，再成对枚举它的因子。"
+  ],
+  "pitfalls": [
+    "完全平方数的平方根只能计一次。"
+  ],
+  "complexity": {
+    "time": "O(√min(a,b)+log(max(a,b)))",
+    "space": "O(1)",
+    "explanation": "先辗转相除求最大公因数，再成对枚举它的因子。按这一路径，时间为 O(√min(a,b)+log(max(a,b)))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfCommonFactors(a int, b int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfCommonFactors(a int, b int) int {\n\ttrace(\"开始：先辗转相除求最大公因数，再成对枚举它的因子。\", map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b}})\n\tanswer := func() int {\n\t\tfor b > 0 {\n\t\t\ta, b = b, a%b\n\t\t}\n\t\tans := 0\n\t\tfor i := 1; i*i <= a; i++ {\n\t\t\tif a%i == 0 {\n\t\t\t\tans++\n\t\t\t\tif i*i != a {\n\t\t\t\t\tans++\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，a = %v，答案 = %v\", i, a, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"a\": a, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：所有公共因子恰好是最大公因数的因子。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfCommonFactors",
+  "parameters": [
+    {
+      "name": "a",
+      "goType": "int"
+    },
+    {
+      "name": "b",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "a": 12,
+    "b": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "a": 12,
+        "b": 6
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "a": 25,
+        "b": 10
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "a": 1,
+        "b": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "a": 9,
+        "b": 18
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "a": 3,
+        "b": 7
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "所有公共因子恰好是最大公因数的因子。前一步 ans = 2，这一步 a = 6，i = 2，ans = 4。"
+  }
+}

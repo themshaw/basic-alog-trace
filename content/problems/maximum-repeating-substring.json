@@ -1,0 +1,120 @@
+{
+  "id": "maximum-repeating-substring",
+  "number": 1668,
+  "title": "最大重复子字符串",
+  "englishTitle": "Maximum Repeating Substring",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11668,
+  "description": "小写串 sequence 中，非空 word 最多能连续拼接几次成为一个子串？n、m 为两串长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 sequence = \"abababx\"，word = \"ab\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "逐个尝试结束位置，若末尾一段等于 word，接到上一个对齐位置的结果后。",
+  "invariant": "dp[i] 表示恰好在前 i 个字符末尾结束的最大重复次数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "sequence = \"abababx\"，word = \"ab\"。逐个尝试结束位置，若末尾一段等于 word，接到上一个对齐位置的结果后。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "dp[i] 表示恰好在前 i 个字符末尾结束的最大重复次数。第 5 步结束时，best = 2，dp[i] = 0，i = 5。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "sequence = \"abc\"，word = \"d\" 时，答案为 0。必须无间隔地重复，不能用出现总次数替代。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "逐个尝试结束位置，若末尾一段等于 word，接到上一个对齐位置的结果后。"
+  ],
+  "pitfalls": [
+    "必须无间隔地重复，不能用出现总次数替代。"
+  ],
+  "complexity": {
+    "time": "O(nm)",
+    "space": "O(n)",
+    "explanation": "逐个尝试结束位置，若末尾一段等于 word，接到上一个对齐位置的结果后。按这一路径，时间为 O(nm)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func maximumRepeatingSubstring(sequence string, word string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumRepeatingSubstring(sequence string, word string) int {\n\ttrace(\"开始：逐个尝试结束位置，若末尾一段等于 word，接到上一个对齐位置的结果后。\", map[string]any{\"array\": strings.Split(sequence, \"\")})\n\tanswer := func() int {\n\t\tm := len(word)\n\t\tdp := make([]int, len(sequence)+1)\n\t\tbest := 0\n\t\tfor i := m; i <= len(sequence); i++ {\n\t\t\tif sequence[i-m:i] == word {\n\t\t\t\tdp[i] = 1 + dp[i-m]\n\t\t\t}\n\t\t\tbest = max(best, dp[i])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，dp[i] = %v，当前最优 = %v\", i, dp[i], best), map[string]any{\"variables\": map[string]any{\"i\": i, \"dp[i]\": dp[i], \"best\": best}, \"array\": strings.Split(sequence, \"\"), \"active\": []int{i - 1}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：dp[i] 表示恰好在前 i 个字符末尾结束的最大重复次数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumRepeatingSubstring",
+  "parameters": [
+    {
+      "name": "sequence",
+      "goType": "string"
+    },
+    {
+      "name": "word",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "sequence": "abababx",
+    "word": "ab"
+  },
+  "tests": [
+    {
+      "input": {
+        "sequence": "abababx",
+        "word": "ab"
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "sequence": "abc",
+        "word": "d"
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "sequence": "a",
+        "word": "ab"
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "sequence": "aaa",
+        "word": "aa"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "sequence": "axaxa",
+        "word": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 best 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "dp[i] 表示恰好在前 i 个字符末尾结束的最大重复次数。前一步 best = 2，这一步 dp[i] = 3，i = 6，best = 3。"
+  }
+}

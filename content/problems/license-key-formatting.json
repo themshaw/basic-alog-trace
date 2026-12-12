@@ -1,0 +1,120 @@
+{
+  "id": "license-key-formatting",
+  "number": 482,
+  "title": "密钥格式化",
+  "englishTitle": "License Key Formatting",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10482,
+  "description": "去掉由英文字母、数字与连字符组成的密钥中的连字符，统一转大写。每 k 位一组用连字符连接，只有第一组允许更短。k≥1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"5F3Z-2e-9-w\"，k = 4 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先清洗密钥，再用剩余字符数判断是否到了新组的起点。",
+  "invariant": "从右侧算起每隔 k 位有一道分隔，因此剩余字符数是 k 的倍数时要在前面加分隔符。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"5F3Z-2e-9-w\"，k = 4。先清洗密钥，再用剩余字符数判断是否到了新组的起点。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "从右侧算起每隔 k 位有一道分隔，因此剩余字符数是 k 的倍数时要在前面加分隔符。第 5 步结束时，i = 3，out.Len() = 4。先推算 out.Len()，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 \"5F3Z-2E9W\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"2-5g-3-J\"，k = 2 时，答案为 \"2-5G-3J\"。第一个字符之前不加分隔符，原串可能全部是连字符。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先清洗密钥，再用剩余字符数判断是否到了新组的起点。"
+  ],
+  "pitfalls": [
+    "第一个字符之前不加分隔符，原串可能全部是连字符。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先清洗密钥，再用剩余字符数判断是否到了新组的起点。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func licenseKeyFormatting(s string, k int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func licenseKeyFormatting(s string, k int) string {\n\ttrace(\"开始：先清洗密钥，再用剩余字符数判断是否到了新组的起点。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tt := strings.ToUpper(strings.ReplaceAll(s, \"-\", \"\"))\n\t\tvar out strings.Builder\n\t\tfor i := range t {\n\t\t\tif i > 0 && (len(t)-i)%k == 0 {\n\t\t\t\tout.WriteByte(45)\n\t\t\t}\n\t\t\tout.WriteByte(t[i])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，out.Len() = %v\", i, out.Len()), map[string]any{\"variables\": map[string]any{\"i\": i, \"out.Len()\": out.Len()}, \"array\": strings.Split(t, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：从右侧算起每隔 k 位有一道分隔，因此剩余字符数是 k 的倍数时要在前面加分隔符。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "licenseKeyFormatting",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "5F3Z-2e-9-w",
+    "k": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "5F3Z-2e-9-w",
+        "k": 4
+      },
+      "expected": "5F3Z-2E9W",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "2-5g-3-J",
+        "k": 2
+      },
+      "expected": "2-5G-3J",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "---",
+        "k": 2
+      },
+      "expected": "",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "a",
+        "k": 5
+      },
+      "expected": "A",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "a-bc",
+        "k": 1
+      },
+      "expected": "A-B-C",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 out.Len() 的值是多少？",
+    "options": [
+      "7",
+      "6",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "从右侧算起每隔 k 位有一道分隔，因此剩余字符数是 k 的倍数时要在前面加分隔符。前一步 out.Len() = 4，这一步 i = 4，out.Len() = 6。"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "minesweeper",
+  "number": 529,
+  "title": "扫雷游戏",
+  "englishTitle": "Minesweeper",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10529,
+  "description": "矩形字符串棋盘中 M 为未翻开的雷，E 为未翻开的空格，B 为已翻开的无邻雷格，数字为已知八邻雷数。点击未翻开的 [行,列]，踩雷改 X，否则翻出雷数，零雷改 B 并扩散。返回最终各行。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 board = [\"MEE\",\"EEE\"]，click = [1,2] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "用深度优先搜索翻开空格。先数八个邻居中的雷，再判断是否可以向周围继续。",
+  "invariant": "只有没有相邻地雷的格子可以让翻开操作沿邻接关系继续扩散。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "board = [\"MEE\",\"EEE\"]，click = [1,2]。用深度优先搜索翻开空格。先数八个邻居中的雷，再判断是否可以向周围继续。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "只有没有相邻地雷的格子可以让翻开操作沿邻接关系继续扩散。第 3 步结束时，cnt = 1，i = 0，j = 1。先推算 cnt，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [\"M1B\",\"E1B\"]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "board = [\"M\"]，click = [0,0] 时，答案为 [\"X\"]。先将格子改为 B 再递归，否则毗邻空格可能来回调用。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "用深度优先搜索翻开空格。先数八个邻居中的雷，再判断是否可以向周围继续。"
+  ],
+  "pitfalls": [
+    "先将格子改为 B 再递归，否则毗邻空格可能来回调用。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "用深度优先搜索翻开空格。先数八个邻居中的雷，再判断是否可以向周围继续。按这一路径，时间为 O(mn)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func updateBoard(board []string, click []int) []string {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func updateBoard(board []string, click []int) []string {\n\ttrace(\"开始：用深度优先搜索翻开空格。先数八个邻居中的雷，再判断是否可以向周围继续。\", map[string]any{\"array\": board})\n\tanswer := func() []string {\n\t\tm, n := len(board), len(board[0])\n\t\ta := make([][]byte, m)\n\t\tfor i := range board {\n\t\t\ts := board[i]\n\t\t\ta[i] = []byte(s)\n\t\t}\n\t\tvar visit func(int, int)\n\t\tvisit = func(i, j int) {\n\t\t\tif i < 0 || i >= m || j < 0 || j >= n || a[i][j] != 69 {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tcnt := 0\n\t\t\tfor x := max(i-1, 0); x <= min(i+1, m-1); x++ {\n\t\t\t\tfor y := max(j-1, 0); y <= min(j+1, n-1); y++ {\n\t\t\t\t\tif a[x][y] == 77 {\n\t\t\t\t\t\tcnt++\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，计数 = %v\", i, j, cnt), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"cnt\": cnt}, \"array\": board, \"active\": []int{i}})\n\t\t\tif cnt > 0 {\n\t\t\t\ta[i][j] = byte(cnt) + 48\n\t\t\t\treturn\n\t\t\t}\n\t\t\ta[i][j] = 66\n\t\t\tfor x := i - 1; x <= i+1; x++ {\n\t\t\t\tfor y := j - 1; y <= j+1; y++ {\n\t\t\t\t\tvisit(x, y)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\ti, j := click[0], click[1]\n\t\tif a[i][j] == 77 {\n\t\t\ta[i][j] = 88\n\t\t} else {\n\t\t\tvisit(i, j)\n\t\t}\n\t\tfor k := range a {\n\t\t\tboard[k] = string(a[k])\n\t\t}\n\t\treturn board\n\t}()\n\ttrace(\"完成：只有没有相邻地雷的格子可以让翻开操作沿邻接关系继续扩散。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "updateBoard",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[]string"
+    },
+    {
+      "name": "click",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "board": [
+      "MEE",
+      "EEE"
+    ],
+    "click": [
+      1,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "board": [
+          "MEE",
+          "EEE"
+        ],
+        "click": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        "M1B",
+        "E1B"
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "board": [
+          "M"
+        ],
+        "click": [
+          0,
+          0
+        ]
+      },
+      "expected": [
+        "X"
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "board": [
+          "E"
+        ],
+        "click": [
+          0,
+          0
+        ]
+      },
+      "expected": [
+        "B"
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "board": [
+          "MEM"
+        ],
+        "click": [
+          0,
+          1
+        ]
+      },
+      "expected": [
+        "M2M"
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "board": [
+          "EE",
+          "EE"
+        ],
+        "click": [
+          1,
+          0
+        ]
+      },
+      "expected": [
+        "BB",
+        "BB"
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 cnt 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "只有没有相邻地雷的格子可以让翻开操作沿邻接关系继续扩散。前一步 cnt = 1，这一步 i = 0，j = 2，cnt = 0。"
+  }
+}

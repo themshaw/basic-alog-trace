@@ -1,0 +1,211 @@
+{
+  "id": "number-of-adjacent-elements-with-the-same-color",
+  "number": 2672,
+  "title": "有相同颜色的相邻元素数目",
+  "englishTitle": "Number of Adjacent Elements With the Same Color",
+  "topic": "design",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12672,
+  "description": "初始 n 个位置都未染色。依次执行 q 条 [下标,正颜色号] 覆盖操作，返回每步同色且已染色的相邻对数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 3，queries = [[0,1],[2,1],[1,1],[1,2]] 开始。逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+  "intuition": "只在改色点左右撤销旧贡献，再写入新贡献。",
+  "invariant": "其他相邻边的两个端点都没变，贡献保持不变。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 3，queries = [[0,1],[2,1],[1,1],[1,2]]。只在改色点左右撤销旧贡献，再写入新贡献。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "其他相邻边的两个端点都没变，贡献保持不变。第 3 步结束时，a = [1,0,1]，idx = 2，pairs = 0，v = 1。先推算 pairs，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [0,0,2,0]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，queries = [[0,2]] 时，答案为 [0]。不能把两个未染色位置算成一对。"
+    }
+  ],
+  "hints": [
+    "逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+    "只在改色点左右撤销旧贡献，再写入新贡献。"
+  ],
+  "pitfalls": [
+    "不能把两个未染色位置算成一对。"
+  ],
+  "complexity": {
+    "time": "O(n+q)",
+    "space": "O(n)",
+    "explanation": "只在改色点左右撤销旧贡献，再写入新贡献。按这一路径，时间为 O(n+q)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfAdjacentElementsWithTheSameColor(n int, queries [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func numberOfAdjacentElementsWithTheSameColor(n int, queries [][]int) []int {\n\ttrace(\"开始：只在改色点左右撤销旧贡献，再写入新贡献。\", map[string]any{\"matrix\": queries})\n\tanswer := func() []int {\n\t\ta := make([]int, n)\n\t\tans := []int{}\n\t\tpairs := 0\n\t\tfor _, op := range queries {\n\t\t\tidx, v := op[0], op[1]\n\t\t\tfor _, j := range []int{idx - 1, idx + 1} {\n\t\t\t\tif j < 0 || j >= n || a[j] == 0 {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tif a[j] == a[idx] {\n\t\t\t\t\tpairs--\n\t\t\t\t}\n\t\t\t\tif a[j] == v {\n\t\t\t\t\tpairs++\n\t\t\t\t}\n\t\t\t}\n\t\t\ta[idx] = v\n\t\t\tans = append(ans, pairs)\n\t\t\ttrace(fmt.Sprintf(\"下标 = %v，当前值 = %v，pairs = %v\", idx, v, pairs), map[string]any{\"variables\": map[string]any{\"idx\": idx, \"v\": v, \"pairs\": pairs, \"a\": a}, \"matrix\": queries})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：其他相邻边的两个端点都没变，贡献保持不变。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfAdjacentElementsWithTheSameColor",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "queries",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 3,
+    "queries": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3,
+        "queries": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "queries": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "queries": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        1
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "n": 2,
+        "queries": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        0
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "queries": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        1
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 pairs 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "其他相邻边的两个端点都没变，贡献保持不变。前一步 pairs = 0，这一步 a = [1,1,1]，idx = 1，v = 1，pairs = 2。"
+  }
+}

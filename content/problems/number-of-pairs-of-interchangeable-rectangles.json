@@ -1,0 +1,187 @@
+{
+  "id": "number-of-pairs-of-interchangeable-rectangles",
+  "number": 2001,
+  "title": "可互换矩形的组数",
+  "englishTitle": "Number of Pairs of Interchangeable Rectangles",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12001,
+  "description": "正整数宽高对列表中，求宽高比相等的无序下标对数量，M 为最大边长加一。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 rectangles = [[4,8],[3,6],[10,20],[15,30]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "用最大公约数约分，以最简整数对作为哈希键。",
+  "invariant": "同一比例约分后的键完全一致，每次新增的配对数就是之前同键数量。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "rectangles = [[4,8],[3,6],[10,20],[15,30]]。用最大公约数约分，以最简整数对作为哈希键。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "同一比例约分后的键完全一致，每次新增的配对数就是之前同键数量。第 3 步结束时，ans = 1，i = 1，key = [1,2]。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "rectangles = [[1,2],[2,1]] 时，答案为 0。不能随意旋转矩形，宽和高顺序固定。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "用最大公约数约分，以最简整数对作为哈希键。"
+  ],
+  "pitfalls": [
+    "不能随意旋转矩形，宽和高顺序固定。"
+  ],
+  "complexity": {
+    "time": "O(n log M)",
+    "space": "O(n)",
+    "explanation": "用最大公约数约分，以最简整数对作为哈希键。按这一路径，时间为 O(n log M)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfPairsOfInterchangeableRectangles(rectangles [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfPairsOfInterchangeableRectangles(rectangles [][]int) int {\n\ttrace(\"开始：用最大公约数约分，以最简整数对作为哈希键。\", map[string]any{\"matrix\": rectangles})\n\tanswer := func() int {\n\t\tfreq := map[[2]int]int{}\n\t\tans := 0\n\t\tfor i := range rectangles {\n\t\t\tr := rectangles[i]\n\t\t\ta, b := r[0], r[1]\n\t\t\tfor b != 0 {\n\t\t\t\ta, b = b, a%b\n\t\t\t}\n\t\t\tkey := [2]int{r[0] / a, r[1] / a}\n\t\t\tans += freq[key]\n\t\t\tfreq[key]++\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，key = %v，答案 = %v\", i, key, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"key\": key, \"ans\": ans}, \"matrix\": rectangles})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：同一比例约分后的键完全一致，每次新增的配对数就是之前同键数量。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfPairsOfInterchangeableRectangles",
+  "parameters": [
+    {
+      "name": "rectangles",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "rectangles": [
+      [
+        4,
+        8
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        15,
+        30
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "rectangles": [
+          [
+            4,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            15,
+            30
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "rectangles": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "rectangles": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "rectangles": [
+          [
+            2,
+            2
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "rectangles": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            6,
+            4
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "同一比例约分后的键完全一致，每次新增的配对数就是之前同键数量。前一步 ans = 1，这一步 i = 2，key = [1,2]，ans = 3。"
+  }
+}

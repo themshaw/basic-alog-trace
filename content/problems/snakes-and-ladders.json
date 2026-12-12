@@ -1,0 +1,189 @@
+{
+  "id": "snakes-and-ladders",
+  "number": 909,
+  "title": "蛇梯棋",
+  "englishTitle": "Snakes and Ladders",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 1909,
+  "minutes": 30,
+  "description": "n×n棋盘从左下编号1，向右再折返逐行向上直到n²。每次掷骰可前进1到6格；若落点值不是-1，立即跳到该编号，但同一次掷骰只跳一次。求到终点最少掷骰次数。",
+  "story": "格子编号像蛇一样在棋盘上来回排列，先把编号换成坐标，再把一次骰子和一次跳跃合并成一条边。",
+  "intuition": "每次掷骰成本为1，用BFS；蛇梯跳跃已经包含在这次边的终点中，不再连跳。",
+  "invariant": "dist[x]表示完成所有本次蛇梯跳跃后到达编号x所需最少掷骰次数。",
+  "walkthrough": [
+    {
+      "title": "转换蛇形编号",
+      "text": "从底行向上计算行号，每隔一行反转列号。"
+    },
+    {
+      "title": "枚举六种骰点",
+      "text": "先到候选格，再执行至多一次跳跃。"
+    },
+    {
+      "title": "访问跳后位置",
+      "text": "首次到达终点的层数就是答案。"
+    }
+  ],
+  "hints": [
+    "从底行向上计算行号，每隔一行反转列号。",
+    "每次掷骰成本为1，用BFS；蛇梯跳跃已经包含在这次边的终点中，不再连跳。"
+  ],
+  "pitfalls": [
+    "按普通从左上行优先编号会读取错误蛇梯。",
+    "一次骰子连续跳多次会违背规则。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "explanation": "每个编号最多入队一次，每次最多六个后继。"
+  },
+  "constraints": [
+    "2≤n≤20；board为n×n",
+    "每格为-1或1到n²的跳转编号；编号1和n²不设置蛇梯"
+  ],
+  "functionName": "snakesAndLadders",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func snakesAndLadders(board [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func snakesAndLadders(board [][]int) int {\n\ttrace(\"开始：从底行向上计算行号，每隔一行反转列号。\", map[string]any{\"matrix\": board})\n\tanswer := solve(board)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(board [][]int) int {\n\tn := len(board)\n\tsize := n * n\n\tdist := make([]int, size+1)\n\tfor i := range dist {\n\t\tdist[i] = -1\n\t}\n\tdist[1] = 0\n\tq := []int{1}\n\tfor h := 0; h < len(q); h++ {\n\t\tu := q[h]\n\t\tif u == size {\n\t\t\treturn dist[u]\n\t\t}\n\t\tfor x := u + 1; x <= min(size, u+6); x++ {\n\t\t\tfromBottom := (x - 1) / n\n\t\t\tcol := (x - 1) % n\n\t\t\tif fromBottom%2 == 1 {\n\t\t\t\tcol = n - 1 - col\n\t\t\t}\n\t\t\trow := n - 1 - fromBottom\n\t\t\tv := x\n\t\t\tif board[row][col] != -1 {\n\t\t\t\tv = board[row][col]\n\t\t\t}\n\t\t\tif dist[v] == -1 {\n\t\t\t\tdist[v] = dist[u] + 1\n\t\t\t\tq = append(q, v)\n\t\t\t}\n\t\t}\n\t\ttrace(\"枚举骰点并执行至多一次蛇梯跳跃\", map[string]any{\"matrix\": board, \"queue\": q[h:], \"variables\": map[string]any{\"当前编号\": u, \"掷骰次数\": dist[u]}})\n\t}\n\treturn -1\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "board": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "board": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "普通三阶棋盘"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "两阶棋盘"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            9,
+            -1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "梯子直达终点"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "直接掷到终点"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            8,
+            -1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "梯子后再掷一次"
+    }
+  ],
+  "quiz": {
+    "question": "理解「蛇梯棋」时，哪条性质支撑这套解法？",
+    "options": [
+      "dist[x]表示完成所有本次蛇梯跳跃后到达编号x所需最少掷骰次数。",
+      "按普通从左上行优先编号会读取错误蛇梯。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "每次掷骰成本为1，用BFS；蛇梯跳跃已经包含在这次边的终点中，不再连跳。 dist[x]表示完成所有本次蛇梯跳跃后到达编号x所需最少掷骰次数。"
+  }
+}

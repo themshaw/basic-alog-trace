@@ -1,0 +1,110 @@
+{
+  "id": "circular-sentence",
+  "number": 2490,
+  "title": "回环句",
+  "englishTitle": "Circular Sentence",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12490,
+  "description": "非空英文句子由单个空格分词。每个词尾字符都等于下一个词的首字符吗？最后一词连接第一词，区分大小写。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 sentence = \"ab bc ca\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "只需检查每个空格两侧和整串的首尾。",
+  "invariant": "所有词之间的连接都对应一处空格，额外的回环边对应串首尾。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "sentence = \"ab bc ca\"。只需检查每个空格两侧和整串的首尾。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "所有词之间的连接都对应一处空格，额外的回环边对应串首尾。第 2 步结束时，i = 2，same = true。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "sentence = \"aba\" 时，答案为 true。只有一个单词时也要看首尾。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "只需检查每个空格两侧和整串的首尾。"
+  ],
+  "pitfalls": [
+    "只有一个单词时也要看首尾。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只需检查每个空格两侧和整串的首尾。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func circularSentence(sentence string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func circularSentence(sentence string) bool {\n\ttrace(\"开始：只需检查每个空格两侧和整串的首尾。\", map[string]any{\"array\": strings.Split(sentence, \"\")})\n\tanswer := func() bool {\n\t\tn := len(sentence)\n\t\tfor i := range sentence {\n\t\t\tif sentence[i] == 32 {\n\t\t\t\tsame := sentence[i-1] == sentence[i+1]\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，same = %v\", i, same), map[string]any{\"variables\": map[string]any{\"i\": i, \"same\": same}, \"array\": strings.Split(sentence, \"\"), \"active\": []int{i}})\n\t\t\t\tif !same {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn sentence[0] == sentence[n-1]\n\t}()\n\ttrace(\"完成：所有词之间的连接都对应一处空格，额外的回环边对应串首尾。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "circularSentence",
+  "parameters": [
+    {
+      "name": "sentence",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "sentence": "ab bc ca"
+  },
+  "tests": [
+    {
+      "input": {
+        "sentence": "ab bc ca"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "sentence": "aba"
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "sentence": "ab"
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "sentence": "Aa aA"
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "sentence": "ab ca"
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 i 的值是多少？",
+    "options": [
+      "5",
+      "2",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "所有词之间的连接都对应一处空格，额外的回环边对应串首尾。前一步 i = 2，这一步 same = true，i = 5。"
+  }
+}

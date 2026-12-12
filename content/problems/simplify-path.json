@@ -1,0 +1,100 @@
+{
+  "id": "simplify-path",
+  "number": 71,
+  "title": "简化路径",
+  "englishTitle": "Simplify Path",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 119,
+  "minutes": 25,
+  "description": "简化 Unix 绝对路径。连续/视为一个分隔，.表示当前目录，..表示返回父目录，根目录不能再向上。其他名称原样保留。",
+  "constraints": [
+    "输入为以/开头的ASCII绝对路径；目录名不含/；...是普通名称",
+    "path 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "按路标走目录，普通名字进入下一层，..退回刚进入的那一层。",
+  "intuition": "目录栈表示从根到当前位置的路径；只有完整的.和..有特殊意义。",
+  "invariant": "栈中保存已经规范化后的有效目录层级，没有空片段或特殊跳转标记。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 按斜杠切段",
+      "text": "忽略空段和单点。"
+    },
+    {
+      "title": "第2步 · 处理父目录",
+      "text": "双点且栈非空时弹出，否则留在根。"
+    },
+    {
+      "title": "第3步 · 拼成绝对路径",
+      "text": "根斜杠加各层用/连接。"
+    }
+  ],
+  "hints": [
+    "忽略空段和单点。",
+    "目录栈表示从根到当前位置的路径；只有完整的.和..有特殊意义。"
+  ],
+  "pitfalls": [
+    "...不是返回父目录，而是普通目录名。",
+    "输出根目录要是/，不能是空串。"
+  ],
+  "quiz": {
+    "question": "路径 /a/.../b/.. 简化为何？",
+    "options": [
+      "/.../b",
+      "/a/...",
+      "/a"
+    ],
+    "answer": 1,
+    "explanation": "...是目录名，最后的..只撤销b这一层。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个路径字符参与拆分与拼接，目录层级入栈出栈一次。"
+  },
+  "functionName": "simplifyPath",
+  "parameters": [
+    {
+      "name": "path",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func simplifyPath(path string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func simplifyPath(path string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(path, \"\")})\n\tstack := []string{}\n\tparts := strings.Split(path, \"/\")\n\tfor i := range parts {\n\t\tpart := parts[i]\n\n\t\tif part == \"..\" {\n\t\t\tif len(stack) > 0 {\n\t\t\t\tstack = stack[:len(stack)-1]\n\t\t\t}\n\t\t} else if part != \"\" && part != \".\" {\n\t\t\tstack = append(stack, part)\n\t\t}\n\t\ttrace(\"维护从根到当前目录的有效层级\", map[string]any{\"array\": parts, \"stack\": stack, \"pointers\": map[string]int{\"segment\": i}, \"variables\": map[string]any{\"segment\": part}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": \"/\" + strings.Join(stack, \"/\")})\n\treturn \"/\" + strings.Join(stack, \"/\")\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "path": "/a//b/./../c/"
+  },
+  "tests": [
+    {
+      "input": {
+        "path": "/a//b/./../c/"
+      },
+      "expected": "/a/c",
+      "name": "混合跳转"
+    },
+    {
+      "input": {
+        "path": "/../../"
+      },
+      "expected": "/",
+      "name": "不能越过根"
+    },
+    {
+      "input": {
+        "path": "/a/.../b/.."
+      },
+      "expected": "/a/...",
+      "name": "三点普通目录"
+    },
+    {
+      "input": {
+        "path": "/"
+      },
+      "expected": "/",
+      "name": "根目录"
+    }
+  ]
+}

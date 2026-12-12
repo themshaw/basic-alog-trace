@@ -1,0 +1,156 @@
+{
+  "id": "heaters",
+  "number": 475,
+  "title": "供暖器",
+  "englishTitle": "Heaters",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10475,
+  "description": "直线上有 m 座房屋和 n 个供暖器，位置为正数，n≥1。供暖器使用相同半径，求能覆盖所有房屋的最小半径。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 houses = [1,2,3,4]，heaters = [1,4] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "将供暖器位置排序，对每座房屋二分找到不小于它的第一台，再与左邻居比较距离。",
+  "invariant": "一座房屋的最低需求是离最近供暖器的距离，所有需求中的最大值就是全局半径。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "houses = [1,2,3,4]，heaters = [1,4]。将供暖器位置排序，对每座房屋二分找到不小于它的第一台，再与左邻居比较距离。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "一座房屋的最低需求是离最近供暖器的距离，所有需求中的最大值就是全局半径。第 2 步结束时，best = 0，d = 0，k = 0，x = 1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "houses = [1,2,3]，heaters = [2] 时，答案为 1。若房屋在所有供暖器的一侧，只能使用存在的那个邻居。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "将供暖器位置排序，对每座房屋二分找到不小于它的第一台，再与左邻居比较距离。"
+  ],
+  "pitfalls": [
+    "若房屋在所有供暖器的一侧，只能使用存在的那个邻居。"
+  ],
+  "complexity": {
+    "time": "O((m+n) log(n+1))",
+    "space": "O(log(n+1))",
+    "explanation": "将供暖器位置排序，对每座房屋二分找到不小于它的第一台，再与左邻居比较距离。按这一路径，时间为 O((m+n) log(n+1))，辅助空间为 O(log(n+1))。"
+  },
+  "starterCode": "func findRadius(houses []int, heaters []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findRadius(houses []int, heaters []int) int {\n\ttrace(\"开始：将供暖器位置排序，对每座房屋二分找到不小于它的第一台，再与左邻居比较距离。\", map[string]any{\"array\": houses})\n\tanswer := func() int {\n\t\tsort.Ints(heaters)\n\t\tbest := 0\n\t\tfor _, x := range houses {\n\t\t\tk := sort.SearchInts(heaters, x)\n\t\t\td := 1 << 60\n\t\t\tif k < len(heaters) {\n\t\t\t\td = heaters[k] - x\n\t\t\t}\n\t\t\tif k > 0 {\n\t\t\t\td = min(d, x-heaters[k-1])\n\t\t\t}\n\t\t\tbest = max(best, d)\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，k = %v，d = %v\", x, k, d), map[string]any{\"variables\": map[string]any{\"x\": x, \"k\": k, \"d\": d, \"best\": best}, \"array\": houses})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：一座房屋的最低需求是离最近供暖器的距离，所有需求中的最大值就是全局半径。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findRadius",
+  "parameters": [
+    {
+      "name": "houses",
+      "goType": "[]int"
+    },
+    {
+      "name": "heaters",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "houses": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "heaters": [
+      1,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "houses": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "heaters": [
+          1,
+          4
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "houses": [
+          1,
+          2,
+          3
+        ],
+        "heaters": [
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "houses": [
+          1,
+          5
+        ],
+        "heaters": [
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "houses": [
+          2
+        ],
+        "heaters": [
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "houses": [
+          9,
+          2
+        ],
+        "heaters": [
+          8,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "一座房屋的最低需求是离最近供暖器的距离，所有需求中的最大值就是全局半径。前一步 best = 0，这一步 d = 1，k = 1，x = 2，best = 1。"
+  }
+}

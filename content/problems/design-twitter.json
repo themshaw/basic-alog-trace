@@ -1,0 +1,272 @@
+{
+  "id": "design-twitter",
+  "number": 355,
+  "title": "设计推特时间线",
+  "englishTitle": "Design Twitter",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 855,
+  "minutes": 40,
+  "description": "操作postTweet(user,tweet)、follow(user,other)、unfollow(user,other)、getNewsFeed(user)。每个操作输出一个数组，修改操作为空，查询返回自己和关注者最近最多10条推文ID，新到旧。推文ID全局唯一。",
+  "constraints": [
+    "ops与args等长；参数数量按题面操作；推文ID全局唯一。"
+  ],
+  "story": "每位作者各有一条按时间排列的新闻带，把关注作者各自最新的一条放入候选堆，取走后补上同作者上一条。",
+  "intuition": "这是多条有序流的K路归并，不必收集并排序所有历史推文。",
+  "invariant": "堆中最多保留每位可见作者的一条当前候选，堆顶是尚未输出的最新推文。",
+  "walkthrough": [
+    {
+      "title": "分作者记录",
+      "text": "每次发文带全局递增时间戳存入作者列表。"
+    },
+    {
+      "title": "初始化候选",
+      "text": "每个可见作者的最后一条进入最大堆。"
+    },
+    {
+      "title": "逐条补位",
+      "text": "弹出最新后把同作者上一条入堆，最多取10次。"
+    }
+  ],
+  "hints": [
+    "每次发文带全局递增时间戳存入作者列表。",
+    "每个可见作者的最后一条进入最大堆。"
+  ],
+  "pitfalls": [
+    "按tweetID排序不能代表发布时间。",
+    "自己不应重复加入关注集合。"
+  ],
+  "complexity": {
+    "time": "发文/关注均摊 O(1)，查询 O(F+10 log F)",
+    "space": "O(推文数+关注关系数)",
+    "explanation": "F是可见作者数，使用heap.Init建堆后最多弹出10次。"
+  },
+  "functionName": "exercise355",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "args",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise355(ops []string, args [][]int) [][]int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise355(ops []string, args [][]int) [][]int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, args)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, args [][]int) [][]int {\n\tposts := map[int][]Post{}\n\tfollows := map[int]map[int]bool{}\n\tclock := 0\n\tout := [][]int{}\n\tfor i, op := range ops {\n\t\ta := args[i]\n\t\trow := []int{}\n\t\tswitch op {\n\t\tcase \"postTweet\":\n\t\t\tposts[a[0]] = append(posts[a[0]], Post{a[1], clock})\n\t\t\tclock++\n\t\tcase \"follow\":\n\t\t\tif a[0] != a[1] {\n\t\t\t\tif follows[a[0]] == nil {\n\t\t\t\t\tfollows[a[0]] = map[int]bool{}\n\t\t\t\t}\n\t\t\t\tfollows[a[0]][a[1]] = true\n\t\t\t}\n\t\tcase \"unfollow\":\n\t\t\tdelete(follows[a[0]], a[1])\n\t\tcase \"getNewsFeed\":\n\t\t\tusers := []int{a[0]}\n\t\t\tfor u := range follows[a[0]] {\n\t\t\t\tusers = append(users, u)\n\t\t\t}\n\t\t\th := &FeedHeap{}\n\t\t\tfor _, u := range users {\n\t\t\t\tp := posts[u]\n\t\t\t\tif len(p) > 0 {\n\t\t\t\t\tj := len(p) - 1\n\t\t\t\t\t*h = append(*h, Feed{u, j, p[j].Time, p[j].ID})\n\t\t\t\t}\n\t\t\t}\n\t\t\theap.Init(h)\n\t\t\tfor len(row) < 10 && h.Len() > 0 {\n\t\t\t\te := heap.Pop(h).(Feed)\n\t\t\t\trow = append(row, e.ID)\n\t\t\t\tif e.Index > 0 {\n\t\t\t\t\tj := e.Index - 1\n\t\t\t\t\tp := posts[e.User][j]\n\t\t\t\t\theap.Push(h, Feed{e.User, j, p.Time, p.ID})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tout = append(out, row)\n\t\ttrace(\"按作者保留历史，用候选堆合并最新消息\", map[string]any{\"array\": row, \"variables\": map[string]any{\"operation\": op, \"clock\": clock}, \"result\": out})\n\t}\n\treturn out\n}\n\ntype Post struct{ ID, Time int }\ntype Feed struct{ User, Index, Time, ID int }\ntype FeedHeap []Feed\n\nfunc (h FeedHeap) Len() int           { return len(h) }\nfunc (h FeedHeap) Less(i, j int) bool { return h[i].Time > h[j].Time }\nfunc (h FeedHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *FeedHeap) Push(x any)        { *h = append(*h, x.(Feed)) }\nfunc (h *FeedHeap) Pop() any          { a := *h; x := a[len(a)-1]; *h = a[:len(a)-1]; return x }\n",
+  "visualization": "array",
+  "defaultInput": {
+    "ops": [
+      "postTweet",
+      "getNewsFeed",
+      "follow",
+      "postTweet",
+      "getNewsFeed",
+      "unfollow",
+      "getNewsFeed"
+    ],
+    "args": [
+      [
+        1,
+        5
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "postTweet",
+          "getNewsFeed",
+          "follow",
+          "postTweet",
+          "getNewsFeed",
+          "unfollow",
+          "getNewsFeed"
+        ],
+        "args": [
+          [
+            1,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [
+          6,
+          5
+        ],
+        [],
+        [
+          5
+        ]
+      ],
+      "name": "关注与取消"
+    },
+    {
+      "input": {
+        "ops": [
+          "getNewsFeed"
+        ],
+        "args": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        []
+      ],
+      "name": "无推文"
+    },
+    {
+      "input": {
+        "ops": [
+          "postTweet",
+          "follow",
+          "getNewsFeed"
+        ],
+        "args": [
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [],
+        [],
+        [
+          7
+        ]
+      ],
+      "name": "自己不重复"
+    },
+    {
+      "input": {
+        "ops": [
+          "follow",
+          "postTweet",
+          "postTweet",
+          "getNewsFeed"
+        ],
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [],
+        [],
+        [],
+        [
+          9,
+          8
+        ]
+      ],
+      "name": "按时间而非ID"
+    },
+    {
+      "input": {
+        "ops": [
+          "unfollow",
+          "getNewsFeed"
+        ],
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [],
+        []
+      ],
+      "name": "取消不存在关系"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "按tweetID排序不能代表发布时间。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "堆中最多保留每位可见作者的一条当前候选，堆顶是尚未输出的最新推文。"
+    ],
+    "answer": 2,
+    "explanation": "这是多条有序流的K路归并，不必收集并排序所有历史推文。 堆中最多保留每位可见作者的一条当前候选，堆顶是尚未输出的最新推文。"
+  }
+}

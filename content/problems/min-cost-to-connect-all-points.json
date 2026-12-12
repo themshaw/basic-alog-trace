@@ -1,0 +1,192 @@
+{
+  "id": "min-cost-to-connect-all-points",
+  "number": 1584,
+  "title": "连接所有点的最小费用",
+  "englishTitle": "Min Cost to Connect All Points",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 2584,
+  "minutes": 30,
+  "description": "任意两点之间连线费用为曼哈顿距离，即横坐标差绝对值加纵坐标差绝对值。求让所有点连通的最小总费用。",
+  "story": "从一座城市开始拉电网，每次只接入当前离电网最近的一座新城市。",
+  "intuition": "Prim算法选择跨越已连接与未连接集合的最便宜边，逐步构成最小生成树。",
+  "invariant": "best[v]表示未连接点v到当前生成树的最低接入成本。",
+  "walkthrough": [
+    {
+      "title": "从任一点起步",
+      "text": "它的接入费用设为0。"
+    },
+    {
+      "title": "选择最便宜新点",
+      "text": "加入树并累计接入费用。"
+    },
+    {
+      "title": "更新其他点",
+      "text": "比较它们到新点与到原树的连接成本。"
+    }
+  ],
+  "hints": [
+    "它的接入费用设为0。",
+    "Prim算法选择跨越已连接与未连接集合的最便宜边，逐步构成最小生成树。"
+  ],
+  "pitfalls": [
+    "把每个点到固定起点的距离相加不一定最省。",
+    "欧氏距离与题目要求的曼哈顿距离不同。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "完全图不用显式建全部边，每轮在线计算新点到其他点距离。"
+  },
+  "constraints": [
+    "1≤点数≤1000；每项为[x,y]，坐标绝对值≤1000000"
+  ],
+  "functionName": "minCostToConnectAllPoints",
+  "parameters": [
+    {
+      "name": "points",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func minCostToConnectAllPoints(points [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func minCostToConnectAllPoints(points [][]int) int {\n\ttrace(\"开始：它的接入费用设为0。\", map[string]any{\"matrix\": points})\n\tanswer := solve(points)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(points [][]int) int {\n\tn := len(points)\n\tbest := make([]int, n)\n\tused := make([]bool, n)\n\tfor i := range best {\n\t\tbest[i] = int(1e15)\n\t}\n\tbest[0] = 0\n\ttotal := 0\n\tabs := func(x int) int {\n\t\tif x < 0 {\n\t\t\treturn -x\n\t\t}\n\t\treturn x\n\t}\n\tfor step := 0; step < n; step++ {\n\t\tu := -1\n\t\tfor i := 0; i < n; i++ {\n\t\t\tif !used[i] && (u == -1 || best[i] < best[u]) {\n\t\t\t\tu = i\n\t\t\t}\n\t\t}\n\t\tused[u] = true\n\t\ttotal += best[u]\n\t\tfor v := 0; v < n; v++ {\n\t\t\tif !used[v] {\n\t\t\t\td := abs(points[u][0]-points[v][0]) + abs(points[u][1]-points[v][1])\n\t\t\t\tbest[v] = min(best[v], d)\n\t\t\t}\n\t\t}\n\t\ttrace(\"接入当前费用最小的新点，再更新未接入点的最低成本\", map[string]any{\"array\": best, \"active\": []int{u}, \"variables\": map[string]any{\"累计费用\": total, \"新接入点\": u}})\n\t}\n\treturn total\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        7,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "expected": 20,
+      "name": "多点最小生成树"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            3,
+            12
+          ],
+          [
+            -2,
+            5
+          ],
+          [
+            -4,
+            1
+          ]
+        ]
+      },
+      "expected": 18,
+      "name": "负坐标"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "单点无需连接"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "两点"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "正方形"
+    }
+  ],
+  "quiz": {
+    "question": "理解「连接所有点的最小费用」时，哪条性质支撑这套解法？",
+    "options": [
+      "best[v]表示未连接点v到当前生成树的最低接入成本。",
+      "把每个点到固定起点的距离相加不一定最省。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "Prim算法选择跨越已连接与未连接集合的最便宜边，逐步构成最小生成树。 best[v]表示未连接点v到当前生成树的最低接入成本。"
+  }
+}

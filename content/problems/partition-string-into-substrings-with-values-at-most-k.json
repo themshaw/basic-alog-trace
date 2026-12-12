@@ -1,0 +1,120 @@
+{
+  "id": "partition-string-into-substrings-with-values-at-most-k",
+  "number": 2522,
+  "title": "把字符串分割成值不超过 K 的子字符串",
+  "englishTitle": "Partition String Into Substrings With Values at Most K",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12522,
+  "description": "数字串只含 1 到 9，求切成若干数值不超过 k 的连续段的最少段数，无法切分返回 -1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"165462\"，k = 60 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "尽量延长当前段，即将超限才切分。",
+  "invariant": "把别的方案第一段延长到这里，余下各段只会被缩短或消失，仍然合法。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"165462\"，k = 60。尽量延长当前段，即将超限才切分。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "把别的方案第一段延长到这里，余下各段只会被缩短或消失，仍然合法。第 5 步结束时，i = 3，parts = 2，v = 54。先推算 parts，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"238182\"，k = 5 时，答案为 -1。单个数字已经超限则无解。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "尽量延长当前段，即将超限才切分。"
+  ],
+  "pitfalls": [
+    "单个数字已经超限则无解。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "尽量延长当前段，即将超限才切分。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func partitionStringIntoSubstringsWithValuesAtMostK(s string, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func partitionStringIntoSubstringsWithValuesAtMostK(s string, k int) int {\n\ttrace(\"开始：尽量延长当前段，即将超限才切分。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tparts, v := 1, 0\n\t\tfor i := range s {\n\t\t\tx := int(s[i] - 48)\n\t\t\tif x > k {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tif v*10+x > k {\n\t\t\t\tparts++\n\t\t\t\tv = 0\n\t\t\t}\n\t\t\tv = v*10 + x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，parts = %v\", i, v, parts), map[string]any{\"variables\": map[string]any{\"i\": i, \"v\": v, \"parts\": parts}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn parts\n\t}()\n\ttrace(\"完成：把别的方案第一段延长到这里，余下各段只会被缩短或消失，仍然合法。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "partitionStringIntoSubstringsWithValuesAtMostK",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "165462",
+    "k": 60
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "165462",
+        "k": 60
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "238182",
+        "k": 5
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "123",
+        "k": 123
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "999",
+        "k": 9
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "1111",
+        "k": 11
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 parts 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "把别的方案第一段延长到这里，余下各段只会被缩短或消失，仍然合法。前一步 parts = 2，这一步 i = 4，v = 6，parts = 3。"
+  }
+}

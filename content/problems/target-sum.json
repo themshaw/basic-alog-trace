@@ -1,0 +1,130 @@
+{
+  "id": "target-sum",
+  "number": 494,
+  "title": "目标和",
+  "englishTitle": "Target Sum",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 13,
+  "minutes": 35,
+  "description": "给每个非负整数前放一个 + 或 -，按原位置构成表达式。返回结果等于 target 的表达式数量；不同位置的符号选择分别计数，+0 与 -0 也算不同选择。\n\n题号参考：https://leetcode.com/problems/target-sum/",
+  "constraints": [
+    "0 ≤ nums.length ≤ 20；元素 0..100，target 为整数。"
+  ],
+  "story": "把数字分成正号队 P 与负号队 N。既有 P+N=总和，又有 P-N=目标，所以只需数出多少个位置子集的和等于 (总和+目标)/2。",
+  "intuition": "若 target 超出 [-sum,sum] 或 sum+target 为奇数，返回 0。 令 need=(sum+target)/2，dp[a] 是用已处理位置凑出 a 的子集数，dp[0]=1。 对每个 v 从 need 倒序到 v 加上 dp[a-v]。v=0 时每个状态翻倍，对应正零与负零。",
+  "invariant": "每轮 dp 保存仅使用已处理输入位置的子集数量，重复数值和零也按不同位置计数。",
+  "walkthrough": [
+    {
+      "title": "先判断可行总量",
+      "text": "若 target 超出 [-sum,sum] 或 sum+target 为奇数，返回 0。"
+    },
+    {
+      "title": "转换为子集计数",
+      "text": "令 need=(sum+target)/2，dp[a] 是用已处理位置凑出 a 的子集数，dp[0]=1。"
+    },
+    {
+      "title": "倒序每个位置用一次",
+      "text": "对每个 v 从 need 倒序到 v 加上 dp[a-v]。v=0 时每个状态翻倍，对应正零与负零。"
+    }
+  ],
+  "hints": [
+    "若 target 超出 [-sum,sum] 或 sum+target 为奇数，返回 0。",
+    "令 need=(sum+target)/2，dp[a] 是用已处理位置凑出 a 的子集数，dp[0]=1。",
+    "每轮 dp 保存仅使用已处理输入位置的子集数量，重复数值和零也按不同位置计数。"
+  ],
+  "pitfalls": [
+    "把相同数字去重会丢失不同位置的符号安排。",
+    "零必须参与更新，它让每个已有方案产生两种符号选择。"
+  ],
+  "complexity": {
+    "time": "O(nS)",
+    "space": "O(S)",
+    "explanation": "S=(sum+target)/2，可行时用容量计数表。"
+  },
+  "functionName": "targetSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func targetSum(nums []int, target int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func targetSum(nums []int, target int) int {\n\ttrace(\"开始：若 target 超出 [-sum,sum] 或 sum+target 为奇数，返回 0。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums, target)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int, target int) int {\n\tsum := 0\n\tfor _, v := range nums {\n\t\tsum += v\n\t}\n\tif target > sum || target < -sum || (sum+target)%2 != 0 {\n\t\treturn 0\n\t}\n\tneed := (sum + target) / 2\n\tdp := make([]int, need+1)\n\tdp[0] = 1\n\tfor _, v := range nums {\n\t\tfor a := need; a >= v; a-- {\n\t\t\tdp[a] += dp[a-v]\n\t\t}\n\t\ttrace(\"把这一位置选入正号组或留在负号组\", map[string]any{\"array\": dp, \"variables\": map[string]any{\"value\": v, \"positiveTarget\": need}})\n\t}\n\treturn dp[need]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "target": 3
+      },
+      "expected": 5,
+      "name": "一个负号的五种位置"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          1
+        ],
+        "target": 1
+      },
+      "expected": 4,
+      "name": "零的正负也不同"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "target": 2
+      },
+      "expected": 0,
+      "name": "目标超出总和"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1
+        ],
+        "target": -1
+      },
+      "expected": 1,
+      "name": "允许负目标"
+    }
+  ],
+  "quiz": {
+    "question": "数组 [0,0,1] 达到目标 1，有几种符号方案？",
+    "options": [
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "两个零各有正负两种独立选择，最后的 1 必须为正，共 2×2。"
+  }
+}

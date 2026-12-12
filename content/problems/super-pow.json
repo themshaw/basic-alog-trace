@@ -1,0 +1,134 @@
+{
+  "id": "super-pow",
+  "number": 372,
+  "title": "超级次方",
+  "englishTitle": "Super Pow",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10372,
+  "description": "正整数 a 的指数很大，用十进制数字数组 b 从高到低给出。求 a 的该次幂对 1337 的余数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 a = 2，b = [1,0] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "逐位读指数。追加数字 d 等于将旧指数乘十再加 d，于是旧结果要先取十次幂。",
+  "invariant": "每一步只保留已读指数前缀对应的幂的余数，同余乘法不会改变最终答案。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "a = 2，b = [1,0]。逐位读指数。追加数字 d 等于将旧指数乘十再加 d，于是旧结果要先取十次幂。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每一步只保留已读指数前缀对应的幂的余数，同余乘法不会改变最终答案。第 2 步结束时，ans = 2，d = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 1024。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "a = 2，b = [3] 时，答案为 8。先把底数取模再相乘，指数数组无需还原为整数。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "逐位读指数。追加数字 d 等于将旧指数乘十再加 d，于是旧结果要先取十次幂。"
+  ],
+  "pitfalls": [
+    "先把底数取模再相乘，指数数组无需还原为整数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "逐位读指数。追加数字 d 等于将旧指数乘十再加 d，于是旧结果要先取十次幂。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func superPow(a int, b []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func superPow(a int, b []int) int {\n\ttrace(\"开始：逐位读指数。追加数字 d 等于将旧指数乘十再加 d，于是旧结果要先取十次幂。\", map[string]any{\"array\": b})\n\tanswer := func() int {\n\t\ta %= 1337\n\t\tpow := func(x, n int) int {\n\t\t\tv := 1\n\t\t\tfor ; n > 0; n-- {\n\t\t\t\tv = v * x % 1337\n\t\t\t}\n\t\t\treturn v\n\t\t}\n\t\tans := 1\n\t\tfor _, d := range b {\n\t\t\tans = pow(ans, 10) * pow(a, d) % 1337\n\t\t\ttrace(fmt.Sprintf(\"d = %v，答案 = %v\", d, ans), map[string]any{\"variables\": map[string]any{\"d\": d, \"ans\": ans}, \"array\": b})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每一步只保留已读指数前缀对应的幂的余数，同余乘法不会改变最终答案。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "superPow",
+  "parameters": [
+    {
+      "name": "a",
+      "goType": "int"
+    },
+    {
+      "name": "b",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "a": 2,
+    "b": [
+      1,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "a": 2,
+        "b": [
+          1,
+          0
+        ]
+      },
+      "expected": 1024,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "a": 2,
+        "b": [
+          3
+        ]
+      },
+      "expected": 8,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "a": 1,
+        "b": [
+          9,
+          9
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "a": 1337,
+        "b": [
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "a": 5,
+        "b": [
+          1
+        ]
+      },
+      "expected": 5,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1024",
+      "2",
+      "1025"
+    ],
+    "answer": 0,
+    "explanation": "每一步只保留已读指数前缀对应的幂的余数，同余乘法不会改变最终答案。前一步 ans = 2，这一步 d = 0，ans = 1024。"
+  }
+}

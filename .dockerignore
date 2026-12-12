@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!.dockerignore
+!bin/
+!bin/linux/
+!bin/linux/algo-lab
+!web/
+!web/dist/
+!web/dist/**
+!content/
+!content/problems/
+!content/problems/*.json
+!LICENSE
+!LICENSING.md
+!THIRD_PARTY_NOTICES.md
+!LICENSES/
+!LICENSES/CC-BY-4.0.txt

@@ -1,0 +1,109 @@
+{
+  "id": "maximum-69-number",
+  "number": 1323,
+  "title": "6 和 9 组成的最大数字",
+  "englishTitle": "Maximum 69 Number",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11323,
+  "description": "正整数 num 只包含数字 6 和 9，可将其中至多一位在 6 与 9 间互换，求最大的结果。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = 9669 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "从最高位开始找第一个 6，改为 9 后结束。",
+  "invariant": "翻转 6 的收益为该数位权重的三倍，最高位对应最大增量。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = 9669。从最高位开始找第一个 6，改为 9 后结束。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "翻转 6 的收益为该数位权重的三倍，最高位对应最大增量。第 1 步结束时，num = 9669。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 9969。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = 9996 时，答案为 9999。如果所有位都是 9，无需执行替换。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "从最高位开始找第一个 6，改为 9 后结束。"
+  ],
+  "pitfalls": [
+    "如果所有位都是 9，无需执行替换。"
+  ],
+  "complexity": {
+    "time": "O(log num)",
+    "space": "O(log num)",
+    "explanation": "从最高位开始找第一个 6，改为 9 后结束。按这一路径，时间为 O(log num)，辅助空间为 O(log num)。"
+  },
+  "starterCode": "func maximum69Number(num int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximum69Number(num int) int {\n\ttrace(\"开始：从最高位开始找第一个 6，改为 9 后结束。\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tanswer := func() int {\n\t\ta := []byte(strconv.Itoa(num))\n\t\tfor i := range a {\n\t\t\tif a[i] == '6' {\n\t\t\t\ta[i] = '9'\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，string(a) = %v\", i, string(a)), map[string]any{\"variables\": map[string]any{\"i\": i, \"string(a)\": string(a)}})\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tv, _ := strconv.Atoi(string(a))\n\t\treturn v\n\t}()\n\ttrace(\"完成：翻转 6 的收益为该数位权重的三倍，最高位对应最大增量。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximum69Number",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": 9669
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 9669
+      },
+      "expected": 9969,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": 9996
+      },
+      "expected": 9999,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": 9999
+      },
+      "expected": 9999,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "num": 6
+      },
+      "expected": 9,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "num": 669
+      },
+      "expected": 969,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 i 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "翻转 6 的收益为该数位权重的三倍，最高位对应最大增量。这一步 string(a) = \"9969\"，i = 1。"
+  }
+}

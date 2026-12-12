@@ -1,0 +1,302 @@
+[
+  {
+    "number": 23,
+    "id": "merge-k-sorted-lists",
+    "topic": "linked-list"
+  },
+  {
+    "number": 25,
+    "id": "reverse-nodes-in-k-group",
+    "topic": "linked-list"
+  },
+  {
+    "number": 61,
+    "id": "rotate-list",
+    "topic": "linked-list"
+  },
+  {
+    "number": 82,
+    "id": "remove-duplicates-sorted-list-ii",
+    "topic": "linked-list"
+  },
+  {
+    "number": 86,
+    "id": "partition-list",
+    "topic": "linked-list"
+  },
+  {
+    "number": 92,
+    "id": "reverse-linked-list-ii",
+    "topic": "linked-list"
+  },
+  {
+    "number": 141,
+    "id": "linked-list-cycle",
+    "topic": "linked-list"
+  },
+  {
+    "number": 142,
+    "id": "linked-list-cycle-ii",
+    "topic": "linked-list"
+  },
+  {
+    "number": 138,
+    "id": "copy-list-random-pointer",
+    "topic": "linked-list"
+  },
+  {
+    "number": 143,
+    "id": "reorder-list",
+    "topic": "linked-list"
+  },
+  {
+    "number": 148,
+    "id": "sort-list",
+    "topic": "linked-list"
+  },
+  {
+    "number": 160,
+    "id": "intersection-of-two-linked-lists",
+    "topic": "linked-list"
+  },
+  {
+    "number": 84,
+    "id": "largest-rectangle-histogram",
+    "topic": "stack"
+  },
+  {
+    "number": 85,
+    "id": "maximal-rectangle",
+    "topic": "stack"
+  },
+  {
+    "number": 155,
+    "id": "min-stack",
+    "topic": "design"
+  },
+  {
+    "number": 225,
+    "id": "implement-stack-using-queues",
+    "topic": "design"
+  },
+  {
+    "number": 232,
+    "id": "implement-queue-using-stacks",
+    "topic": "design"
+  },
+  {
+    "number": 239,
+    "id": "sliding-window-maximum",
+    "topic": "stack"
+  },
+  {
+    "number": 901,
+    "id": "online-stock-span",
+    "topic": "stack"
+  },
+  {
+    "number": 735,
+    "id": "asteroid-collision",
+    "topic": "stack"
+  },
+  {
+    "number": 402,
+    "id": "remove-k-digits",
+    "topic": "stack"
+  },
+  {
+    "number": 316,
+    "id": "remove-duplicate-letters",
+    "topic": "stack"
+  },
+  {
+    "number": 853,
+    "id": "car-fleet",
+    "topic": "stack"
+  },
+  {
+    "number": 456,
+    "id": "132-pattern",
+    "topic": "stack"
+  },
+  {
+    "number": 98,
+    "id": "validate-binary-search-tree",
+    "topic": "tree"
+  },
+  {
+    "number": 105,
+    "id": "construct-tree-preorder-inorder",
+    "topic": "tree"
+  },
+  {
+    "number": 106,
+    "id": "construct-tree-inorder-postorder",
+    "topic": "tree"
+  },
+  {
+    "number": 108,
+    "id": "convert-sorted-array-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 109,
+    "id": "convert-sorted-list-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 114,
+    "id": "flatten-binary-tree-linked-list",
+    "topic": "tree"
+  },
+  {
+    "number": 116,
+    "id": "populate-next-right-perfect",
+    "topic": "tree"
+  },
+  {
+    "number": 117,
+    "id": "populate-next-right",
+    "topic": "tree"
+  },
+  {
+    "number": 124,
+    "id": "binary-tree-maximum-path-sum",
+    "topic": "tree"
+  },
+  {
+    "number": 129,
+    "id": "sum-root-to-leaf-numbers",
+    "topic": "tree"
+  },
+  {
+    "number": 173,
+    "id": "binary-search-tree-iterator",
+    "topic": "design"
+  },
+  {
+    "number": 222,
+    "id": "count-complete-tree-nodes",
+    "topic": "tree"
+  },
+  {
+    "number": 235,
+    "id": "lowest-common-ancestor-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 236,
+    "id": "lowest-common-ancestor-binary-tree",
+    "topic": "tree"
+  },
+  {
+    "number": 297,
+    "id": "serialize-deserialize-binary-tree",
+    "topic": "tree"
+  },
+  {
+    "number": 700,
+    "id": "search-in-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 701,
+    "id": "insert-into-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 450,
+    "id": "delete-node-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 530,
+    "id": "minimum-absolute-difference-bst",
+    "topic": "tree"
+  },
+  {
+    "number": 538,
+    "id": "convert-bst-greater-tree",
+    "topic": "tree"
+  },
+  {
+    "number": 654,
+    "id": "maximum-binary-tree",
+    "topic": "tree"
+  },
+  {
+    "number": 662,
+    "id": "maximum-width-binary-tree",
+    "topic": "tree"
+  },
+  {
+    "number": 208,
+    "id": "implement-trie-prefix-tree",
+    "topic": "trie"
+  },
+  {
+    "number": 211,
+    "id": "design-add-search-words",
+    "topic": "trie"
+  },
+  {
+    "number": 212,
+    "id": "word-search-ii",
+    "topic": "trie"
+  },
+  {
+    "number": 648,
+    "id": "replace-words",
+    "topic": "trie"
+  },
+  {
+    "number": 677,
+    "id": "map-sum-pairs",
+    "topic": "trie"
+  },
+  {
+    "number": 146,
+    "id": "lru-cache",
+    "topic": "design"
+  },
+  {
+    "number": 295,
+    "id": "find-median-data-stream",
+    "topic": "heap"
+  },
+  {
+    "number": 355,
+    "id": "design-twitter",
+    "topic": "design"
+  },
+  {
+    "number": 380,
+    "id": "insert-delete-getrandom",
+    "topic": "design"
+  },
+  {
+    "number": 460,
+    "id": "lfu-cache",
+    "topic": "design"
+  },
+  {
+    "number": 703,
+    "id": "kth-largest-stream",
+    "topic": "heap"
+  },
+  {
+    "number": 981,
+    "id": "time-based-key-value-store",
+    "topic": "design"
+  },
+  {
+    "number": 1146,
+    "id": "snapshot-array",
+    "topic": "design"
+  },
+  {
+    "number": 622,
+    "id": "design-circular-queue",
+    "topic": "design"
+  }
+]

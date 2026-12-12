@@ -1,0 +1,126 @@
+{
+  "id": "best-time-to-buy-and-sell-stock-ii",
+  "number": 122,
+  "title": "买卖股票的最佳时机 II",
+  "englishTitle": "Best Time to Buy and Sell Stock II",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "order": 3,
+  "minutes": 20,
+  "description": "每天有一个股价，可以进行多次买卖，但同时最多持有一股。买卖按时间先后，不含手续费或冷冻期，求最大利润。\n\n题号参考：https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+  "constraints": [
+    "1 ≤ prices.length ≤ 10000；价格 0..10000。",
+    "无交易手续费、无冷冻期，允许多次买卖但最多持有一股。"
+  ],
+  "story": "一段从山谷到山顶的高度差，等于沿途每段向上台阶的高度之和。下坡不持仓，上坡的差价全部收集起来。",
+  "intuition": "从某天买到后一天卖的收益等于相邻价差；长持有的收益可以拆成这些价差之和。 若 prices[i]>prices[i-1]，把差额加进利润；下跌差价跳过。 连续上涨可以合并为一次谷底买、峰顶卖，因此逐段求和符合最多持有一股限制。",
+  "invariant": "扫描到第 i 天时，profit 等于所有已见正相邻差价之和，也等于这些天可实现的最大利润。",
+  "walkthrough": [
+    {
+      "title": "把利润拆成相邻差价",
+      "text": "从某天买到后一天卖的收益等于相邻价差；长持有的收益可以拆成这些价差之和。"
+    },
+    {
+      "title": "只拿正差价",
+      "text": "若 prices[i]>prices[i-1]，把差额加进利润；下跌差价跳过。"
+    },
+    {
+      "title": "用可执行交易解释",
+      "text": "连续上涨可以合并为一次谷底买、峰顶卖，因此逐段求和符合最多持有一股限制。"
+    }
+  ],
+  "hints": [
+    "从某天买到后一天卖的收益等于相邻价差；长持有的收益可以拆成这些价差之和。",
+    "若 prices[i]>prices[i-1]，把差额加进利润；下跌差价跳过。",
+    "扫描到第 i 天时，profit 等于所有已见正相邻差价之和，也等于这些天可实现的最大利润。"
+  ],
+  "pitfalls": [
+    "本题允许多次交易，不能只找全局一次最低买最高卖。",
+    "有手续费或冷冻期时这一策略不再适用。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "检查每对相邻价格一次，只保存累计利润。"
+  },
+  "functionName": "bestTimeToBuyAndSellStockIi",
+  "parameters": [
+    {
+      "name": "prices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func bestTimeToBuyAndSellStockIi(prices []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func bestTimeToBuyAndSellStockIi(prices []int) int {\n\ttrace(\"开始：从某天买到后一天卖的收益等于相邻价差；长持有的收益可以拆成这些价差之和。\", map[string]any{\"array\": prices})\n\tanswer := solve(prices)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": prices, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(prices []int) int {\n\tprofit := 0\n\tfor i := 1; i < len(prices); i++ {\n\t\tdelta := prices[i] - prices[i-1]\n\t\tif delta > 0 {\n\t\t\tprofit += delta\n\t\t}\n\t\ttrace(\"上涨差价加入收益，下跌阶段空仓\", map[string]any{\"array\": prices, \"active\": []int{i - 1, i}, \"variables\": map[string]any{\"delta\": delta, \"profit\": profit}})\n\t}\n\treturn profit\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "prices": [
+      7,
+      1,
+      5,
+      3,
+      6,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "prices": [
+          7,
+          1,
+          5,
+          3,
+          6,
+          4
+        ]
+      },
+      "expected": 7,
+      "name": "两段上涨"
+    },
+    {
+      "input": {
+        "prices": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "连续上涨可分段累加"
+    },
+    {
+      "input": {
+        "prices": [
+          5,
+          4,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "不交易最优"
+    },
+    {
+      "input": {
+        "prices": [
+          8
+        ]
+      },
+      "expected": 0,
+      "name": "只有一天"
+    }
+  ],
+  "quiz": {
+    "question": "价格 [1,3,2,5] 允许多次交易时最大利润是多少？",
+    "options": [
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "分别赚 3-1=2 和 5-2=3，总计 5。"
+  }
+}

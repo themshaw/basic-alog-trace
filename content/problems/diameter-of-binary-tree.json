@@ -1,0 +1,125 @@
+{
+  "id": "diameter-of-binary-tree",
+  "number": 543,
+  "title": "二叉树的直径",
+  "englishTitle": "Diameter of Binary Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 14,
+  "minutes": 20,
+  "description": "返回任意两个节点之间最长简单路径的边数。路径不要求经过根；空树或单节点树的直径为 0。\n\n题号参考：https://leetcode.com/problems/diameter-of-binary-tree/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。"
+  ],
+  "story": "每个路口都试着把左边最长支路和右边最长支路接起来。路口向父亲只能上报一条支路，但可以在本地刷新双向最长道路。",
+  "intuition": "空节点高度为 0；高度按节点数计算。 左高度+右高度正好是经过当前节点的最长路径边数，用它更新全局答案。 向父节点返回 max(左高度,右高度)+1，不能把双边路径继续向上延伸。",
+  "invariant": "全局答案记录已处理节点作为拐点的最长路径；递归返回值只记录可继续向上延伸的单边高度。",
+  "walkthrough": [
+    {
+      "title": "递归返回单边高度",
+      "text": "空节点高度为 0；高度按节点数计算。"
+    },
+    {
+      "title": "在当前节点拼两边",
+      "text": "左高度+右高度正好是经过当前节点的最长路径边数，用它更新全局答案。"
+    },
+    {
+      "title": "上交最长支路",
+      "text": "向父节点返回 max(左高度,右高度)+1，不能把双边路径继续向上延伸。"
+    }
+  ],
+  "hints": [
+    "空节点高度为 0；高度按节点数计算。",
+    "左高度+右高度正好是经过当前节点的最长路径边数，用它更新全局答案。",
+    "全局答案记录已处理节点作为拐点的最长路径；递归返回值只记录可继续向上延伸的单边高度。"
+  ],
+  "pitfalls": [
+    "把左右之和返回给父节点会产生分叉而非一条路径。",
+    "答案按边数计，单节点直径为 0。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "每个节点一次高度汇总和答案更新，递归栈 O(h)。"
+  },
+  "functionName": "diameterOfBinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func diameterOfBinaryTree(root *TreeNode) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func diameterOfBinaryTree(root *TreeNode) int {\n\ttrace(\"开始：空节点高度为 0；高度按节点数计算。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": answer})\n\treturn answer\n}\n\nfunc solve(root *TreeNode) int {\n\tbest := 0\n\tvar depth func(*TreeNode) int\n\tdepth = func(n *TreeNode) int {\n\t\tif n == nil {\n\t\t\treturn 0\n\t\t}\n\t\ta, b := depth(n.Left), depth(n.Right)\n\t\tif a+b > best {\n\t\t\tbest = a + b\n\t\t}\n\t\ttrace(\"左右支路相接，尝试刷新最长路径\", map[string]any{\"array\": treeValues(root), \"variables\": map[string]any{\"node\": n.Val, \"leftHeight\": a, \"rightHeight\": b, \"diameter\": best}})\n\t\tif b > a {\n\t\t\ta = b\n\t\t}\n\t\treturn a + 1\n\t}\n\tdepth(root)\n\treturn best\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 3,
+      "name": "穿过根的最长链"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": 0,
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单节点没有边"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          null,
+          3,
+          4,
+          5,
+          null,
+          null,
+          6
+        ]
+      },
+      "expected": 4,
+      "name": "最长路径可不经过根"
+    }
+  ],
+  "quiz": {
+    "question": "某节点左右子树高度各为 2，经过它的路径有几条边？",
+    "options": [
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "左右高度按节点数计，各自也等于当前节点到该侧最深叶的边数，相加为 4。"
+  }
+}

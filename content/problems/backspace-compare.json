@@ -1,0 +1,109 @@
+{
+  "id": "backspace-compare",
+  "number": 844,
+  "title": "比较含退格的字符串",
+  "englishTitle": "Backspace String Compare",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 118,
+  "minutes": 15,
+  "description": "把 # 当作退格键，删除已经输入的最后一个字母；空文本上退格不产生变化。判断两段按键输入后的文本是否相同。",
+  "constraints": [
+    "s、t 只含ASCII小写字母和#，可为空",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定；t 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "模拟编辑器打字，普通键追加字符，退格只撤销最末一个还留下的字符。",
+  "intuition": "栈就是当前屏幕内容，退格对应弹栈；两边分别模拟后比较。",
+  "invariant": "处理任一输入前缀后，栈恰好等于此时编辑器显示的文本。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 普通键入栈",
+      "text": "保留字母。"
+    },
+    {
+      "title": "第2步 · 退格弹出",
+      "text": "仅在非空时删除栈顶。"
+    },
+    {
+      "title": "第3步 · 比较屏幕",
+      "text": "两段输入的最终字符串相等即返回真。"
+    }
+  ],
+  "hints": [
+    "保留字母。",
+    "栈就是当前屏幕内容，退格对应弹栈；两边分别模拟后比较。"
+  ],
+  "pitfalls": [
+    "连续退格可能把文本清空，不能对空栈切片到负数。",
+    "比较原始输入长度没有意义。"
+  ],
+  "quiz": {
+    "question": "输入 ##a# 最终是什么？",
+    "options": [
+      "a",
+      "##",
+      "空字符串"
+    ],
+    "answer": 2,
+    "explanation": "前两个退格在空文本上无效，a随后又被退格删除。"
+  },
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "分别模拟两段输入，栈保存各自最终编辑文本。"
+  },
+  "functionName": "backspaceCompare",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func backspaceCompare(s string, t string) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func backspaceCompare(s string, t string) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tbuild := func(text string) string {\n\t\tstack := []byte{}\n\t\tfor i := 0; i < len(text); i++ {\n\t\t\tif text[i] == '#' {\n\t\t\t\tif len(stack) > 0 {\n\t\t\t\t\tstack = stack[:len(stack)-1]\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tstack = append(stack, text[i])\n\t\t\t}\n\t\t\ttrace(\"退格撤销最后仍保留的字符\", map[string]any{\"array\": strings.Split(text, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"screen\": string(stack)}})\n\t\t}\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": string(stack)})\n\t\treturn string(stack)\n\t}\n\ta, b := build(s), build(t)\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": a == b})\n\treturn a == b\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "ab#c",
+    "t": "ad#c"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "ab#c",
+        "t": "ad#c"
+      },
+      "expected": true,
+      "name": "不同操作同结果"
+    },
+    {
+      "input": {
+        "s": "a#c",
+        "t": "b"
+      },
+      "expected": false,
+      "name": "结果不同"
+    },
+    {
+      "input": {
+        "s": "##a#",
+        "t": ""
+      },
+      "expected": true,
+      "name": "空文本退格"
+    },
+    {
+      "input": {
+        "s": "a##b",
+        "t": "b"
+      },
+      "expected": true,
+      "name": "过量退格"
+    }
+  ]
+}

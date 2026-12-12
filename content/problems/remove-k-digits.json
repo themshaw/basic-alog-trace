@@ -1,0 +1,116 @@
+{
+  "id": "remove-k-digits",
+  "number": 402,
+  "title": "移掉 K 位数字",
+  "englishTitle": "Remove K Digits",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 902,
+  "minutes": 40,
+  "description": "删除十进制非负整数字符串中的k个字符，使剩余数字最小。去掉前导零，空结果返回\"0\"。",
+  "constraints": [
+    "num只含数字且非空；0≤k≤len(num)；不解析为固定宽整数。"
+  ],
+  "story": "高位越小越有优势，发现后面有更小数时，先撤掉前面的较大数。",
+  "intuition": "单调栈保留尽可能小的高位；若没有逆序可删，剩余次数从尾部删。",
+  "invariant": "在已处理前缀和剩余删除预算下，栈保存可达的最小前缀。",
+  "walkthrough": [
+    {
+      "title": "发现逆序",
+      "text": "新数字小于栈顶且仍有预算，弹出较大数字。"
+    },
+    {
+      "title": "补足删除",
+      "text": "遍历后预算未用完，从末尾删除。"
+    },
+    {
+      "title": "规范输出",
+      "text": "移除前导零，空串变为0。"
+    }
+  ],
+  "hints": [
+    "新数字小于栈顶且仍有预算，弹出较大数字。",
+    "遍历后预算未用完，从末尾删除。"
+  ],
+  "pitfalls": [
+    "删除次数必须恰好为k。",
+    "用整数解析会溢出长字符串。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "字符各进出栈至多一次。"
+  },
+  "functionName": "exercise402",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func exercise402(num string, k int) string {\n // 先明确结构的不变量，再实现更新步骤。\n return \"\"\n}",
+  "referenceCode": "func exercise402(num string, k int) string {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": strings.Split(num, \"\")})\n\tanswer := solve(num, k)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(num string, k int) string {\n\ts := []byte{}\n\tfor i := 0; i < len(num); i++ {\n\t\tc := num[i]\n\t\tfor k > 0 && len(s) > 0 && s[len(s)-1] > c {\n\t\t\ts = s[:len(s)-1]\n\t\t\tk--\n\t\t}\n\t\ts = append(s, c)\n\t\ttrace(\"优先保留较小高位\", map[string]any{\"array\": strings.Split(string(s), \"\"), \"variables\": map[string]any{\"remainingDeletes\": k}})\n\t}\n\ts = s[:len(s)-k]\n\tans := strings.TrimLeft(string(s), \"0\")\n\tif ans == \"\" {\n\t\treturn \"0\"\n\t}\n\treturn ans\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "num": "1432219",
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "num": "1432219",
+        "k": 3
+      },
+      "expected": "1219",
+      "name": "优先删除高位大数"
+    },
+    {
+      "input": {
+        "num": "10200",
+        "k": 1
+      },
+      "expected": "200",
+      "name": "去前导零"
+    },
+    {
+      "input": {
+        "num": "10",
+        "k": 2
+      },
+      "expected": "0",
+      "name": "全部删除"
+    },
+    {
+      "input": {
+        "num": "12345",
+        "k": 2
+      },
+      "expected": "123",
+      "name": "递增时删尾"
+    },
+    {
+      "input": {
+        "num": "111",
+        "k": 1
+      },
+      "expected": "11",
+      "name": "相等"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "在已处理前缀和剩余删除预算下，栈保存可达的最小前缀。",
+      "删除次数必须恰好为k。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "单调栈保留尽可能小的高位；若没有逆序可删，剩余次数从尾部删。 在已处理前缀和剩余删除预算下，栈保存可达的最小前缀。"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "next-letter",
+  "number": 744,
+  "title": "寻找比目标大的最小字母",
+  "englishTitle": "Find Smallest Letter Greater Than Target",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "order": 11,
+  "minutes": 15,
+  "description": "letters 是按字母顺序排好的小写英文字母数组。找严格大于 target 的最小字母；若不存在，循环回到第一个。",
+  "constraints": [
+    "letters 非空，每项及 target 均为一个 ASCII 小写字母；可有重复",
+    "letters 的元素/节点数不超过 1000；target 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "字母转盘从目标后面找下一格，走到 z 后重新回到开头。",
+  "intuition": "找第一个严格大于目标的下标；如果分界在数组尾外，才执行回绕。",
+  "invariant": "left 左侧都 <=target，right 及其右侧都 >target。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 搜索严格后继",
+      "text": "相等也要往右走。"
+    },
+    {
+      "title": "第2步 · 定位分界",
+      "text": "用半开区间收敛到第一个更大字母。"
+    },
+    {
+      "title": "第3步 · 处理转盘",
+      "text": "如果得到 n，返回第 0 项。"
+    }
+  ],
+  "hints": [
+    "相等也要往右走。",
+    "找第一个严格大于目标的下标；如果分界在数组尾外，才执行回绕。"
+  ],
+  "pitfalls": [
+    "相等不符合“严格大于”。",
+    "字符串比较在这里安全，是因为合同限定单个 ASCII 小写字母。"
+  ],
+  "quiz": {
+    "question": "letters=[\"c\",\"f\"], target=\"f\" 返回什么？",
+    "options": [
+      "c",
+      "f",
+      "空字符串"
+    ],
+    "answer": 0,
+    "explanation": "没有更大的字母时按题意绕回首项。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "对有序字母做一次上界二分。"
+  },
+  "functionName": "nextLetter",
+  "parameters": [
+    {
+      "name": "letters",
+      "goType": "[]string"
+    },
+    {
+      "name": "target",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func nextLetter(letters []string, target string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func nextLetter(letters []string, target string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": letters})\n\tleft, right := 0, len(letters)\n\tfor left < right {\n\t\tmid := left + (right-left)/2\n\t\tif letters[mid] <= target {\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid\n\t\t}\n\t\ttrace(\"跳过不严格大于目标的字母\", map[string]any{\"array\": letters, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"target\": target}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": letters[left%len(letters)]})\n\treturn letters[left%len(letters)]\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "letters": [
+      "b",
+      "g",
+      "m"
+    ],
+    "target": "g"
+  },
+  "tests": [
+    {
+      "input": {
+        "letters": [
+          "b",
+          "g",
+          "m"
+        ],
+        "target": "g"
+      },
+      "expected": "m",
+      "name": "跳过相等"
+    },
+    {
+      "input": {
+        "letters": [
+          "c",
+          "f"
+        ],
+        "target": "z"
+      },
+      "expected": "c",
+      "name": "回绕"
+    },
+    {
+      "input": {
+        "letters": [
+          "a",
+          "a",
+          "d"
+        ],
+        "target": "a"
+      },
+      "expected": "d",
+      "name": "重复"
+    },
+    {
+      "input": {
+        "letters": [
+          "h"
+        ],
+        "target": "b"
+      },
+      "expected": "h",
+      "name": "只有一个"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "kth-missing-positive-number",
+  "number": 1539,
+  "title": "第 k 个缺失的正整数",
+  "englishTitle": "Kth Missing Positive Number",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11539,
+  "description": "给定严格递增的正整数数组以及正整数 k，求从 1 开始数第 k 个没有出现在数组中的正整数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [2,3,4,7,11]，k = 5 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "对于下标 i，计算 arr[i]−i−1 个更早的缺失数。二分找第一个缺失数达到 k 的位置。",
+  "invariant": "该位置之前恰有 lo 个已出现的数小于答案。把这 lo 个数补回计数轴，答案就是 k+lo。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [2,3,4,7,11]，k = 5。对于下标 i，计算 arr[i]−i−1 个更早的缺失数。二分找第一个缺失数达到 k 的位置。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "该位置之前恰有 lo 个已出现的数小于答案。把这 lo 个数补回计数轴，答案就是 k+lo。第 2 步结束时，hi = 5，lo = 3，mid = 2，missing = 1。先推算 missing，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 9。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1,2,3,4]，k = 2 时，答案为 6。若所有元素前面缺失的数量都不足 k，边界会停在数组长度处，同一公式仍适用。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "对于下标 i，计算 arr[i]−i−1 个更早的缺失数。二分找第一个缺失数达到 k 的位置。"
+  ],
+  "pitfalls": [
+    "若所有元素前面缺失的数量都不足 k，边界会停在数组长度处，同一公式仍适用。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "对于下标 i，计算 arr[i]−i−1 个更早的缺失数。二分找第一个缺失数达到 k 的位置。按这一路径，时间为 O(log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func kthMissingPositiveNumber(arr []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func kthMissingPositiveNumber(arr []int, k int) int {\n\ttrace(\"开始：对于下标 i，计算 arr[i]−i−1 个更早的缺失数。二分找第一个缺失数达到 k 的位置。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tlo, hi := 0, len(arr)\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi) / 2\n\t\t\tmissing := arr[mid] - mid - 1\n\t\t\tif missing < k {\n\t\t\t\tlo = mid + 1\n\t\t\t} else {\n\t\t\t\thi = mid\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，missing = %v，lo = %v\", mid, missing, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"missing\": missing, \"lo\": lo, \"hi\": hi}, \"array\": arr})\n\t\t}\n\t\treturn lo + k\n\t}()\n\ttrace(\"完成：该位置之前恰有 lo 个已出现的数小于答案。把这 lo 个数补回计数轴，答案就是 k+lo。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "kthMissingPositiveNumber",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      2,
+      3,
+      4,
+      7,
+      11
+    ],
+    "k": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          2,
+          3,
+          4,
+          7,
+          11
+        ],
+        "k": 5
+      },
+      "expected": 9,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "k": 2
+      },
+      "expected": 6,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          3
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          2,
+          5
+        ],
+        "k": 3
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 missing 的值是多少？",
+    "options": [
+      "6",
+      "1",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "该位置之前恰有 lo 个已出现的数小于答案。把这 lo 个数补回计数轴，答案就是 k+lo。前一步 missing = 1，这一步 hi = 4，lo = 3，mid = 4，missing = 6。"
+  }
+}

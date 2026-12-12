@@ -1,0 +1,191 @@
+{
+  "id": "implement-queue-using-stacks",
+  "number": 232,
+  "title": "用栈实现队列",
+  "englishTitle": "Implement Queue using Stacks",
+  "topic": "design",
+  "difficulty": "easy",
+  "order": 732,
+  "minutes": 25,
+  "description": "两个后进先出栈模拟队列。push输出0，pop/peek返回值（空时-1），empty返回1或0。",
+  "constraints": [
+    "ops与values等长；合法操作push/pop/peek/empty。"
+  ],
+  "story": "把一叠盘子整体倒到另一叠，最先放进去的盘子就来到最上面。",
+  "intuition": "只有输出栈为空时才把输入栈全部倒入，避免后来元素插到前面。",
+  "invariant": "输出栈顶是队首；输入栈保存尚未转移的后来元素。",
+  "walkthrough": [
+    {
+      "title": "输入栈接收",
+      "text": "push只加入输入栈。"
+    },
+    {
+      "title": "按需翻转",
+      "text": "读队首时若输出栈空，将输入栈全部弹入输出栈。"
+    },
+    {
+      "title": "查询或移除",
+      "text": "peek保留栈顶，pop移除栈顶。"
+    }
+  ],
+  "hints": [
+    "push只加入输入栈。",
+    "读队首时若输出栈空，将输入栈全部弹入输出栈。"
+  ],
+  "pitfalls": [
+    "输出栈没空就转移，会让新元素插队。",
+    "单次转移可为O(n)，但每个元素只转移一次。"
+  ],
+  "complexity": {
+    "time": "均摊每次 O(1)",
+    "space": "O(n)",
+    "explanation": "每个元素至多进入两个栈并弹出各一次。"
+  },
+  "functionName": "exercise232",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise232(ops []string, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise232(ops []string, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, values []int) []int {\n\tin, outStack := []int{}, []int{}\n\tanswers := []int{}\n\tfor i, op := range ops {\n\t\tv := 0\n\t\tswitch op {\n\t\tcase \"push\":\n\t\t\tin = append(in, values[i])\n\t\tcase \"pop\", \"peek\":\n\t\t\tif len(outStack) == 0 {\n\t\t\t\tfor len(in) > 0 {\n\t\t\t\t\toutStack = append(outStack, in[len(in)-1])\n\t\t\t\t\tin = in[:len(in)-1]\n\t\t\t\t}\n\t\t\t}\n\t\t\tv = -1\n\t\t\tif len(outStack) > 0 {\n\t\t\t\tv = outStack[len(outStack)-1]\n\t\t\t\tif op == \"pop\" {\n\t\t\t\t\toutStack = outStack[:len(outStack)-1]\n\t\t\t\t}\n\t\t\t}\n\t\tcase \"empty\":\n\t\t\tif len(in)+len(outStack) == 0 {\n\t\t\t\tv = 1\n\t\t\t}\n\t\t}\n\t\tanswers = append(answers, v)\n\t\ttrace(\"仅在输出栈空时整体翻转\", map[string]any{\"stack\": outStack, \"auxiliary\": in, \"result\": answers})\n\t}\n\treturn answers\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "ops": [
+      "push",
+      "push",
+      "peek",
+      "pop",
+      "empty"
+    ],
+    "values": [
+      1,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "peek",
+          "pop",
+          "empty"
+        ],
+        "values": [
+          1,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "name": "先进先出"
+    },
+    {
+      "input": {
+        "ops": [
+          "empty"
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "初始空"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "pop",
+          "empty"
+        ],
+        "values": [
+          4,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        4,
+        1
+      ],
+      "name": "清空"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "pop",
+          "push",
+          "pop"
+        ],
+        "values": [
+          1,
+          2,
+          0,
+          3,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "name": "未空不能倒新栈"
+    },
+    {
+      "input": {
+        "ops": [
+          "pop",
+          "peek"
+        ],
+        "values": [
+          0,
+          0
+        ]
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "空查询"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "输出栈没空就转移，会让新元素插队。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "输出栈顶是队首；输入栈保存尚未转移的后来元素。"
+    ],
+    "answer": 2,
+    "explanation": "只有输出栈为空时才把输入栈全部倒入，避免后来元素插到前面。 输出栈顶是队首；输入栈保存尚未转移的后来元素。"
+  }
+}

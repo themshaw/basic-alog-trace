@@ -1,0 +1,127 @@
+{
+  "id": "reverse-linked-list",
+  "number": 206,
+  "title": "反转链表",
+  "englishTitle": "Reverse Linked List",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "order": 91,
+  "minutes": 15,
+  "description": "反转单链表的连接方向，返回新头节点。输入用数值数组表示从头到尾的链表，输出同样按链顺序展示。",
+  "constraints": [
+    "无环单链表，允许空；节点值可重复",
+    "head 的元素/节点数不超过 1000"
+  ],
+  "story": "一列车厢的挂钩都朝后，要逐节转向；转之前先记住下一节在哪里，免得断线找不到。",
+  "intuition": "用 prev 保存已经反转好的前半段，current 指向待处理头。每次保存 next，改向，再前移。",
+  "invariant": "prev 是已反转前缀的头，current 是尚未处理后缀的头；两部分合起来覆盖全部原节点。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 暂存后继",
+      "text": "next=current.Next，在改指针前保住未处理链。"
+    },
+    {
+      "title": "第2步 · 反转一条边",
+      "text": "current.Next=prev，让当前节点接到已反转链头。"
+    },
+    {
+      "title": "第3步 · 推进两头",
+      "text": "prev=current，current=next；最后 prev 就是新头。"
+    }
+  ],
+  "hints": [
+    "next=current.Next，在改指针前保住未处理链。",
+    "用 prev 保存已经反转好的前半段，current 指向待处理头。每次保存 next，改向，再前移。"
+  ],
+  "pitfalls": [
+    "没保存 next 就改 Next，会丢失剩余链。",
+    "返回旧 head 会只得到原来的首节点；应返回 prev。"
+  ],
+  "quiz": {
+    "question": "为什么要先保存 current.Next？",
+    "options": [
+      "为了创建一份新链表",
+      "改向后原来的后继连接会被覆盖",
+      "因为节点值会被清零"
+    ],
+    "answer": 1,
+    "explanation": "单链表没有向前索引，必须先保留通往未处理后缀的指针。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每条链接改一次，只维护三个指针；追踪快照不计入算法辅助空间。"
+  },
+  "functionName": "reverseLinkedList",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func reverseLinkedList(head *ListNode) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func reverseLinkedList(head *ListNode) *ListNode {\n\ttrace(\"初始：每个节点使用固定编号，Next 边表示当前真实连接\", reverseListSnapshot(head, nil, head, nil, true))\n\tvar prev *ListNode\n\tcurrent := head\n\tfor current != nil {\n\t\tnext := current.Next\n\t\ttrace(\"第一步：保存 current.Next 为 next，改边后仍能找到剩余链\", reverseListSnapshot(head, prev, current, next, false))\n\t\tcurrent.Next = prev\n\t\ttrace(\"第二步：将 current.Next 指向 prev，当前节点的边已经反转\", reverseListSnapshot(head, prev, current, next, false))\n\t\tprev = current\n\t\tcurrent = next\n\t\ttrace(\"第三步：prev 接管新链头，current 沿保存的 next 前进\", reverseListSnapshot(head, prev, current, next, false))\n\t}\n\ttrace(\"完成：current 为空，prev 是反转链的新头；所有 Next 边已反向\", reverseListSnapshot(head, prev, current, nil, false))\n\treturn prev\n}\n\n// 以下辅助函数仅为教学追踪构造快照，不参与链表反转。\nvar reverseTraceNodes []*ListNode\nvar reverseTraceIDs map[*ListNode]string\n\nfunc reverseListSnapshot(head, prev, current, next *ListNode, reset bool) map[string]any {\n\tif reset {\n\t\treverseTraceNodes = []*ListNode{}\n\t\treverseTraceIDs = map[*ListNode]string{}\n\t\tfor node := head; node != nil; node = node.Next {\n\t\t\treverseTraceIDs[node] = fmt.Sprintf(\"n%d\", len(reverseTraceNodes))\n\t\t\treverseTraceNodes = append(reverseTraceNodes, node)\n\t\t}\n\t}\n\tnodeID := func(node *ListNode) string {\n\t\tif node == nil {\n\t\t\treturn \"∅\"\n\t\t}\n\t\treturn reverseTraceIDs[node]\n\t}\n\tdone := map[*ListNode]bool{}\n\tfor node := prev; node != nil; node = node.Next {\n\t\tdone[node] = true\n\t}\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\toriginal := []int{}\n\tfor _, node := range reverseTraceNodes {\n\t\tstatus := \"pending\"\n\t\tif done[node] {\n\t\t\tstatus = \"done\"\n\t\t}\n\t\tif node == current {\n\t\t\tstatus = \"active\"\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": nodeID(node), \"label\": fmt.Sprintf(\"%s · %d\", nodeID(node), node.Val), \"status\": status})\n\t\toriginal = append(original, node.Val)\n\t\tif node.Next != nil {\n\t\t\tedges = append(edges, map[string]any{\"from\": nodeID(node), \"to\": nodeID(node.Next), \"label\": \"Next\", \"active\": node == current})\n\t\t}\n\t}\n\tresult := []int{}\n\tfor node := prev; node != nil; node = node.Next {\n\t\tresult = append(result, node.Val)\n\t}\n\treturn map[string]any{\"array\": original, \"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"prev\": nodeID(prev), \"current\": nodeID(current), \"next\": nodeID(next)}, \"result\": result}\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "expected": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "name": "逐节点反转"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": [],
+      "name": "空链表"
+    },
+    {
+      "input": {
+        "head": [
+          9
+        ]
+      },
+      "expected": [
+        9
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "head": [
+          2,
+          2,
+          4
+        ]
+      },
+      "expected": [
+        4,
+        2,
+        2
+      ],
+      "name": "重复值"
+    }
+  ]
+}

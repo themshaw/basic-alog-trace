@@ -1,0 +1,106 @@
+{
+  "id": "remove-duplicate-letters",
+  "number": 316,
+  "title": "去除重复字母",
+  "englishTitle": "Remove Duplicate Letters",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 816,
+  "minutes": 40,
+  "description": "小写英文字母字符串中每种字母保留一次，且保持子序列顺序，使字典序最小。",
+  "constraints": [
+    "s只含小写英文字母，允许空串。"
+  ],
+  "story": "保留一个字母前先查它是否还会出现；只有未来有替补，才敢让它离队。",
+  "intuition": "较大栈顶只有在后面还存在同字母时才能弹出。",
+  "invariant": "每种字母在栈中至多一次，弹出的字母总能在后续补回。",
+  "walkthrough": [
+    {
+      "title": "记录尾位置",
+      "text": "预先知道每种字母最后出现在哪。"
+    },
+    {
+      "title": "安全弹出",
+      "text": "新字母更小且栈顶仍会再出现，才弹出。"
+    },
+    {
+      "title": "去重追加",
+      "text": "已在栈中则跳过，否则追加并标记。"
+    }
+  ],
+  "hints": [
+    "预先知道每种字母最后出现在哪。",
+    "新字母更小且栈顶仍会再出现，才弹出。"
+  ],
+  "pitfalls": [
+    "仅按大小弹栈可能丢失唯一字母。",
+    "输出是子序列，不能直接排序字母集合。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) 字母表空间",
+    "explanation": "固定26字母，栈和位置表都有常数上限。"
+  },
+  "functionName": "exercise316",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func exercise316(s string) string {\n // 先明确结构的不变量，再实现更新步骤。\n return \"\"\n}",
+  "referenceCode": "func exercise316(s string) string {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) string {\n\tlast := [26]int{}\n\tfor i := range s {\n\t\tlast[s[i]-'a'] = i\n\t}\n\tseen := [26]bool{}\n\tstack := []byte{}\n\tfor i := range s {\n\t\tc := s[i]\n\t\tif seen[c-'a'] {\n\t\t\tcontinue\n\t\t}\n\t\tfor len(stack) > 0 && stack[len(stack)-1] > c && last[stack[len(stack)-1]-'a'] > i {\n\t\t\tseen[stack[len(stack)-1]-'a'] = false\n\t\t\tstack = stack[:len(stack)-1]\n\t\t}\n\t\tstack = append(stack, c)\n\t\tseen[c-'a'] = true\n\t\ttrace(\"只移除以后还能补回的较大字母\", map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"i\": i}})\n\t}\n\treturn string(stack)\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "cbacdcbc"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "cbacdcbc"
+      },
+      "expected": "acdb",
+      "name": "必须考虑未来是否再出现"
+    },
+    {
+      "input": {
+        "s": "bcabc"
+      },
+      "expected": "abc",
+      "name": "字典序最小"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": "a",
+      "name": "单字母"
+    },
+    {
+      "input": {
+        "s": "aaaa"
+      },
+      "expected": "a",
+      "name": "重复"
+    },
+    {
+      "input": {
+        "s": "zyx"
+      },
+      "expected": "zyx",
+      "name": "不可重排独有字符"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "仅按大小弹栈可能丢失唯一字母。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "每种字母在栈中至多一次，弹出的字母总能在后续补回。"
+    ],
+    "answer": 2,
+    "explanation": "较大栈顶只有在后面还存在同字母时才能弹出。 每种字母在栈中至多一次，弹出的字母总能在后续补回。"
+  }
+}

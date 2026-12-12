@@ -1,0 +1,109 @@
+{
+  "id": "egg-drop-with-2-eggs-and-n-floors",
+  "number": 1884,
+  "title": "鸡蛋掉落-两枚鸡蛋",
+  "englishTitle": "Egg Drop With 2 Eggs and N Floors",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11884,
+  "description": "两枚相同鸡蛋，超过未知临界层 f 就摔碎，f 在 0 到 n 间。求确定 f 最坏情况下的最少投掷次数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 10 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "反过来计算给定次数最多能覆盖多少楼层。",
+  "invariant": "还剩 t 次时，首次投在第 t 层，碎了可用剩下一枚逐层验低处，没碎可在上方继续同样策略，覆盖量增加 t。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 10。反过来计算给定次数最多能覆盖多少楼层。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "还剩 t 次时，首次投在第 t 层，碎了可用剩下一枚逐层验低处，没碎可在上方继续同样策略，覆盖量增加 t。第 3 步结束时，floors = 3，tries = 2。先推算 tries，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。每次向上试探的间隔应逐步减一。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "反过来计算给定次数最多能覆盖多少楼层。"
+  ],
+  "pitfalls": [
+    "每次向上试探的间隔应逐步减一。"
+  ],
+  "complexity": {
+    "time": "O(√n)",
+    "space": "O(1)",
+    "explanation": "反过来计算给定次数最多能覆盖多少楼层。按这一路径，时间为 O(√n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func eggDropWith2EggsAndNFloors(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func eggDropWith2EggsAndNFloors(n int) int {\n\ttrace(\"开始：反过来计算给定次数最多能覆盖多少楼层。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\ttries, floors := 0, 0\n\t\tfor floors < n {\n\t\t\ttries++\n\t\t\tfloors += tries\n\t\t\ttrace(fmt.Sprintf(\"tries = %v，floors = %v\", tries, floors), map[string]any{\"variables\": map[string]any{\"tries\": tries, \"floors\": floors}})\n\t\t}\n\t\treturn tries\n\t}()\n\ttrace(\"完成：还剩 t 次时，首次投在第 t 层，碎了可用剩下一枚逐层验低处，没碎可在上方继续同样策略，覆盖量增加 t。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "eggDropWith2EggsAndNFloors",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 100
+      },
+      "expected": 14,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 tries 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "还剩 t 次时，首次投在第 t 层，碎了可用剩下一枚逐层验低处，没碎可在上方继续同样策略，覆盖量增加 t。前一步 tries = 2，这一步 floors = 6，tries = 3。"
+  }
+}

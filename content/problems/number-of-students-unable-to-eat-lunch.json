@@ -1,0 +1,155 @@
+{
+  "id": "number-of-students-unable-to-eat-lunch",
+  "number": 1700,
+  "title": "无法吃午餐的学生数量",
+  "englishTitle": "Number of Students Unable to Eat Lunch",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11700,
+  "description": "学生和三明治均用 0、1 表示类型，数量相同。学生按队列轮转，喜欢栈顶就取走并离队。三明治数组从顶向下。无人愿取即停止，求剩余人数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 students = [1,0,0]，sandwiches = [0,0,0] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "只维护两种偏好人数，按栈顶顺序扣减。",
+  "invariant": "只要还有人喜欢当前三明治，轮转就一定能让他到队首。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "students = [1,0,0]，sandwiches = [0,0,0]。只维护两种偏好人数，按栈顶顺序扣减。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "只要还有人喜欢当前三明治，轮转就一定能让他到队首。第 2 步结束时，cnt[0] = 1，cnt[1] = 1，x = 0。先推算 cnt[0]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "students = [1]，sandwiches = [0] 时，答案为 1。第一块无人想要的三明治会阻挡所有后续出餐。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "只维护两种偏好人数，按栈顶顺序扣减。"
+  ],
+  "pitfalls": [
+    "第一块无人想要的三明治会阻挡所有后续出餐。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只维护两种偏好人数，按栈顶顺序扣减。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfStudentsUnableToEatLunch(students []int, sandwiches []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfStudentsUnableToEatLunch(students []int, sandwiches []int) int {\n\ttrace(\"开始：只维护两种偏好人数，按栈顶顺序扣减。\", map[string]any{\"array\": students})\n\tanswer := func() int {\n\t\tcnt := [2]int{}\n\t\tfor _, x := range students {\n\t\t\tcnt[x]++\n\t\t}\n\t\tfor _, x := range sandwiches {\n\t\t\tif cnt[x] == 0 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tcnt[x]--\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，cnt[0] = %v，cnt[1] = %v\", x, cnt[0], cnt[1]), map[string]any{\"variables\": map[string]any{\"x\": x, \"cnt[0]\": cnt[0], \"cnt[1]\": cnt[1]}, \"array\": students})\n\t\t}\n\t\treturn cnt[0] + cnt[1]\n\t}()\n\ttrace(\"完成：只要还有人喜欢当前三明治，轮转就一定能让他到队首。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfStudentsUnableToEatLunch",
+  "parameters": [
+    {
+      "name": "students",
+      "goType": "[]int"
+    },
+    {
+      "name": "sandwiches",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "students": [
+      1,
+      0,
+      0
+    ],
+    "sandwiches": [
+      0,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "students": [
+          1,
+          0,
+          0
+        ],
+        "sandwiches": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "students": [
+          1
+        ],
+        "sandwiches": [
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "students": [
+          0,
+          1
+        ],
+        "sandwiches": [
+          1,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "students": [
+          1,
+          1
+        ],
+        "sandwiches": [
+          0,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "students": [
+          0
+        ],
+        "sandwiches": [
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 cnt[0] 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "只要还有人喜欢当前三明治，轮转就一定能让他到队首。前一步 cnt[0] = 1，这一步 cnt[1] = 1，x = 0，cnt[0] = 0。"
+  }
+}

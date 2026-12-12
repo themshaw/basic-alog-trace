@@ -1,0 +1,130 @@
+{
+  "id": "satisfiability-of-equality-equations",
+  "number": 990,
+  "title": "等式方程的可满足性",
+  "englishTitle": "Satisfiability of Equality Equations",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10990,
+  "description": "每个约束形如 a==b 或 a!=b，变量为单个小写字母。能否给变量赋整数，使全部约束同时成立？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 equations = [\"a==b\",\"b==c\",\"a!=c\"] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "使用并查集合并所有等式，再检查每一个不等式。",
+  "invariant": "等式连通的变量必须取相同的值，不同分量可各取不同整数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "equations = [\"a==b\",\"b==c\",\"a!=c\"]。使用并查集合并所有等式，再检查每一个不等式。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "等式连通的变量必须取相同的值，不同分量可各取不同整数。第 2 步结束时，p[s[0]] = 98，p[s[3]] = 98，s = \"a==b\"。先推算 p[s[3]]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 false。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "equations = [\"b==a\",\"a==b\"] 时，答案为 true。不能看到不等式就立即判定，后面的等式可能改变连通性。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "使用并查集合并所有等式，再检查每一个不等式。"
+  ],
+  "pitfalls": [
+    "不能看到不等式就立即判定，后面的等式可能改变连通性。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "使用并查集合并所有等式，再检查每一个不等式。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func satisfiabilityOfEqualityEquations(equations []string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func satisfiabilityOfEqualityEquations(equations []string) bool {\n\ttrace(\"开始：使用并查集合并所有等式，再检查每一个不等式。\", map[string]any{\"array\": equations})\n\tanswer := func() bool {\n\t\tvar p [256]byte\n\t\tfor i := range p {\n\t\t\tp[i] = byte(i)\n\t\t}\n\t\tvar find func(byte) byte\n\t\tfind = func(x byte) byte {\n\t\t\tif p[x] != x {\n\t\t\t\tp[x] = find(p[x])\n\t\t\t}\n\t\t\treturn p[x]\n\t\t}\n\t\tfor _, s := range equations {\n\t\t\tif s[1] == '=' {\n\t\t\t\tp[find(s[0])] = find(s[3])\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"s = %v，p[s[0]] = %v，p[s[3]] = %v\", s, p[s[0]], p[s[3]]), map[string]any{\"variables\": map[string]any{\"s\": s, \"p[s[0]]\": p[s[0]], \"p[s[3]]\": p[s[3]]}, \"array\": equations})\n\t\t}\n\t\tfor _, s := range equations {\n\t\t\tif s[1] == '!' && find(s[0]) == find(s[3]) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：等式连通的变量必须取相同的值，不同分量可各取不同整数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "satisfiabilityOfEqualityEquations",
+  "parameters": [
+    {
+      "name": "equations",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "equations": [
+      "a==b",
+      "b==c",
+      "a!=c"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "equations": [
+          "a==b",
+          "b==c",
+          "a!=c"
+        ]
+      },
+      "expected": false,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "equations": [
+          "b==a",
+          "a==b"
+        ]
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "equations": [
+          "x!=x"
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "equations": [
+          "a!=b",
+          "b==c"
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "equations": [
+          "a!=c",
+          "a==b",
+          "c==b"
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 p[s[3]] 的值是多少？",
+    "options": [
+      "99",
+      "98",
+      "100"
+    ],
+    "answer": 0,
+    "explanation": "等式连通的变量必须取相同的值，不同分量可各取不同整数。前一步 p[s[3]] = 98，这一步 p[s[0]] = 99，s = \"b==c\"，p[s[3]] = 99。"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "continuous-subarray-multiple",
+  "number": 523,
+  "title": "连续的子数组和",
+  "englishTitle": "Continuous Subarray Sum",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "order": 65,
+  "minutes": 25,
+  "description": "判断是否存在长度至少为2的连续子数组，其和是 k 的整数倍，0 也算 k 的倍数。",
+  "constraints": [
+    "nums 为非负整数；k 为正整数；允许空数组",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "两次累计里程除以同一圈长度后落在同一刻度，说明中间恰好走了若干整圈。",
+  "intuition": "两个前缀和对 k 同余时，差能被 k 整除。保留每个余数最早出现的位置，才能得到最长间隔。",
+  "invariant": "first[r] 记录余数 r 最早出现的前缀末下标；空前缀记为 -1。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 登记起点",
+      "text": "余数0最早在-1。"
+    },
+    {
+      "title": "第2步 · 比较同余",
+      "text": "当前余数若出现过，检查下标差是否至少2。"
+    },
+    {
+      "title": "第3步 · 保留最早",
+      "text": "只在首次出现时登记，不能覆盖更早起点。"
+    }
+  ],
+  "hints": [
+    "余数0最早在-1。",
+    "两个前缀和对 k 同余时，差能被 k 整除。保留每个余数最早出现的位置，才能得到最长间隔。"
+  ],
+  "pitfalls": [
+    "长度至少2，单个可整除元素不够。",
+    "覆盖最早下标会错过后来足够长的区间。"
+  ],
+  "quiz": {
+    "question": "余数相同后还必须检查什么？",
+    "options": [
+      "原数组是否有序",
+      "k 是否大于所有元素",
+      "两个前缀对应的下标差至少2"
+    ],
+    "answer": 2,
+    "explanation": "同余保证和为倍数，长度条件仍需独立检查。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(min(n,k))",
+    "explanation": "每个余数只保存最早位置，最多 k 种余数。"
+  },
+  "functionName": "continuousSubarrayMultiple",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func continuousSubarrayMultiple(nums []int, k int) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func continuousSubarrayMultiple(nums []int, k int) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tfirst := map[int]int{0: -1}\n\trem := 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\trem = (rem + x%k) % k\n\t\tprevious, exists := first[rem]\n\t\ttrace(\"同余前缀之间的和是k的倍数\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"remainder\": rem, \"firstIndex\": previous, \"seen\": exists, \"distance\": i - previous}})\n\t\tif exists && i-previous >= 2 {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\t\t\treturn true\n\t\t}\n\t\tif !exists {\n\t\t\tfirst[rem] = i\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\treturn false\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      23,
+      2,
+      4,
+      6,
+      7
+    ],
+    "k": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          23,
+          2,
+          4,
+          6,
+          7
+        ],
+        "k": 6
+      },
+      "expected": true,
+      "name": "中间整倍数"
+    },
+    {
+      "input": {
+        "nums": [
+          6
+        ],
+        "k": 6
+      },
+      "expected": false,
+      "name": "不足两项"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ],
+        "k": 7
+      },
+      "expected": true,
+      "name": "零是倍数"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ],
+        "k": 7
+      },
+      "expected": false,
+      "name": "没有倍数"
+    }
+  ]
+}

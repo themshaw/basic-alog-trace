@@ -1,0 +1,201 @@
+{
+  "id": "count-sub-islands",
+  "number": 1905,
+  "title": "统计子岛屿",
+  "englishTitle": "Count Sub Islands",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11905,
+  "description": "两张同尺寸二进制地图，陆地为 1，按上下左右连通。统计第二张图中所有陆地格在第一张图中也都是陆地的岛屿数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid1 = [[1,1],[0,1]]，grid2 = [[1,0],[0,1]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "逐个遍历第二张图的连通块，遇到第一张图里的水格就给该块记失败。",
+  "invariant": "同一块所有格都在第一张图中为陆地时，它们之间的四邻连边也全保留。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid1 = [[1,1],[0,1]]，grid2 = [[1,0],[0,1]]。逐个遍历第二张图的连通块，遇到第一张图里的水格就给该块记失败。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "同一块所有格都在第一张图中为陆地时，它们之间的四邻连边也全保留。第 2 步结束时，c = 0，ok = true，r = 0。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid1 = [[1]]，grid2 = [[1]] 时，答案为 1。发现失败仍要遍历完整个块，防止重复计数。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "逐个遍历第二张图的连通块，遇到第一张图里的水格就给该块记失败。"
+  ],
+  "pitfalls": [
+    "发现失败仍要遍历完整个块，防止重复计数。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "逐个遍历第二张图的连通块，遇到第一张图里的水格就给该块记失败。按这一路径，时间为 O(mn)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func countSubIslands(grid1 [][]int, grid2 [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countSubIslands(grid1 [][]int, grid2 [][]int) int {\n\ttrace(\"开始：逐个遍历第二张图的连通块，遇到第一张图里的水格就给该块记失败。\", map[string]any{\"matrix\": grid1})\n\tanswer := func() int {\n\t\tm, n := len(grid1), len(grid1[0])\n\t\tans := 0\n\t\tfor i := 0; i < m; i++ {\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tif grid2[i][j] == 0 {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tok := true\n\t\t\t\tq := [][2]int{{i, j}}\n\t\t\t\tgrid2[i][j] = 0\n\t\t\t\tfor len(q) > 0 {\n\t\t\t\t\tp := q[0]\n\t\t\t\t\tq = q[1:]\n\t\t\t\t\tr, c := p[0], p[1]\n\t\t\t\t\tif grid1[r][c] == 0 {\n\t\t\t\t\t\tok = false\n\t\t\t\t\t}\n\t\t\t\t\ttrace(fmt.Sprintf(\"右界 = %v，c = %v，条件成立 = %v\", r, c, ok), map[string]any{\"variables\": map[string]any{\"r\": r, \"c\": c, \"ok\": ok}, \"matrix\": grid1})\n\t\t\t\t\tfor _, d := range [][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}} {\n\t\t\t\t\t\ta, b := r+d[0], c+d[1]\n\t\t\t\t\t\tif a >= 0 && a < m && b >= 0 && b < n && grid2[a][b] == 1 {\n\t\t\t\t\t\t\tgrid2[a][b] = 0\n\t\t\t\t\t\t\tq = append(q, [2]int{a, b})\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tif ok {\n\t\t\t\t\tans++\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：同一块所有格都在第一张图中为陆地时，它们之间的四邻连边也全保留。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countSubIslands",
+  "parameters": [
+    {
+      "name": "grid1",
+      "goType": "[][]int"
+    },
+    {
+      "name": "grid2",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid1": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "grid2": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "grid2": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid1": [
+          [
+            1
+          ]
+        ],
+        "grid2": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid1": [
+          [
+            1
+          ]
+        ],
+        "grid2": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid1": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "grid2": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "grid1": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "grid2": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 r 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "同一块所有格都在第一张图中为陆地时，它们之间的四邻连边也全保留。前一步 r = 0，这一步 c = 1，ok = true，r = 1。"
+  }
+}

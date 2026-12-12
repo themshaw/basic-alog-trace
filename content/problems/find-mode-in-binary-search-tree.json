@@ -1,0 +1,147 @@
+{
+  "id": "find-mode-in-binary-search-tree",
+  "number": 501,
+  "title": "二叉搜索树中的众数",
+  "englishTitle": "Find Mode in Binary Search Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10501,
+  "description": "给出允许重复值的二叉搜索树，返回出现次数最多的所有数值，顺序不限。h 是树高。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,null,2,2] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "中序遍历将相同值连在一起，统计连续段长度并维护目前最长段对应的值。",
+  "invariant": "中序序列不递减，一个值结束后不会再次出现。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,null,2,2]。中序遍历将相同值连在一起，统计连续段长度并维护目前最长段对应的值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "中序序列不递减，一个值结束后不会再次出现。第 3 步结束时，best = 1，cnt = 1，prev = 2。先推算 cnt，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [2]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [0] 时，答案为 [0]。刷新最大频次时要清空旧答案，达到并列最大值则追加。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "中序遍历将相同值连在一起，统计连续段长度并维护目前最长段对应的值。"
+  ],
+  "pitfalls": [
+    "刷新最大频次时要清空旧答案，达到并列最大值则追加。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h+n)",
+    "explanation": "中序遍历将相同值连在一起，统计连续段长度并维护目前最长段对应的值。按这一路径，时间为 O(n)，辅助空间为 O(h+n)。"
+  },
+  "starterCode": "func findMode(root *TreeNode) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findMode(root *TreeNode) []int {\n\ttrace(\"开始：中序遍历将相同值连在一起，统计连续段长度并维护目前最长段对应的值。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() []int {\n\t\tprev, cnt, best := 0, 0, 0\n\t\tout := []int{}\n\t\tvar walk func(*TreeNode)\n\t\twalk = func(t *TreeNode) {\n\t\t\tif t == nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\twalk(t.Left)\n\t\t\tif cnt > 0 && prev == t.Val {\n\t\t\t\tcnt++\n\t\t\t} else {\n\t\t\t\tcnt = 1\n\t\t\t}\n\t\t\tprev = t.Val\n\t\t\tif cnt > best {\n\t\t\t\tout = out[:0]\n\t\t\t\tbest = cnt\n\t\t\t}\n\t\t\tif cnt == best {\n\t\t\t\tout = append(out, prev)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"前一项 = %v，计数 = %v，当前最优 = %v\", prev, cnt, best), map[string]any{\"variables\": map[string]any{\"prev\": prev, \"cnt\": cnt, \"best\": best}, \"array\": encodeTree(root)})\n\t\t\twalk(t.Right)\n\t\t}\n\t\twalk(root)\n\t\treturn out\n\t}()\n\ttrace(\"完成：中序序列不递减，一个值结束后不会再次出现。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findMode",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "root": [
+      1,
+      null,
+      2,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          -1,
+          -1
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 cnt 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "中序序列不递减，一个值结束后不会再次出现。前一步 cnt = 1，这一步 best = 2，prev = 2，cnt = 2。"
+  }
+}

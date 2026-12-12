@@ -1,0 +1,135 @@
+{
+  "id": "linked-list-cycle-ii",
+  "number": 142,
+  "title": "环形链表 II",
+  "englishTitle": "Linked List Cycle II",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 642,
+  "minutes": 40,
+  "description": "values编码节点值，pos是尾节点Next指向的下标，-1表示无环。返回环入口的下标，无环返回-1。内部构造真实链表；pos仅用于构造，查找阶段不读取它。",
+  "constraints": [
+    "values长度0至1000；pos为-1或有效节点下标。"
+  ],
+  "story": "两人在环形跑道上分别以一步和两步的速度前进，快者终会追上慢者。",
+  "intuition": "快慢指针在环中每轮缩短一格相对距离。相遇后，从头与相遇点各走一步，会在入口相遇。",
+  "invariant": "快指针每轮走两条Next，慢指针走一条Next，比较的是节点身份而非节点值。",
+  "walkthrough": [
+    {
+      "title": "构造连接",
+      "text": "用pos建立尾部连接，随后仅沿Next探索。"
+    },
+    {
+      "title": "寻找相遇",
+      "text": "快指针及其Next非空时继续，节点相同才算相遇。"
+    },
+    {
+      "title": "得出结论",
+      "text": "相遇后重置一根指针到头，同速找入口。"
+    }
+  ],
+  "hints": [
+    "用pos建立尾部连接，随后仅沿Next探索。",
+    "快指针及其Next非空时继续，节点相同才算相遇。"
+  ],
+  "pitfalls": [
+    "相同节点值不代表相同节点。",
+    "没有检查fast.Next便连走两步会空指针。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) 算法辅助空间",
+    "explanation": "快慢指针只占常数空间；本地输入适配额外建立节点和下标表O(n)。"
+  },
+  "functionName": "exercise142",
+  "parameters": [
+    {
+      "name": "values",
+      "goType": "[]int"
+    },
+    {
+      "name": "pos",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise142(values []int, pos int) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise142(values []int, pos int) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": values})\n\tanswer := solve(values, pos)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(values []int, pos int) int {\n\thead, ids := cycleBuild(values, pos)\n\t_ = ids\n\tslow, fast := head, head\n\ttrace(\"保留尾部回边，双指针从头出发\", chainState(ids, map[string]*ListNode{\"slow\": slow, \"fast\": fast}))\n\tfor fast != nil && fast.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next.Next\n\t\ttrace(\"慢指针走一步，快指针走两步\", chainState(ids, map[string]*ListNode{\"slow\": slow, \"fast\": fast}))\n\t\tif slow == fast {\n\t\t\tentry := head\n\t\t\tfor entry != slow {\n\t\t\t\tentry = entry.Next\n\t\t\t\tslow = slow.Next\n\t\t\t\ttrace(\"头指针与相遇指针同步前进\", chainState(ids, map[string]*ListNode{\"entry\": entry, \"meeting\": slow}))\n\t\t\t}\n\t\t\treturn ids[entry]\n\t\t}\n\t}\n\treturn -1\n}\n\nfunc cycleBuild(values []int, pos int) (*ListNode, map[*ListNode]int) {\n\tnodes := []*ListNode{}\n\tids := map[*ListNode]int{}\n\tfor i, v := range values {\n\t\tnode := &ListNode{Val: v}\n\t\tids[node] = i\n\t\tnodes = append(nodes, node)\n\t\tif i > 0 {\n\t\t\tnodes[i-1].Next = node\n\t\t}\n\t}\n\tif len(nodes) == 0 {\n\t\treturn nil, ids\n\t}\n\tif pos >= 0 && pos < len(nodes) {\n\t\tnodes[len(nodes)-1].Next = nodes[pos]\n\t}\n\treturn nodes[0], ids\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "values": [
+      3,
+      2,
+      0,
+      -4
+    ],
+    "pos": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "values": [
+          3,
+          2,
+          0,
+          -4
+        ],
+        "pos": 1
+      },
+      "expected": 1,
+      "name": "中部入环"
+    },
+    {
+      "input": {
+        "values": [],
+        "pos": -1
+      },
+      "expected": -1,
+      "name": "空链"
+    },
+    {
+      "input": {
+        "values": [
+          1
+        ],
+        "pos": 0
+      },
+      "expected": 0,
+      "name": "自环"
+    },
+    {
+      "input": {
+        "values": [
+          1,
+          2
+        ],
+        "pos": -1
+      },
+      "expected": -1,
+      "name": "无环"
+    },
+    {
+      "input": {
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "pos": 0
+      },
+      "expected": 0,
+      "name": "头部入环"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "相同节点值不代表相同节点。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "快指针每轮走两条Next，慢指针走一条Next，比较的是节点身份而非节点值。"
+    ],
+    "answer": 2,
+    "explanation": "快慢指针在环中每轮缩短一格相对距离。相遇后，从头与相遇点各走一步，会在入口相遇。 快指针每轮走两条Next，慢指针走一条Next，比较的是节点身份而非节点值。"
+  }
+}

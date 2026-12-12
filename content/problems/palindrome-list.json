@@ -1,0 +1,117 @@
+{
+  "id": "palindrome-list",
+  "number": 234,
+  "title": "回文链表",
+  "englishTitle": "Palindrome Linked List",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "order": 97,
+  "minutes": 15,
+  "description": "判断链表从前往后的值序列是否与反向序列相同。本课采用复制数值后双指针比较的入门方法，不修改链表。",
+  "constraints": [
+    "无环单链表，允许空；比较值而非节点地址",
+    "head 的元素/节点数不超过 1000"
+  ],
+  "story": "链表只能顺着读，把号码抄到纸上后，就可以从纸带两头对照。",
+  "intuition": "数组支持按下标访问两端，因此用 O(n) 空间换取清晰的镜像比较。",
+  "invariant": "复制数组保存原链全部值；两指针外侧已确认成对相等。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 顺序抄写",
+      "text": "沿Next收集所有节点值。"
+    },
+    {
+      "title": "第2步 · 两端比较",
+      "text": "任一对不同就返回false。"
+    },
+    {
+      "title": "第3步 · 逐步内缩",
+      "text": "全部配对成功则为回文。"
+    }
+  ],
+  "hints": [
+    "沿Next收集所有节点值。",
+    "数组支持按下标访问两端，因此用 O(n) 空间换取清晰的镜像比较。"
+  ],
+  "pitfalls": [
+    "相同值的两个节点不是同一地址，不能比较地址。",
+    "这是O(n)空间方案，不应宣称原地O(1)。"
+  ],
+  "quiz": {
+    "question": "此解法为何需要额外空间？",
+    "options": [
+      "单链表不能直接从尾向前遍历，先复制成数组",
+      "因为回文必须排序",
+      "因为链表没有长度"
+    ],
+    "answer": 0,
+    "explanation": "数组让反向访问变得直接，代价是保存全部值。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "一次复制和一次两端比较；不修改节点链接。"
+  },
+  "functionName": "palindromeList",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func palindromeList(head *ListNode) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func palindromeList(head *ListNode) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(head)})\n\tvalues := listValues(head)\n\ttrace(\"顺序复制链表值，获得可双向索引的纸带\", map[string]any{\"array\": values})\n\tfor left, right := 0, len(values)-1; left < right; left, right = left+1, right-1 {\n\t\tsame := values[left] == values[right]\n\t\ttrace(\"对照两端值是否镜像相等\", map[string]any{\"array\": values, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"equal\": same}})\n\t\tif !same {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\treturn true\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          2,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "偶数回文"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "奇数回文"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "不同"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": true,
+      "name": "空链"
+    }
+  ]
+}

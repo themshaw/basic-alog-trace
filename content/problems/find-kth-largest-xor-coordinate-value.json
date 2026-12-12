@@ -1,0 +1,165 @@
+{
+  "id": "find-kth-largest-xor-coordinate-value",
+  "number": 1738,
+  "title": "找出第 K 大的异或坐标值",
+  "englishTitle": "Find Kth Largest XOR Coordinate Value",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11738,
+  "description": "非负矩阵每个坐标的值为从左上角到这里的闭矩形内所有数的异或，求按重复次数计的第 k 大值，k 有效。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 matrix = [[5,2],[1,6]]，k = 2 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "逐行累积行前缀异或，再与同列上一行的矩形结果异或。",
+  "invariant": "上方矩形和当前行前缀没有重叠，拼好正是目标区域。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "matrix = [[5,2],[1,6]]，k = 2。逐行累积行前缀异或，再与同列上一行的矩形结果异或。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "上方矩形和当前行前缀没有重叠，拼好正是目标区域。第 3 步结束时，i = 0，j = 1，prefix = 7，up[j] = 7。先推算 up[j]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "matrix = [[5,2],[1,6]]，k = 1 时，答案为 7。排序后第 k 大的下标为长度减 k。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "逐行累积行前缀异或，再与同列上一行的矩形结果异或。"
+  ],
+  "pitfalls": [
+    "排序后第 k 大的下标为长度减 k。"
+  ],
+  "complexity": {
+    "time": "O(mn log(mn))",
+    "space": "O(mn)",
+    "explanation": "逐行累积行前缀异或，再与同列上一行的矩形结果异或。按这一路径，时间为 O(mn log(mn))，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func findKthLargestXorCoordinateValue(matrix [][]int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findKthLargestXorCoordinateValue(matrix [][]int, k int) int {\n\ttrace(\"开始：逐行累积行前缀异或，再与同列上一行的矩形结果异或。\", map[string]any{\"matrix\": matrix})\n\tanswer := func() int {\n\t\tup := make([]int, len(matrix[0]))\n\t\tall := []int{}\n\t\tfor i := range matrix {\n\t\t\trow := matrix[i]\n\t\t\tprefix := 0\n\t\t\tfor j, x := range row {\n\t\t\t\tprefix ^= x\n\t\t\t\tup[j] ^= prefix\n\t\t\t\tall = append(all, up[j])\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，prefix = %v\", i, j, prefix), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"prefix\": prefix, \"up[j]\": up[j]}, \"matrix\": matrix, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\tsort.Ints(all)\n\t\treturn all[len(all)-k]\n\t}()\n\ttrace(\"完成：上方矩形和当前行前缀没有重叠，拼好正是目标区域。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findKthLargestXorCoordinateValue",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "matrix": [
+      [
+        5,
+        2
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "k": 2
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "k": 1
+      },
+      "expected": 7,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "k": 4
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            0
+          ]
+        ],
+        "k": 1
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 up[j] 的值是多少？",
+    "options": [
+      "7",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "上方矩形和当前行前缀没有重叠，拼好正是目标区域。前一步 up[j] = 7，这一步 i = 1，j = 0，prefix = 1，up[j] = 4。"
+  }
+}

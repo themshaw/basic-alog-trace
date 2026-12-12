@@ -1,0 +1,117 @@
+{
+  "id": "palindrome-partitioning-ii",
+  "number": 132,
+  "title": "分割回文串 II",
+  "englishTitle": "Palindrome Partitioning II",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10132,
+  "description": "把小写字母串分成若干回文段，返回最少切割次数。空串按零次计。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"aab\" 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按右端点扩展，若末段为回文，就从它之前的前缀接一刀。",
+  "invariant": "某段首尾字符相同且内部已是回文，这一整段才可以作为最后一段。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"aab\"。按右端点扩展，若末段为回文，就从它之前的前缀接一刀。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "某段首尾字符相同且内部已是回文，这一整段才可以作为最后一段。第 3 步结束时，dp[r+1] = 0，l = 0，r = 1。先推算 l，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abc\" 时，答案为 2。整段回文无需下刀。用 dp[0] 等于负一抵消第一次增加。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按右端点扩展，若末段为回文，就从它之前的前缀接一刀。"
+  ],
+  "pitfalls": [
+    "整段回文无需下刀。用 dp[0] 等于负一抵消第一次增加。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "explanation": "按右端点扩展，若末段为回文，就从它之前的前缀接一刀。按这一路径，时间为 O(n²)，辅助空间为 O(n²)。"
+  },
+  "starterCode": "func minCut(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minCut(s string) int {\n\ttrace(\"开始：按右端点扩展，若末段为回文，就从它之前的前缀接一刀。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tn := len(s)\n\t\tif n == 0 {\n\t\t\treturn 0\n\t\t}\n\t\tdp := make([]int, n+1)\n\t\tdp[0] = -1\n\t\tp := make([][]bool, n)\n\t\tfor i := range p {\n\t\t\tp[i] = make([]bool, n)\n\t\t}\n\t\tfor r := 0; r < n; r++ {\n\t\t\tdp[r+1] = r\n\t\t\tfor l := 0; l <= r; l++ {\n\t\t\t\tif s[l] == s[r] && (r-l <= 1 || p[l+1][r-1]) {\n\t\t\t\t\tp[l][r] = true\n\t\t\t\t\tdp[r+1] = min(dp[r+1], dp[l]+1)\n\t\t\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，dp[r+1] = %v\", l, r, dp[r+1]), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"dp[r+1]\": dp[r+1]}, \"array\": strings.Split(s, \"\")})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn dp[n]\n\t}()\n\ttrace(\"完成：某段首尾字符相同且内部已是回文，这一整段才可以作为最后一段。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minCut",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "aab"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aab"
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "abba"
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "s": "abacdc"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": 0,
+      "name": "空输入 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 l 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "某段首尾字符相同且内部已是回文，这一整段才可以作为最后一段。前一步 l = 0，这一步 dp[r+1] = 0，r = 1，l = 1。"
+  }
+}

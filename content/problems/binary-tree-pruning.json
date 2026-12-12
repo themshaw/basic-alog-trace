@@ -1,0 +1,145 @@
+{
+  "id": "binary-tree-pruning",
+  "number": 814,
+  "title": "二叉树剪枝",
+  "englishTitle": "Binary Tree Pruning",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10814,
+  "description": "树节点仅取 0、1。删除所有不含 1 的子树，返回剩余的树，空树用空数组表示。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,null,0,0,1] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "按后序处理两棵子树，再决定当前根是否保留。",
+  "invariant": "左右孩子处理后，非空就表示对应方向至少还有一个 1。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,null,0,0,1]。按后序处理两棵子树，再决定当前根是否保留。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "左右孩子处理后，非空就表示对应方向至少还有一个 1。第 3 步结束时，keep = true，p.Val = 1。先推算 p.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [1,null,0,null,1]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [0] 时，答案为 []。根值为 0 也可能要保留，它是通往后代 1 的路径。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "按后序处理两棵子树，再决定当前根是否保留。"
+  ],
+  "pitfalls": [
+    "根值为 0 也可能要保留，它是通往后代 1 的路径。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "按后序处理两棵子树，再决定当前根是否保留。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func binaryTreePruning(root *TreeNode) *TreeNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func binaryTreePruning(root *TreeNode) *TreeNode {\n\ttrace(\"开始：按后序处理两棵子树，再决定当前根是否保留。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() *TreeNode {\n\t\tvar cut func(*TreeNode) *TreeNode\n\t\tcut = func(p *TreeNode) *TreeNode {\n\t\t\tif p == nil {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\tp.Left = cut(p.Left)\n\t\t\tp.Right = cut(p.Right)\n\t\t\tkeep := p.Val == 1 || p.Left != nil || p.Right != nil\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，keep = %v\", p.Val, keep), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"keep\": keep}, \"array\": encodeTree(root)})\n\t\t\tif !keep {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\treturn p\n\t\t}\n\t\treturn cut(root)\n\t}()\n\ttrace(\"完成：左右孩子处理后，非空就表示对应方向至少还有一个 1。\", map[string]any{\"result\": encodeTree(answer), \"array\": encodeTree(answer)})\n\treturn answer\n}",
+  "functionName": "binaryTreePruning",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      null,
+      0,
+      0,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        null,
+        0,
+        null,
+        1
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          0
+        ]
+      },
+      "expected": [],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          1,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 p.Val 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "左右孩子处理后，非空就表示对应方向至少还有一个 1。前一步 p.Val = 1，这一步 keep = true，p.Val = 0。"
+  }
+}

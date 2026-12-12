@@ -1,0 +1,110 @@
+{
+  "id": "path-crossing",
+  "number": 1496,
+  "title": "判断路径是否相交",
+  "englishTitle": "Path Crossing",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11496,
+  "description": "从平面原点出发，串内 N、S、E、W 分别表示向北、南、东、西走一格。判断是否曾到达已经走过的点。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 path = \"NESWW\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "把二维坐标作为集合键，先登记原点，每移动一步就查询并登记新坐标。",
+  "invariant": "路径都是长度为一的水平或竖直边，交会必然发生在格点上。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "path = \"NESWW\"。把二维坐标作为集合键，先登记原点，每移动一步就查询并登记新坐标。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "路径都是长度为一的水平或竖直边，交会必然发生在格点上。第 3 步结束时，i = 1，p = [1,1]，seen[p] = false。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "path = \"NES\" 时，答案为 false。起点也算访问过，第一次回到原点应立刻返回真。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "把二维坐标作为集合键，先登记原点，每移动一步就查询并登记新坐标。"
+  ],
+  "pitfalls": [
+    "起点也算访问过，第一次回到原点应立刻返回真。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "把二维坐标作为集合键，先登记原点，每移动一步就查询并登记新坐标。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func pathCrossing(path string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func pathCrossing(path string) bool {\n\ttrace(\"开始：把二维坐标作为集合键，先登记原点，每移动一步就查询并登记新坐标。\", map[string]any{\"array\": strings.Split(path, \"\")})\n\tanswer := func() bool {\n\t\tseen := map[[2]int]bool{}\n\t\tp := [2]int{}\n\t\tseen[p] = true\n\t\tfor i := range path {\n\t\t\tswitch path[i] {\n\t\t\tcase 'N':\n\t\t\t\tp[1]++\n\t\t\tcase 'S':\n\t\t\t\tp[1]--\n\t\t\tcase 'E':\n\t\t\t\tp[0]++\n\t\t\tcase 'W':\n\t\t\t\tp[0]--\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，p = %v，seen[p] = %v\", i, p, seen[p]), map[string]any{\"variables\": map[string]any{\"i\": i, \"p\": p, \"seen[p]\": seen[p]}, \"array\": strings.Split(path, \"\"), \"active\": []int{i}})\n\t\t\tif seen[p] {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tseen[p] = true\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：路径都是长度为一的水平或竖直边，交会必然发生在格点上。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "pathCrossing",
+  "parameters": [
+    {
+      "name": "path",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "path": "NESWW"
+  },
+  "tests": [
+    {
+      "input": {
+        "path": "NESWW"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "path": "NES"
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "path": "NS"
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "path": "N"
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "path": "NNEWE"
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 i 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "路径都是长度为一的水平或竖直边，交会必然发生在格点上。前一步 i = 1，这一步 p = [1,0]，seen[p] = false，i = 2。"
+  }
+}

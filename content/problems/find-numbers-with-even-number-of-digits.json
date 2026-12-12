@@ -1,0 +1,134 @@
+{
+  "id": "find-numbers-with-even-number-of-digits",
+  "number": 1295,
+  "title": "统计位数为偶数的数字",
+  "englishTitle": "Find Numbers with Even Number of Digits",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11295,
+  "description": "正整数数组中有多少个数的十进制位数为偶数？V 表示输入最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [12,345,2,6,7896] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "每个数字单独除以 10 直到归零，统计所需的次数。",
+  "invariant": "每次整除恰好去掉最低一位，正数能进行的整除次数就是它的位数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [12,345,2,6,7896]。每个数字单独除以 10 直到归零，统计所需的次数。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "每次整除恰好去掉最低一位，正数能进行的整除次数就是它的位数。第 5 步结束时，ans = 1，digits = 1，i = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [555,901,482,1771] 时，答案为 1。判断的是位数的奇偶性，数值本身可以是奇数。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "每个数字单独除以 10 直到归零，统计所需的次数。"
+  ],
+  "pitfalls": [
+    "判断的是位数的奇偶性，数值本身可以是奇数。"
+  ],
+  "complexity": {
+    "time": "O(n log V)",
+    "space": "O(1)",
+    "explanation": "每个数字单独除以 10 直到归零，统计所需的次数。按这一路径，时间为 O(n log V)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findNumbersWithEvenNumberOfDigits(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findNumbersWithEvenNumberOfDigits(nums []int) int {\n\ttrace(\"开始：每个数字单独除以 10 直到归零，统计所需的次数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tdigits := 0\n\t\t\tfor x > 0 {\n\t\t\t\tx /= 10\n\t\t\t\tdigits++\n\t\t\t}\n\t\t\tif digits%2 == 0 {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，digits = %v，答案 = %v\", i, digits, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"digits\": digits, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每次整除恰好去掉最低一位，正数能进行的整除次数就是它的位数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findNumbersWithEvenNumberOfDigits",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      12,
+      345,
+      2,
+      6,
+      7896
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          12,
+          345,
+          2,
+          6,
+          7896
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          555,
+          901,
+          482,
+          1771
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          11
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          100000,
+          10,
+          1000
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "每次整除恰好去掉最低一位，正数能进行的整除次数就是它的位数。前一步 ans = 1，这一步 digits = 4，i = 4，ans = 2。"
+  }
+}

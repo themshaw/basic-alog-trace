@@ -1,0 +1,131 @@
+{
+  "id": "count-complete-tree-nodes",
+  "number": 222,
+  "title": "完全二叉树的节点个数",
+  "englishTitle": "Count Complete Tree Nodes",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 722,
+  "minutes": 25,
+  "description": "输入完全二叉树：除最底层外均满，最底层节点从左到右连续。返回节点个数。",
+  "constraints": [
+    "保证输入为完全二叉树，节点数≤10000。"
+  ],
+  "story": "清点一座完整楼层的座位时可以直接套公式，只对没坐满的分区继续拆分。",
+  "intuition": "最左与最右高度相同的完全树必为满树，可用2^h-1直接计数。",
+  "invariant": "递归只进入仍未确认满的分区，满子树用节点公式结算。",
+  "walkthrough": [
+    {
+      "title": "量两侧高度",
+      "text": "沿Left与Right分别向下计数。"
+    },
+    {
+      "title": "满树捷径",
+      "text": "高度相同返回2^h-1。"
+    },
+    {
+      "title": "分拆未满",
+      "text": "否则计数左右子树再加根。"
+    }
+  ],
+  "hints": [
+    "沿Left与Right分别向下计数。",
+    "高度相同返回2^h-1。"
+  ],
+  "pitfalls": [
+    "本结论依赖完全树，不能用于任意树。",
+    "公式高度按节点层数计。"
+  ],
+  "complexity": {
+    "time": "O(log² n)",
+    "space": "O(log n)",
+    "explanation": "每层量高度，并仅沿不满区域继续递归。"
+  },
+  "functionName": "exercise222",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise222(root *TreeNode) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise222(root *TreeNode) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\tl, r := 0, 0\n\tfor n := root; n != nil; n = n.Left {\n\t\tl++\n\t}\n\tfor n := root; n != nil; n = n.Right {\n\t\tr++\n\t}\n\ttrace(\"比较最左与最右高度判断是否满树\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"leftHeight\": l, \"rightHeight\": r}})\n\tif l == r {\n\t\treturn (1 << l) - 1\n\t}\n\treturn 1 + solve(root.Left) + solve(root.Right)\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "expected": 6,
+      "name": "最后一层未满"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": 0,
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "满树"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "最后层左填"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "递归只进入仍未确认满的分区，满子树用节点公式结算。",
+      "本结论依赖完全树，不能用于任意树。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "最左与最右高度相同的完全树必为满树，可用2^h-1直接计数。 递归只进入仍未确认满的分区，满子树用节点公式结算。"
+  }
+}

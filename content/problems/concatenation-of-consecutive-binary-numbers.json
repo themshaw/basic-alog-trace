@@ -1,0 +1,109 @@
+{
+  "id": "concatenation-of-consecutive-binary-numbers",
+  "number": 1680,
+  "title": "连接连续二进制数字",
+  "englishTitle": "Concatenation of Consecutive Binary Numbers",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11680,
+  "description": "将 1 到 n 的二进制写法顺序拼接成一个二进制数，求它对 1000000007 的余数。1≤n≤100000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 4 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "追加数字前把已有数左移相应位宽。",
+  "invariant": "二进制位宽只在遇到 2 的幂时增加一位。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 4。追加数字前把已有数左移相应位宽。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "二进制位宽只在遇到 2 的幂时增加一位。第 3 步结束时，ans = 6，i = 2，width = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 220。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。每轮都取模，防止完整拼接数过大。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "追加数字前把已有数左移相应位宽。"
+  ],
+  "pitfalls": [
+    "每轮都取模，防止完整拼接数过大。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "追加数字前把已有数左移相应位宽。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func concatenationOfConsecutiveBinaryNumbers(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func concatenationOfConsecutiveBinaryNumbers(n int) int {\n\ttrace(\"开始：追加数字前把已有数左移相应位宽。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\twidth, ans := 0, 0\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tif i&(i-1) == 0 {\n\t\t\t\twidth++\n\t\t\t}\n\t\t\tans = ((ans << width) + i) % 1000000007\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，width = %v，答案 = %v\", i, width, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"width\": width, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：二进制位宽只在遇到 2 的幂时增加一位。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "concatenationOfConsecutiveBinaryNumbers",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 220,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 27,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 12
+      },
+      "expected": 505379714,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "27",
+      "6",
+      "28"
+    ],
+    "answer": 0,
+    "explanation": "二进制位宽只在遇到 2 的幂时增加一位。前一步 ans = 6，这一步 i = 3，width = 2，ans = 27。"
+  }
+}

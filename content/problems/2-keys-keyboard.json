@@ -1,0 +1,116 @@
+{
+  "id": "2-keys-keyboard",
+  "number": 650,
+  "title": "两个键的键盘",
+  "englishTitle": "2 Keys Keyboard",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10650,
+  "description": "屏幕最初只有一个 A，剪贴板为空。每步只能复制全部或粘贴剪贴板，最少几步可得到恰好 n 个 A？1≤n≤1000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 12 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "一次复制后连续粘贴，可以把当前长度变为整数倍。将目标分解为质因数并求和。",
+  "invariant": "扩大到 k 倍需要 k 次操作。若 k 等于两个不小于二的因数之积，分成两段的费用不超过一次完成。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 12。一次复制后连续粘贴，可以把当前长度变为整数倍。将目标分解为质因数并求和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "扩大到 k 倍需要 k 次操作。若 k 等于两个不小于二的因数之积，分成两段的费用不超过一次完成。第 2 步结束时，ans = 2，d = 2，n = 6。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 0。当 n 为一时已经完成，不需要复制。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "一次复制后连续粘贴，可以把当前长度变为整数倍。将目标分解为质因数并求和。"
+  ],
+  "pitfalls": [
+    "当 n 为一时已经完成，不需要复制。"
+  ],
+  "complexity": {
+    "time": "O(√n)",
+    "space": "O(1)",
+    "explanation": "一次复制后连续粘贴，可以把当前长度变为整数倍。将目标分解为质因数并求和。按这一路径，时间为 O(√n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minSteps(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minSteps(n int) int {\n\ttrace(\"开始：一次复制后连续粘贴，可以把当前长度变为整数倍。将目标分解为质因数并求和。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor d := 2; d*d <= n; d++ {\n\t\t\tfor n%d == 0 {\n\t\t\t\tn /= d\n\t\t\t\tans += d\n\t\t\t\ttrace(fmt.Sprintf(\"d = %v，规模 = %v，答案 = %v\", d, n, ans), map[string]any{\"variables\": map[string]any{\"d\": d, \"n\": n, \"ans\": ans}})\n\t\t\t}\n\t\t}\n\t\tif n > 1 {\n\t\t\tans += n\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：扩大到 k 倍需要 k 次操作。若 k 等于两个不小于二的因数之积，分成两段的费用不超过一次完成。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minSteps",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 12
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 12
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 9
+      },
+      "expected": 6,
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "n": 15
+      },
+      "expected": 8,
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "扩大到 k 倍需要 k 次操作。若 k 等于两个不小于二的因数之积，分成两段的费用不超过一次完成。前一步 ans = 2，这一步 d = 2，n = 3，ans = 4。"
+  }
+}

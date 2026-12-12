@@ -1,0 +1,132 @@
+{
+  "id": "minimum-cost-to-move-chips-to-the-same-position",
+  "number": 1217,
+  "title": "玩筹码",
+  "englishTitle": "Minimum Cost to Move Chips to The Same Position",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11217,
+  "description": "每枚筹码可免费左右移动两格，移动一格需花 1。将所有筹码移到同一位置，最少花多少钱？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 position = [1,2,3] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "所有奇数位置能免费互达，偶数位置也一样。只需选择跨越奇偶性的一组。",
+  "invariant": "目的位置一定具有某个奇偶性，与之相反的每枚筹码都至少要付一次，且付一次就够了。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "position = [1,2,3]。所有奇数位置能免费互达，偶数位置也一样。只需选择跨越奇偶性的一组。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "目的位置一定具有某个奇偶性，与之相反的每枚筹码都至少要付一次，且付一次就够了。第 3 步结束时，odd = 1，x = 2。先推算 odd，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "position = [2,2,2,3,3] 时，答案为 2。相距很远并不一定花费更多，只看奇偶性。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "所有奇数位置能免费互达，偶数位置也一样。只需选择跨越奇偶性的一组。"
+  ],
+  "pitfalls": [
+    "相距很远并不一定花费更多，只看奇偶性。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "所有奇数位置能免费互达，偶数位置也一样。只需选择跨越奇偶性的一组。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumCostToMoveChipsToTheSamePosition(position []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumCostToMoveChipsToTheSamePosition(position []int) int {\n\ttrace(\"开始：所有奇数位置能免费互达，偶数位置也一样。只需选择跨越奇偶性的一组。\", map[string]any{\"array\": position})\n\tanswer := func() int {\n\t\todd := 0\n\t\tfor _, x := range position {\n\t\t\todd += x % 2\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，odd = %v\", x, odd), map[string]any{\"variables\": map[string]any{\"x\": x, \"odd\": odd}, \"array\": position})\n\t\t}\n\t\treturn min(odd, len(position)-odd)\n\t}()\n\ttrace(\"完成：目的位置一定具有某个奇偶性，与之相反的每枚筹码都至少要付一次，且付一次就够了。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumCostToMoveChipsToTheSamePosition",
+  "parameters": [
+    {
+      "name": "position",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "position": [
+      1,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "position": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "position": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "position": [
+          1,
+          1000000000
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "position": [
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "position": [
+          2,
+          4,
+          6
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 odd 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "目的位置一定具有某个奇偶性，与之相反的每枚筹码都至少要付一次，且付一次就够了。前一步 odd = 1，这一步 x = 3，odd = 2。"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "minimum-number-of-removals-to-make-mountain-array",
+  "number": 1671,
+  "title": "得到山形数组的最少删除次数",
+  "englishTitle": "Minimum Number of Removals to Make Mountain Array",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11671,
+  "description": "从数组中删除尽可能少的项，得到先严格上升再严格下降的子序列，每侧至少一步。保证存在方案。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,1,1,5,6,2,3,1] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "以各位置为山顶，求左边接来的最长上升长度和右边出发的最长下降长度。",
+  "invariant": "固定山顶，两侧独立最优，可以合并并减去重复计数的山顶。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,1,1,5,6,2,3,1]。以各位置为山顶，求左边接来的最长上升长度和右边出发的最长下降长度。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "固定山顶，两侧独立最优，可以合并并减去重复计数的山顶。第 4 步结束时，best = 4，down[i] = 2，i = 5，up[i] = 2。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,3,2] 时，答案为 0。任一侧长度为 1 时，该位置不能当山顶。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "以各位置为山顶，求左边接来的最长上升长度和右边出发的最长下降长度。"
+  ],
+  "pitfalls": [
+    "任一侧长度为 1 时，该位置不能当山顶。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "以各位置为山顶，求左边接来的最长上升长度和右边出发的最长下降长度。按这一路径，时间为 O(n²)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func minimumNumberOfRemovalsToMakeMountainArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumNumberOfRemovalsToMakeMountainArray(nums []int) int {\n\ttrace(\"开始：以各位置为山顶，求左边接来的最长上升长度和右边出发的最长下降长度。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tn := len(nums)\n\t\tup, down := make([]int, n), make([]int, n)\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tup[i] = 1\n\t\t\tfor j := 0; j < i; j++ {\n\t\t\t\tif nums[j] < x {\n\t\t\t\t\tup[i] = max(up[i], up[j]+1)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tbest := 0\n\t\tfor i := n - 1; i >= 0; i-- {\n\t\t\tdown[i] = 1\n\t\t\tfor j := i + 1; j < n; j++ {\n\t\t\t\tif nums[j] < nums[i] {\n\t\t\t\t\tdown[i] = max(down[i], down[j]+1)\n\t\t\t\t}\n\t\t\t}\n\t\t\tif up[i] > 1 && down[i] > 1 {\n\t\t\t\tbest = max(best, up[i]+down[i]-1)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，up[i] = %v，down[i] = %v\", i, up[i], down[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"up[i]\": up[i], \"down[i]\": down[i], \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn n - best\n\t}()\n\ttrace(\"完成：固定山顶，两侧独立最优，可以合并并减去重复计数的山顶。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumNumberOfRemovalsToMakeMountainArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      1,
+      1,
+      5,
+      6,
+      2,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          1,
+          5,
+          6,
+          2,
+          3,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          2,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          3,
+          2,
+          4,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 best 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "固定山顶，两侧独立最优，可以合并并减去重复计数的山顶。前一步 best = 4，这一步 down[i] = 3，i = 4，up[i] = 3，best = 5。"
+  }
+}

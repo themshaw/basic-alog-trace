@@ -1,0 +1,134 @@
+{
+  "id": "maximum-subarray",
+  "number": 53,
+  "title": "最大子数组和",
+  "englishTitle": "Maximum Subarray",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1053,
+  "minutes": 30,
+  "description": "从非空整数数组中选出连续且非空的一段，返回最大元素和。",
+  "story": "背包里已有的收益若是负数，会拖累接下来的收益；此时从当前元素重新出发。",
+  "intuition": "以当前位置结尾的最优段只有两种来源：接上前一段，或者只取当前数。",
+  "invariant": "end是必须以当前位置结尾的最大和，best是所有已处理位置的全局最大和。",
+  "walkthrough": [
+    {
+      "title": "定义结尾状态",
+      "text": "end和best都初始化为首元素。"
+    },
+    {
+      "title": "决定接续还是重启",
+      "text": "end=max(nums[i],end+nums[i])。"
+    },
+    {
+      "title": "保留全局答案",
+      "text": "每个结尾状态都可能刷新best。"
+    }
+  ],
+  "hints": [
+    "end和best都初始化为首元素。",
+    "以当前位置结尾的最优段只有两种来源：接上前一段，或者只取当前数。"
+  ],
+  "pitfalls": [
+    "把初值设0会在全负数组时错误地选择空段。",
+    "子数组必须连续，不能跳过中间负数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个位置由前一个结尾状态转移，只保存两个值。"
+  },
+  "constraints": [
+    "1≤数组长度≤10000",
+    "元素在-100000到100000之间"
+  ],
+  "functionName": "maximumSubarray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maximumSubarray(nums []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func maximumSubarray(nums []int) int {\n\ttrace(\"开始：end和best都初始化为首元素。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) int {\n\tend, best := nums[0], nums[0]\n\tfor i := 1; i < len(nums); i++ {\n\t\tend = max(nums[i], end+nums[i])\n\t\tbest = max(best, end)\n\t\ttrace(\"比较接续前段与从当前数重启\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"以这里结尾\": end, \"全局最优\": best}})\n\t}\n\treturn best\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      -2,
+      3,
+      -1,
+      4,
+      -6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -2,
+          3,
+          -1,
+          4,
+          -6
+        ]
+      },
+      "expected": 6,
+      "name": "中间一段"
+    },
+    {
+      "input": {
+        "nums": [
+          -8,
+          -2,
+          -5
+        ]
+      },
+      "expected": -2,
+      "name": "全负数"
+    },
+    {
+      "input": {
+        "nums": [
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "一个数"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "全零"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          -1,
+          2,
+          -1,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "跨越负数"
+    }
+  ],
+  "quiz": {
+    "question": "理解「最大子数组和」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "end是必须以当前位置结尾的最大和，best是所有已处理位置的全局最大和。",
+      "把初值设0会在全负数组时错误地选择空段。"
+    ],
+    "answer": 1,
+    "explanation": "以当前位置结尾的最优段只有两种来源：接上前一段，或者只取当前数。 end是必须以当前位置结尾的最大和，best是所有已处理位置的全局最大和。"
+  }
+}

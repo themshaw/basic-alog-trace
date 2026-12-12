@@ -1,0 +1,137 @@
+{
+  "id": "sum-of-left-leaves",
+  "number": 404,
+  "title": "左叶子之和",
+  "englishTitle": "Sum of Left Leaves",
+  "topic": "tree",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10404,
+  "description": "二叉树中既是父节点左孩子、自己又没有孩子的节点叫左叶子。求这些节点的值之和，h 为树高。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,9,20,null,null,15,7] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "递归向下时顺带传递方向，到达叶子时再检查方向。",
+  "invariant": "每个节点只有唯一的父边，其方向足以判断是否来自左侧。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,9,20,null,null,15,7]。递归向下时顺带传递方向，到达叶子时再检查方向。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个节点只有唯一的父边，其方向足以判断是否来自左侧。第 2 步结束时，left = true，t.Val = 9。先推算 t.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 24。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1] 时，答案为 0。单节点的根没有父边，不能算左叶子。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "递归向下时顺带传递方向，到达叶子时再检查方向。"
+  ],
+  "pitfalls": [
+    "单节点的根没有父边，不能算左叶子。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "递归向下时顺带传递方向，到达叶子时再检查方向。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func sumOfLeftLeaves(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func sumOfLeftLeaves(root *TreeNode) int {\n\ttrace(\"开始：递归向下时顺带传递方向，到达叶子时再检查方向。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tvar walk func(*TreeNode, bool) int\n\t\twalk = func(t *TreeNode, left bool) int {\n\t\t\tif t == nil {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tif t.Left == nil && t.Right == nil {\n\t\t\t\ttrace(fmt.Sprintf(\"t.Val = %v，左界 = %v\", t.Val, left), map[string]any{\"variables\": map[string]any{\"t.Val\": t.Val, \"left\": left}, \"array\": encodeTree(root)})\n\t\t\t\tif left {\n\t\t\t\t\treturn t.Val\n\t\t\t\t}\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\treturn walk(t.Left, true) + walk(t.Right, false)\n\t\t}\n\t\treturn walk(root, false)\n\t}()\n\ttrace(\"完成：每个节点只有唯一的父边，其方向足以判断是否来自左侧。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumOfLeftLeaves",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      3,
+      9,
+      20,
+      null,
+      null,
+      15,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      },
+      "expected": 24,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": 0,
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          null,
+          4
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          -1
+        ]
+      },
+      "expected": -1,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 t.Val 的值是多少？",
+    "options": [
+      "16",
+      "15",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "每个节点只有唯一的父边，其方向足以判断是否来自左侧。前一步 t.Val = 9，这一步 left = true，t.Val = 15。"
+  }
+}

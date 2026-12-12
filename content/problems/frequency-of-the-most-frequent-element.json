@@ -1,0 +1,142 @@
+{
+  "id": "frequency-of-the-most-frequent-element",
+  "number": 1838,
+  "title": "最高频元素的频数",
+  "englishTitle": "Frequency of the Most Frequent Element",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11838,
+  "description": "每步把一个数组元素加 1，最多操作 k 次。求能达到的最高频次。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,4]，k = 5 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "排序后以右端为目标值，维护将整个窗口抬到它的代价。",
+  "invariant": "固定目标和数量时，选不超过目标且最接近的这些数最省。最佳目标可取原数组中某个值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,4]，k = 5。排序后以右端为目标值，维护将整个窗口抬到它的代价。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "固定目标和数量时，选不超过目标且最接近的这些数最省。最佳目标可取原数组中某个值。第 2 步结束时，best = 1，l = 0，r = 0，sum = 1。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,4,8,13]，k = 5 时，答案为 2。预算超出时可能需要连续移除多个左端元素。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "排序后以右端为目标值，维护将整个窗口抬到它的代价。"
+  ],
+  "pitfalls": [
+    "预算超出时可能需要连续移除多个左端元素。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后以右端为目标值，维护将整个窗口抬到它的代价。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func frequencyOfTheMostFrequentElement(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func frequencyOfTheMostFrequentElement(nums []int, k int) int {\n\ttrace(\"开始：排序后以右端为目标值，维护将整个窗口抬到它的代价。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tl, sum, best := 0, 0, 0\n\t\tfor r := range nums {\n\t\t\tx := nums[r]\n\t\t\tsum += x\n\t\t\tfor (r-l+1)*x-sum > k {\n\t\t\t\tsum -= nums[l]\n\t\t\t\tl++\n\t\t\t}\n\t\t\tbest = max(best, r-l+1)\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，和 = %v\", l, r, sum), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"sum\": sum, \"best\": best}, \"array\": nums})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：固定目标和数量时，选不超过目标且最接近的这些数最省。最佳目标可取原数组中某个值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "frequencyOfTheMostFrequentElement",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      4
+    ],
+    "k": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          4
+        ],
+        "k": 5
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          4,
+          8,
+          13
+        ],
+        "k": 5
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          9,
+          6
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          5
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          3
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "固定目标和数量时，选不超过目标且最接近的这些数最省。最佳目标可取原数组中某个值。前一步 sum = 1，这一步 best = 2，l = 0，r = 1，sum = 3。"
+  }
+}

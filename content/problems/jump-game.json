@@ -1,0 +1,124 @@
+{
+  "id": "jump-game",
+  "number": 55,
+  "title": "跳跃游戏",
+  "englishTitle": "Jump Game",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1,
+  "minutes": 35,
+  "description": "从下标 0 出发，nums[i] 是在 i 处最多可向右跳的距离，可以跳更短。判断能否到达最后一个下标。\n\n题号参考：https://leetcode.com/problems/jump-game/",
+  "constraints": [
+    "1 ≤ nums.length ≤ 10000；每项是 0..10000 的最大跳距。"
+  ],
+  "story": "探路队维护当前能到的最远边界。边界内每个站点都可以贡献新的延伸；若还没进边界就遇到下一站，说明道路断了。",
+  "intuition": "farthest=0，起点天然可达。 扫描 i 时若 i>farthest 立即失败；否则用 i+nums[i] 扩大边界。 整个扫描未遇到断层，就能到达最后一格；不要求每次跳到最远。",
+  "invariant": "处理完每个可达前缀后，0..farthest 都可以通过合法跳跃到达。",
+  "walkthrough": [
+    {
+      "title": "初始化可达边界",
+      "text": "farthest=0，起点天然可达。"
+    },
+    {
+      "title": "只处理可达位置",
+      "text": "扫描 i 时若 i>farthest 立即失败；否则用 i+nums[i] 扩大边界。"
+    },
+    {
+      "title": "边界覆盖终点即成功",
+      "text": "整个扫描未遇到断层，就能到达最后一格；不要求每次跳到最远。"
+    }
+  ],
+  "hints": [
+    "farthest=0，起点天然可达。",
+    "扫描 i 时若 i>farthest 立即失败；否则用 i+nums[i] 扩大边界。",
+    "处理完每个可达前缀后，0..farthest 都可以通过合法跳跃到达。"
+  ],
+  "pitfalls": [
+    "在不可达位置继续更新边界会凭空借用后面的跳跃能力。",
+    "看到 0 不一定失败，可能跨过它或它就是终点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个位置最多访问一次，只保存最远下标。"
+  },
+  "functionName": "jumpGame",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func jumpGame(nums []int) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func jumpGame(nums []int) bool {\n\ttrace(\"开始：farthest=0，起点天然可达。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) bool {\n\tfarthest := 0\n\tfor i, v := range nums {\n\t\tif i > farthest {\n\t\t\treturn false\n\t\t}\n\t\tif i+v > farthest {\n\t\t\tfarthest = i + v\n\t\t}\n\t\ttrace(\"从可达位置扩展最远边界\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"farthest\": farthest}})\n\t}\n\treturn true\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      3,
+      1,
+      1,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          1,
+          1,
+          4
+        ]
+      },
+      "expected": true,
+      "name": "可以跨过多个位置"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ]
+      },
+      "expected": false,
+      "name": "被零挡住"
+    },
+    {
+      "input": {
+        "nums": [
+          0
+        ]
+      },
+      "expected": true,
+      "name": "起点就是终点"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          0,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "越过零直达终点"
+    }
+  ],
+  "quiz": {
+    "question": "nums=[2,0,0] 能到终点吗？",
+    "options": [
+      "需要从中间再跳一次",
+      "能",
+      "不能"
+    ],
+    "answer": 1,
+    "explanation": "起点最大跳距为 2，可直接跳到终点，不必停在中间零处。"
+  }
+}

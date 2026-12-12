@@ -1,0 +1,165 @@
+{
+  "id": "minimum-operations-to-make-array-equal-ii",
+  "number": 2541,
+  "title": "使数组中所有元素相等的最小操作数 II",
+  "englishTitle": "Minimum Operations to Make Array Equal II",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12541,
+  "description": "等长数组，每次给第一数组一个位置加 k，另一个减 k。最少多少次能变成第二数组？不可能返回 -1，k 非负。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums1 = [4,3,1]，nums2 = [2,3,3]，k = 2 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "计算每项差额能拆成多少个 k，累计正差并检查总差。",
+  "invariant": "一次转移刚好消去一份多余和一份不足，正负总份数必须平衡。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums1 = [4,3,1]，nums2 = [2,3,3]，k = 2。计算每项差额能拆成多少个 k，累计正差并检查总差。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "一次转移刚好消去一份多余和一份不足，正负总份数必须平衡。第 2 步结束时，ans = 1，i = 0，net = 2。先推算 net，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums1 = [1]，nums2 = [1]，k = 0 时，答案为 0。k 为零时只能保持原样。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "计算每项差额能拆成多少个 k，累计正差并检查总差。"
+  ],
+  "pitfalls": [
+    "k 为零时只能保持原样。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "计算每项差额能拆成多少个 k，累计正差并检查总差。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumOperationsToMakeArrayEqualIi(nums1 []int, nums2 []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumOperationsToMakeArrayEqualIi(nums1 []int, nums2 []int, k int) int {\n\ttrace(\"开始：计算每项差额能拆成多少个 k，累计正差并检查总差。\", map[string]any{\"array\": nums1})\n\tanswer := func() int {\n\t\tnet, ans := 0, 0\n\t\tfor i := range nums1 {\n\t\t\tx := nums1[i]\n\t\t\tv := x - nums2[i]\n\t\t\tif v == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif k == 0 || v%k != 0 {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tnet += v\n\t\t\tans += max(0, v/k)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，net = %v，答案 = %v\", i, net, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"net\": net, \"ans\": ans}, \"array\": nums1, \"active\": []int{i}})\n\t\t}\n\t\tif net != 0 {\n\t\t\treturn -1\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：一次转移刚好消去一份多余和一份不足，正负总份数必须平衡。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumOperationsToMakeArrayEqualIi",
+  "parameters": [
+    {
+      "name": "nums1",
+      "goType": "[]int"
+    },
+    {
+      "name": "nums2",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums1": [
+      4,
+      3,
+      1
+    ],
+    "nums2": [
+      2,
+      3,
+      3
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums1": [
+          4,
+          3,
+          1
+        ],
+        "nums2": [
+          2,
+          3,
+          3
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums1": [
+          1
+        ],
+        "nums2": [
+          1
+        ],
+        "k": 0
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums1": [
+          1
+        ],
+        "nums2": [
+          2
+        ],
+        "k": 0
+      },
+      "expected": -1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums1": [
+          3,
+          2
+        ],
+        "nums2": [
+          2,
+          3
+        ],
+        "k": 2
+      },
+      "expected": -1,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "nums1": [
+          4,
+          4
+        ],
+        "nums2": [
+          2,
+          2
+        ],
+        "k": 2
+      },
+      "expected": -1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 net 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "一次转移刚好消去一份多余和一份不足，正负总份数必须平衡。前一步 net = 2，这一步 ans = 1，i = 2，net = 0。"
+  }
+}

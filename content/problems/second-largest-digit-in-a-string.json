@@ -1,0 +1,110 @@
+{
+  "id": "second-largest-digit-in-a-string",
+  "number": 1796,
+  "title": "字符串中第二大的数字",
+  "englishTitle": "Second Largest Digit in a String",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11796,
+  "description": "在字母数字串中找第二大的不同十进制数字，不足两个返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"dfa12321afd\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "用两格保留最大和严格次大值。",
+  "invariant": "新最大值出现时，旧最大值自动降到第二位。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"dfa12321afd\"。用两格保留最大和严格次大值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "新最大值出现时，旧最大值自动降到第二位。第 3 步结束时，a = 2，b = 1，i = 4，x = 2。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abc\" 时，答案为 -1。重复最大值不能挤占第二位。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "用两格保留最大和严格次大值。"
+  ],
+  "pitfalls": [
+    "重复最大值不能挤占第二位。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "用两格保留最大和严格次大值。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func secondLargestDigitInAString(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func secondLargestDigitInAString(s string) int {\n\ttrace(\"开始：用两格保留最大和严格次大值。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\ta, b := -1, -1\n\t\tfor i := range s {\n\t\t\tif s[i] < 48 || s[i] > 57 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tx := int(s[i] - 48)\n\t\t\tif x > a {\n\t\t\t\ta, b = x, a\n\t\t\t} else if x < a && x > b {\n\t\t\t\tb = x\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，a = %v\", i, x, a), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"a\": a, \"b\": b}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn b\n\t}()\n\ttrace(\"完成：新最大值出现时，旧最大值自动降到第二位。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "secondLargestDigitInAString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "dfa12321afd"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "dfa12321afd"
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "111"
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "s": "10"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "s": "9987"
+      },
+      "expected": 8,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 b 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "新最大值出现时，旧最大值自动降到第二位。前一步 b = 1，这一步 a = 3，i = 5，x = 3，b = 2。"
+  }
+}

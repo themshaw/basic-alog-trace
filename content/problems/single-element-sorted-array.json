@@ -1,0 +1,140 @@
+{
+  "id": "single-element-sorted-array",
+  "number": 540,
+  "title": "有序数组中的单一元素",
+  "englishTitle": "Single Element in a Sorted Array",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 1540,
+  "minutes": 30,
+  "description": "有序数组中除一个元素只出现一次外，其余元素恰好出现两次，返回单一元素。要求O(log n)时间、O(1)空间。",
+  "story": "两人一组排队，唯一落单的人会让后面所有配对的起始奇偶位置翻转。",
+  "intuition": "把mid调整到偶数位置，检查它与下一项是否成对，决定落单项在左还是右。",
+  "invariant": "落单项始终留在[l,r]，边界保持奇数个候选元素。",
+  "walkthrough": [
+    {
+      "title": "选偶数中点",
+      "text": "让mid对应一对的预期起点。"
+    },
+    {
+      "title": "核对下一项",
+      "text": "相等说明落单项在右边；不等则在mid或左边。"
+    },
+    {
+      "title": "缩到一项",
+      "text": "返回该值。"
+    }
+  ],
+  "pitfalls": [
+    "必须保证其余值恰出现两次，不能直接用于三次重复。"
+  ],
+  "hints": [
+    "让mid对应一对的预期起点。",
+    "把mid调整到偶数位置，检查它与下一项是否成对，决定落单项在左还是右。"
+  ],
+  "quiz": {
+    "question": "配对成功时为何跳过mid和mid+1？",
+    "options": [
+      "这对完整，且之前配对未错位，落单项还在右边",
+      "这两个数一定是最大值",
+      "落单项不可能位于任何偶数下标"
+    ],
+    "answer": 0,
+    "explanation": "这对完整，且之前配对未错位，落单项还在右边。落单项始终留在[l,r]，边界保持奇数个候选元素。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "每轮排除约一半完整配对。"
+  },
+  "constraints": [
+    "nums非递减、非空，长度为奇数且不超过10001。",
+    "一个元素出现一次，其余每个不同值恰好出现两次。"
+  ],
+  "functionName": "singleElementSortedArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func singleElementSortedArray(nums []int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func singleElementSortedArray(nums []int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tl, r := 0, len(nums)-1\n\t\tfor l < r {\n\t\t\tmid := l + (r-l)/2\n\t\t\tif mid%2 == 1 {\n\t\t\t\tmid--\n\t\t\t}\n\n\t\t\ttrace(\"把中点对齐到偶数下标，检查是否成对\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": l, \"mid\": mid, \"right\": r}, \"active\": []int{mid, mid + 1}})\n\n\t\t\tif nums[mid] == nums[mid+1] {\n\t\t\t\tl = mid + 2\n\t\t\t} else {\n\t\t\t\tr = mid\n\t\t\t}\n\t\t}\n\t\treturn nums[l]\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      4,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "name": "中间落单",
+      "input": {
+        "nums": [
+          1,
+          1,
+          2,
+          3,
+          3,
+          4,
+          4
+        ]
+      },
+      "expected": 2
+    },
+    {
+      "name": "右侧落单",
+      "input": {
+        "nums": [
+          3,
+          3,
+          7,
+          7,
+          10,
+          11,
+          11
+        ]
+      },
+      "expected": 10
+    },
+    {
+      "name": "单元素",
+      "input": {
+        "nums": [
+          9
+        ]
+      },
+      "expected": 9
+    },
+    {
+      "name": "开头落单",
+      "input": {
+        "nums": [
+          0,
+          1,
+          1
+        ]
+      },
+      "expected": 0
+    },
+    {
+      "name": "结尾落单",
+      "input": {
+        "nums": [
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": 2
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "invert-binary-tree",
+  "number": 226,
+  "title": "翻转二叉树",
+  "englishTitle": "Invert Binary Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 9,
+  "minutes": 20,
+  "description": "将二叉树中每个节点的左、右孩子交换，返回翻转后的根。结果仍用层序数组编码。\n\n题号参考：https://leetcode.com/problems/invert-binary-tree/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。"
+  ],
+  "story": "给家谱拍镜像照：不仅交换根的两大家族，每个小家庭内部的左右位置也都要交换。",
+  "intuition": "nil 直接返回 nil，递归到空孩子即停止。 当前节点的 Left 和 Right 对调。 对交换后的左右子树继续执行相同动作，每个节点恰好交换一次。",
+  "invariant": "处理完一棵子树后，它的每个节点都已交换左右孩子，节点值和连接总数保持不变。",
+  "walkthrough": [
+    {
+      "title": "空树不用动",
+      "text": "nil 直接返回 nil，递归到空孩子即停止。"
+    },
+    {
+      "title": "交换左右孩子",
+      "text": "当前节点的 Left 和 Right 对调。"
+    },
+    {
+      "title": "翻转两个子树",
+      "text": "对交换后的左右子树继续执行相同动作，每个节点恰好交换一次。"
+    }
+  ],
+  "hints": [
+    "nil 直接返回 nil，递归到空孩子即停止。",
+    "当前节点的 Left 和 Right 对调。",
+    "处理完一棵子树后，它的每个节点都已交换左右孩子，节点值和连接总数保持不变。"
+  ],
+  "pitfalls": [
+    "只交换根的左右孩子，不能得到整棵树的镜像。",
+    "先覆盖一个孩子再赋另一个会丢失指针，需同时交换或使用临时变量。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "每个节点交换一次；递归栈随树高增长。"
+  },
+  "functionName": "invertBinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func invertBinaryTree(root *TreeNode) *TreeNode {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func invertBinaryTree(root *TreeNode) *TreeNode {\n\ttrace(\"开始：nil 直接返回 nil，递归到空孩子即停止。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": treeValues(answer)})\n\treturn answer\n}\n\nfunc solve(root *TreeNode) *TreeNode {\n\tif root == nil {\n\t\treturn nil\n\t}\n\troot.Left, root.Right = root.Right, root.Left\n\ttrace(\"交换当前节点的左右子树\", map[string]any{\"array\": treeValues(root), \"variables\": map[string]any{\"node\": root.Val}})\n\tsolve(root.Left)\n\tsolve(root.Right)\n\treturn root\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      4,
+      2,
+      7,
+      1,
+      3,
+      6,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          4,
+          2,
+          7,
+          1,
+          3,
+          6,
+          9
+        ]
+      },
+      "expected": [
+        4,
+        7,
+        2,
+        9,
+        6,
+        3,
+        1
+      ],
+      "name": "交换每个节点的孩子"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        null,
+        2,
+        null,
+        3
+      ],
+      "name": "单侧方向翻转"
+    }
+  ],
+  "quiz": {
+    "question": "翻转树 [1,2,3] 后的根值是什么？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "翻转交换连接方向，不修改节点自身的值。"
+  }
+}

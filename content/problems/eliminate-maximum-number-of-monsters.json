@@ -1,0 +1,163 @@
+{
+  "id": "eliminate-maximum-number-of-monsters",
+  "number": 1921,
+  "title": "消灭怪物的最大数量",
+  "englishTitle": "Eliminate Maximum Number of Monsters",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11921,
+  "description": "怪物以正整数速度直冲城，初距为正整数。第 0 分钟可立刻消灭一只，之后每分钟最多一只。怪物到城时立即失败，同刻无法出手。最多消灭几只？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 dist = [1,3,4]，speed = [1,1,1] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "计算每只怪物到城的最早整数分钟，按截止时间升序处理。",
+  "invariant": "先处理更紧急的怪物不会让其他本可按时处理的任务迟到。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "dist = [1,3,4]，speed = [1,1,1]。计算每只怪物到城的最早整数分钟，按截止时间升序处理。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "先处理更紧急的怪物不会让其他本可按时处理的任务迟到。第 2 步结束时，j = 0，t = 1。先推算 t，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "dist = [1,1,2,3]，speed = [1,1,1,1] 时，答案为 1。第 i 次出手从零算，必须严格早于到城时刻。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "计算每只怪物到城的最早整数分钟，按截止时间升序处理。"
+  ],
+  "pitfalls": [
+    "第 i 次出手从零算，必须严格早于到城时刻。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "计算每只怪物到城的最早整数分钟，按截止时间升序处理。按这一路径，时间为 O(n log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func eliminateMaximumNumberOfMonsters(dist []int, speed []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func eliminateMaximumNumberOfMonsters(dist []int, speed []int) int {\n\ttrace(\"开始：计算每只怪物到城的最早整数分钟，按截止时间升序处理。\", map[string]any{\"array\": dist})\n\tanswer := func() int {\n\t\ttimes := make([]int, len(dist))\n\t\tfor i := range dist {\n\t\t\td := dist[i]\n\t\t\ttimes[i] = (d + speed[i] - 1) / speed[i]\n\t\t}\n\t\tsort.Ints(times)\n\t\tfor j, t := range times {\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，t = %v\", j, t), map[string]any{\"variables\": map[string]any{\"j\": j, \"t\": t}, \"array\": dist})\n\t\t\tif t <= j {\n\t\t\t\treturn j\n\t\t\t}\n\t\t}\n\t\treturn len(times)\n\t}()\n\ttrace(\"完成：先处理更紧急的怪物不会让其他本可按时处理的任务迟到。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "eliminateMaximumNumberOfMonsters",
+  "parameters": [
+    {
+      "name": "dist",
+      "goType": "[]int"
+    },
+    {
+      "name": "speed",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "dist": [
+      1,
+      3,
+      4
+    ],
+    "speed": [
+      1,
+      1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "dist": [
+          1,
+          3,
+          4
+        ],
+        "speed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "dist": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "speed": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "dist": [
+          3,
+          2,
+          4
+        ],
+        "speed": [
+          5,
+          3,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "dist": [
+          1
+        ],
+        "speed": [
+          5
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "dist": [
+          1,
+          2
+        ],
+        "speed": [
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 t 的值是多少？",
+    "options": [
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "先处理更紧急的怪物不会让其他本可按时处理的任务迟到。前一步 t = 1，这一步 j = 1，t = 3。"
+  }
+}

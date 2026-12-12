@@ -1,0 +1,138 @@
+{
+  "id": "maximum-candies-allocated-to-k-children",
+  "number": 2226,
+  "title": "每个小孩最多能分到多少糖果",
+  "englishTitle": "Maximum Candies Allocated to K Children",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12226,
+  "description": "各堆糖果可以拆分但不能合并。k 个孩子各拿一份且数量相同，求每人最多能拿多少，不够则为 0。M 为最大堆大小加一。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 candies = [5,8,6]，k = 3 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "对每人能拿的数量二分，逐堆计算能切出的整份数。",
+  "invariant": "份量增大不会增加能切出的份数，找最后一个可行值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "candies = [5,8,6]，k = 3。对每人能拿的数量二分，逐堆计算能切出的整份数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "份量增大不会增加能切出的份数，找最后一个可行值。第 2 步结束时，count = 4，hi = 8，lo = 4，mid = 4。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "candies = [2,5]，k = 11 时，答案为 0。左右界含 0，选择上中点避免除零。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "对每人能拿的数量二分，逐堆计算能切出的整份数。"
+  ],
+  "pitfalls": [
+    "左右界含 0，选择上中点避免除零。"
+  ],
+  "complexity": {
+    "time": "O(n log M)",
+    "space": "O(1)",
+    "explanation": "对每人能拿的数量二分，逐堆计算能切出的整份数。按这一路径，时间为 O(n log M)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumCandiesAllocatedToKChildren(candies []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumCandiesAllocatedToKChildren(candies []int, k int) int {\n\ttrace(\"开始：对每人能拿的数量二分，逐堆计算能切出的整份数。\", map[string]any{\"array\": candies})\n\tanswer := func() int {\n\t\tlo, hi := 0, 0\n\t\tfor _, x := range candies {\n\t\t\thi = max(hi, x)\n\t\t}\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi + 1) / 2\n\t\t\tcount := 0\n\t\t\tfor _, x := range candies {\n\t\t\t\tcount += x / mid\n\t\t\t}\n\t\t\tif count >= k {\n\t\t\t\tlo = mid\n\t\t\t} else {\n\t\t\t\thi = mid - 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，计数 = %v，lo = %v\", mid, count, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"count\": count, \"lo\": lo, \"hi\": hi}, \"array\": candies})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：份量增大不会增加能切出的份数，找最后一个可行值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumCandiesAllocatedToKChildren",
+  "parameters": [
+    {
+      "name": "candies",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "candies": [
+      5,
+      8,
+      6
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "candies": [
+          5,
+          8,
+          6
+        ],
+        "k": 3
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "candies": [
+          2,
+          5
+        ],
+        "k": 11
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "candies": [
+          7
+        ],
+        "k": 2
+      },
+      "expected": 3,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "candies": [
+          1,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "candies": [
+          2,
+          3
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 count 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "份量增大不会增加能切出的份数，找最后一个可行值。前一步 count = 4，这一步 hi = 5，lo = 4，mid = 6，count = 2。"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "find-peak",
+  "number": 162,
+  "title": "寻找峰值",
+  "englishTitle": "Find Peak Element",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 10,
+  "minutes": 25,
+  "description": "返回任意一个严格大于相邻元素的峰值下标，边界外视作负无穷。可能存在多个峰，返回其中任意一个合法峰值下标都正确；相邻元素保证不相等。",
+  "constraints": [
+    "nums 非空，相邻元素不相等；返回任意合法峰值下标",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "在山脊上向更高的邻居走，总会到达某个山顶，不需要先知道最高的山在哪里。",
+  "intuition": "中点右侧更高时，右侧一定藏着峰；右侧更低时，中点及左侧一定藏着峰。",
+  "invariant": "当前区间中至少存在一个峰；两端外部趋势支持朝区间内寻找。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 比较斜坡",
+      "text": "检查 nums[mid] 与 nums[mid+1]。"
+    },
+    {
+      "title": "第2步 · 沿上坡保留",
+      "text": "右侧更高就 left=mid+1，否则 right=mid。"
+    },
+    {
+      "title": "第3步 · 落在山顶",
+      "text": "左右边界相遇时返回下标。"
+    }
+  ],
+  "hints": [
+    "检查 nums[mid] 与 nums[mid+1]。",
+    "中点右侧更高时，右侧一定藏着峰；右侧更低时，中点及左侧一定藏着峰。"
+  ],
+  "pitfalls": [
+    "循环 left<right 才保证 mid+1 不越界。",
+    "区间中可能同时有多个峰；任一峰都可，不必寻找全局最大值。"
+  ],
+  "quiz": {
+    "question": "为什么可以舍弃下坡的另一半？",
+    "options": [
+      "保留方向必定至少有一个峰",
+      "另一半一定没有峰",
+      "数组一定只有一个峰"
+    ],
+    "answer": 0,
+    "explanation": "算法只要保留至少一个解，不必证明丢弃区间完全没有峰。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "每轮比较两个相邻值并将区间减半。"
+  },
+  "functionName": "findPeak",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func findPeak(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func findPeak(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tleft, right := 0, len(nums)-1\n\tfor left < right {\n\t\tmid := left + (right-left)/2\n\t\tup := nums[mid] < nums[mid+1]\n\t\tif up {\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid\n\t\t}\n\t\ttrace(\"沿上坡方向保留至少一个峰\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"mid\": mid, \"right\": right}, \"variables\": map[string]any{\"rightIsHigher\": up}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": left})\n\treturn left\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      4,
+      7,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          4,
+          7,
+          3,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "单峰"
+    },
+    {
+      "input": {
+        "nums": [
+          8
+        ]
+      },
+      "expected": 0,
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "持续上升"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "持续下降"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          2,
+          4,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "多个合法峰之一"
+    }
+  ]
+}

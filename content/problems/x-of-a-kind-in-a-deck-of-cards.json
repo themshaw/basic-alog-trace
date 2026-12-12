@@ -1,0 +1,148 @@
+{
+  "id": "x-of-a-kind-in-a-deck-of-cards",
+  "number": 914,
+  "title": "卡牌分组",
+  "englishTitle": "X of a Kind in a Deck of Cards",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10914,
+  "description": "牌上印着整数。能否把所有牌分成同样大小的若干组，每组至少两张且组内数字相同？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 deck = [1,2,3,4,4,3,2,1] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "统计 u 种牌各自的数量，再依次求最大公约数。",
+  "invariant": "公共组大小必须整除每种牌的数量。反过来，只要公约数至少为二，就能按它拆分。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "deck = [1,2,3,4,4,3,2,1]。统计 u 种牌各自的数量，再依次求最大公约数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "公共组大小必须整除每种牌的数量。反过来，只要公约数至少为二，就能按它拆分。第 3 步结束时，g = 2，x = 2。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "deck = [1,1,1,2,2,2,3,3] 时，答案为 false。组数不要求相等，各组的牌数才必须相等。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "统计 u 种牌各自的数量，再依次求最大公约数。"
+  ],
+  "pitfalls": [
+    "组数不要求相等，各组的牌数才必须相等。"
+  ],
+  "complexity": {
+    "time": "O(n+u log n)",
+    "space": "O(u)",
+    "explanation": "统计 u 种牌各自的数量，再依次求最大公约数。按这一路径，时间为 O(n+u log n)，辅助空间为 O(u)。"
+  },
+  "starterCode": "func xOfAKindInADeckOfCards(deck []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func xOfAKindInADeckOfCards(deck []int) bool {\n\ttrace(\"开始：统计 u 种牌各自的数量，再依次求最大公约数。\", map[string]any{\"array\": deck})\n\tanswer := func() bool {\n\t\tcount := map[int]int{}\n\t\tfor _, x := range deck {\n\t\t\tcount[x]++\n\t\t}\n\t\tg := 0\n\t\tfor _, x := range deck {\n\t\t\tif count[x] == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\ta := count[x]\n\t\t\tdelete(count, x)\n\t\t\tfor a > 0 {\n\t\t\t\tg, a = a, g%a\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，g = %v\", x, g), map[string]any{\"variables\": map[string]any{\"x\": x, \"g\": g}, \"array\": deck})\n\t\t}\n\t\treturn g >= 2\n\t}()\n\ttrace(\"完成：公共组大小必须整除每种牌的数量。反过来，只要公约数至少为二，就能按它拆分。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "xOfAKindInADeckOfCards",
+  "parameters": [
+    {
+      "name": "deck",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "deck": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "deck": [
+          1,
+          2,
+          3,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "deck": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "deck": [
+          1
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "deck": [
+          1,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "deck": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 x 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "公共组大小必须整除每种牌的数量。反过来，只要公约数至少为二，就能按它拆分。前一步 x = 2，这一步 g = 2，x = 3。"
+  }
+}

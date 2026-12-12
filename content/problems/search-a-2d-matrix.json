@@ -1,0 +1,157 @@
+{
+  "id": "search-a-2d-matrix",
+  "number": 74,
+  "title": "搜索二维矩阵",
+  "englishTitle": "Search a 2D Matrix",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 1074,
+  "minutes": 30,
+  "description": "每行递增且下一行首项大于上一行末项，判断target是否存在。把矩阵看作按行展开的有序数组，不实际复制。",
+  "story": "书架上每层的书号接着上一层递增，用一个总编号就能定位层数和列数。",
+  "intuition": "虚拟下标mid通过mid/列数和mid%列数映射回二维格子。",
+  "invariant": "target若存在，一定仍在虚拟下标的候选闭区间。",
+  "walkthrough": [
+    {
+      "title": "建立虚拟区间",
+      "text": "从0到行数×列数-1。"
+    },
+    {
+      "title": "映射中点",
+      "text": "除列数得行，取余得列。"
+    },
+    {
+      "title": "按大小二分",
+      "text": "相等成功，否则排除半边。"
+    }
+  ],
+  "pitfalls": [
+    "只保证每行有序还不够，跨行也必须递增。"
+  ],
+  "hints": [
+    "从0到行数×列数-1。",
+    "虚拟下标mid通过mid/列数和mid%列数映射回二维格子。"
+  ],
+  "quiz": {
+    "question": "虚拟下标转行列使用什么？",
+    "options": [
+      "直接把mid当行号",
+      "行=mid/列数，列=mid%列数",
+      "行=mid/行数，列=mid%行数"
+    ],
+    "answer": 1,
+    "explanation": "行=mid/列数，列=mid%列数。target若存在，一定仍在虚拟下标的候选闭区间。"
+  },
+  "complexity": {
+    "time": "O(log(mn))",
+    "space": "O(1)",
+    "explanation": "对mn个虚拟位置二分，不复制矩阵。"
+  },
+  "constraints": [
+    "matrix为矩形，每行严格递增，下一行首项大于上一行末项。",
+    "最多100行100列，可以为空。"
+  ],
+  "functionName": "searchA2DMatrix",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func searchA2DMatrix(matrix [][]int, target int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func searchA2DMatrix(matrix [][]int, target int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"matrix\": matrix})\n\tanswer := func() bool {\n\t\tif len(matrix) == 0 || len(matrix[0]) == 0 {\n\t\t\ttrace(\"空矩阵没有目标\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t\tcols := len(matrix[0])\n\t\tl, r := 0, len(matrix)*cols-1\n\t\tfor l <= r {\n\t\t\tmid := l + (r-l)/2\n\t\t\trow, col := mid/cols, mid%cols\n\t\t\tv := matrix[row][col]\n\n\t\t\ttrace(\"把一维中点映射回矩阵格子\", map[string]any{\"matrix\": matrix, \"cell\": []int{row, col}, \"variables\": map[string]any{\"left\": l, \"right\": r, \"mid\": mid, \"target\": target}})\n\n\t\t\tif v == target {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif v < target {\n\t\t\t\tl = mid + 1\n\t\t\t} else {\n\t\t\t\tr = mid - 1\n\t\t\t}\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        7,
+        9,
+        11
+      ]
+    ],
+    "target": 9
+  },
+  "tests": [
+    {
+      "name": "后半命中",
+      "input": {
+        "matrix": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            7,
+            9,
+            11
+          ]
+        ],
+        "target": 9
+      },
+      "expected": true
+    },
+    {
+      "name": "间隙不存在",
+      "input": {
+        "matrix": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            7,
+            9,
+            11
+          ]
+        ],
+        "target": 4
+      },
+      "expected": false
+    },
+    {
+      "name": "空矩阵",
+      "input": {
+        "matrix": [],
+        "target": 1
+      },
+      "expected": false
+    },
+    {
+      "name": "单格",
+      "input": {
+        "matrix": [
+          [
+            2
+          ]
+        ],
+        "target": 2
+      },
+      "expected": true
+    },
+    {
+      "name": "单格不等",
+      "input": {
+        "matrix": [
+          [
+            2
+          ]
+        ],
+        "target": 1
+      },
+      "expected": false
+    }
+  ]
+}

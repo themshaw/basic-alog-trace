@@ -1,0 +1,110 @@
+{
+  "id": "greatest-english-letter-in-upper-and-lower-case",
+  "number": 2309,
+  "title": "兼具大小写的最好英文字母",
+  "englishTitle": "Greatest English Letter in Upper and Lower Case",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12309,
+  "description": "输入英文字母串，找同时出现大小写的字母中按字母顺序最大的，返回大写形式，没有则返回空串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"lEeTcOdE\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "记录出现情况，从 Z 向 A 检查。",
+  "invariant": "第一次发现两种写法都存在就已最优。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"lEeTcOdE\"。记录出现情况，从 Z 向 A 检查。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "第一次发现两种写法都存在就已最优。第 5 步结束时，i = 3，string(s[i]) = \"T\"。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 \"E\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abc\" 时，答案为 \"\"。只有一种大小写不算。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "记录出现情况，从 Z 向 A 检查。"
+  ],
+  "pitfalls": [
+    "只有一种大小写不算。"
+  ],
+  "complexity": {
+    "time": "O(n+26)",
+    "space": "O(1)",
+    "explanation": "记录出现情况，从 Z 向 A 检查。按这一路径，时间为 O(n+26)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func greatestEnglishLetterInUpperAndLowerCase(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func greatestEnglishLetterInUpperAndLowerCase(s string) string {\n\ttrace(\"开始：记录出现情况，从 Z 向 A 检查。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tseen := [128]bool{}\n\t\tfor i := range s {\n\t\t\tseen[s[i]] = true\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，string(s[i]) = %v\", i, string(s[i])), map[string]any{\"variables\": map[string]any{\"i\": i, \"string(s[i])\": string(s[i])}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\tfor c := byte(90); c >= 65; c-- {\n\t\t\tif seen[c] && seen[c+32] {\n\t\t\t\treturn string(c)\n\t\t\t}\n\t\t}\n\t\treturn \"\"\n\t}()\n\ttrace(\"完成：第一次发现两种写法都存在就已最优。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "greatestEnglishLetterInUpperAndLowerCase",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "lEeTcOdE"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "lEeTcOdE"
+      },
+      "expected": "E",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": "",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "aAbB"
+      },
+      "expected": "B",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "ZZz"
+      },
+      "expected": "Z",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "AzZbB"
+      },
+      "expected": "Z",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 i 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "第一次发现两种写法都存在就已最优。前一步 i = 3，这一步 string(s[i]) = \"c\"，i = 4。"
+  }
+}

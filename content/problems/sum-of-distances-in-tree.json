@@ -1,0 +1,219 @@
+{
+  "id": "sum-of-distances-in-tree",
+  "number": 834,
+  "title": "树中距离之和",
+  "englishTitle": "Sum of Distances in Tree",
+  "topic": "graph",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10834,
+  "description": "编号从 0 到 n−1 的节点和无向边构成一棵树。返回每个节点到其余全部节点的距离之和，距离按经过的边数计算。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 6，edges = [[0,1],[0,2],[2,3],[2,4],[2,5]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "第一次遍历统计子树节点数和根的总距离，第二次沿每条边切换根位置。",
+  "invariant": "从父节点移到子节点 u，子树里的 size[u] 个点各近一步，剩余点各远一步。总距离增加 n−2×size[u]。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 6，edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]。第一次遍历统计子树节点数和根的总距离，第二次沿每条边切换根位置。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "从父节点移到子节点 u，子树里的 size[u] 个点各近一步，剩余点各远一步。总距离增加 n−2×size[u]。第 6 步结束时，ans[0] = 8，d = 1，size[v] = 4，v = 2。先推算 size[v]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 13 步，函数返回 [8,12,6,10,10,10]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，edges = [] 时，答案为 [0]。第二次遍历要沿用原来的子树大小，不能把它当作新根的整树大小。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "第一次遍历统计子树节点数和根的总距离，第二次沿每条边切换根位置。"
+  ],
+  "pitfalls": [
+    "第二次遍历要沿用原来的子树大小，不能把它当作新根的整树大小。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "第一次遍历统计子树节点数和根的总距离，第二次沿每条边切换根位置。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func sumOfDistancesInTree(n int, edges [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func sumOfDistancesInTree(n int, edges [][]int) []int {\n\ttrace(\"开始：第一次遍历统计子树节点数和根的总距离，第二次沿每条边切换根位置。\", map[string]any{\"matrix\": edges})\n\tanswer := func() []int {\n\t\tadj := make([][]int, n)\n\t\tfor _, e := range edges {\n\t\t\tx, y := e[0], e[1]\n\t\t\tadj[x] = append(adj[x], y)\n\t\t\tadj[y] = append(adj[y], x)\n\t\t}\n\t\tsize, ans := make([]int, n), make([]int, n)\n\t\tvar gather func(int, int, int)\n\t\tgather = func(v, p, d int) {\n\t\t\tsize[v] = 1\n\t\t\tans[0] += d\n\t\t\tfor _, u := range adj[v] {\n\t\t\t\tif u != p {\n\t\t\t\t\tgather(u, v, d+1)\n\t\t\t\t\tsize[v] += size[u]\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，d = %v，size[v] = %v\", v, d, size[v]), map[string]any{\"variables\": map[string]any{\"v\": v, \"d\": d, \"size[v]\": size[v], \"ans[0]\": ans[0]}, \"matrix\": edges})\n\t\t}\n\t\tgather(0, -1, 0)\n\t\tvar reroot func(int, int)\n\t\treroot = func(v, p int) {\n\t\t\tfor _, u := range adj[v] {\n\t\t\t\tif u != p {\n\t\t\t\t\tans[u] = ans[v] + n - 2*size[u]\n\t\t\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，u = %v，size[u] = %v\", v, u, size[u]), map[string]any{\"variables\": map[string]any{\"v\": v, \"u\": u, \"size[u]\": size[u], \"ans[u]\": ans[u]}, \"matrix\": edges})\n\t\t\t\t\treroot(u, v)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treroot(0, -1)\n\t\treturn ans\n\t}()\n\ttrace(\"完成：从父节点移到子节点 u，子树里的 size[u] 个点各近一步，剩余点各远一步。总距离增加 n−2×size[u]。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumOfDistancesInTree",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "edges",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 6,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 6,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "expected": [
+        8,
+        12,
+        6,
+        10,
+        10,
+        10
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "edges": []
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "edges": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        6,
+        4,
+        4,
+        6
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        4,
+        7,
+        7,
+        7,
+        7
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 size[v] 的值是多少？",
+    "options": [
+      "6",
+      "4",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "从父节点移到子节点 u，子树里的 size[u] 个点各近一步，剩余点各远一步。总距离增加 n−2×size[u]。前一步 size[v] = 4，这一步 ans[0] = 8，d = 0，v = 0，size[v] = 6。"
+  }
+}

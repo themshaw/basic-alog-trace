@@ -1,0 +1,122 @@
+{
+  "id": "majority-element",
+  "number": 169,
+  "title": "多数元素",
+  "englishTitle": "Majority Element",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 26,
+  "minutes": 15,
+  "description": "返回出现次数严格超过数组长度一半的元素，输入保证存在这样的元素。",
+  "constraints": [
+    "nums 非空且保证有严格多数元素",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "两派选票每次拿一张不同阵营的票抵消，多数派最后仍会剩下。",
+  "intuition": "候选与其他值成对抵消。多数元素比所有其他元素加起来还多，不可能被完全抵消。",
+  "invariant": "balance 是当前候选在未抵消部分的净票数；净票数为零时可以重新选候选。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 候选空缺",
+      "text": "balance=0 时用当前值接任。"
+    },
+    {
+      "title": "第2步 · 相同加票",
+      "text": "当前值等于候选则加一，否则减一。"
+    },
+    {
+      "title": "第3步 · 读取候选",
+      "text": "在多数存在的前提下最后候选就是答案。"
+    }
+  ],
+  "hints": [
+    "balance=0 时用当前值接任。",
+    "候选与其他值成对抵消。多数元素比所有其他元素加起来还多，不可能被完全抵消。"
+  ],
+  "pitfalls": [
+    "此实现依赖多数存在；一般输入需要再数一次验证。",
+    "多数是大于一半，不是出现次数最多就够了。"
+  ],
+  "quiz": {
+    "question": "为什么候选可以在 balance=0 时更换？",
+    "options": [
+      "此前候选必定从未出现",
+      "新值一定占全数组一半",
+      "此前这组票已经完全抵消"
+    ],
+    "answer": 2,
+    "explanation": "完全抵消的一组不会改变剩余部分的多数归属。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "Boyer–Moore 投票只保留候选和净票数。"
+  },
+  "functionName": "majorityElement",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func majorityElement(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func majorityElement(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tcandidate, balance := 0, 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tif balance == 0 {\n\t\t\tcandidate = x\n\t\t}\n\t\tif x == candidate {\n\t\t\tbalance++\n\t\t} else {\n\t\t\tbalance--\n\t\t}\n\t\ttrace(\"用不同选票抵消\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"candidate\": candidate, \"balance\": balance}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": candidate})\n\treturn candidate\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          2,
+          3,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "穿插多数"
+    },
+    {
+      "input": {
+        "nums": [
+          7
+        ]
+      },
+      "expected": 7,
+      "name": "单个"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "全部相同"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          2,
+          -1
+        ]
+      },
+      "expected": -1,
+      "name": "负数多数"
+    }
+  ]
+}

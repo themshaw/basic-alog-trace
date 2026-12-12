@@ -1,0 +1,109 @@
+{
+  "id": "bulb-switcher",
+  "number": 319,
+  "title": "灯泡开关",
+  "englishTitle": "Bulb Switcher",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10319,
+  "description": "编号 1 到 n 的灯最初全灭。第 i 轮切换编号为 i 倍数的灯，执行 n 轮后有多少亮灯？0≤n≤十亿。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 10 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "每盏灯的切换次数等于其正因数个数，只数完全平方数即可。",
+  "invariant": "普通因数可以两两配对，只有平方根和自己配对时会留下一个单独的因数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 10。每盏灯的切换次数等于其正因数个数，只数完全平方数即可。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "普通因数可以两两配对，只有平方根和自己配对时会留下一个单独的因数。第 1 步结束时，n = 10。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 0 时，答案为 0。零号灯不存在，直接向下取整，不必再加一。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "每盏灯的切换次数等于其正因数个数，只数完全平方数即可。"
+  ],
+  "pitfalls": [
+    "零号灯不存在，直接向下取整，不必再加一。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "每盏灯的切换次数等于其正因数个数，只数完全平方数即可。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func bulbSwitch(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func bulbSwitch(n int) int {\n\ttrace(\"开始：每盏灯的切换次数等于其正因数个数，只数完全平方数即可。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tr := int(math.Sqrt(float64(n)))\n\t\ttrace(fmt.Sprintf(\"规模 = %v，右界 = %v\", n, r), map[string]any{\"variables\": map[string]any{\"n\": n, \"r\": r}})\n\t\treturn r\n\t}()\n\ttrace(\"完成：普通因数可以两两配对，只有平方根和自己配对时会留下一个单独的因数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "bulbSwitch",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 15
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 16
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 r 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "普通因数可以两两配对，只有平方根和自己配对时会留下一个单独的因数。这一步 n = 10，r = 3。"
+  }
+}

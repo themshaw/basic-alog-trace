@@ -1,0 +1,159 @@
+{
+  "id": "group-anagrams",
+  "number": 49,
+  "title": "字母异位词分组",
+  "englishTitle": "Group Anagrams",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1049,
+  "minutes": 30,
+  "description": "将小写英文字母组成的字符串分组，同组字符串的字母种类和数量相同。组与组的顺序、组内顺序均不限。",
+  "story": "把字母磁贴拆下来装袋，只要每种磁贴数量相同，就能拼成同一类单词。",
+  "intuition": "用26个字母频次构成签名，相同签名归入同一个桶。",
+  "invariant": "每个桶中的词都有完全相同的26维计数。",
+  "walkthrough": [
+    {
+      "title": "数出签名",
+      "text": "统计每个词的字母频率。"
+    },
+    {
+      "title": "寻找桶",
+      "text": "签名相同就追加，不同就建组。"
+    },
+    {
+      "title": "收集结果",
+      "text": "把各组输出，顺序不影响正确性。"
+    }
+  ],
+  "pitfalls": [
+    "只记录字母是否出现会把ab和aab混在一起。"
+  ],
+  "hints": [
+    "统计每个词的字母频率。",
+    "用26个字母频次构成签名，相同签名归入同一个桶。"
+  ],
+  "quiz": {
+    "question": "为什么频次比字母集合更合适？",
+    "options": [
+      "集合已经记录每个字母次数",
+      "单词长度总不相同",
+      "频次同时区分字母种类与重复数量"
+    ],
+    "answer": 2,
+    "explanation": "频次同时区分字母种类与重复数量。每个桶中的词都有完全相同的26维计数。"
+  },
+  "complexity": {
+    "time": "O(S+k)",
+    "space": "O(S+k)",
+    "explanation": "S为所有字符数，k为单词数；每词建立固定26格签名，再扫描其字符并保留分组。"
+  },
+  "constraints": [
+    "每个词仅含小写英文字母，可为空。",
+    "词数不超过1000，全部字符数不超过10000。"
+  ],
+  "functionName": "groupAnagrams",
+  "parameters": [
+    {
+      "name": "strs",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[][]string",
+  "judgeMode": "unorderedNested",
+  "starterCode": "func groupAnagrams(strs []string) [][]string {\n    // 先定义状态的含义，再写更新步骤。\n    return [][]string{}\n}",
+  "referenceCode": "func groupAnagrams(strs []string) [][]string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strs})\n\tanswer := func() [][]string {\n\t\tgroups := map[[26]int]int{}\n\t\tout := [][]string{}\n\t\tfor i := range strs {\n\t\t\ts := strs[i]\n\t\t\tkey := [26]int{}\n\t\t\tfor j := 0; j < len(s); j++ {\n\t\t\t\tkey[s[j]-'a']++\n\t\t\t}\n\t\t\tgroup, exists := groups[key]\n\t\t\tif !exists {\n\t\t\t\tgroup = len(out)\n\t\t\t\tgroups[key] = group\n\t\t\t\tout = append(out, []string{})\n\t\t\t}\n\t\t\tout[group] = append(out[group], s)\n\n\t\t\ttrace(\"按26个字母的数量把单词归入同一组\", map[string]any{\"array\": strs, \"active\": []int{i}, \"variables\": map[string]any{\"signature\": key, \"group\": out[group], \"groups\": len(groups)}})\n\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "strs": [
+      "eat",
+      "tea",
+      "tan",
+      "ate",
+      "nat",
+      "bat"
+    ]
+  },
+  "tests": [
+    {
+      "name": "三组",
+      "input": {
+        "strs": [
+          "eat",
+          "tea",
+          "tan",
+          "ate",
+          "nat",
+          "bat"
+        ]
+      },
+      "expected": [
+        [
+          "eat",
+          "tea",
+          "ate"
+        ],
+        [
+          "tan",
+          "nat"
+        ],
+        [
+          "bat"
+        ]
+      ]
+    },
+    {
+      "name": "空词",
+      "input": {
+        "strs": [
+          ""
+        ]
+      },
+      "expected": [
+        [
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "单词",
+      "input": {
+        "strs": [
+          "a"
+        ]
+      },
+      "expected": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "strs": []
+      },
+      "expected": []
+    },
+    {
+      "name": "区分重复数量",
+      "input": {
+        "strs": [
+          "ab",
+          "aab",
+          "baa",
+          "ba"
+        ]
+      },
+      "expected": [
+        [
+          "ab",
+          "ba"
+        ],
+        [
+          "aab",
+          "baa"
+        ]
+      ]
+    }
+  ]
+}

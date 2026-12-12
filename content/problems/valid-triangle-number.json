@@ -1,0 +1,136 @@
+{
+  "id": "valid-triangle-number",
+  "number": 611,
+  "title": "有效三角形的个数",
+  "englishTitle": "Valid Triangle Number",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10611,
+  "description": "给一组非负整数边长，统计能够组成非退化三角形的不同三下标组合数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,2,3,4] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "排序后固定最大边，把较小的两边分别从左右端向内试探。",
+  "invariant": "最短候选加次长候选大于最大边时，替换成中间任何更大的短边都成立。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,2,3,4]。排序后固定最大边，把较小的两边分别从左右端向内试探。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "最短候选加次长候选大于最大边时，替换成中间任何更大的短边都成立。第 2 步结束时，ans = 1，k = 2，l = 0，r = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [4,2,3,4] 时，答案为 4。两边之和等于第三边时只能排成直线，必须严格大于。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "排序后固定最大边，把较小的两边分别从左右端向内试探。"
+  ],
+  "pitfalls": [
+    "两边之和等于第三边时只能排成直线，必须严格大于。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(log n)",
+    "explanation": "排序后固定最大边，把较小的两边分别从左右端向内试探。按这一路径，时间为 O(n²)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func triangleNumber(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func triangleNumber(nums []int) int {\n\ttrace(\"开始：排序后固定最大边，把较小的两边分别从左右端向内试探。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tans := 0\n\t\tfor k := 2; k < len(nums); k++ {\n\t\t\tfor l, r := 0, k-1; l < r; {\n\t\t\t\tif nums[l]+nums[r] > nums[k] {\n\t\t\t\t\tans += r - l\n\t\t\t\t\tr--\n\t\t\t\t} else {\n\t\t\t\t\tl++\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"k = %v，左界 = %v，右界 = %v\", k, l, r), map[string]any{\"variables\": map[string]any{\"k\": k, \"l\": l, \"r\": r, \"ans\": ans}, \"array\": nums})\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：最短候选加次长候选大于最大边时，替换成中间任何更大的短边都成立。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "triangleNumber",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          5
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "最短候选加次长候选大于最大边时，替换成中间任何更大的短边都成立。前一步 ans = 1，这一步 k = 3，l = 0，r = 1，ans = 3。"
+  }
+}

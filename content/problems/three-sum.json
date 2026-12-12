@@ -1,0 +1,140 @@
+{
+  "id": "three-sum",
+  "number": 15,
+  "title": "三数之和",
+  "englishTitle": "3Sum",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 50,
+  "minutes": 25,
+  "description": "返回所有和为0的不同三元组。组内和组间顺序都不限；不能输出重复的数值组合，同一数组位置不能重复使用。",
+  "constraints": [
+    "数组可为空，元素可重复；值绝对值不超过100000",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "先固定一个人的账单，再让另外两人在有序队伍中寻找与他相抵的金额。",
+  "intuition": "排序后固定第一个数，剩余两数和的问题可用两端指针；跳过同值避免重复组合。",
+  "invariant": "固定 i 后只在 i 右侧找两项；每次移动保留可能达到目标的组合。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 排序并固定",
+      "text": "同一个首值只处理一次。"
+    },
+    {
+      "title": "第2步 · 两端配对",
+      "text": "和小移left，和大移right，等于0收集。"
+    },
+    {
+      "title": "第3步 · 跳过重复",
+      "text": "收集后越过相同左右值，避免重复三元组。"
+    }
+  ],
+  "hints": [
+    "同一个首值只处理一次。",
+    "排序后固定第一个数，剩余两数和的问题可用两端指针；跳过同值避免重复组合。"
+  ],
+  "pitfalls": [
+    "去重是按值，不是禁止输入出现相同值。",
+    "找到一组后不能立刻结束，该首值可能还有别的组合。"
+  ],
+  "quiz": {
+    "question": "[0,0,0,0] 应输出几组？",
+    "options": [
+      "1组 [0,0,0]",
+      "4组",
+      "0组，因为值相同"
+    ],
+    "answer": 0,
+    "explanation": "位置要不同，但结果按数值组合去重，所以三个位取零构成唯一一组。"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(log n) 辅助空间",
+    "explanation": "排序后固定首项，每轮双指针 O(n)；排序栈 O(log n)，不计结果。"
+  },
+  "functionName": "threeSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unorderedNested",
+  "starterCode": "func threeSum(nums []int) [][]int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn [][]int{}\n}",
+  "referenceCode": "func threeSum(nums []int) [][]int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tsort.Ints(nums)\n\tout := [][]int{}\n\tfor i := 0; i+2 < len(nums); i++ {\n\t\tif i > 0 && nums[i] == nums[i-1] {\n\t\t\tcontinue\n\t\t}\n\t\tleft, right := i+1, len(nums)-1\n\t\tfor left < right {\n\t\t\tsum := nums[i] + nums[left] + nums[right]\n\t\t\ttrace(\"固定首项，双指针寻找其余两项\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"fixed\": i, \"left\": left, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"groups\": out}})\n\t\t\tif sum < 0 {\n\t\t\t\tleft++\n\t\t\t} else if sum > 0 {\n\t\t\t\tright--\n\t\t\t} else {\n\t\t\t\tout = append(out, []int{nums[i], nums[left], nums[right]})\n\t\t\t\ta, b := nums[left], nums[right]\n\t\t\t\tfor left < right && nums[left] == a {\n\t\t\t\t\tleft++\n\t\t\t\t}\n\t\t\t\tfor left < right && nums[right] == b {\n\t\t\t\t\tright--\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      -1,
+      0,
+      1,
+      2,
+      -1,
+      -4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -1,
+          0,
+          1,
+          2,
+          -1,
+          -4
+        ]
+      },
+      "expected": [
+        [
+          -1,
+          -1,
+          2
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "name": "多个答案"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "重复去重"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [],
+      "name": "无解"
+    }
+  ]
+}

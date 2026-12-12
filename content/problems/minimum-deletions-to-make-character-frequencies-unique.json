@@ -1,0 +1,110 @@
+{
+  "id": "minimum-deletions-to-make-character-frequencies-unique",
+  "number": 1647,
+  "title": "字符频次唯一的最小删除次数",
+  "englishTitle": "Minimum Deletions to Make Character Frequencies Unique",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11647,
+  "description": "删除小写串中的字符，使仍出现的各字母频次两两不同，求最少删除次数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"aaabbbcc\" 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "给每种字母分配不超过原频次的最大可用频次，冲突就继续减一。",
+  "invariant": "先占用较大空位不会浪费机会，需要时可把较小空位让给后来者，保留总数不减。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"aaabbbcc\"。给每种字母分配不超过原频次的最大可用频次，冲突就继续减一。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "先占用较大空位不会浪费机会，需要时可把较小空位让给后来者，保留总数不减。第 2 步结束时，ans = 0，f = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"a\" 时，答案为 0。频次降到 0 意味着整个字母消失，0 可重复。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "给每种字母分配不超过原频次的最大可用频次，冲突就继续减一。"
+  ],
+  "pitfalls": [
+    "频次降到 0 意味着整个字母消失，0 可重复。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "给每种字母分配不超过原频次的最大可用频次，冲突就继续减一。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumDeletionsToMakeCharacterFrequenciesUnique(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumDeletionsToMakeCharacterFrequenciesUnique(s string) int {\n\ttrace(\"开始：给每种字母分配不超过原频次的最大可用频次，冲突就继续减一。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tfreq := [26]int{}\n\t\tfor _, c := range s {\n\t\t\tfreq[c-97]++\n\t\t}\n\t\tused := map[int]bool{}\n\t\tans := 0\n\t\tfor _, f := range freq {\n\t\t\tif f == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor f > 0 && used[f] {\n\t\t\t\tf--\n\t\t\t\tans++\n\t\t\t}\n\t\t\tused[f] = true\n\t\t\ttrace(fmt.Sprintf(\"f = %v，答案 = %v\", f, ans), map[string]any{\"variables\": map[string]any{\"f\": f, \"ans\": ans}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：先占用较大空位不会浪费机会，需要时可把较小空位让给后来者，保留总数不减。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumDeletionsToMakeCharacterFrequenciesUnique",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "aaabbbcc"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aaabbbcc"
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "aab"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "s": "aabb"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "先占用较大空位不会浪费机会，需要时可把较小空位让给后来者，保留总数不减。前一步 ans = 0，这一步 f = 2，ans = 1。"
+  }
+}

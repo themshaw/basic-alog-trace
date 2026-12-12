@@ -1,0 +1,183 @@
+{
+  "id": "triangle-minimum-path",
+  "number": 120,
+  "title": "三角形最小路径和",
+  "englishTitle": "Triangle",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1120,
+  "minutes": 30,
+  "description": "三角形第i行有i+1个整数。从顶点向下，每次走到下一行相同下标或下标加1的位置，求最小路径和。",
+  "story": "从山脚往山顶算，每个位置只需要知道两条下山路哪条代价更小。",
+  "intuition": "自底向上可以把未来所有选择压缩为两个子位置的最优代价。",
+  "invariant": "处理完某行后dp[j]是从该行j位置到最底层的最小总和。",
+  "walkthrough": [
+    {
+      "title": "复制底行",
+      "text": "最后一行的路径代价就是自身。"
+    },
+    {
+      "title": "向上合并",
+      "text": "当前值加下面两项最小值。"
+    },
+    {
+      "title": "读顶点",
+      "text": "最终dp[0]包含完整路径。"
+    }
+  ],
+  "hints": [
+    "最后一行的路径代价就是自身。",
+    "自底向上可以把未来所有选择压缩为两个子位置的最优代价。"
+  ],
+  "pitfalls": [
+    "每行只选全局最小值可能违反相邻移动限制。",
+    "有负数时也应按状态转移，不可提前停止。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "共有n(n+1)/2个位置，单行dp自底向上复用。"
+  },
+  "constraints": [
+    "1≤行数≤200；第i行恰有i+1个数",
+    "数值绝对值≤10000"
+  ],
+  "functionName": "triangleMinimumPath",
+  "parameters": [
+    {
+      "name": "triangle",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func triangleMinimumPath(triangle [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func triangleMinimumPath(triangle [][]int) int {\n\ttrace(\"开始：最后一行的路径代价就是自身。\", map[string]any{\"matrix\": triangle})\n\tanswer := solve(triangle)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(triangle [][]int) int {\n\tn := len(triangle)\n\tdp := append([]int{}, triangle[n-1]...)\n\tfor i := n - 2; i >= 0; i-- {\n\t\tfor j := 0; j <= i; j++ {\n\t\t\tdp[j] = triangle[i][j] + min(dp[j], dp[j+1])\n\t\t}\n\t\ttrace(\"当前行加上两个下方分支中更小的代价\", map[string]any{\"matrix\": triangle, \"auxiliary\": dp, \"variables\": map[string]any{\"处理行\": i}})\n\t}\n\treturn dp[0]\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "triangle": [
+      [
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        5,
+        7
+      ],
+      [
+        4,
+        1,
+        8,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "triangle": [
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            5,
+            7
+          ],
+          [
+            4,
+            1,
+            8,
+            3
+          ]
+        ]
+      },
+      "expected": 11,
+      "name": "经典选择"
+    },
+    {
+      "input": {
+        "triangle": [
+          [
+            -5
+          ]
+        ]
+      },
+      "expected": -5,
+      "name": "单行负数"
+    },
+    {
+      "input": {
+        "triangle": [
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "两行"
+    },
+    {
+      "input": {
+        "triangle": [
+          [
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "全零"
+    },
+    {
+      "input": {
+        "triangle": [
+          [
+            -1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            -1,
+            -3
+          ]
+        ]
+      },
+      "expected": -1,
+      "name": "允许负数"
+    }
+  ],
+  "quiz": {
+    "question": "理解「三角形最小路径和」时，哪条性质支撑这套解法？",
+    "options": [
+      "处理完某行后dp[j]是从该行j位置到最底层的最小总和。",
+      "每行只选全局最小值可能违反相邻移动限制。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "自底向上可以把未来所有选择压缩为两个子位置的最优代价。 处理完某行后dp[j]是从该行j位置到最底层的最小总和。"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "score-after-flipping-matrix",
+  "number": 861,
+  "title": "翻转矩阵后的得分",
+  "englishTitle": "Score After Flipping Matrix",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10861,
+  "description": "二值矩阵最多 20 列，可反复翻转整行或整列。将每行从左到右看作二进制数，求所有行之和的最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[0,0,1,1],[1,0,1,0],[1,1,0,0]] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "先确保每行的最高位为 1，再对每一列独立选择 1 更多的一面。",
+  "invariant": "最高位的价值超过其余所有位之和。虚拟翻行后，原来与首位相同的格子会变成 1。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[0,0,1,1],[1,0,1,0],[1,1,0,0]]。先确保每行的最高位为 1，再对每一列独立选择 1 更多的一面。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "最高位的价值超过其余所有位之和。虚拟翻行后，原来与首位相同的格子会变成 1。第 3 步结束时，ans = 8，j = 1，ones = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 39。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[0]] 时，答案为 1。总分逐列左移，再加该列选出的 1 的数量。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "先确保每行的最高位为 1，再对每一列独立选择 1 更多的一面。"
+  ],
+  "pitfalls": [
+    "总分逐列左移，再加该列选出的 1 的数量。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "先确保每行的最高位为 1，再对每一列独立选择 1 更多的一面。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func scoreAfterFlippingMatrix(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func scoreAfterFlippingMatrix(grid [][]int) int {\n\ttrace(\"开始：先确保每行的最高位为 1，再对每一列独立选择 1 更多的一面。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor j := range grid[0] {\n\t\t\tones := 0\n\t\t\tfor _, row := range grid {\n\t\t\t\tif row[j] == row[0] {\n\t\t\t\t\tones++\n\t\t\t\t}\n\t\t\t}\n\t\t\tans = 2*ans + max(ones, len(grid)-ones)\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，ones = %v，答案 = %v\", j, ones, ans), map[string]any{\"variables\": map[string]any{\"j\": j, \"ones\": ones, \"ans\": ans}, \"matrix\": grid})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：最高位的价值超过其余所有位之和。虚拟翻行后，原来与首位相同的格子会变成 1。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "scoreAfterFlippingMatrix",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 39,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 5,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "18",
+      "8",
+      "19"
+    ],
+    "answer": 0,
+    "explanation": "最高位的价值超过其余所有位之和。虚拟翻行后，原来与首位相同的格子会变成 1。前一步 ans = 8，这一步 j = 2，ones = 1，ans = 18。"
+  }
+}

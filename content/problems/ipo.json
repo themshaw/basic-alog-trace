@@ -1,0 +1,179 @@
+{
+  "id": "ipo",
+  "number": 502,
+  "title": "IPO",
+  "englishTitle": "IPO",
+  "topic": "heap",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10502,
+  "description": "有 n 个项目，各有最低启动资金 capital 和非负利润 profits。初始资金 w，每次完成项目仅增加其利润，不扣本金。最多选 k 个不同项目，求最大最终资金。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 k = 2，w = 0，profits = [1,2,3]，capital = [0,1,1] 开始。每次选择之前，最需要知道的候选是谁？",
+  "intuition": "按资金门槛排序，把已经够钱的项目加入利润大顶堆，每轮取利润最大的。",
+  "invariant": "选择当前利润更大的方案只会增加下一轮的可选集合，不会使任何后续选择更差。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "k = 2，w = 0，profits = [1,2,3]，capital = [0,1,1]。按资金门槛排序，把已经够钱的项目加入利润大顶堆，每轮取利润最大的。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "选择当前利润更大的方案只会增加下一轮的可选集合，不会使任何后续选择更差。第 2 步结束时，gain = 1，p = 1，w = 1。先推算 w，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "k = 3，w = 0，profits = [1,2,3]，capital = [0,1,2] 时，答案为 6。堆为空时无法获得更多资金，可以少做几个项目。"
+    }
+  ],
+  "hints": [
+    "每次选择之前，最需要知道的候选是谁？",
+    "按资金门槛排序，把已经够钱的项目加入利润大顶堆，每轮取利润最大的。"
+  ],
+  "pitfalls": [
+    "堆为空时无法获得更多资金，可以少做几个项目。"
+  ],
+  "complexity": {
+    "time": "O((n+k) log(n+1))",
+    "space": "O(n)",
+    "explanation": "按资金门槛排序，把已经够钱的项目加入利润大顶堆，每轮取利润最大的。按这一路径，时间为 O((n+k) log(n+1))，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findMaximizedCapital(k int, w int, profits []int, capital []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findMaximizedCapital(k int, w int, profits []int, capital []int) int {\n\ttrace(\"开始：按资金门槛排序，把已经够钱的项目加入利润大顶堆，每轮取利润最大的。\", map[string]any{\"array\": profits})\n\tanswer := func() int {\n\t\tids := make([]int, len(profits))\n\t\tfor i := range ids {\n\t\t\tids[i] = i\n\t\t}\n\t\tsort.Slice(ids, func(i, j int) bool { return capital[ids[i]] < capital[ids[j]] })\n\t\tq := []int{}\n\t\tp := 0\n\t\tfor k > 0 {\n\t\t\tk--\n\t\t\tfor p < len(ids) && capital[ids[p]] <= w {\n\t\t\t\tq = append(q, profits[ids[p]])\n\t\t\t\tp++\n\t\t\t\tfor j := len(q) - 1; j > 0; j = (j - 1) / 2 {\n\t\t\t\t\ti := (j - 1) / 2\n\t\t\t\t\tif q[i] >= q[j] {\n\t\t\t\t\t\tbreak\n\t\t\t\t\t}\n\t\t\t\t\tq[i], q[j] = q[j], q[i]\n\t\t\t\t}\n\t\t\t}\n\t\t\tif len(q) == 0 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tgain := q[0]\n\t\t\tw += gain\n\t\t\ttrace(fmt.Sprintf(\"gain = %v，w = %v，p = %v\", gain, w, p), map[string]any{\"variables\": map[string]any{\"gain\": gain, \"w\": w, \"p\": p}, \"array\": profits})\n\t\t\tq[0] = q[len(q)-1]\n\t\t\tq = q[:len(q)-1]\n\t\t\tfor i := 0; 2*i+1 < len(q); {\n\t\t\t\tj := 2*i + 1\n\t\t\t\tif j+1 < len(q) && q[j+1] > q[j] {\n\t\t\t\t\tj++\n\t\t\t\t}\n\t\t\t\tif q[i] >= q[j] {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tq[i], q[j] = q[j], q[i]\n\t\t\t\ti = j\n\t\t\t}\n\t\t}\n\t\treturn w\n\t}()\n\ttrace(\"完成：选择当前利润更大的方案只会增加下一轮的可选集合，不会使任何后续选择更差。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findMaximizedCapital",
+  "parameters": [
+    {
+      "name": "k",
+      "goType": "int"
+    },
+    {
+      "name": "w",
+      "goType": "int"
+    },
+    {
+      "name": "profits",
+      "goType": "[]int"
+    },
+    {
+      "name": "capital",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "k": 2,
+    "w": 0,
+    "profits": [
+      1,
+      2,
+      3
+    ],
+    "capital": [
+      0,
+      1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "k": 2,
+        "w": 0,
+        "profits": [
+          1,
+          2,
+          3
+        ],
+        "capital": [
+          0,
+          1,
+          1
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "k": 3,
+        "w": 0,
+        "profits": [
+          1,
+          2,
+          3
+        ],
+        "capital": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": 6,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "k": 1,
+        "w": 0,
+        "profits": [
+          9
+        ],
+        "capital": [
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "k": 2,
+        "w": 4,
+        "profits": [
+          4,
+          1,
+          7
+        ],
+        "capital": [
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 15,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "k": 3,
+        "w": 2,
+        "profits": [
+          0
+        ],
+        "capital": [
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 w 的值是多少？",
+    "options": [
+      "1",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "选择当前利润更大的方案只会增加下一轮的可选集合，不会使任何后续选择更差。前一步 w = 1，这一步 gain = 3，p = 3，w = 4。"
+  }
+}

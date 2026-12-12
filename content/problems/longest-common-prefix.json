@@ -1,0 +1,122 @@
+{
+  "id": "longest-common-prefix",
+  "number": 14,
+  "title": "最长公共前缀",
+  "englishTitle": "Longest Common Prefix",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 1014,
+  "minutes": 18,
+  "description": "返回所有字符串开头共同出现的最长连续片段。没有公共前缀或数组为空时返回空串。",
+  "story": "多个人的地址从省市开始逐项比对，遇到第一次不同就停止。",
+  "intuition": "以第一串为候选，和后续每个字符串比较并缩短候选。",
+  "invariant": "prefix始终是已处理所有字符串的最长公共前缀。",
+  "walkthrough": [
+    {
+      "title": "确定候选",
+      "text": "从第一串开始。"
+    },
+    {
+      "title": "逐串对齐",
+      "text": "比较同一位置，保留相同的前段。"
+    },
+    {
+      "title": "返回前缀",
+      "text": "全部字符串核对后，返回剩余候选；空前缀不会再变长。"
+    }
+  ],
+  "pitfalls": [
+    "短字符串可能先结束，不能越界读。"
+  ],
+  "hints": [
+    "从第一串开始。",
+    "以第一串为候选，和后续每个字符串比较并缩短候选。"
+  ],
+  "quiz": {
+    "question": "处理下一串时前缀能变长吗？",
+    "options": [
+      "长度始终等于第一串",
+      "不能，新约束只会保留或缩短公共前缀",
+      "可以，只要新串更长"
+    ],
+    "answer": 1,
+    "explanation": "不能，新约束只会保留或缩短公共前缀。prefix始终是已处理所有字符串的最长公共前缀。"
+  },
+  "complexity": {
+    "time": "O(S+k)",
+    "space": "O(1)",
+    "explanation": "S是字符串总长度，k是字符串个数；逐串访问并比较字符，前缀复用原字符串。"
+  },
+  "constraints": [
+    "strs最多1000项，每项为ASCII字符串，总字符数不超过10000。"
+  ],
+  "functionName": "longestCommonPrefix",
+  "parameters": [
+    {
+      "name": "strs",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func longestCommonPrefix(strs []string) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func longestCommonPrefix(strs []string) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strs})\n\tanswer := func() string {\n\t\tif len(strs) == 0 {\n\t\t\ttrace(\"没有字符串，共同前缀为空\", map[string]any{\"result\": \"\"})\n\t\t\treturn \"\"\n\t\t}\n\t\tprefix := strs[0]\n\t\tfor i := 1; i < len(strs); i++ {\n\t\t\tj := 0\n\t\t\tfor j < len(prefix) && j < len(strs[i]) && prefix[j] == strs[i][j] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tprefix = prefix[:j]\n\n\t\t\ttrace(\"加入一个字符串后缩短共同前缀\", map[string]any{\"array\": strs, \"active\": []int{i}, \"variables\": map[string]any{\"prefix\": prefix}})\n\n\t\t}\n\t\treturn prefix\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "strs": [
+      "flower",
+      "flow",
+      "flight"
+    ]
+  },
+  "tests": [
+    {
+      "name": "部分相同",
+      "input": {
+        "strs": [
+          "flower",
+          "flow",
+          "flight"
+        ]
+      },
+      "expected": "fl"
+    },
+    {
+      "name": "无公共前缀",
+      "input": {
+        "strs": [
+          "dog",
+          "racecar",
+          "car"
+        ]
+      },
+      "expected": ""
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "strs": []
+      },
+      "expected": ""
+    },
+    {
+      "name": "单串",
+      "input": {
+        "strs": [
+          "same"
+        ]
+      },
+      "expected": "same"
+    },
+    {
+      "name": "含空串",
+      "input": {
+        "strs": [
+          "ab",
+          ""
+        ]
+      },
+      "expected": ""
+    }
+  ]
+}

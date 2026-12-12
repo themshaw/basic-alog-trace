@@ -1,0 +1,167 @@
+{
+  "id": "average-waiting-time",
+  "number": 1701,
+  "title": "平均等待时间",
+  "englishTitle": "Average Waiting Time",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11701,
+  "description": "顾客按到达时间排列，每行是 [到达时刻,所需耗时]。一位厨师依次服务，求每人从到达到完成的平均时长。至少一位顾客。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 customers = [[1,2],[2,5],[4,3]] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "开始时刻取上一份完成时刻与当前到达时刻中较大的。",
+  "invariant": "每次更新后 end 就是该顾客的用餐完成时刻。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "customers = [[1,2],[2,5],[4,3]]。开始时刻取上一份完成时刻与当前到达时刻中较大的。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每次更新后 end 就是该顾客的用餐完成时刻。第 2 步结束时，end = 3，total = 2，wait = 2。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "customers = [[8,7]] 时，答案为 7.0。等待时间包含自己的服务耗时。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "开始时刻取上一份完成时刻与当前到达时刻中较大的。"
+  ],
+  "pitfalls": [
+    "等待时间包含自己的服务耗时。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "开始时刻取上一份完成时刻与当前到达时刻中较大的。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func averageWaitingTime(customers [][]int) float64 {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func averageWaitingTime(customers [][]int) float64 {\n\ttrace(\"开始：开始时刻取上一份完成时刻与当前到达时刻中较大的。\", map[string]any{\"matrix\": customers})\n\tanswer := func() float64 {\n\t\tend, total := 0, 0\n\t\tfor _, c := range customers {\n\t\t\tend = max(end, c[0]) + c[1]\n\t\t\twait := end - c[0]\n\t\t\ttotal += wait\n\t\t\ttrace(fmt.Sprintf(\"end = %v，wait = %v，累计值 = %v\", end, wait, total), map[string]any{\"variables\": map[string]any{\"end\": end, \"wait\": wait, \"total\": total}, \"matrix\": customers})\n\t\t}\n\t\treturn float64(total) / float64(len(customers))\n\t}()\n\ttrace(\"完成：每次更新后 end 就是该顾客的用餐完成时刻。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "averageWaitingTime",
+  "parameters": [
+    {
+      "name": "customers",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "float64",
+  "judgeMode": "float",
+  "defaultInput": {
+    "customers": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "customers": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "expected": 5.0,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "customers": [
+          [
+            8,
+            7
+          ]
+        ]
+      },
+      "expected": 7.0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "customers": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "expected": 1.5,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "customers": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": 3.0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "customers": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "expected": 2.0,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 total 的值是多少？",
+    "options": [
+      "8",
+      "2",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "每次更新后 end 就是该顾客的用餐完成时刻。前一步 total = 2，这一步 end = 8，wait = 6，total = 8。"
+  }
+}

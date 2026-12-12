@@ -1,0 +1,169 @@
+{
+  "id": "path-with-minimum-effort",
+  "number": 1631,
+  "title": "最小体力消耗路径",
+  "englishTitle": "Path With Minimum Effort",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11631,
+  "description": "在正整数高度矩阵上从左上走到右下，可走四邻格。最小化路径中最大的一次高度差，H 为最高高度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 heights = [[1,2,2],[3,8,2],[5,3,5]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "二分体力上限，按上限过滤边，用广度优先搜索测试可达性。",
+  "invariant": "上限增大只会开放更多边。右界始终足以到达终点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "heights = [[1,2,2],[3,8,2],[5,3,5]]。二分体力上限，按上限过滤边，用广度优先搜索测试可达性。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "上限增大只会开放更多边。右界始终足以到达终点。第 2 步结束时，hi = 4，lo = 0，mid = 4，ok = true。先推算 mid，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "heights = [[1]] 时，答案为 0。目标是压低最陡的那一步，不能把沿途落差累加。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "二分体力上限，按上限过滤边，用广度优先搜索测试可达性。"
+  ],
+  "pitfalls": [
+    "目标是压低最陡的那一步，不能把沿途落差累加。"
+  ],
+  "complexity": {
+    "time": "O(mn log H)",
+    "space": "O(mn)",
+    "explanation": "二分体力上限，按上限过滤边，用广度优先搜索测试可达性。按这一路径，时间为 O(mn log H)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func pathWithMinimumEffort(heights [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func pathWithMinimumEffort(heights [][]int) int {\n\ttrace(\"开始：二分体力上限，按上限过滤边，用广度优先搜索测试可达性。\", map[string]any{\"matrix\": heights})\n\tanswer := func() int {\n\t\tm, n := len(heights), len(heights[0])\n\t\tlo, hi := 0, 0\n\t\tfor _, r := range heights {\n\t\t\tfor _, x := range r {\n\t\t\t\thi = max(hi, x)\n\t\t\t}\n\t\t}\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi) / 2\n\t\t\tq := []int{0}\n\t\t\tseen := make([]bool, m*n)\n\t\t\tseen[0] = true\n\t\t\tfor len(q) > 0 {\n\t\t\t\tu := q[0]\n\t\t\t\tq = q[1:]\n\t\t\t\ti, j := u/n, u%n\n\t\t\t\tfor _, d := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {\n\t\t\t\t\ta, b := i+d[0], j+d[1]\n\t\t\t\t\tif a < 0 || a >= m || b < 0 || b >= n || seen[a*n+b] {\n\t\t\t\t\t\tcontinue\n\t\t\t\t\t}\n\t\t\t\t\tz := heights[i][j] - heights[a][b]\n\t\t\t\t\tif z <= mid && z >= -mid {\n\t\t\t\t\t\tseen[a*n+b] = true\n\t\t\t\t\t\tq = append(q, a*n+b)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tok := seen[m*n-1]\n\t\t\tif ok {\n\t\t\t\thi = mid\n\t\t\t} else {\n\t\t\t\tlo = mid + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，条件成立 = %v，lo = %v\", mid, ok, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"ok\": ok, \"lo\": lo, \"hi\": hi}, \"matrix\": heights})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：上限增大只会开放更多边。右界始终足以到达终点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "pathWithMinimumEffort",
+  "parameters": [
+    {
+      "name": "heights",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "heights": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        3,
+        8,
+        2
+      ],
+      [
+        5,
+        3,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "heights": [
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            3,
+            8,
+            2
+          ],
+          [
+            5,
+            3,
+            5
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "heights": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "heights": [
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "heights": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "heights": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 mid 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "上限增大只会开放更多边。右界始终足以到达终点。前一步 mid = 4，这一步 hi = 2，lo = 0，ok = true，mid = 2。"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "number-of-dice-rolls-with-target-sum",
+  "number": 1155,
+  "title": "掷骰子等于目标和的方法数",
+  "englishTitle": "Number of Dice Rolls With Target Sum",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11155,
+  "description": "n 个可区分的骰子，每个可掷出 1 到 k。求点数和恰为 target 的方案数，对 1000000007 取模。n、k≤30，target 为正且不超过 1000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 2，k = 6，target = 7 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "逐颗加入骰子，按本次点数反推上一轮所需的和。",
+  "invariant": "每种方案有唯一的最后点数，因此把上一轮各个合法来源相加不会重复计数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 2，k = 6，target = 7。逐颗加入骰子，按本次点数反推上一轮所需的和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每种方案有唯一的最后点数，因此把上一轮各个合法来源相加不会重复计数。第 2 步结束时，dp[min(i,target)] = 1，dp[target] = 0，i = 1。先推算 dp[target]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，k = 6，target = 3 时，答案为 1。还没投骰子时，有且只有一种方式凑出零。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "逐颗加入骰子，按本次点数反推上一轮所需的和。"
+  ],
+  "pitfalls": [
+    "还没投骰子时，有且只有一种方式凑出零。"
+  ],
+  "complexity": {
+    "time": "O(nk·target)",
+    "space": "O(target)",
+    "explanation": "逐颗加入骰子，按本次点数反推上一轮所需的和。按这一路径，时间为 O(nk·target)，辅助空间为 O(target)。"
+  },
+  "starterCode": "func numberOfDiceRollsWithTargetSum(n int, k int, target int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfDiceRollsWithTargetSum(n int, k int, target int) int {\n\ttrace(\"开始：逐颗加入骰子，按本次点数反推上一轮所需的和。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k, \"target\": target}})\n\tanswer := func() int {\n\t\tdp := make([]int, target+1)\n\t\tdp[0] = 1\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tnext := make([]int, target+1)\n\t\t\tfor j := 1; j <= target; j++ {\n\t\t\t\tfor v := 1; v <= min(k, j); v++ {\n\t\t\t\t\tnext[j] = (next[j] + dp[j-v]) % 1000000007\n\t\t\t\t}\n\t\t\t}\n\t\t\tdp = next\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，dp[target] = %v，dp[min(i,target)] = %v\", i, dp[target], dp[min(i, target)]), map[string]any{\"variables\": map[string]any{\"i\": i, \"dp[target]\": dp[target], \"dp[min(i,target)]\": dp[min(i, target)]}})\n\t\t}\n\t\treturn dp[target]\n\t}()\n\ttrace(\"完成：每种方案有唯一的最后点数，因此把上一轮各个合法来源相加不会重复计数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfDiceRollsWithTargetSum",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 2,
+    "k": 6,
+    "target": 7
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 2,
+        "k": 6,
+        "target": 7
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 6,
+        "target": 3
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "k": 3,
+        "target": 7
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "n": 3,
+        "k": 2,
+        "target": 4
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 4,
+        "k": 1,
+        "target": 4
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 dp[target] 的值是多少？",
+    "options": [
+      "6",
+      "0",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "每种方案有唯一的最后点数，因此把上一轮各个合法来源相加不会重复计数。前一步 dp[target] = 0，这一步 dp[min(i,target)] = 1，i = 2，dp[target] = 6。"
+  }
+}

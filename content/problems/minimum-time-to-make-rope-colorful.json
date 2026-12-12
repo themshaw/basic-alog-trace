@@ -1,0 +1,146 @@
+{
+  "id": "minimum-time-to-make-rope-colorful",
+  "number": 1578,
+  "title": "使绳子变成彩色的最短时间",
+  "englishTitle": "Minimum Time to Make Rope Colorful",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11578,
+  "description": "绳子上每个小写字母代表一个气球，移走第 i 个需 cost[i] 秒，耗时为正。求相邻颜色都不同的最小移除时间。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 colors = \"aaabb\"，cost = [5,1,2,4,3] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "同色连续段最多留一只。每读入一只，付出两者中较小代价，保留代价较大的。",
+  "invariant": "每段都留下最贵的一个，既满足段内要求，也保持相邻段颜色不同。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "colors = \"aaabb\"，cost = [5,1,2,4,3]。同色连续段最多留一只。每读入一只，付出两者中较小代价，保留代价较大的。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每段都留下最贵的一个，既满足段内要求，也保持相邻段颜色不同。第 3 步结束时，i = 1，keep = 5，total = 1。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "colors = \"abc\"，cost = [1,2,3] 时，答案为 0。比较的是本段保留的最大代价，不能只与前一项比较。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "同色连续段最多留一只。每读入一只，付出两者中较小代价，保留代价较大的。"
+  ],
+  "pitfalls": [
+    "比较的是本段保留的最大代价，不能只与前一项比较。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "同色连续段最多留一只。每读入一只，付出两者中较小代价，保留代价较大的。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumTimeToMakeRopeColorful(colors string, cost []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumTimeToMakeRopeColorful(colors string, cost []int) int {\n\ttrace(\"开始：同色连续段最多留一只。每读入一只，付出两者中较小代价，保留代价较大的。\", map[string]any{\"array\": strings.Split(colors, \"\")})\n\tanswer := func() int {\n\t\tkeep, total := 0, 0\n\t\tfor i := range cost {\n\t\t\tx := cost[i]\n\t\t\tif i == 0 || colors[i] != colors[i-1] {\n\t\t\t\tkeep = x\n\t\t\t} else {\n\t\t\t\ttotal += min(keep, x)\n\t\t\t\tkeep = max(keep, x)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，keep = %v，累计值 = %v\", i, keep, total), map[string]any{\"variables\": map[string]any{\"i\": i, \"keep\": keep, \"total\": total}, \"array\": strings.Split(colors, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn total\n\t}()\n\ttrace(\"完成：每段都留下最贵的一个，既满足段内要求，也保持相邻段颜色不同。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumTimeToMakeRopeColorful",
+  "parameters": [
+    {
+      "name": "colors",
+      "goType": "string"
+    },
+    {
+      "name": "cost",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "colors": "aaabb",
+    "cost": [
+      5,
+      1,
+      2,
+      4,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "colors": "aaabb",
+        "cost": [
+          5,
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "colors": "abc",
+        "cost": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "colors": "a",
+        "cost": [
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "colors": "aa",
+        "cost": [
+          3,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "colors": "abba",
+        "cost": [
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 total 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "每段都留下最贵的一个，既满足段内要求，也保持相邻段颜色不同。前一步 total = 1，这一步 i = 2，keep = 5，total = 3。"
+  }
+}

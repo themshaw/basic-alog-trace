@@ -1,0 +1,105 @@
+{
+  "id": "roman-to-integer",
+  "number": 13,
+  "title": "罗马数字转整数",
+  "englishTitle": "Roman to Integer",
+  "topic": "math",
+  "difficulty": "easy",
+  "order": 1013,
+  "minutes": 18,
+  "description": "将一个合法规范罗马数字转换成整数。如果一个符号小于紧邻右侧符号，就减去它，否则加上它。",
+  "story": "账本中小数额放在大数额前表示抵扣，例如IV是5减1。",
+  "intuition": "逐个符号看右邻居，就能知道当前是加项还是减项。",
+  "invariant": "累计和等于已经扫描符号在完整罗马表达式中的贡献。",
+  "walkthrough": [
+    {
+      "title": "查符号值",
+      "text": "用表映射I到M。"
+    },
+    {
+      "title": "判断符号方向",
+      "text": "比右邻小就取负，否则取正。"
+    },
+    {
+      "title": "累计结果",
+      "text": "把每一项贡献相加。"
+    }
+  ],
+  "pitfalls": [
+    "只有左侧紧邻较大符号时才是减项。"
+  ],
+  "hints": [
+    "用表映射I到M。",
+    "逐个符号看右邻居，就能知道当前是加项还是减项。"
+  ],
+  "quiz": {
+    "question": "IV中的I为什么取负？",
+    "options": [
+      "I在所有位置都取负",
+      "罗马数字按ASCII大小计算",
+      "它比紧邻右侧V小，表示抵扣"
+    ],
+    "answer": 2,
+    "explanation": "它比紧邻右侧V小，表示抵扣。累计和等于已经扫描符号在完整罗马表达式中的贡献。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "一次扫描，符号表大小固定。"
+  },
+  "constraints": [
+    "s 是表示1到3999的合法规范罗马数字。"
+  ],
+  "functionName": "romanToInteger",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func romanToInteger(s string) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func romanToInteger(s string) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tvalues := map[byte]int{'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n\t\tsum := 0\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\tv := values[s[i]]\n\t\t\tif i+1 < len(s) && v < values[s[i+1]] {\n\t\t\t\tv = -v\n\t\t\t}\n\t\t\tsum += v\n\n\t\t\ttrace(\"根据右邻决定加减\", map[string]any{\"array\": strings.Split(s, \"\"), \"active\": []int{i}, \"variables\": map[string]any{\"contribution\": v, \"sum\": sum}})\n\n\t\t}\n\t\treturn sum\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "LVIII"
+  },
+  "tests": [
+    {
+      "name": "加法",
+      "input": {
+        "s": "LVIII"
+      },
+      "expected": 58
+    },
+    {
+      "name": "减法组合",
+      "input": {
+        "s": "MCMXCIV"
+      },
+      "expected": 1994
+    },
+    {
+      "name": "减一",
+      "input": {
+        "s": "IV"
+      },
+      "expected": 4
+    },
+    {
+      "name": "减一到九",
+      "input": {
+        "s": "IX"
+      },
+      "expected": 9
+    },
+    {
+      "name": "最大值",
+      "input": {
+        "s": "MMMCMXCIX"
+      },
+      "expected": 3999
+    }
+  ]
+}

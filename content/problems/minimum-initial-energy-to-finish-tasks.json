@@ -1,0 +1,167 @@
+{
+  "id": "minimum-initial-energy-to-finish-tasks",
+  "number": 1665,
+  "title": "完成所有任务的最少初始能量",
+  "englishTitle": "Minimum Initial Energy to Finish Tasks",
+  "topic": "greedy",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11665,
+  "description": "任务 [消耗,门槛] 要求开始时至少有门槛能量，完成后扣除消耗。门槛不小于消耗，顺序任选，求最小初始能量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 tasks = [[1,2],[2,4],[4,8]] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "先做门槛减消耗较大的任务，记录已消耗值和到目前为止最高的起步要求。",
+  "invariant": "两任务互换时，先做剩余门槛大的那项，可以使两步所需的起始能量不增加。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "tasks = [[1,2],[2,4],[4,8]]。先做门槛减消耗较大的任务，记录已消耗值和到目前为止最高的起步要求。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "两任务互换时，先做剩余门槛大的那项，可以使两步所需的起始能量不增加。第 2 步结束时，need = 8，spent = 4。先推算 spent，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "tasks = [[1,5]] 时，答案为 5。只按消耗排序会忽略门槛带来的限制。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "先做门槛减消耗较大的任务，记录已消耗值和到目前为止最高的起步要求。"
+  ],
+  "pitfalls": [
+    "只按消耗排序会忽略门槛带来的限制。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "先做门槛减消耗较大的任务，记录已消耗值和到目前为止最高的起步要求。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimumInitialEnergyToFinishTasks(tasks [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumInitialEnergyToFinishTasks(tasks [][]int) int {\n\ttrace(\"开始：先做门槛减消耗较大的任务，记录已消耗值和到目前为止最高的起步要求。\", map[string]any{\"matrix\": tasks})\n\tanswer := func() int {\n\t\tsort.Slice(tasks, func(i, j int) bool { a, b := tasks[i], tasks[j]; return a[1]-a[0] > b[1]-b[0] })\n\t\tspent, need := 0, 0\n\t\tfor _, task := range tasks {\n\t\t\tneed = max(need, spent+task[1])\n\t\t\tspent += task[0]\n\t\t\ttrace(fmt.Sprintf(\"spent = %v，need = %v\", spent, need), map[string]any{\"variables\": map[string]any{\"spent\": spent, \"need\": need}, \"matrix\": tasks})\n\t\t}\n\t\treturn need\n\t}()\n\ttrace(\"完成：两任务互换时，先做剩余门槛大的那项，可以使两步所需的起始能量不增加。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumInitialEnergyToFinishTasks",
+  "parameters": [
+    {
+      "name": "tasks",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "tasks": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "tasks": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "tasks": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "tasks": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "tasks": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "tasks": [
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 spent 的值是多少？",
+    "options": [
+      "6",
+      "4",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "两任务互换时，先做剩余门槛大的那项，可以使两步所需的起始能量不增加。前一步 spent = 4，这一步 need = 8，spent = 6。"
+  }
+}

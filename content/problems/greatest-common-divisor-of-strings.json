@@ -1,0 +1,120 @@
+{
+  "id": "greatest-common-divisor-of-strings",
+  "number": 1071,
+  "title": "字符串的最大公因子",
+  "englishTitle": "Greatest Common Divisor of Strings",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11071,
+  "description": "求最长非空串，使两个给定的大写字母串都能由它重复若干次构成。不存在时返回空串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 str1 = \"ABCABC\"，str2 = \"ABC\" 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "用辗转相除法求长度的最大公约数，再验证相应长度的公共前缀能否分别平铺。",
+  "invariant": "若存在更小的公共单元，最大公约长度也是它的整数倍，所以该候选也必能平铺两串。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "str1 = \"ABCABC\"，str2 = \"ABC\"。用辗转相除法求长度的最大公约数，再验证相应长度的公共前缀能否分别平铺。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "若存在更小的公共单元，最大公约长度也是它的整数倍，所以该候选也必能平铺两串。从输入开始，先看第一轮要处理什么。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 \"ABC\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "str1 = \"ABABAB\"，str2 = \"ABAB\" 时，答案为 \"AB\"。长度整除还不够，两个字符串的内容与排列顺序都要匹配。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "用辗转相除法求长度的最大公约数，再验证相应长度的公共前缀能否分别平铺。"
+  ],
+  "pitfalls": [
+    "长度整除还不够，两个字符串的内容与排列顺序都要匹配。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "用辗转相除法求长度的最大公约数，再验证相应长度的公共前缀能否分别平铺。按这一路径，时间为 O(m+n)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func greatestCommonDivisorOfStrings(str1 string, str2 string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func greatestCommonDivisorOfStrings(str1 string, str2 string) string {\n\ttrace(\"开始：用辗转相除法求长度的最大公约数，再验证相应长度的公共前缀能否分别平铺。\", map[string]any{\"array\": strings.Split(str1, \"\")})\n\tanswer := func() string {\n\t\ta, b := len(str1), len(str2)\n\t\tfor b > 0 {\n\t\t\ta, b = b, a%b\n\t\t\ttrace(fmt.Sprintf(\"a = %v，b = %v\", a, b), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b}, \"array\": strings.Split(str1, \"\")})\n\t\t}\n\t\tunit := str1[:a]\n\t\tif strings.Repeat(unit, len(str1)/a) == str1 && strings.Repeat(unit, len(str2)/a) == str2 {\n\t\t\treturn unit\n\t\t}\n\t\treturn \"\"\n\t}()\n\ttrace(\"完成：若存在更小的公共单元，最大公约长度也是它的整数倍，所以该候选也必能平铺两串。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "greatestCommonDivisorOfStrings",
+  "parameters": [
+    {
+      "name": "str1",
+      "goType": "string"
+    },
+    {
+      "name": "str2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "str1": "ABCABC",
+    "str2": "ABC"
+  },
+  "tests": [
+    {
+      "input": {
+        "str1": "ABCABC",
+        "str2": "ABC"
+      },
+      "expected": "ABC",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "str1": "ABABAB",
+        "str2": "ABAB"
+      },
+      "expected": "AB",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "str1": "LEET",
+        "str2": "CODE"
+      },
+      "expected": "",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "str1": "A",
+        "str2": "AAAA"
+      },
+      "expected": "A",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "str1": "AB",
+        "str2": "BA"
+      },
+      "expected": "",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 b 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "若存在更小的公共单元，最大公约长度也是它的整数倍，所以该候选也必能平铺两串。这一步 a = 3，b = 0。"
+  }
+}

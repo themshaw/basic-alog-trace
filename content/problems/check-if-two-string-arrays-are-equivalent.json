@@ -1,0 +1,152 @@
+{
+  "id": "check-if-two-string-arrays-are-equivalent",
+  "number": 1662,
+  "title": "检查两个字符串数组是否相等",
+  "englishTitle": "Check If Two String Arrays are Equivalent",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11662,
+  "description": "分别按顺序拼接两个非空的小写单词数组，判断拼接结果是否相同。每个单词非空。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word1 = [\"ab\",\"c\"]，word2 = [\"a\",\"bc\"] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "两个读头各自记录所在的单词和词内位置，逐字符比较。",
+  "invariant": "每轮完整比较一个字符后，两个读头已读总长度相同。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word1 = [\"ab\",\"c\"]，word2 = [\"a\",\"bc\"]。两个读头各自记录所在的单词和词内位置，逐字符比较。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每轮完整比较一个字符后，两个读头已读总长度相同。第 2 步结束时，i = 0，j = 1，x = 1，y = 0。先推算 y，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word1 = [\"a\"]，word2 = [\"aa\"] 时，答案为 false。一方先结束时还需确认另一方也正好读完。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "两个读头各自记录所在的单词和词内位置，逐字符比较。"
+  ],
+  "pitfalls": [
+    "一方先结束时还需确认另一方也正好读完。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "两个读头各自记录所在的单词和词内位置，逐字符比较。按这一路径，时间为 O(m+n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfTwoStringArraysAreEquivalent(word1 []string, word2 []string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfTwoStringArraysAreEquivalent(word1 []string, word2 []string) bool {\n\ttrace(\"开始：两个读头各自记录所在的单词和词内位置，逐字符比较。\", map[string]any{\"array\": word1})\n\tanswer := func() bool {\n\t\ti, j, x, y := 0, 0, 0, 0\n\t\tfor i < len(word1) && j < len(word2) {\n\t\t\tif word1[i][x] != word2[j][y] {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tx++\n\t\t\ty++\n\t\t\tif x == len(word1[i]) {\n\t\t\t\ti++\n\t\t\t\tx = 0\n\t\t\t}\n\t\t\tif y == len(word2[j]) {\n\t\t\t\tj++\n\t\t\t\ty = 0\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，下标 j = %v\", i, x, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"j\": j, \"y\": y}, \"array\": word1})\n\t\t}\n\t\treturn i == len(word1) && j == len(word2)\n\t}()\n\ttrace(\"完成：每轮完整比较一个字符后，两个读头已读总长度相同。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfTwoStringArraysAreEquivalent",
+  "parameters": [
+    {
+      "name": "word1",
+      "goType": "[]string"
+    },
+    {
+      "name": "word2",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word1": [
+      "ab",
+      "c"
+    ],
+    "word2": [
+      "a",
+      "bc"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "word1": [
+          "ab",
+          "c"
+        ],
+        "word2": [
+          "a",
+          "bc"
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word1": [
+          "a"
+        ],
+        "word2": [
+          "aa"
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word1": [
+          "x"
+        ],
+        "word2": [
+          "y"
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "word1": [
+          "aaa"
+        ],
+        "word2": [
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "word1": [
+          "xy",
+          "z"
+        ],
+        "word2": [
+          "x",
+          "z"
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 y 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "每轮完整比较一个字符后，两个读头已读总长度相同。前一步 y = 0，这一步 i = 1，j = 1，x = 0，y = 1。"
+  }
+}

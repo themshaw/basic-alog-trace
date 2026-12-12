@@ -1,0 +1,128 @@
+{
+  "id": "uncommon-words-from-two-sentences",
+  "number": 884,
+  "title": "两句话中的不常见单词",
+  "englishTitle": "Uncommon Words from Two Sentences",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10884,
+  "description": "两个句子由空格分隔的小写单词组成，返回只在其中一句出现一次、另一句完全没出现的词，顺序不限。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s1 = \"this apple is sweet\"，s2 = \"this apple is sour\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "把两句话放在一起做词频统计，再按出现顺序筛选。",
+  "invariant": "合并后总次数等于一，等价于两句的次数分别是零和一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s1 = \"this apple is sweet\"，s2 = \"this apple is sour\"。把两句话放在一起做词频统计，再按出现顺序筛选。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "合并后总次数等于一，等价于两句的次数分别是零和一。第 5 步结束时，count[w] = 1，w = \"sweet\"。先推算 count[w]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 [\"sweet\",\"sour\"]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s1 = \"apple apple\"，s2 = \"banana\" 时，答案为 [\"banana\"]。在同一句出现多次的单词也要排除。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "把两句话放在一起做词频统计，再按出现顺序筛选。"
+  ],
+  "pitfalls": [
+    "在同一句出现多次的单词也要排除。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "把两句话放在一起做词频统计，再按出现顺序筛选。按这一路径，时间为 O(m+n)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func uncommonWordsFromTwoSentences(s1 string, s2 string) []string {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func uncommonWordsFromTwoSentences(s1 string, s2 string) []string {\n\ttrace(\"开始：把两句话放在一起做词频统计，再按出现顺序筛选。\", map[string]any{\"array\": strings.Split(s1, \"\")})\n\tanswer := func() []string {\n\t\twords := strings.Fields(s1 + \" \" + s2)\n\t\tcount := map[string]int{}\n\t\tfor _, w := range words {\n\t\t\tcount[w]++\n\t\t\ttrace(fmt.Sprintf(\"w = %v，count[w] = %v\", w, count[w]), map[string]any{\"variables\": map[string]any{\"w\": w, \"count[w]\": count[w]}, \"array\": strings.Split(s1, \"\")})\n\t\t}\n\t\tans := []string{}\n\t\tfor _, w := range words {\n\t\t\tif count[w] == 1 {\n\t\t\t\tans = append(ans, w)\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：合并后总次数等于一，等价于两句的次数分别是零和一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "uncommonWordsFromTwoSentences",
+  "parameters": [
+    {
+      "name": "s1",
+      "goType": "string"
+    },
+    {
+      "name": "s2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "s1": "this apple is sweet",
+    "s2": "this apple is sour"
+  },
+  "tests": [
+    {
+      "input": {
+        "s1": "this apple is sweet",
+        "s2": "this apple is sour"
+      },
+      "expected": [
+        "sweet",
+        "sour"
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s1": "apple apple",
+        "s2": "banana"
+      },
+      "expected": [
+        "banana"
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s1": "a",
+        "s2": "a"
+      },
+      "expected": [],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s1": "b",
+        "s2": "c"
+      },
+      "expected": [
+        "b",
+        "c"
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s1": "i i",
+        "s2": "x x"
+      },
+      "expected": [],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 count[w] 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "合并后总次数等于一，等价于两句的次数分别是零和一。前一步 count[w] = 1，这一步 w = \"this\"，count[w] = 2。"
+  }
+}

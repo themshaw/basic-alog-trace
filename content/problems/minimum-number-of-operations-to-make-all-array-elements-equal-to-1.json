@@ -1,0 +1,135 @@
+{
+  "id": "minimum-number-of-operations-to-make-all-array-elements-equal-to-1",
+  "number": 2654,
+  "title": "使数组所有元素变成一的最少操作数",
+  "englishTitle": "Minimum Number of Operations to Make All Array Elements Equal to 1",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12654,
+  "description": "正整数数组中，每次选相邻两项，把其中一项换成二者的最大公因数。最少几步能全为一？无解返回 -1，U 为最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,6,3,4] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "有一时向两边传播，否则先找公因数为一的最短区间。",
+  "invariant": "长度 L 的连续段合并成一个一要 L−1 步，再扩散到剩余 n−1 项。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,6,3,4]。有一时向两边传播，否则先找公因数为一的最短区间。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "长度 L 的连续段合并成一个一要 L−1 步，再扩散到剩余 n−1 项。第 5 步结束时，g = 6，i = 1，j = 1。先推算 g，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,10,6,14] 时，答案为 -1。已有多个一时，只计算尚未变成一的元素。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "有一时向两边传播，否则先找公因数为一的最短区间。"
+  ],
+  "pitfalls": [
+    "已有多个一时，只计算尚未变成一的元素。"
+  ],
+  "complexity": {
+    "time": "O(n² log U)",
+    "space": "O(1)",
+    "explanation": "有一时向两边传播，否则先找公因数为一的最短区间。按这一路径，时间为 O(n² log U)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumNumberOfOperationsToMakeAllArrayElementsEqualTo1(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumNumberOfOperationsToMakeAllArrayElementsEqualTo1(nums []int) int {\n\ttrace(\"开始：有一时向两边传播，否则先找公因数为一的最短区间。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tn, c := len(nums), 0\n\t\tfor _, v := range nums {\n\t\t\tif v == 1 {\n\t\t\t\tc++\n\t\t\t}\n\t\t}\n\t\tif c > 0 {\n\t\t\treturn n - c\n\t\t}\n\t\tbest := n + 1\n\t\tfor i := range nums {\n\t\t\tg := 0\n\t\t\tfor j := i; j < n; j++ {\n\t\t\t\tx := nums[j]\n\t\t\t\tfor x > 0 {\n\t\t\t\t\tg, x = x, g%x\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，g = %v\", i, j, g), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"g\": g}, \"array\": nums, \"active\": []int{i}})\n\t\t\t\tif g == 1 {\n\t\t\t\t\tbest = min(best, j-i+1)\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif best > n {\n\t\t\treturn -1\n\t\t}\n\t\treturn n + best - 2\n\t}()\n\ttrace(\"完成：长度 L 的连续段合并成一个一要 L−1 步，再扩散到剩余 n−1 项。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumNumberOfOperationsToMakeAllArrayElementsEqualTo1",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      6,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          6,
+          3,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          10,
+          6,
+          14
+        ]
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          6,
+          10,
+          15
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 g 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "长度 L 的连续段合并成一个一要 L−1 步，再扩散到剩余 n−1 项。前一步 g = 6，这一步 i = 1，j = 2，g = 3。"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "divide-intervals-into-minimum-number-of-groups",
+  "number": 2406,
+  "title": "将区间分为最少组数",
+  "englishTitle": "Divide Intervals Into Minimum Number of Groups",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12406,
+  "description": "闭区间分组，每组内部任意两段不能相交。求最少组数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 intervals = [[1,3],[2,4],[3,5]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "在左端记进入，右端后一格记退出，按位置扫描。",
+  "invariant": "最大重叠数是下界；按起点分配时可复用已结束的组，恰好达到下界。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "intervals = [[1,3],[2,4],[3,5]]。在左端记进入，右端后一格记退出，按位置扫描。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "最大重叠数是下界；按起点分配时可复用已结束的组，恰好达到下界。第 4 步结束时，live = 3，peak = 3，pos = 3。先推算 pos，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "intervals = [[1,1]] 时，答案为 1。共享端点的闭区间也相交。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "在左端记进入，右端后一格记退出，按位置扫描。"
+  ],
+  "pitfalls": [
+    "共享端点的闭区间也相交。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "在左端记进入，右端后一格记退出，按位置扫描。按这一路径，时间为 O(n log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func divideIntervalsIntoMinimumNumberOfGroups(intervals [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func divideIntervalsIntoMinimumNumberOfGroups(intervals [][]int) int {\n\ttrace(\"开始：在左端记进入，右端后一格记退出，按位置扫描。\", map[string]any{\"matrix\": intervals})\n\tanswer := func() int {\n\t\tdelta := map[int]int{}\n\t\tfor _, p := range intervals {\n\t\t\tdelta[p[0]]++\n\t\t\tdelta[p[1]+1]--\n\t\t}\n\t\tkeys := []int{}\n\t\tfor k := range delta {\n\t\t\tkeys = append(keys, k)\n\t\t}\n\t\tsort.Ints(keys)\n\t\tlive, peak := 0, 0\n\t\tfor _, pos := range keys {\n\t\t\tlive += delta[pos]\n\t\t\tpeak = max(peak, live)\n\t\t\ttrace(fmt.Sprintf(\"pos = %v，live = %v，peak = %v\", pos, live, peak), map[string]any{\"variables\": map[string]any{\"pos\": pos, \"live\": live, \"peak\": peak}, \"matrix\": intervals})\n\t\t}\n\t\treturn peak\n\t}()\n\ttrace(\"完成：最大重叠数是下界；按起点分配时可复用已结束的组，恰好达到下界。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "divideIntervalsIntoMinimumNumberOfGroups",
+  "parameters": [
+    {
+      "name": "intervals",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "intervals": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 pos 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "最大重叠数是下界；按起点分配时可复用已结束的组，恰好达到下界。前一步 pos = 3，这一步 live = 2，peak = 3，pos = 4。"
+  }
+}

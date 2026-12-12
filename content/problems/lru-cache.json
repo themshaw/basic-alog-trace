@@ -1,0 +1,241 @@
+{
+  "id": "lru-cache",
+  "number": 146,
+  "title": "LRU 缓存",
+  "englishTitle": "LRU Cache",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 646,
+  "minutes": 40,
+  "description": "容量capacity的LRU缓存，按ops执行put/get。put使用对应key/value且输出0；get输出缓存值或-1。三个操作数组等长。允许容量0。",
+  "constraints": [
+    "capacity≥0；ops仅put/get，keys、values与ops等长；值为非负整数，-1保留为缺失。"
+  ],
+  "story": "桌上只能摆几本常用书，每次翻阅都移到最顺手处，放不下时移走最久没碰的那本。",
+  "intuition": "哈希表定位节点，双向链表维护使用顺序，查询与移动都不必扫描。",
+  "invariant": "链表从头到尾按最近使用到最久未使用排列，map与链表节点一一对应。",
+  "walkthrough": [
+    {
+      "title": "常数定位",
+      "text": "map[key]找到值与所在链表节点。"
+    },
+    {
+      "title": "更新新鲜度",
+      "text": "get命中或put覆盖都把节点移到头部。"
+    },
+    {
+      "title": "淘汰尾部",
+      "text": "新键让容量超限时删除尾前节点并同步删map。"
+    }
+  ],
+  "hints": [
+    "map[key]找到值与所在链表节点。",
+    "get命中或put覆盖都把节点移到头部。"
+  ],
+  "pitfalls": [
+    "get命中不更新顺序会违反LRU。",
+    "只删链表不删map会残留过期键。"
+  ],
+  "complexity": {
+    "time": "每操作 O(1)",
+    "space": "O(capacity)",
+    "explanation": "map查找与双向链表摘插都是常数操作。"
+  },
+  "functionName": "exercise146",
+  "parameters": [
+    {
+      "name": "capacity",
+      "goType": "int"
+    },
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "keys",
+      "goType": "[]int"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise146(capacity int, ops []string, keys []int, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise146(capacity int, ops []string, keys []int, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"variables\": map[string]any{\"capacity\": capacity, \"ops\": ops, \"keys\": keys, \"values\": values}})\n\tanswer := solve(capacity, ops, keys, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(capacity int, ops []string, keys []int, values []int) []int {\n\thead, tail := &CacheNode{}, &CacheNode{}\n\thead.Next = tail\n\ttail.Prev = head\n\titems := map[int]*CacheNode{}\n\tfront := func(n *CacheNode) { n.Prev = head; n.Next = head.Next; head.Next.Prev = n; head.Next = n }\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tanswer := 0\n\t\tnode, ok := items[keys[i]]\n\t\tif op == \"get\" {\n\t\t\tanswer = -1\n\t\t\tif ok {\n\t\t\t\tanswer = node.Value\n\t\t\t\tunlink(node)\n\t\t\t\tfront(node)\n\t\t\t}\n\t\t} else if capacity > 0 {\n\t\t\tif ok {\n\t\t\t\tnode.Value = values[i]\n\t\t\t\tunlink(node)\n\t\t\t\tfront(node)\n\t\t\t} else {\n\t\t\t\tnode = &CacheNode{Key: keys[i], Value: values[i]}\n\t\t\t\titems[keys[i]] = node\n\t\t\t\tfront(node)\n\t\t\t\tif len(items) > capacity {\n\t\t\t\t\tvictim := tail.Prev\n\t\t\t\t\tunlink(victim)\n\t\t\t\t\tdelete(items, victim.Key)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"左侧最近使用，右侧是下一个淘汰候选\", map[string]any{\"queue\": cacheKeys(head, tail), \"variables\": map[string]any{\"operation\": op, \"key\": keys[i]}, \"result\": out})\n\t}\n\treturn out\n}\n\ntype CacheNode struct {\n\tKey, Value int\n\tPrev, Next *CacheNode\n}\n\nfunc unlink(n *CacheNode) { n.Prev.Next = n.Next; n.Next.Prev = n.Prev }\nfunc cacheKeys(head, tail *CacheNode) []int {\n\tout := []int{}\n\tfor n := head.Next; n != tail; n = n.Next {\n\t\tout = append(out, n.Key)\n\t}\n\treturn out\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "capacity": 2,
+    "ops": [
+      "put",
+      "put",
+      "get",
+      "put",
+      "get",
+      "get"
+    ],
+    "keys": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      3
+    ],
+    "values": [
+      10,
+      20,
+      0,
+      30,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "capacity": 2,
+        "ops": [
+          "put",
+          "put",
+          "get",
+          "put",
+          "get",
+          "get"
+        ],
+        "keys": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3
+        ],
+        "values": [
+          10,
+          20,
+          0,
+          30,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        10,
+        0,
+        -1,
+        30
+      ],
+      "name": "读取更新新鲜度"
+    },
+    {
+      "input": {
+        "capacity": 0,
+        "ops": [
+          "put",
+          "get"
+        ],
+        "keys": [
+          1,
+          1
+        ],
+        "values": [
+          5,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        -1
+      ],
+      "name": "零容量扩展"
+    },
+    {
+      "input": {
+        "capacity": 1,
+        "ops": [
+          "put",
+          "put",
+          "get"
+        ],
+        "keys": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          2,
+          3,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3
+      ],
+      "name": "覆盖原键"
+    },
+    {
+      "input": {
+        "capacity": 2,
+        "ops": [
+          "get"
+        ],
+        "keys": [
+          9
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "缺失键"
+    },
+    {
+      "input": {
+        "capacity": 1,
+        "ops": [
+          "put",
+          "put",
+          "get",
+          "get"
+        ],
+        "keys": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "values": [
+          5,
+          6,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        -1,
+        6
+      ],
+      "name": "淘汰旧键"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "链表从头到尾按最近使用到最久未使用排列，map与链表节点一一对应。",
+      "get命中不更新顺序会违反LRU。"
+    ],
+    "answer": 1,
+    "explanation": "哈希表定位节点，双向链表维护使用顺序，查询与移动都不必扫描。 链表从头到尾按最近使用到最久未使用排列，map与链表节点一一对应。"
+  }
+}

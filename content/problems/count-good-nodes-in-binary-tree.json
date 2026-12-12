@@ -1,0 +1,142 @@
+{
+  "id": "count-good-nodes-in-binary-tree",
+  "number": 1448,
+  "title": "统计二叉树中好节点的数目",
+  "englishTitle": "Count Good Nodes in Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11448,
+  "description": "非空二叉树中，若根到某一节点的路径上没有比该节点更大的值，就称其为好节点。求好节点数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,1,4,3,null,1,5] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "递归沿路径向下传递所有祖先的最大值，当前值不小于它就计数。",
+  "invariant": "子节点只需要知道路径最大值，其他分支里的更大节点不会对它产生影响。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,1,4,3,null,1,5]。递归沿路径向下传递所有祖先的最大值，当前值不小于它就计数。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "子节点只需要知道路径最大值，其他分支里的更大节点不会对它产生影响。第 4 步结束时，ans = 2，hi = 3，p.Val = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [3,3,null,4,2] 时，答案为 3。等于祖先最大值也算好节点，根节点始终符合。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "递归沿路径向下传递所有祖先的最大值，当前值不小于它就计数。"
+  ],
+  "pitfalls": [
+    "等于祖先最大值也算好节点，根节点始终符合。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "递归沿路径向下传递所有祖先的最大值，当前值不小于它就计数。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func countGoodNodesInBinaryTree(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countGoodNodesInBinaryTree(root *TreeNode) int {\n\ttrace(\"开始：递归沿路径向下传递所有祖先的最大值，当前值不小于它就计数。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tans := 0\n\t\tvar walk func(*TreeNode, int)\n\t\twalk = func(p *TreeNode, hi int) {\n\t\t\tif p == nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tif p.Val >= hi {\n\t\t\t\tans++\n\t\t\t}\n\t\t\thi = max(hi, p.Val)\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，hi = %v，答案 = %v\", p.Val, hi, ans), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"hi\": hi, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\twalk(p.Left, hi)\n\t\t\twalk(p.Right, hi)\n\t\t}\n\t\twalk(root, root.Val)\n\t\treturn ans\n\t}()\n\ttrace(\"完成：子节点只需要知道路径最大值，其他分支里的更大节点不会对它产生影响。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countGoodNodesInBinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      3,
+      1,
+      4,
+      3,
+      null,
+      1,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          1,
+          4,
+          3,
+          null,
+          1,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          3,
+          null,
+          4,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          -2,
+          -3,
+          -1
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "子节点只需要知道路径最大值，其他分支里的更大节点不会对它产生影响。前一步 ans = 2，这一步 hi = 4，p.Val = 4，ans = 3。"
+  }
+}

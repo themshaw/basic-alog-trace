@@ -1,0 +1,109 @@
+{
+  "id": "beautiful-arrangement",
+  "number": 526,
+  "title": "优美的排列",
+  "englishTitle": "Beautiful Arrangement",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10526,
+  "description": "将 1 到 n 各用一次。若每个位置的值和位置编号中至少一个能整除另一个，称排列优美。求排列数，位置从一开始，1≤n≤15。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 3 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "用二进制掩码表示已经放好的数字集合，集合大小加一即下一个位置。",
+  "invariant": "后续合法选择只依赖剩余数字和当前位号，所以同集合的排列数可以合并。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 3。用二进制掩码表示已经放好的数字集合，集合大小加一即下一个位置。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "后续合法选择只依赖剩余数字和当前位号，所以同集合的排列数可以合并。第 6 步结束时，count = 1，mask = 2，pos = 2，v = 1。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。整除关系两种方向满足任意一种即可，不能把两个方向当作两次选择。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "用二进制掩码表示已经放好的数字集合，集合大小加一即下一个位置。"
+  ],
+  "pitfalls": [
+    "整除关系两种方向满足任意一种即可，不能把两个方向当作两次选择。"
+  ],
+  "complexity": {
+    "time": "O(n·2ⁿ)",
+    "space": "O(2ⁿ)",
+    "explanation": "用二进制掩码表示已经放好的数字集合，集合大小加一即下一个位置。按这一路径，时间为 O(n·2ⁿ)，辅助空间为 O(2ⁿ)。"
+  },
+  "starterCode": "func countArrangement(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countArrangement(n int) int {\n\ttrace(\"开始：用二进制掩码表示已经放好的数字集合，集合大小加一即下一个位置。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tdp := make([]int, 1<<n)\n\t\tdp[0] = 1\n\t\tfor mask, count := range dp {\n\t\t\tif count == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tpos := 1\n\t\t\tfor b := mask; b > 0; b &= b - 1 {\n\t\t\t\tpos++\n\t\t\t}\n\t\t\tfor v := 1; v <= n; v++ {\n\t\t\t\tbit := 1 << (v - 1)\n\t\t\t\tif mask&bit == 0 && (v%pos == 0 || pos%v == 0) {\n\t\t\t\t\tdp[mask|bit] += count\n\t\t\t\t\ttrace(fmt.Sprintf(\"位掩码 = %v，pos = %v，当前值 = %v\", mask, pos, v), map[string]any{\"variables\": map[string]any{\"mask\": mask, \"pos\": pos, \"v\": v, \"count\": count}})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn dp[len(dp)-1]\n\t}()\n\ttrace(\"完成：后续合法选择只依赖剩余数字和当前位号，所以同集合的排列数可以合并。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countArrangement",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 8,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 10,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 count 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "后续合法选择只依赖剩余数字和当前位号，所以同集合的排列数可以合并。前一步 count = 1，这一步 mask = 3，pos = 3，v = 3，count = 2。"
+  }
+}

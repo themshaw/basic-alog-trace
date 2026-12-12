@@ -1,0 +1,266 @@
+{
+  "id": "lfu-cache",
+  "number": 460,
+  "title": "LFU 缓存",
+  "englishTitle": "LFU Cache",
+  "topic": "design",
+  "difficulty": "hard",
+  "order": 960,
+  "minutes": 55,
+  "description": "put/get接口同LRU，但满容量时先淘汰访问次数最少的键；同频次淘汰最久未使用者。新键频次1，get命中和put覆盖都加1。修改操作输出0，缺失get输出-1。",
+  "constraints": [
+    "capacity≥0，ops仅put/get，keys/values等长；缓存值非负。"
+  ],
+  "story": "书架先淘汰最少翻阅的书，翻阅次数相同再看谁最久没被碰过。",
+  "intuition": "频次映射到双向链表，每个频次组内部按LRU排列；minFreq直接定位淘汰组。",
+  "invariant": "每键只在其真实频次的链表中，minFreq指向所有缓存键的最小频次。",
+  "walkthrough": [
+    {
+      "title": "按频次分组",
+      "text": "每组头部最新、尾部最旧。"
+    },
+    {
+      "title": "访问升级",
+      "text": "从旧频次组摘下，频次加1后放新组头。"
+    },
+    {
+      "title": "最小组淘汰",
+      "text": "从minFreq组尾删除；新插入后minFreq置1。"
+    }
+  ],
+  "hints": [
+    "每组头部最新、尾部最旧。",
+    "从旧频次组摘下，频次加1后放新组头。"
+  ],
+  "pitfalls": [
+    "同频也有LRU规则，不能任意删除。",
+    "最小频次组被搬空时必须推进minFreq。"
+  ],
+  "complexity": {
+    "time": "每操作 O(1)",
+    "space": "O(capacity)",
+    "explanation": "键定位、频次组定位、组内摘插都为常数；trace排序不计普通解法。"
+  },
+  "functionName": "exercise460",
+  "parameters": [
+    {
+      "name": "capacity",
+      "goType": "int"
+    },
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "keys",
+      "goType": "[]int"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise460(capacity int, ops []string, keys []int, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise460(capacity int, ops []string, keys []int, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"variables\": map[string]any{\"capacity\": capacity, \"ops\": ops, \"keys\": keys, \"values\": values}})\n\tanswer := solve(capacity, ops, keys, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(capacity int, ops []string, keys []int, values []int) []int {\n\titems := map[int]*FNode{}\n\tgroups := map[int]*FList{}\n\tminFreq := 0\n\tgroup := func(f int) *FList {\n\t\tif groups[f] == nil {\n\t\t\tgroups[f] = newFList()\n\t\t}\n\t\treturn groups[f]\n\t}\n\ttouch := func(n *FNode) {\n\t\told := groups[n.Freq]\n\t\told.remove(n)\n\t\tif n.Freq == minFreq && old.Size == 0 {\n\t\t\tminFreq++\n\t\t}\n\t\tif old.Size == 0 {\n\t\t\tdelete(groups, n.Freq)\n\t\t}\n\t\tn.Freq++\n\t\tgroup(n.Freq).front(n)\n\t}\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tanswer := 0\n\t\tn, ok := items[keys[i]]\n\t\tif op == \"get\" {\n\t\t\tanswer = -1\n\t\t\tif ok {\n\t\t\t\tanswer = n.Value\n\t\t\t\ttouch(n)\n\t\t\t}\n\t\t} else if capacity > 0 {\n\t\t\tif ok {\n\t\t\t\tn.Value = values[i]\n\t\t\t\ttouch(n)\n\t\t\t} else {\n\t\t\t\tif len(items) == capacity {\n\t\t\t\t\tl := groups[minFreq]\n\t\t\t\t\tvictim := l.Tail.Prev\n\t\t\t\t\tl.remove(victim)\n\t\t\t\t\tdelete(items, victim.Key)\n\t\t\t\t\tif l.Size == 0 {\n\t\t\t\t\t\tdelete(groups, minFreq)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tn = &FNode{Key: keys[i], Value: values[i], Freq: 1}\n\t\t\t\titems[n.Key] = n\n\t\t\t\tgroup(1).front(n)\n\t\t\t\tminFreq = 1\n\t\t\t}\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"按频次分组，组内从最近使用到最久未使用；最低频组末行是淘汰候选\", frequencyState(groups, minFreq, op, keys[i], out))\n\t}\n\treturn out\n}\n\ntype FNode struct {\n\tKey, Value, Freq int\n\tPrev, Next       *FNode\n}\ntype FList struct {\n\tHead, Tail *FNode\n\tSize       int\n}\n\nfunc newFList() *FList {\n\th, t := &FNode{}, &FNode{}\n\th.Next = t\n\tt.Prev = h\n\treturn &FList{Head: h, Tail: t}\n}\nfunc (l *FList) remove(n *FNode) { n.Prev.Next = n.Next; n.Next.Prev = n.Prev; l.Size-- }\nfunc (l *FList) front(n *FNode) {\n\tn.Prev = l.Head\n\tn.Next = l.Head.Next\n\tl.Head.Next.Prev = n\n\tl.Head.Next = n\n\tl.Size++\n}\nfunc frequencyState(groups map[int]*FList, minFreq int, op string, key int, out []int) map[string]any {\n\tfrequencies := []int{}\n\tfor f, l := range groups {\n\t\tif l.Size > 0 {\n\t\t\tfrequencies = append(frequencies, f)\n\t\t}\n\t}\n\tsort.Ints(frequencies)\n\trows := [][]string{{\"频次\", \"键\", \"值\", \"新旧\"}}\n\tcandidate := \"空缓存\"\n\tfor _, f := range frequencies {\n\t\tl := groups[f]\n\t\trank := 1\n\t\tfor n := l.Head.Next; n != l.Tail; n = n.Next {\n\t\t\tposition := \"#\" + strconv.Itoa(rank)\n\t\t\tif n.Prev == l.Head {\n\t\t\t\tposition = \"MRU\"\n\t\t\t}\n\t\t\tif n.Next == l.Tail {\n\t\t\t\tposition = \"LRU\"\n\t\t\t\tif l.Size == 1 {\n\t\t\t\t\tposition = \"唯一\"\n\t\t\t\t}\n\t\t\t\tif f == minFreq {\n\t\t\t\t\tcandidate = strconv.Itoa(n.Key)\n\t\t\t\t}\n\t\t\t}\n\t\t\trows = append(rows, []string{strconv.Itoa(f), strconv.Itoa(n.Key), strconv.Itoa(n.Value), position})\n\t\t\trank++\n\t\t}\n\t}\n\treturn map[string]any{\"matrix\": rows, \"variables\": map[string]any{\"minFrequency\": minFreq, \"operation\": op, \"key\": key, \"nextEviction\": candidate, \"order\": \"频次从小到大；每组从上到下 MRU → LRU\"}, \"result\": out}\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "capacity": 2,
+    "ops": [
+      "put",
+      "put",
+      "get",
+      "put",
+      "get",
+      "get",
+      "put",
+      "get",
+      "get"
+    ],
+    "keys": [
+      1,
+      2,
+      1,
+      3,
+      2,
+      3,
+      4,
+      1,
+      4
+    ],
+    "values": [
+      1,
+      2,
+      0,
+      3,
+      0,
+      0,
+      4,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "capacity": 2,
+        "ops": [
+          "put",
+          "put",
+          "get",
+          "put",
+          "get",
+          "get",
+          "put",
+          "get",
+          "get"
+        ],
+        "keys": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3,
+          4,
+          1,
+          4
+        ],
+        "values": [
+          1,
+          2,
+          0,
+          3,
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        0,
+        -1,
+        3,
+        0,
+        -1,
+        4
+      ],
+      "name": "频次优先同频LRU"
+    },
+    {
+      "input": {
+        "capacity": 0,
+        "ops": [
+          "put",
+          "get"
+        ],
+        "keys": [
+          1,
+          1
+        ],
+        "values": [
+          9,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        -1
+      ],
+      "name": "零容量"
+    },
+    {
+      "input": {
+        "capacity": 1,
+        "ops": [
+          "put",
+          "put",
+          "get"
+        ],
+        "keys": [
+          1,
+          1,
+          1
+        ],
+        "values": [
+          2,
+          3,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3
+      ],
+      "name": "覆盖增加频次"
+    },
+    {
+      "input": {
+        "capacity": 2,
+        "ops": [
+          "put",
+          "put",
+          "put",
+          "get",
+          "get"
+        ],
+        "keys": [
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "values": [
+          1,
+          2,
+          3,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        -1,
+        2
+      ],
+      "name": "同频淘汰最久未用"
+    },
+    {
+      "input": {
+        "capacity": 1,
+        "ops": [
+          "get"
+        ],
+        "keys": [
+          4
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "未命中不增频"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "同频也有LRU规则，不能任意删除。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "每键只在其真实频次的链表中，minFreq指向所有缓存键的最小频次。"
+    ],
+    "answer": 2,
+    "explanation": "频次映射到双向链表，每个频次组内部按LRU排列；minFreq直接定位淘汰组。 每键只在其真实频次的链表中，minFreq指向所有缓存键的最小频次。"
+  }
+}

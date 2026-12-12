@@ -1,0 +1,139 @@
+{
+  "id": "largest-plus-sign",
+  "number": 764,
+  "title": "最大加号标志",
+  "englishTitle": "Largest Plus Sign",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10764,
+  "description": "n×n 方阵默认是 1，mines 列出置零格的行列坐标。k 阶加号由中心和上下左右各 k−1 个连续的 1 构成。返回最大阶数，不存在则返回 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5，mines = [[4,2]] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按行、按列分别正向和反向扫描，在每个位置取四个方向连续 1 数量的最小值。",
+  "invariant": "四个方向都把中心计入，最短的那条臂决定此处能放下的最大加号阶数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5，mines = [[4,2]]。按行、按列分别正向和反向扫描，在每个位置取四个方向连续 1 数量的最小值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "四个方向都把中心计入，最短的那条臂决定此处能放下的最大加号阶数。第 3 步结束时，dp[r] = [1,2,3,2,1]，r = 1。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，mines = [[0,0]] 时，答案为 0。扫到零时本方向的长度归零；单独一个 1 也算一阶。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按行、按列分别正向和反向扫描，在每个位置取四个方向连续 1 数量的最小值。"
+  ],
+  "pitfalls": [
+    "扫到零时本方向的长度归零；单独一个 1 也算一阶。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "explanation": "按行、按列分别正向和反向扫描，在每个位置取四个方向连续 1 数量的最小值。按这一路径，时间为 O(n²)，辅助空间为 O(n²)。"
+  },
+  "starterCode": "func largestPlusSign(n int, mines [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func largestPlusSign(n int, mines [][]int) int {\n\ttrace(\"开始：按行、按列分别正向和反向扫描，在每个位置取四个方向连续 1 数量的最小值。\", map[string]any{\"matrix\": mines})\n\tanswer := func() int {\n\t\tdp := make([][]int, n)\n\t\tfor i := range dp {\n\t\t\tdp[i] = make([]int, n)\n\t\t\tfor j := range dp[i] {\n\t\t\t\tdp[i][j] = n\n\t\t\t}\n\t\t}\n\t\tfor _, p := range mines {\n\t\t\tdp[p[0]][p[1]] = 0\n\t\t}\n\t\tfor r := 0; r < n; r++ {\n\t\t\tl, h, u, d := 0, 0, 0, 0\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tk := n - 1 - j\n\t\t\t\tl++\n\t\t\t\th++\n\t\t\t\tu++\n\t\t\t\td++\n\t\t\t\tif dp[r][j] == 0 {\n\t\t\t\t\tl = 0\n\t\t\t\t}\n\t\t\t\tif dp[r][k] == 0 {\n\t\t\t\t\th = 0\n\t\t\t\t}\n\t\t\t\tif dp[j][r] == 0 {\n\t\t\t\t\tu = 0\n\t\t\t\t}\n\t\t\t\tif dp[k][r] == 0 {\n\t\t\t\t\td = 0\n\t\t\t\t}\n\t\t\t\tdp[r][j] = min(dp[r][j], l)\n\t\t\t\tdp[r][k] = min(dp[r][k], h)\n\t\t\t\tdp[j][r] = min(dp[j][r], u)\n\t\t\t\tdp[k][r] = min(dp[k][r], d)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"右界 = %v，dp[r] = %v\", r, dp[r]), map[string]any{\"variables\": map[string]any{\"r\": r, \"dp[r]\": dp[r]}, \"matrix\": mines})\n\t\t}\n\t\tbest := 0\n\t\tfor _, row := range dp {\n\t\t\tfor _, x := range row {\n\t\t\t\tbest = max(best, x)\n\t\t\t}\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：四个方向都把中心计入，最短的那条臂决定此处能放下的最大加号阶数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "largestPlusSign",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "mines",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5,
+    "mines": [
+      [
+        4,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5,
+        "mines": [
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "mines": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1,
+        "mines": []
+      },
+      "expected": 1,
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "n": 3,
+        "mines": []
+      },
+      "expected": 2,
+      "name": "空输入 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "mines": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 r 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "四个方向都把中心计入，最短的那条臂决定此处能放下的最大加号阶数。前一步 r = 1，这一步 dp[r] = [1,2,2,2,1]，r = 2。"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "sorted-squares",
+  "number": 977,
+  "title": "有序数组的平方",
+  "englishTitle": "Squares of a Sorted Array",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 48,
+  "minutes": 15,
+  "description": "对非递减数组每个数平方，返回仍按非递减排列的结果。",
+  "constraints": [
+    "nums 非递减，允许空；各值绝对值不超过10000",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "负数的绝对值也可能很大，最大的平方像重箱子，总在两头之一。",
+  "intuition": "比较两端平方，把较大者放到结果最末空位；每次固定当前最大平方。",
+  "invariant": "结果 write 右边已是排好序的最大平方；未处理原值仍在 [left,right]。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 分配结果",
+      "text": "长度与输入相同，从末尾写。"
+    },
+    {
+      "title": "第2步 · 比较两端",
+      "text": "选择平方较大的一侧。"
+    },
+    {
+      "title": "第3步 · 向内收缩",
+      "text": "被选侧移一步，写位置左移。"
+    }
+  ],
+  "hints": [
+    "长度与输入相同，从末尾写。",
+    "比较两端平方，把较大者放到结果最末空位；每次固定当前最大平方。"
+  ],
+  "pitfalls": [
+    "直接依次平方会破坏含负数数组的顺序。",
+    "从结果前端写较大平方会得到降序。"
+  ],
+  "quiz": {
+    "question": "[-5,-1,3] 的最大平方来自哪里？",
+    "options": [
+      "最右端 3",
+      "最左端 -5",
+      "中间 -1"
+    ],
+    "answer": 1,
+    "explanation": "非递减原数组的最大绝对值在两端之一，这里|-5|最大。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每项平方写入一次，结果单独分配。"
+  },
+  "functionName": "sortedSquares",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func sortedSquares(nums []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func sortedSquares(nums []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tout := make([]int, len(nums))\n\tleft, right := 0, len(nums)-1\n\tfor write := len(nums) - 1; write >= 0; write-- {\n\t\ta, b := nums[left]*nums[left], nums[right]*nums[right]\n\t\tif a > b {\n\t\t\tout[write] = a\n\t\t\tleft++\n\t\t} else {\n\t\t\tout[write] = b\n\t\t\tright--\n\t\t}\n\t\ttrace(\"把较大的端点平方放入结果末端\", map[string]any{\"array\": nums, \"auxiliary\": out, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"write\": write}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      -5,
+      -1,
+      0,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -5,
+          -1,
+          0,
+          3
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        9,
+        25
+      ],
+      "name": "含负数"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          -4,
+          -2
+        ]
+      },
+      "expected": [
+        4,
+        16
+      ],
+      "name": "全负数"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          2
+        ]
+      },
+      "expected": [
+        4,
+        4
+      ],
+      "name": "平方相同"
+    }
+  ]
+}

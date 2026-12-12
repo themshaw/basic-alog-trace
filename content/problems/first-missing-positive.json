@@ -1,0 +1,139 @@
+{
+  "id": "first-missing-positive",
+  "number": 41,
+  "title": "缺失的第一个正数",
+  "englishTitle": "First Missing Positive",
+  "topic": "array",
+  "difficulty": "hard",
+  "order": 1041,
+  "minutes": 40,
+  "description": "返回数组中没有出现过的最小正整数，要求线性时间、常数额外空间。允许修改nums。",
+  "story": "给1到n号物品安排对应抽屉，把每件能放的物品送到自己的编号位置。",
+  "intuition": "长度n的数组答案最多n+1，让数字x归位到下标x-1。",
+  "invariant": "结束归位后，如果数值i+1存在，就一定出现在位置i。",
+  "walkthrough": [
+    {
+      "title": "归位有效数字",
+      "text": "只处理1到n范围内的值。"
+    },
+    {
+      "title": "防止重复交换",
+      "text": "目标位置已经等于当前值就停止。"
+    },
+    {
+      "title": "扫描缺口",
+      "text": "第一个不等于i+1的位置就是答案。"
+    }
+  ],
+  "pitfalls": [
+    "负数和大于n的数没有对应抽屉。",
+    "重复值若不判断会无限交换。"
+  ],
+  "hints": [
+    "只处理1到n范围内的值。",
+    "长度n的数组答案最多n+1，让数字x归位到下标x-1。"
+  ],
+  "quiz": {
+    "question": "长度n的数组为何答案不会大于n+1？",
+    "options": [
+      "最小正数总是1",
+      "n个位置最多覆盖前n个正整数",
+      "数组元素都不超过n"
+    ],
+    "answer": 1,
+    "explanation": "n个位置最多覆盖前n个正整数。结束归位后，如果数值i+1存在，就一定出现在位置i。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每次有效交换使至少一个数归位，因此交换总数线性。"
+  },
+  "constraints": [
+    "nums长度0到10000，元素为32位有符号整数；允许修改数组。"
+  ],
+  "functionName": "firstMissingPositive",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func firstMissingPositive(nums []int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func firstMissingPositive(nums []int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tn := len(nums)\n\t\tfor i := 0; i < n; i++ {\n\t\t\tfor nums[i] >= 1 && nums[i] <= n && nums[nums[i]-1] != nums[i] {\n\t\t\t\tj := nums[i] - 1\n\t\t\t\tnums[i], nums[j] = nums[j], nums[i]\n\t\t\t}\n\n\t\t\ttrace(\"把当前可归位数字送回对应下标\", map[string]any{\"array\": nums, \"active\": []int{i}})\n\n\t\t}\n\t\tfor i := range nums {\n\t\t\tv := nums[i]\n\t\t\tif v != i+1 {\n\t\t\t\treturn i + 1\n\t\t\t}\n\t\t}\n\t\treturn n + 1\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      3,
+      4,
+      -1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "name": "中间缺口",
+      "input": {
+        "nums": [
+          3,
+          4,
+          -1,
+          1
+        ]
+      },
+      "expected": 2
+    },
+    {
+      "name": "前缀完整",
+      "input": {
+        "nums": [
+          1,
+          2,
+          0
+        ]
+      },
+      "expected": 3
+    },
+    {
+      "name": "缺1",
+      "input": {
+        "nums": [
+          7,
+          8,
+          9,
+          11,
+          12
+        ]
+      },
+      "expected": 1
+    },
+    {
+      "name": "重复",
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": 2
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": []
+      },
+      "expected": 1
+    },
+    {
+      "name": "全覆盖",
+      "input": {
+        "nums": [
+          2,
+          1
+        ]
+      },
+      "expected": 3
+    }
+  ]
+}

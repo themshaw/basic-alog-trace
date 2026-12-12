@@ -1,0 +1,144 @@
+{
+  "id": "slowest-key",
+  "number": 1629,
+  "title": "按键持续时间最长的键",
+  "englishTitle": "Slowest Key",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11629,
+  "description": "从 0 秒开始无缝按键，给定严格递增的松开时刻与等长小写键名串。返回单次按压最久的键，并列选字母大的。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 releaseTimes = [9,29,49,50]，keysPressed = \"cbcd\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "当前时刻减上次松开时刻就是持续时间。",
+  "invariant": "最优记录先按时长再按字母比较。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "releaseTimes = [9,29,49,50]，keysPressed = \"cbcd\"。当前时刻减上次松开时刻就是持续时间。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "最优记录先按时长再按字母比较。第 2 步结束时，best = 9，duration = 9，i = 0，key = \"c\"。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 \"c\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "releaseTimes = [1,2]，keysPressed = \"az\" 时，答案为 \"z\"。同一个键的多次按压不能相加。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "当前时刻减上次松开时刻就是持续时间。"
+  ],
+  "pitfalls": [
+    "同一个键的多次按压不能相加。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "当前时刻减上次松开时刻就是持续时间。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func slowestKey(releaseTimes []int, keysPressed string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func slowestKey(releaseTimes []int, keysPressed string) string {\n\ttrace(\"开始：当前时刻减上次松开时刻就是持续时间。\", map[string]any{\"array\": releaseTimes})\n\tanswer := func() string {\n\t\tlast, best := 0, 0\n\t\tkey := \"\"\n\t\tfor i := range releaseTimes {\n\t\t\tt := releaseTimes[i]\n\t\t\tduration := t - last\n\t\t\tk := keysPressed[i : i+1]\n\t\t\tif duration > best || duration == best && k > key {\n\t\t\t\tbest, key = duration, k\n\t\t\t}\n\t\t\tlast = t\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，duration = %v，当前最优 = %v\", i, duration, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"duration\": duration, \"best\": best, \"key\": key}, \"array\": releaseTimes, \"active\": []int{i}})\n\t\t}\n\t\treturn key\n\t}()\n\ttrace(\"完成：最优记录先按时长再按字母比较。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "slowestKey",
+  "parameters": [
+    {
+      "name": "releaseTimes",
+      "goType": "[]int"
+    },
+    {
+      "name": "keysPressed",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "releaseTimes": [
+      9,
+      29,
+      49,
+      50
+    ],
+    "keysPressed": "cbcd"
+  },
+  "tests": [
+    {
+      "input": {
+        "releaseTimes": [
+          9,
+          29,
+          49,
+          50
+        ],
+        "keysPressed": "cbcd"
+      },
+      "expected": "c",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "releaseTimes": [
+          1,
+          2
+        ],
+        "keysPressed": "az"
+      },
+      "expected": "z",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "releaseTimes": [
+          3,
+          5
+        ],
+        "keysPressed": "za"
+      },
+      "expected": "z",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "releaseTimes": [
+          2,
+          5,
+          7
+        ],
+        "keysPressed": "aba"
+      },
+      "expected": "b",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "releaseTimes": [
+          1,
+          3,
+          6
+        ],
+        "keysPressed": "xyz"
+      },
+      "expected": "z",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "20",
+      "9",
+      "21"
+    ],
+    "answer": 0,
+    "explanation": "最优记录先按时长再按字母比较。前一步 best = 9，这一步 duration = 20，i = 1，key = \"b\"，best = 20。"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "maximum-product-of-three-numbers",
+  "number": 628,
+  "title": "三个数的最大乘积",
+  "englishTitle": "Maximum Product of Three Numbers",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10628,
+  "description": "至少三个整数，各数绝对值不超过一千。选三个不同下标，求最大乘积。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [-10,-10,5,2] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "扫描维护三个最大值和两个最小值，比较最大的三个数相乘与两个最小数乘最大数。",
+  "invariant": "若最大乘积用到一对负数，这对数越小，得到的正因子越大。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [-10,-10,5,2]。扫描维护三个最大值和两个最小值，比较最大的三个数相乘与两个最小数乘最大数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "若最大乘积用到一对负数，这对数越小，得到的正因子越大。第 3 步结束时，a = -10，b = -10，c = -1001，v = -10，x = -10，y = -10。先推算 c，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 500。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3] 时，答案为 6。三个数可能全为负数，最大值不能从零初始化。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "扫描维护三个最大值和两个最小值，比较最大的三个数相乘与两个最小数乘最大数。"
+  ],
+  "pitfalls": [
+    "三个数可能全为负数，最大值不能从零初始化。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "扫描维护三个最大值和两个最小值，比较最大的三个数相乘与两个最小数乘最大数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumProduct(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumProduct(nums []int) int {\n\ttrace(\"开始：扫描维护三个最大值和两个最小值，比较最大的三个数相乘与两个最小数乘最大数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\ta, b, c, x, y := -1001, -1001, -1001, 1001, 1001\n\t\tfor _, v := range nums {\n\t\t\tif v > a {\n\t\t\t\ta, b, c = v, a, b\n\t\t\t} else if v > b {\n\t\t\t\tb, c = v, b\n\t\t\t} else if v > c {\n\t\t\t\tc = v\n\t\t\t}\n\t\t\tif v < x {\n\t\t\t\tx, y = v, x\n\t\t\t} else if v < y {\n\t\t\t\ty = v\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，a = %v，b = %v\", v, a, b), map[string]any{\"variables\": map[string]any{\"v\": v, \"a\": a, \"b\": b, \"c\": c, \"x\": x, \"y\": y}, \"array\": nums})\n\t\t}\n\t\treturn max(a*b*c, a*x*y)\n\t}()\n\ttrace(\"完成：若最大乘积用到一对负数，这对数越小，得到的正因子越大。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumProduct",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      -10,
+      -10,
+      5,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -10,
+          -10,
+          5,
+          2
+        ]
+      },
+      "expected": 500,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 6,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          -2,
+          -3,
+          -4
+        ]
+      },
+      "expected": -6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 c 的值是多少？",
+    "options": [
+      "-1001",
+      "-9",
+      "-10"
+    ],
+    "answer": 2,
+    "explanation": "若最大乘积用到一对负数，这对数越小，得到的正因子越大。前一步 c = -1001，这一步 a = 5，b = -10，v = 5，x = -10，y = -10，c = -10。"
+  }
+}

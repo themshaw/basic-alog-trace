@@ -1,0 +1,109 @@
+{
+  "id": "maximum-swap",
+  "number": 670,
+  "title": "最大交换",
+  "englishTitle": "Maximum Swap",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10670,
+  "description": "非负整数不超过一亿，最多交换两位一次，求能得到的最大整数。d 为位数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = 2736 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "记录每个数字最右边的下标。从高位向低位寻找第一次能换成更大数字的位置。",
+  "invariant": "高位增大优先级最高。若想换入的数字出现数次，让被换出的小数尽量靠右最好。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = 2736。记录每个数字最右边的下标。从高位向低位寻找第一次能换成更大数字的位置。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "高位增大优先级最高。若想换入的数字出现数次，让被换出的小数尽量靠右最好。第 1 步结束时，num = 2736。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 7236。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = 9973 时，答案为 9973。后面没有更大的数字时保持原数，不能强行交换。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "记录每个数字最右边的下标。从高位向低位寻找第一次能换成更大数字的位置。"
+  ],
+  "pitfalls": [
+    "后面没有更大的数字时保持原数，不能强行交换。"
+  ],
+  "complexity": {
+    "time": "O(d)",
+    "space": "O(d)",
+    "explanation": "记录每个数字最右边的下标。从高位向低位寻找第一次能换成更大数字的位置。按这一路径，时间为 O(d)，辅助空间为 O(d)。"
+  },
+  "starterCode": "func maximumSwap(num int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumSwap(num int) int {\n\ttrace(\"开始：记录每个数字最右边的下标。从高位向低位寻找第一次能换成更大数字的位置。\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tanswer := func() int {\n\t\ta := []byte(strconv.Itoa(num))\n\t\tvar last [10]int\n\t\tfor i, x := range a {\n\t\t\tlast[x-48] = i\n\t\t}\n\t\tfor i, x := range a {\n\t\t\tfor d := 9; d > int(x-48); d-- {\n\t\t\t\tj := last[d]\n\t\t\t\tif j > i {\n\t\t\t\t\ta[i], a[j] = a[j], a[i]\n\t\t\t\t\tans, _ := strconv.Atoi(string(a))\n\t\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，答案 = %v\", i, j, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"ans\": ans}})\n\t\t\t\t\treturn ans\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn num\n\t}()\n\ttrace(\"完成：高位增大优先级最高。若想换入的数字出现数次，让被换出的小数尽量靠右最好。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumSwap",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": 2736
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 2736
+      },
+      "expected": 7236,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": 9973
+      },
+      "expected": 9973,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": 1993
+      },
+      "expected": 9913,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "num": 0
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "num": 98368
+      },
+      "expected": 98863,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 ans 的值是多少？",
+    "options": [
+      "7237",
+      "7235",
+      "7236"
+    ],
+    "answer": 2,
+    "explanation": "高位增大优先级最高。若想换入的数字出现数次，让被换出的小数尽量靠右最好。这一步 i = 0，j = 1，ans = 7236。"
+  }
+}

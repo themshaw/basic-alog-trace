@@ -1,0 +1,159 @@
+{
+  "id": "maximum-population-year",
+  "number": 1854,
+  "title": "人口最多的年份",
+  "englishTitle": "Maximum Population Year",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11854,
+  "description": "每人以 [出生年,死亡年] 记录，范围 1950 至 2050。死亡当年不算存活，求人口最多的最早年份。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 logs = [[1950,1953],[1951,1952]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "出生年登记加一，死亡年登记减一，按年累加。",
+  "invariant": "累加到某年后的总数恰好是该年活跃区间数量。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "logs = [[1950,1953],[1951,1952]]。出生年登记加一，死亡年登记减一，按年累加。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "累加到某年后的总数恰好是该年活跃区间数量。第 2 步结束时，ans = 1950，people = 1，y = 1950。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 1951。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "logs = [[1993,1999],[2000,2010]] 时，答案为 1993。并列时维持旧答案才能保留最早年份。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "出生年登记加一，死亡年登记减一，按年累加。"
+  ],
+  "pitfalls": [
+    "并列时维持旧答案才能保留最早年份。"
+  ],
+  "complexity": {
+    "time": "O(n+101)",
+    "space": "O(101)",
+    "explanation": "出生年登记加一，死亡年登记减一，按年累加。按这一路径，时间为 O(n+101)，辅助空间为 O(101)。"
+  },
+  "starterCode": "func maximumPopulationYear(logs [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumPopulationYear(logs [][]int) int {\n\ttrace(\"开始：出生年登记加一，死亡年登记减一，按年累加。\", map[string]any{\"matrix\": logs})\n\tanswer := func() int {\n\t\tdelta := [101]int{}\n\t\tend := 1950\n\t\tfor _, r := range logs {\n\t\t\tdelta[r[0]-1950]++\n\t\t\tdelta[r[1]-1950]--\n\t\t\tend = max(end, r[1])\n\t\t}\n\t\tpeople, best, ans := 0, 0, 1950\n\t\tfor y := 1950; y < end; y++ {\n\t\t\tpeople += delta[y-1950]\n\t\t\tif people > best {\n\t\t\t\tbest, ans = people, y\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"y = %v，people = %v，答案 = %v\", y, people, ans), map[string]any{\"variables\": map[string]any{\"y\": y, \"people\": people, \"ans\": ans}, \"matrix\": logs})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：累加到某年后的总数恰好是该年活跃区间数量。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumPopulationYear",
+  "parameters": [
+    {
+      "name": "logs",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "logs": [
+      [
+        1950,
+        1953
+      ],
+      [
+        1951,
+        1952
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "logs": [
+          [
+            1950,
+            1953
+          ],
+          [
+            1951,
+            1952
+          ]
+        ]
+      },
+      "expected": 1951,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "logs": [
+          [
+            1993,
+            1999
+          ],
+          [
+            2000,
+            2010
+          ]
+        ]
+      },
+      "expected": 1993,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "logs": [
+          [
+            1950,
+            2050
+          ]
+        ]
+      },
+      "expected": 1950,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "logs": [
+          [
+            1990,
+            1995
+          ],
+          [
+            1995,
+            1999
+          ]
+        ]
+      },
+      "expected": 1990,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "logs": [
+          [
+            2000,
+            2002
+          ],
+          [
+            1998,
+            2001
+          ]
+        ]
+      },
+      "expected": 2000,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1951",
+      "1950",
+      "1952"
+    ],
+    "answer": 0,
+    "explanation": "累加到某年后的总数恰好是该年活跃区间数量。前一步 ans = 1950，这一步 people = 2，y = 1951，ans = 1951。"
+  }
+}

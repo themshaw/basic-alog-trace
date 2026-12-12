@@ -1,0 +1,152 @@
+{
+  "id": "shuffle-string",
+  "number": 1528,
+  "title": "重新排列字符串",
+  "englishTitle": "Shuffle String",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11528,
+  "description": "小写字母串 s 长度为 n，indices 是 0 到 n−1 的排列。把原串下标 i 的字符放到新串的 indices[i] 位置，返回新串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"codeleet\"，indices = [4,5,6,7,0,2,1,3] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "分配结果缓冲区，按原字符下标依次写入目标位置。",
+  "invariant": "目标下标构成一个排列，每个位置恰好被写入一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"codeleet\"，indices = [4,5,6,7,0,2,1,3]。分配结果缓冲区，按原字符下标依次写入目标位置。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "目标下标构成一个排列，每个位置恰好被写入一次。第 5 步结束时，i = 3，j = 7，string(s[i]) = \"e\"。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 \"leetcode\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abc\"，indices = [0,1,2] 时，答案为 \"abc\"。indices 给出的是去向，不是新位置应该去读取的来源。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "分配结果缓冲区，按原字符下标依次写入目标位置。"
+  ],
+  "pitfalls": [
+    "indices 给出的是去向，不是新位置应该去读取的来源。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "分配结果缓冲区，按原字符下标依次写入目标位置。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func shuffleString(s string, indices []int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func shuffleString(s string, indices []int) string {\n\ttrace(\"开始：分配结果缓冲区，按原字符下标依次写入目标位置。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tout := make([]byte, len(s))\n\t\tfor i := range indices {\n\t\t\tj := indices[i]\n\t\t\tout[j] = s[i]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，string(s[i]) = %v\", i, j, string(s[i])), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"string(s[i])\": string(s[i])}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：目标下标构成一个排列，每个位置恰好被写入一次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shuffleString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "indices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "codeleet",
+    "indices": [
+      4,
+      5,
+      6,
+      7,
+      0,
+      2,
+      1,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "codeleet",
+        "indices": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": "leetcode",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": "abc",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "a",
+        "indices": [
+          0
+        ]
+      },
+      "expected": "a",
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "indices": [
+          1,
+          2,
+          0
+        ]
+      },
+      "expected": "cab",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "xyz",
+        "indices": [
+          2,
+          1,
+          0
+        ]
+      },
+      "expected": "zyx",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 j 的值是多少？",
+    "options": [
+      "7",
+      "1",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "目标下标构成一个排列，每个位置恰好被写入一次。前一步 j = 7，这一步 i = 4，string(s[i]) = \"l\"，j = 0。"
+  }
+}

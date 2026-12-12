@@ -1,0 +1,123 @@
+{
+  "id": "evaluate-rpn",
+  "number": 150,
+  "title": "逆波兰表达式求值",
+  "englishTitle": "Evaluate Reverse Polish Notation",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 115,
+  "minutes": 25,
+  "description": "计算后缀表达式：数字入栈，操作符取最近的两个值运算。支持+、-、*、/；整数除法向0截断。",
+  "constraints": [
+    "表达式有效且非空，运算及结果处于32位整数范围",
+    "除数不为0；负数作为完整字符串如\"-3\"",
+    "tokens 的元素/节点数不超过 1000"
+  ],
+  "story": "收银台把金额暂放托盘，遇到运算指令就取最上面两项算完，再放回一个结果。",
+  "intuition": "后缀式把操作符放在两个操作数之后，因此栈顶恰好保存最近待合并的子表达式结果。",
+  "invariant": "栈内每个数都是已读前缀中一个尚未被上层操作消费的子表达式值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 数字入栈",
+      "text": "解析有符号整数。"
+    },
+    {
+      "title": "第2步 · 取出两项",
+      "text": "先弹出的是右操作数b，后弹出的是左操作数a。"
+    },
+    {
+      "title": "第3步 · 结果归栈",
+      "text": "计算a运算b，最后栈中只剩一个值。"
+    }
+  ],
+  "hints": [
+    "解析有符号整数。",
+    "后缀式把操作符放在两个操作数之后，因此栈顶恰好保存最近待合并的子表达式结果。"
+  ],
+  "pitfalls": [
+    "减法和除法不能交换弹出顺序。",
+    "Go整数除法向0截断，负数不能按向下取整理解。"
+  ],
+  "quiz": {
+    "question": "栈顶依次弹出3和8，遇到减号应算什么？",
+    "options": [
+      "8-3",
+      "3-8",
+      "8+3"
+    ],
+    "answer": 0,
+    "explanation": "先弹出右操作数，再弹出左操作数，顺序对非交换运算至关重要。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个记号处理一次，数值栈最多线性大小。"
+  },
+  "functionName": "evaluateRpn",
+  "parameters": [
+    {
+      "name": "tokens",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func evaluateRpn(tokens []string) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func evaluateRpn(tokens []string) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": tokens})\n\tstack := []int{}\n\tfor i := range tokens {\n\t\ttoken := tokens[i]\n\n\t\tif token == \"+\" || token == \"-\" || token == \"*\" || token == \"/\" {\n\t\t\tb, a := stack[len(stack)-1], stack[len(stack)-2]\n\t\t\tstack = stack[:len(stack)-2]\n\t\t\tvalue := 0\n\t\t\tswitch token {\n\t\t\tcase \"+\":\n\t\t\t\tvalue = a + b\n\t\t\tcase \"-\":\n\t\t\t\tvalue = a - b\n\t\t\tcase \"*\":\n\t\t\t\tvalue = a * b\n\t\t\tcase \"/\":\n\t\t\t\tvalue = a / b\n\t\t\t}\n\t\t\tstack = append(stack, value)\n\t\t} else {\n\t\t\tvalue, _ := strconv.Atoi(token)\n\t\t\tstack = append(stack, value)\n\t\t}\n\t\ttrace(\"数字暂存，操作符合并最近两个子结果\", map[string]any{\"array\": tokens, \"stack\": stack, \"pointers\": map[string]int{\"token\": i}, \"variables\": map[string]any{\"current\": token}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": stack[0]})\n\treturn stack[0]\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "tokens": [
+      "2",
+      "3",
+      "+",
+      "4",
+      "*"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "tokens": [
+          "2",
+          "3",
+          "+",
+          "4",
+          "*"
+        ]
+      },
+      "expected": 20,
+      "name": "嵌套结果"
+    },
+    {
+      "input": {
+        "tokens": [
+          "8",
+          "3",
+          "-"
+        ]
+      },
+      "expected": 5,
+      "name": "减法顺序"
+    },
+    {
+      "input": {
+        "tokens": [
+          "-7",
+          "3",
+          "/"
+        ]
+      },
+      "expected": -2,
+      "name": "负数向零"
+    },
+    {
+      "input": {
+        "tokens": [
+          "42"
+        ]
+      },
+      "expected": 42,
+      "name": "单个数字"
+    }
+  ]
+}

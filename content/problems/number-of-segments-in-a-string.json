@@ -1,0 +1,110 @@
+{
+  "id": "number-of-segments-in-a-string",
+  "number": 434,
+  "title": "字符串中的单词数",
+  "englishTitle": "Number of Segments in a String",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10434,
+  "description": "单词是由连续非空格字符组成的极长片段。求字符串中的单词数，只有普通空格算分隔符。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"Hello, my friend\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "只看每个单词的第一个字符。当前不是空格且前面是空格或已越界时计数。",
+  "invariant": "每个连续的非空格片段恰有一个入口，数入口就能数出单词。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"Hello, my friend\"。只看每个单词的第一个字符。当前不是空格且前面是空格或已越界时计数。"
+    },
+    {
+      "title": "停在第 8 步",
+      "text": "每个连续的非空格片段恰有一个入口，数入口就能数出单词。第 8 步结束时，ans = 1，i = 6。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 18 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"\" 时，答案为 0。开头和结尾的空格不构成额外单词。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "只看每个单词的第一个字符。当前不是空格且前面是空格或已越界时计数。"
+  ],
+  "pitfalls": [
+    "开头和结尾的空格不构成额外单词。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只看每个单词的第一个字符。当前不是空格且前面是空格或已越界时计数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countSegments(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countSegments(s string) int {\n\ttrace(\"开始：只看每个单词的第一个字符。当前不是空格且前面是空格或已越界时计数。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range s {\n\t\t\tif s[i] != 32 && (i == 0 || s[i-1] == 32) {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，答案 = %v\", i, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每个连续的非空格片段恰有一个入口，数入口就能数出单词。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countSegments",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "Hello, my friend"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "Hello, my friend"
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "   "
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "  a   b!  "
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 9 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "每个连续的非空格片段恰有一个入口，数入口就能数出单词。前一步 ans = 1，这一步 i = 7，ans = 2。"
+  }
+}

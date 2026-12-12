@@ -1,0 +1,109 @@
+{
+  "id": "find-the-pivot-integer",
+  "number": 2485,
+  "title": "找出中枢整数",
+  "englishTitle": "Find the Pivot Integer",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12485,
+  "description": "在 1 至 n 间找 x，使 1 到 x 与 x 到 n 的和相等。两边都含 x，无解返回 -1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 8 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "化简为 x 的平方等于总和，二分查找整数根。",
+  "invariant": "两边都算 x，移项后是两个相邻前缀和之和，即 x²。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 8。化简为 x 的平方等于总和，二分查找整数根。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "两边都算 x，移项后是两个相邻前缀和之和，即 x²。第 2 步结束时，l = 1，mid = 4，r = 8。先推算 mid，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。平方根不整时不能取近似值。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "化简为 x 的平方等于总和，二分查找整数根。"
+  ],
+  "pitfalls": [
+    "平方根不整时不能取近似值。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "化简为 x 的平方等于总和，二分查找整数根。按这一路径，时间为 O(log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findThePivotInteger(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findThePivotInteger(n int) int {\n\ttrace(\"开始：化简为 x 的平方等于总和，二分查找整数根。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\ts := n * (n + 1) / 2\n\t\tl, r := 1, n\n\t\tfor l <= r {\n\t\t\tmid := (l + r) / 2\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，中点 = %v\", l, r, mid), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"mid\": mid}})\n\t\t\tif mid*mid == s {\n\t\t\t\treturn mid\n\t\t\t}\n\t\t\tif mid*mid < s {\n\t\t\t\tl = mid + 1\n\t\t\t} else {\n\t\t\t\tr = mid - 1\n\t\t\t}\n\t\t}\n\t\treturn -1\n\t}()\n\ttrace(\"完成：两边都算 x，移项后是两个相邻前缀和之和，即 x²。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findThePivotInteger",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 8
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 8
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "n": 49
+      },
+      "expected": 35,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": -1,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 mid 的值是多少？",
+    "options": [
+      "4",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "两边都算 x，移项后是两个相邻前缀和之和，即 x²。前一步 mid = 4，这一步 l = 5，r = 8，mid = 6。"
+  }
+}

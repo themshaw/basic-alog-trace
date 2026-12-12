@@ -1,0 +1,225 @@
+{
+  "id": "zero-one-matrix",
+  "number": 542,
+  "title": "01 矩阵",
+  "englishTitle": "01 Matrix",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 1542,
+  "minutes": 30,
+  "description": "对0/1矩阵每个位置，计算到最近0的最少上下左右移动次数。输入保证至少有一个0。",
+  "story": "所有零格同时点亮，亮光每轮向外走一格；某格首次被照到的轮数就是离最近零的距离。",
+  "intuition": "把全部零同时入队的多源BFS，可一次性计算每个1到最近零的距离。",
+  "invariant": "队列里的距离非递减，格子首次入队的距离已经最小。",
+  "walkthrough": [
+    {
+      "title": "收集全部零",
+      "text": "距离设0并一起入队，其他设-1未访问。"
+    },
+    {
+      "title": "扩展四邻居",
+      "text": "尚未访问的格子距离为当前加1。"
+    },
+    {
+      "title": "每格只入队一次",
+      "text": "最终距离矩阵直接作为答案。"
+    }
+  ],
+  "hints": [
+    "距离设0并一起入队，其他设-1未访问。",
+    "把全部零同时入队的多源BFS，可一次性计算每个1到最近零的距离。"
+  ],
+  "pitfalls": [
+    "只从一个零出发，会忽略其他更近的零。",
+    "从每个1重复搜索会造成大量重复工作。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "所有格子最多进出队列一次。"
+  },
+  "constraints": [
+    "非空矩形0/1矩阵，行列各≤100",
+    "至少存在一个0"
+  ],
+  "functionName": "zeroOneMatrix",
+  "parameters": [
+    {
+      "name": "mat",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func zeroOneMatrix(mat [][]int) [][]int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func zeroOneMatrix(mat [][]int) [][]int {\n\ttrace(\"开始：距离设0并一起入队，其他设-1未访问。\", map[string]any{\"matrix\": mat})\n\tanswer := solve(mat)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(mat [][]int) [][]int {\n\tm, n := len(mat), len(mat[0])\n\tdist := make([][]int, m)\n\tq := [][2]int{}\n\tfor i := 0; i < m; i++ {\n\t\tdist[i] = make([]int, n)\n\t\tfor j := 0; j < n; j++ {\n\t\t\tdist[i][j] = -1\n\t\t\tif mat[i][j] == 0 {\n\t\t\t\tdist[i][j] = 0\n\t\t\t\tq = append(q, [2]int{i, j})\n\t\t\t}\n\t\t}\n\t}\n\tfor h := 0; h < len(q); h++ {\n\t\tr, c := q[h][0], q[h][1]\n\t\tfor _, d := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {\n\t\t\ta, b := r+d[0], c+d[1]\n\t\t\tif a >= 0 && a < m && b >= 0 && b < n && dist[a][b] == -1 {\n\t\t\t\tdist[a][b] = dist[r][c] + 1\n\t\t\t\tq = append(q, [2]int{a, b})\n\t\t\t}\n\t\t}\n\t\ttrace(\"所有零同时扩散，未访问格第一次得到最短距离\", map[string]any{\"matrix\": dist, \"cell\": []int{r, c}})\n\t}\n\treturn dist\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "mat": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "mat": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "name": "最近零距离"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "name": "单个零"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "name": "单行"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "name": "多个源点"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "name": "全零"
+    }
+  ],
+  "quiz": {
+    "question": "理解「01 矩阵」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "队列里的距离非递减，格子首次入队的距离已经最小。",
+      "只从一个零出发，会忽略其他更近的零。"
+    ],
+    "answer": 1,
+    "explanation": "把全部零同时入队的多源BFS，可一次性计算每个1到最近零的距离。 队列里的距离非递减，格子首次入队的距离已经最小。"
+  }
+}

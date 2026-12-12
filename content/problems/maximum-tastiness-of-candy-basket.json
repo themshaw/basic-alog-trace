@@ -1,0 +1,152 @@
+{
+  "id": "maximum-tastiness-of-candy-basket",
+  "number": 2517,
+  "title": "礼盒的最大甜蜜度",
+  "englishTitle": "Maximum Tastiness of Candy Basket",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12517,
+  "description": "从正整数价格中选 k 件，2≤k≤数组长度。求所选价格两两绝对差的最小值能有多大。U 为最大价格。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 price = [13,5,1,8,21,2]，k = 3 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "排序后二分最小间隔，每次取最靠左的可选价格。",
+  "invariant": "越早选留给后续的空间越大；间隔越大，能选的数量不会增加。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "price = [13,5,1,8,21,2]，k = 3。排序后二分最小间隔，每次取最靠左的可选价格。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "越早选留给后续的空间越大；间隔越大，能选的数量不会增加。第 3 步结束时，c = 4，l = 0，mid = 5，r = 9。先推算 mid，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "price = [1,3,1]，k = 2 时，答案为 2。重复价格可能使最优间隔为零。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "排序后二分最小间隔，每次取最靠左的可选价格。"
+  ],
+  "pitfalls": [
+    "重复价格可能使最优间隔为零。"
+  ],
+  "complexity": {
+    "time": "O(n log n+n log U)",
+    "space": "O(log n)",
+    "explanation": "排序后二分最小间隔，每次取最靠左的可选价格。按这一路径，时间为 O(n log n+n log U)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func maximumTastinessOfCandyBasket(price []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumTastinessOfCandyBasket(price []int, k int) int {\n\ttrace(\"开始：排序后二分最小间隔，每次取最靠左的可选价格。\", map[string]any{\"array\": price})\n\tanswer := func() int {\n\t\tsort.Ints(price)\n\t\tl, r := 0, price[len(price)-1]-price[0]\n\t\tfor l < r {\n\t\t\tmid := (l + r + 1) / 2\n\t\t\tc, last := 1, price[0]\n\t\t\tfor _, x := range price[1:] {\n\t\t\t\tif x-last >= mid {\n\t\t\t\t\tc++\n\t\t\t\t\tlast = x\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，中点 = %v\", l, r, mid), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"mid\": mid, \"c\": c}, \"array\": price})\n\t\t\tif c >= k {\n\t\t\t\tl = mid\n\t\t\t} else {\n\t\t\t\tr = mid - 1\n\t\t\t}\n\t\t}\n\t\treturn l\n\t}()\n\ttrace(\"完成：越早选留给后续的空间越大；间隔越大，能选的数量不会增加。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumTastinessOfCandyBasket",
+  "parameters": [
+    {
+      "name": "price",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "price": [
+      13,
+      5,
+      1,
+      8,
+      21,
+      2
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "price": [
+          13,
+          5,
+          1,
+          8,
+          21,
+          2
+        ],
+        "k": 3
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "price": [
+          1,
+          3,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "price": [
+          7,
+          7,
+          7
+        ],
+        "k": 2
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "price": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "k": 4
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "price": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 mid 的值是多少？",
+    "options": [
+      "7",
+      "5",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "越早选留给后续的空间越大；间隔越大，能选的数量不会增加。前一步 mid = 5，这一步 c = 3，l = 5，r = 9，mid = 7。"
+  }
+}

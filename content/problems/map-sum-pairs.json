@@ -1,0 +1,215 @@
+{
+  "id": "map-sum-pairs",
+  "number": 677,
+  "title": "键值映射求和",
+  "englishTitle": "Map Sum Pairs",
+  "topic": "trie",
+  "difficulty": "medium",
+  "order": 1177,
+  "minutes": 40,
+  "description": "insert为键写入或覆盖整数值，输出0；sum查询所有以指定前缀开头的键的值之和。ops、keys、values等长，仅insert读取values。",
+  "constraints": [
+    "ops为insert/sum；三个数组等长；keys非空小写英文。"
+  ],
+  "story": "每条街道记录所有下属店铺营业额；一家店更新时，沿途街道只补上新旧差额。",
+  "intuition": "保存旧值后计算delta，把差额加到键路径每个节点，前缀查询无需枚举所有键。",
+  "invariant": "Trie节点Sum等于以该节点前缀开头的全部当前键值之和。",
+  "walkthrough": [
+    {
+      "title": "记住旧值",
+      "text": "map保存每个完整键的上次值。"
+    },
+    {
+      "title": "传播差额",
+      "text": "新值减旧值，沿字符路径累加。"
+    },
+    {
+      "title": "读取前缀",
+      "text": "找到对应节点，返回Sum；路径不存在则0。"
+    }
+  ],
+  "hints": [
+    "map保存每个完整键的上次值。",
+    "新值减旧值，沿字符路径累加。"
+  ],
+  "pitfalls": [
+    "覆盖键时直接累加新值会重复计算旧值。",
+    "值可以为负，不能把不存在与值0混淆。"
+  ],
+  "complexity": {
+    "time": "每次 O(L)",
+    "space": "O(总键字符数)",
+    "explanation": "更新和查询都只走对应键或前缀长度。"
+  },
+  "functionName": "exercise677",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "keys",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise677(ops []string, keys []string, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise677(ops []string, keys []string, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, keys, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, keys []string, values []int) []int {\n\troot := &TrieNode{}\n\told := map[string]int{}\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tkey := keys[i]\n\t\tanswer := 0\n\t\tif op == \"insert\" {\n\t\t\tdelta := values[i] - old[key]\n\t\t\told[key] = values[i]\n\t\t\tnode := root\n\t\t\tnode.Sum += delta\n\t\t\tfor j := range key {\n\t\t\t\tk := key[j] - 'a'\n\t\t\t\tif node.Next[k] == nil {\n\t\t\t\t\tnode.Next[k] = &TrieNode{}\n\t\t\t\t}\n\t\t\t\tnode = node.Next[k]\n\t\t\t\tnode.Sum += delta\n\t\t\t}\n\t\t\tnode.End = true\n\t\t} else {\n\t\t\tnode := trieFind(root, key)\n\t\t\tif node != nil {\n\t\t\t\tanswer = node.Sum\n\t\t\t}\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"更新只沿键路径传播差额\", trieState(root, key))\n\t}\n\treturn out\n}\n\ntype TrieNode struct {\n\tNext [26]*TrieNode\n\tEnd  bool\n\tWord string\n\tSum  int\n}\n\nfunc trieInsert(root *TrieNode, word string) {\n\tnode := root\n\tfor i := range word {\n\t\tk := word[i] - 'a'\n\t\tif node.Next[k] == nil {\n\t\t\tnode.Next[k] = &TrieNode{}\n\t\t}\n\t\tnode = node.Next[k]\n\t}\n\tnode.End = true\n\tnode.Word = word\n}\nfunc trieFind(root *TrieNode, word string) *TrieNode {\n\tnode := root\n\tfor i := range word {\n\t\tnode = node.Next[word[i]-'a']\n\t\tif node == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn node\n}\nfunc trieState(root *TrieNode, word string) map[string]any {\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tvar visit func(*TrieNode, string)\n\tvisit = func(n *TrieNode, p string) {\n\t\tlabel := \"起点\"\n\t\tif p != \"\" {\n\t\t\tlabel = p[len(p)-1:]\n\t\t}\n\t\tif n.End {\n\t\t\tlabel += \"✓\"\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": \"root\" + p, \"label\": label})\n\t\tfor i, c := range n.Next {\n\t\t\tif c != nil {\n\t\t\t\tnext := p + string(rune('a'+i))\n\t\t\t\tedges = append(edges, map[string]any{\"from\": \"root\" + p, \"to\": \"root\" + next})\n\t\t\t\tvisit(c, next)\n\t\t\t}\n\t\t}\n\t}\n\tvisit(root, \"\")\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"word\": word}}\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "ops": [
+      "insert",
+      "sum",
+      "insert",
+      "sum",
+      "insert",
+      "sum"
+    ],
+    "keys": [
+      "apple",
+      "ap",
+      "app",
+      "ap",
+      "apple",
+      "ap"
+    ],
+    "values": [
+      3,
+      0,
+      2,
+      0,
+      2,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "sum",
+          "insert",
+          "sum",
+          "insert",
+          "sum"
+        ],
+        "keys": [
+          "apple",
+          "ap",
+          "app",
+          "ap",
+          "apple",
+          "ap"
+        ],
+        "values": [
+          3,
+          0,
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        3,
+        0,
+        5,
+        0,
+        4
+      ],
+      "name": "覆盖值只传播差量"
+    },
+    {
+      "input": {
+        "ops": [],
+        "keys": [],
+        "values": []
+      },
+      "expected": [],
+      "name": "无操作"
+    },
+    {
+      "input": {
+        "ops": [
+          "sum"
+        ],
+        "keys": [
+          "a"
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "不存在前缀"
+    },
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "sum",
+          "sum"
+        ],
+        "keys": [
+          "a",
+          "a",
+          "ab"
+        ],
+        "values": [
+          4,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        4,
+        0
+      ],
+      "name": "精确词与长前缀"
+    },
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "insert",
+          "sum"
+        ],
+        "keys": [
+          "aa",
+          "ab",
+          "a"
+        ],
+        "values": [
+          -2,
+          3,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "name": "正负权重"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "Trie节点Sum等于以该节点前缀开头的全部当前键值之和。",
+      "覆盖键时直接累加新值会重复计算旧值。"
+    ],
+    "answer": 1,
+    "explanation": "保存旧值后计算delta，把差额加到键路径每个节点，前缀查询无需枚举所有键。 Trie节点Sum等于以该节点前缀开头的全部当前键值之和。"
+  }
+}

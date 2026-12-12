@@ -1,0 +1,133 @@
+{
+  "id": "minimize-maximum-of-array",
+  "number": 2439,
+  "title": "最小化数组中的最大值",
+  "englishTitle": "Minimize Maximum of Array",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12439,
+  "description": "非负数组中可以把某一项的一单位移到它的左邻。求最终最大值的最小可能值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,7,1,6] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "求所有前缀平均数向上取整后的最大值。",
+  "invariant": "前缀总量只能增加；从左到右把超额送到之前的空位，前缀容量足够就可行。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,7,1,6]。求所有前缀平均数向上取整后的最大值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "前缀总量只能增加；从左到右把超额送到之前的空位，前缀容量足够就可行。第 3 步结束时，ans = 5，i = 1，limit = 5，sum = 10。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [10,1] 时，答案为 10。第一个元素无法向左转移。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "求所有前缀平均数向上取整后的最大值。"
+  ],
+  "pitfalls": [
+    "第一个元素无法向左转移。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "求所有前缀平均数向上取整后的最大值。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimizeMaximumOfArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimizeMaximumOfArray(nums []int) int {\n\ttrace(\"开始：求所有前缀平均数向上取整后的最大值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsum, ans := 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tsum += x\n\t\t\tlimit := (sum + i) / (i + 1)\n\t\t\tans = max(ans, limit)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，和 = %v，limit = %v\", i, sum, limit), map[string]any{\"variables\": map[string]any{\"i\": i, \"sum\": sum, \"limit\": limit, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：前缀总量只能增加；从左到右把超额送到之前的空位，前缀容量足够就可行。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimizeMaximumOfArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      7,
+      1,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          7,
+          1,
+          6
+        ]
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          10,
+          1
+        ]
+      },
+      "expected": 10,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          4
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          5
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sum 的值是多少？",
+    "options": [
+      "11",
+      "10",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "前缀总量只能增加；从左到右把超额送到之前的空位，前缀容量足够就可行。前一步 sum = 10，这一步 ans = 5，i = 2，limit = 4，sum = 11。"
+  }
+}

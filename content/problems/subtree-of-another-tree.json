@@ -1,0 +1,169 @@
+{
+  "id": "subtree-of-another-tree",
+  "number": 572,
+  "title": "另一棵树的子树",
+  "englishTitle": "Subtree of Another Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10572,
+  "description": "给两棵非空二叉树，分别含 m、n 个节点。第一棵树中是否有某节点连同所有后代，恰好在结构和值上都和第二棵树相同？h₁、h₂ 为树高。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,4,5,1,2]，subRoot = [4,1,2] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "第一层搜索遍历候选根，第二层同时遍历两棵子树并判断完全相等。",
+  "invariant": "两树完全相同需要根值一致且左右两侧各自相同，空节点也必须成对出现。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,4,5,1,2]，subRoot = [4,1,2]。第一层搜索遍历候选根，第二层同时遍历两棵子树并判断完全相等。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "两树完全相同需要根值一致且左右两侧各自相同，空节点也必须成对出现。第 2 步结束时，ok = false，t.Val = 3。先推算 t.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [3,4,5,1,2,null,null,null,null,0]，subRoot = [4,1,2] 时，答案为 false。某个同值根匹配失败后仍要向下寻找，不同位置可能有相同节点值。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "第一层搜索遍历候选根，第二层同时遍历两棵子树并判断完全相等。"
+  ],
+  "pitfalls": [
+    "某个同值根匹配失败后仍要向下寻找，不同位置可能有相同节点值。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(h₁+h₂)",
+    "explanation": "第一层搜索遍历候选根，第二层同时遍历两棵子树并判断完全相等。按这一路径，时间为 O(mn)，辅助空间为 O(h₁+h₂)。"
+  },
+  "starterCode": "func isSubtree(root *TreeNode, subRoot *TreeNode) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func isSubtree(root *TreeNode, subRoot *TreeNode) bool {\n\ttrace(\"开始：第一层搜索遍历候选根，第二层同时遍历两棵子树并判断完全相等。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() bool {\n\t\tvar same func(*TreeNode, *TreeNode) bool\n\t\tsame = func(a, b *TreeNode) bool {\n\t\t\tif a == nil || b == nil {\n\t\t\t\treturn a == b\n\t\t\t}\n\t\t\treturn a.Val == b.Val && same(a.Left, b.Left) && same(a.Right, b.Right)\n\t\t}\n\t\tvar find func(*TreeNode) bool\n\t\tfind = func(t *TreeNode) bool {\n\t\t\tif t == nil {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tok := same(t, subRoot)\n\t\t\ttrace(fmt.Sprintf(\"t.Val = %v，条件成立 = %v\", t.Val, ok), map[string]any{\"variables\": map[string]any{\"t.Val\": t.Val, \"ok\": ok}, \"array\": encodeTree(root)})\n\t\t\treturn ok || find(t.Left) || find(t.Right)\n\t\t}\n\t\treturn subRoot == nil || find(root)\n\t}()\n\ttrace(\"完成：两树完全相同需要根值一致且左右两侧各自相同，空节点也必须成对出现。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "isSubtree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "subRoot",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      3,
+      4,
+      5,
+      1,
+      2
+    ],
+    "subRoot": [
+      4,
+      1,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        "subRoot": [
+          4,
+          1,
+          2
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          4,
+          5,
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          0
+        ],
+        "subRoot": [
+          4,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "subRoot": [
+          1
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2
+        ],
+        "subRoot": [
+          1
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          1
+        ],
+        "subRoot": [
+          1
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 t.Val 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "两树完全相同需要根值一致且左右两侧各自相同，空节点也必须成对出现。前一步 t.Val = 3，这一步 ok = true，t.Val = 4。"
+  }
+}

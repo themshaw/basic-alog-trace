@@ -1,0 +1,112 @@
+{
+  "id": "power-of-three",
+  "number": 326,
+  "title": "3的幂",
+  "englishTitle": "Power of Three",
+  "topic": "math",
+  "difficulty": "easy",
+  "order": 1326,
+  "minutes": 18,
+  "description": "判断n是否是3的非负整数次幂。1是3^0，非正数不是3的幂。",
+  "story": "把一个数反复平均分成三份，最终刚好剩一份单位，才说明每层都来自三倍。",
+  "intuition": "只要能整除3就除去一个因子3，最后看是否剩1。",
+  "invariant": "原数等于当前数乘上已经移除的若干个3。",
+  "walkthrough": [
+    {
+      "title": "排除非正",
+      "text": "不进入因子分解。"
+    },
+    {
+      "title": "不断整除",
+      "text": "能被3整除时删去一个因子。"
+    },
+    {
+      "title": "核对剩余",
+      "text": "余下1说明没有其他质因子。"
+    }
+  ],
+  "pitfalls": [
+    "只检查n%3==0不够，6含因子2。"
+  ],
+  "hints": [
+    "不进入因子分解。",
+    "只要能整除3就除去一个因子3，最后看是否剩1。"
+  ],
+  "quiz": {
+    "question": "6不是3的幂的原因是什么？",
+    "options": [
+      "3的幂都小于6",
+      "除去因子3后还剩2",
+      "6是偶数所以没有因子3"
+    ],
+    "answer": 1,
+    "explanation": "除去因子3后还剩2。原数等于当前数乘上已经移除的若干个3。"
+  },
+  "complexity": {
+    "time": "O(log₃ n)",
+    "space": "O(1)",
+    "explanation": "每轮减少一个因子3。"
+  },
+  "constraints": [
+    "n为32位有符号整数。"
+  ],
+  "functionName": "powerOfThree",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func powerOfThree(n int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func powerOfThree(n int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tif n < 1 {\n\t\t\ttrace(\"非正数不是3的幂\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t\tfor n%3 == 0 {\n\t\t\tn /= 3\n\n\t\t\ttrace(\"移除一个因子3\", map[string]any{\"variables\": map[string]any{\"remaining\": n}})\n\n\t\t}\n\n\t\ttrace(\"检查剩余是否为1\", map[string]any{\"variables\": map[string]any{\"remaining\": n}})\n\n\t\treturn n == 1\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 27
+  },
+  "tests": [
+    {
+      "name": "三次方",
+      "input": {
+        "n": 27
+      },
+      "expected": true
+    },
+    {
+      "name": "零次方",
+      "input": {
+        "n": 1
+      },
+      "expected": true
+    },
+    {
+      "name": "含其他因子",
+      "input": {
+        "n": 6
+      },
+      "expected": false
+    },
+    {
+      "name": "零",
+      "input": {
+        "n": 0
+      },
+      "expected": false
+    },
+    {
+      "name": "负数",
+      "input": {
+        "n": -3
+      },
+      "expected": false
+    },
+    {
+      "name": "除后剩5",
+      "input": {
+        "n": 45
+      },
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "sum-of-two-integers",
+  "number": 371,
+  "title": "两整数之和",
+  "englishTitle": "Sum of Two Integers",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10371,
+  "description": "求两个整数之和，禁止使用加减运算符，保证结果在 32 位有符号范围内。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 a = 5，b = 7 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "用异或算不带进位的和，用按位与再左移一位取得待加的进位。",
+  "invariant": "把当前两数换成无进位和与进位后，数学上的和保持不变，进位不断左移直至消失。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "a = 5，b = 7。用异或算不带进位的和，用按位与再左移一位取得待加的进位。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "把当前两数换成无进位和与进位后，数学上的和保持不变，进位不断左移直至消失。第 2 步结束时，a = 2，b = 10。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 12。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "a = 0，b = 0 时，答案为 0。先同时计算两个新值，不能用已更新的和来求本轮进位。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "用异或算不带进位的和，用按位与再左移一位取得待加的进位。"
+  ],
+  "pitfalls": [
+    "先同时计算两个新值，不能用已更新的和来求本轮进位。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "用异或算不带进位的和，用按位与再左移一位取得待加的进位。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func getSum(a int, b int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func getSum(a int, b int) int {\n\ttrace(\"开始：用异或算不带进位的和，用按位与再左移一位取得待加的进位。\", map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b}})\n\tanswer := func() int {\n\t\tfor b != 0 {\n\t\t\ta, b = a^b, (a&b)<<1\n\t\t\ttrace(fmt.Sprintf(\"a = %v，b = %v\", a, b), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b}})\n\t\t}\n\t\treturn a\n\t}()\n\ttrace(\"完成：把当前两数换成无进位和与进位后，数学上的和保持不变，进位不断左移直至消失。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "getSum",
+  "parameters": [
+    {
+      "name": "a",
+      "goType": "int"
+    },
+    {
+      "name": "b",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "a": 5,
+    "b": 7
+  },
+  "tests": [
+    {
+      "input": {
+        "a": 5,
+        "b": 7
+      },
+      "expected": 12,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "a": 0,
+        "b": 0
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "a": -1,
+        "b": 1
+      },
+      "expected": 0,
+      "name": "负值边界 · 3"
+    },
+    {
+      "input": {
+        "a": -4,
+        "b": -6
+      },
+      "expected": -10,
+      "name": "负值边界 · 4"
+    },
+    {
+      "input": {
+        "a": 11,
+        "b": -7
+      },
+      "expected": 4,
+      "name": "负值边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 b 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "把当前两数换成无进位和与进位后，数学上的和保持不变，进位不断左移直至消失。前一步 b = 10，这一步 a = 8，b = 4。"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "sqrt-integer",
+  "number": 69,
+  "title": "整数平方根",
+  "englishTitle": "Sqrt(x)",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "order": 5,
+  "minutes": 15,
+  "description": "给定非负整数 x，返回平方根的整数部分，即最大的整数 a，使 a*a<=x。",
+  "constraints": [
+    "0 <= x <= 2147483647"
+  ],
+  "story": "你用 x 块方砖拼正方形，多余的砖可留下，但不能少砖。",
+  "intuition": "边长越大需要的砖越多；可行边长形成连续前缀，可以二分最后一个可行值。",
+  "invariant": "answer 已经可行；还可能更大的答案只会在 [left,right]。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 设定候选",
+      "text": "从 1 到 x 搜索，x=0 自然返回 0。"
+    },
+    {
+      "title": "第2步 · 验证边长",
+      "text": "用 mid<=x/mid 避免平方乘法溢出。"
+    },
+    {
+      "title": "第3步 · 寻找更大",
+      "text": "可行就记录 mid 并向右，不可行就向左。"
+    }
+  ],
+  "hints": [
+    "从 1 到 x 搜索，x=0 自然返回 0。",
+    "边长越大需要的砖越多；可行边长形成连续前缀，可以二分最后一个可行值。"
+  ],
+  "pitfalls": [
+    "直接计算 mid*mid 在窄整数环境可能溢出。",
+    "找到可行值不能马上返回，后面可能还有更大可行边长。"
+  ],
+  "quiz": {
+    "question": "为什么用 mid<=x/mid？",
+    "options": [
+      "比较等价且避免 mid*mid 溢出",
+      "为了把结果向上取整",
+      "因为除法比二分快"
+    ],
+    "answer": 0,
+    "explanation": "mid 为正时两种判断等价，除法不需要产生可能过大的平方。"
+  },
+  "complexity": {
+    "time": "O(log x)",
+    "space": "O(1)",
+    "explanation": "候选边长逐次减半，仅维护边界与最佳值。"
+  },
+  "functionName": "sqrtInteger",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func sqrtInteger(x int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func sqrtInteger(x int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"variables\": map[string]any{\"x\": x}})\n\tleft, right, answer := 1, x, 0\n\tfor left <= right {\n\t\tmid := left + (right-left)/2\n\t\tif mid <= x/mid {\n\t\t\tanswer = mid\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid - 1\n\t\t}\n\t\ttrace(\"按需要的砖数保留可行边界\", map[string]any{\"variables\": map[string]any{\"left\": left, \"right\": right, \"mid\": mid, \"best\": answer, \"x\": x}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "x": 15
+  },
+  "tests": [
+    {
+      "input": {
+        "x": 15
+      },
+      "expected": 3,
+      "name": "非完全平方"
+    },
+    {
+      "input": {
+        "x": 0
+      },
+      "expected": 0,
+      "name": "零"
+    },
+    {
+      "input": {
+        "x": 1
+      },
+      "expected": 1,
+      "name": "一"
+    },
+    {
+      "input": {
+        "x": 81
+      },
+      "expected": 9,
+      "name": "完全平方"
+    },
+    {
+      "input": {
+        "x": 2147483647
+      },
+      "expected": 46340,
+      "name": "大整数"
+    }
+  ]
+}

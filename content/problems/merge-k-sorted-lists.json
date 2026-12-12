@@ -1,0 +1,170 @@
+{
+  "id": "merge-k-sorted-lists",
+  "number": 23,
+  "title": "合并 K 个有序链表",
+  "englishTitle": "Merge k Sorted Lists",
+  "topic": "linked-list",
+  "difficulty": "hard",
+  "order": 523,
+  "minutes": 55,
+  "description": "输入每条升序链表的数值序列，按分治两两合并，返回合并后的升序数值序列。本地接口使用二维数组编码各链表。",
+  "constraints": [
+    "输入每条升序链表的数值序列，按分治两两合并，返回合并后的升序数值序列。本地接口使用二维数组编码各链表。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "把多条排好队的通道合成一条队伍，每次只合并两队。",
+  "intuition": "每条记录每轮只移动一次；合并轮数由链表条数的对数决定。",
+  "invariant": "一轮结束后，每个仍保留的序列均有序且包含对应分组的全部元素。",
+  "walkthrough": [
+    {
+      "title": "配对",
+      "text": "相邻两条有序序列组成一组。"
+    },
+    {
+      "title": "合并",
+      "text": "两个头部比较，较小者先进入新序列。"
+    },
+    {
+      "title": "缩小问题",
+      "text": "用合并结果继续配对，直到只剩一条。"
+    }
+  ],
+  "hints": [
+    "相邻两条有序序列组成一组。",
+    "两个头部比较，较小者先进入新序列。"
+  ],
+  "pitfalls": [
+    "把所有数反复插入结果中间可能退化。",
+    "空链表也是合法输入。"
+  ],
+  "complexity": {
+    "time": "O(N log k)",
+    "space": "O(N)",
+    "explanation": "N是总节点数；每层合并遍历N个值，使用新切片保存合并结果。"
+  },
+  "functionName": "exercise23",
+  "parameters": [
+    {
+      "name": "lists",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise23(lists [][]int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise23(lists [][]int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"matrix\": lists})\n\tanswer := solve(lists)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(lists [][]int) []int {\n\tif len(lists) == 0 {\n\t\treturn []int{}\n\t}\n\twork := append([][]int(nil), lists...)\n\tfor len(work) > 1 {\n\t\tnext := [][]int{}\n\t\tfor i := 0; i < len(work); i += 2 {\n\t\t\tif i+1 == len(work) {\n\t\t\t\tnext = append(next, work[i])\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\ta, b := work[i], work[i+1]\n\t\t\tout := []int{}\n\t\t\tx, y := 0, 0\n\t\t\tfor x < len(a) && y < len(b) {\n\t\t\t\tif a[x] <= b[y] {\n\t\t\t\t\tout = append(out, a[x])\n\t\t\t\t\tx++\n\t\t\t\t} else {\n\t\t\t\t\tout = append(out, b[y])\n\t\t\t\t\ty++\n\t\t\t\t}\n\t\t\t}\n\t\t\tout = append(out, a[x:]...)\n\t\t\tout = append(out, b[y:]...)\n\t\t\tnext = append(next, out)\n\t\t\ttrace(\"两个有序分组已经合并\", map[string]any{\"array\": out, \"variables\": map[string]any{\"remainingGroups\": len(work)}})\n\t\t}\n\t\twork = next\n\t}\n\treturn work[0]\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "lists": [
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "lists": [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "name": "三条链交错"
+    },
+    {
+      "input": {
+        "lists": []
+      },
+      "expected": [],
+      "name": "无链表"
+    },
+    {
+      "input": {
+        "lists": [
+          [],
+          []
+        ]
+      },
+      "expected": [],
+      "name": "空链表"
+    },
+    {
+      "input": {
+        "lists": [
+          [
+            2,
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected": [
+        2,
+        2,
+        2
+      ],
+      "name": "重复值"
+    },
+    {
+      "input": {
+        "lists": [
+          [
+            -3,
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        -3,
+        0,
+        1
+      ],
+      "name": "负数"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "一轮结束后，每个仍保留的序列均有序且包含对应分组的全部元素。",
+      "把所有数反复插入结果中间可能退化。"
+    ],
+    "answer": 1,
+    "explanation": "每条记录每轮只移动一次；合并轮数由链表条数的对数决定。 一轮结束后，每个仍保留的序列均有序且包含对应分组的全部元素。"
+  }
+}

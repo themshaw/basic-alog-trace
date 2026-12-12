@@ -1,0 +1,146 @@
+{
+  "id": "combination-sum",
+  "number": 39,
+  "title": "组合总和",
+  "englishTitle": "Combination Sum",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 5,
+  "minutes": 35,
+  "description": "候选数是互不相同的正整数，每种可无限使用。返回和恰好为 target 的所有不重复组合，组合内顺序无关。\n\n题号参考：https://leetcode.com/problems/combination-sum/",
+  "constraints": [
+    "候选为互异正整数，数量 0..10；0 ≤ target ≤ 30。"
+  ],
+  "story": "用几种固定长度积木搭到指定高度，同一种积木可以重复拿。固定积木类型的选择顺序，就不会把相同堆叠换个顺序重复计数。",
+  "intuition": "排序后从 start 开始尝试，remain 表示还需补足的和。remain=0 时复制路径。 选择下标 i 后递归仍传 i，表示还能继续拿相同数字。 递归返回弹出本次数字；候选大于 remain 时，后面更大数字也无用，结束循环。",
+  "invariant": "path 非递减，path 的和加上 remain 始终等于原目标。",
+  "walkthrough": [
+    {
+      "title": "排序并记录剩余量",
+      "text": "排序后从 start 开始尝试，remain 表示还需补足的和。remain=0 时复制路径。"
+    },
+    {
+      "title": "重复使用当前候选",
+      "text": "选择下标 i 后递归仍传 i，表示还能继续拿相同数字。"
+    },
+    {
+      "title": "撤销与剪枝",
+      "text": "递归返回弹出本次数字；候选大于 remain 时，后面更大数字也无用，结束循环。"
+    }
+  ],
+  "hints": [
+    "排序后从 start 开始尝试，remain 表示还需补足的和。remain=0 时复制路径。",
+    "选择下标 i 后递归仍传 i，表示还能继续拿相同数字。",
+    "path 非递减，path 的和加上 remain 始终等于原目标。"
+  ],
+  "pitfalls": [
+    "递归传 i+1 会错误禁止重复使用当前候选。",
+    "允许 0 或负候选会破坏剩余量递减与剪枝的终止依据。"
+  ],
+  "complexity": {
+    "time": "O(m^(T/a)·T/a)",
+    "space": "O(T/a)",
+    "explanation": "粗略上界：m 为候选数，a 为最小候选，最大递归深度为 T/a；输出可能指数增长。"
+  },
+  "functionName": "combinationSum",
+  "parameters": [
+    {
+      "name": "candidates",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unorderedNested",
+  "starterCode": "func combinationSum(candidates []int, target int) [][]int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func combinationSum(candidates []int, target int) [][]int {\n\ttrace(\"开始：排序后从 start 开始尝试，remain 表示还需补足的和。remain=0 时复制路径。\", map[string]any{\"array\": candidates})\n\tanswer := solve(candidates, target)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": candidates, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(candidates []int, target int) [][]int {\n\tsort.Ints(candidates)\n\tans := [][]int{}\n\tpath := []int{}\n\tvar dfs func(int, int)\n\tdfs = func(start, remain int) {\n\t\tif remain == 0 {\n\t\t\tans = append(ans, append([]int{}, path...))\n\t\t\treturn\n\t\t}\n\t\tfor i := start; i < len(candidates); i++ {\n\t\t\tv := candidates[i]\n\t\t\tif v > remain {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tpath = append(path, v)\n\t\t\ttrace(\"选择一个候选，当前类型仍可继续使用\", map[string]any{\"array\": candidates, \"path\": path, \"variables\": map[string]any{\"remaining\": remain - v, \"nextIndex\": i}})\n\t\t\tdfs(i, remain-v)\n\t\t\tpath = path[:len(path)-1]\n\t\t\ttrace(\"撤销这块积木，尝试其他候选\", map[string]any{\"array\": candidates, \"path\": path, \"variables\": map[string]any{\"remaining\": remain}})\n\t\t}\n\t}\n\tdfs(0, target)\n\treturn ans\n}",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "candidates": [
+      2,
+      3,
+      5
+    ],
+    "target": 8
+  },
+  "tests": [
+    {
+      "input": {
+        "candidates": [
+          2,
+          3,
+          5
+        ],
+        "target": 8
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "name": "可重复使用候选"
+    },
+    {
+      "input": {
+        "candidates": [
+          2
+        ],
+        "target": 3
+      },
+      "expected": [],
+      "name": "无法凑出"
+    },
+    {
+      "input": {
+        "candidates": [
+          4
+        ],
+        "target": 0
+      },
+      "expected": [
+        []
+      ],
+      "name": "目标零"
+    },
+    {
+      "input": {
+        "candidates": [
+          7,
+          3
+        ],
+        "target": 7
+      },
+      "expected": [
+        [
+          7
+        ]
+      ],
+      "name": "单个候选成功"
+    }
+  ],
+  "quiz": {
+    "question": "组合总和选了 candidates[i] 后，下一层起点应为？",
+    "options": [
+      "i",
+      "i+1",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "允许同一候选无限重复，所以可继续选择 i；从 0 开始会重复排列。"
+  }
+}

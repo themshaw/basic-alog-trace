@@ -1,0 +1,110 @@
+{
+  "id": "first-letter-to-appear-twice",
+  "number": 2351,
+  "title": "第一个出现两次的字母",
+  "englishTitle": "First Letter to Appear Twice",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12351,
+  "description": "返回小写串中最先出现第二次的字母，保证存在。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abccba\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "扫描时用表标记曾见过的字母。",
+  "invariant": "首次命中已标记的字母，第二次出现的位置就最靠前。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abccba\"。扫描时用表标记曾见过的字母。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "首次命中已标记的字母，第二次出现的位置就最靠前。第 3 步结束时，i = 1，seen[v] = false，string(s[i]) = \"b\"。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 \"c\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"aa\" 时，答案为 \"a\"。首次出现最早的字符未必最早重复。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "扫描时用表标记曾见过的字母。"
+  ],
+  "pitfalls": [
+    "首次出现最早的字符未必最早重复。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "扫描时用表标记曾见过的字母。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func firstLetterToAppearTwice(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func firstLetterToAppearTwice(s string) string {\n\ttrace(\"开始：扫描时用表标记曾见过的字母。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tseen := [26]bool{}\n\t\tfor i := range s {\n\t\t\tv := s[i] - 97\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，string(s[i]) = %v，seen[v] = %v\", i, string(s[i]), seen[v]), map[string]any{\"variables\": map[string]any{\"i\": i, \"string(s[i])\": string(s[i]), \"seen[v]\": seen[v]}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t\tif seen[v] {\n\t\t\t\treturn string(s[i])\n\t\t\t}\n\t\t\tseen[v] = true\n\t\t}\n\t\treturn \"\"\n\t}()\n\ttrace(\"完成：首次命中已标记的字母，第二次出现的位置就最靠前。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "firstLetterToAppearTwice",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abccba"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abccba"
+      },
+      "expected": "c",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "aa"
+      },
+      "expected": "a",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "aba"
+      },
+      "expected": "a",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "zxxz"
+      },
+      "expected": "x",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "aabb"
+      },
+      "expected": "a",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 i 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "首次命中已标记的字母，第二次出现的位置就最靠前。前一步 i = 1，这一步 seen[v] = false，string(s[i]) = \"c\"，i = 2。"
+  }
+}

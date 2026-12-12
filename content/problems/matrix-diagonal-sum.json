@@ -1,0 +1,179 @@
+{
+  "id": "matrix-diagonal-sum",
+  "number": 1572,
+  "title": "矩阵对角线元素的和",
+  "englishTitle": "Matrix Diagonal Sum",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11572,
+  "description": "给定 n 阶整数方阵，求主、副两条对角线上所有格子的和。同一个格子仅统计一次。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 mat = [[1,2,3],[4,5,6],[7,8,9]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "按行看，两条对角线对应列是行号和行号的镜像。",
+  "invariant": "前 i 行的两条斜线都已累加，同一格只被访问一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "mat = [[1,2,3],[4,5,6],[7,8,9]]。按行看，两条对角线对应列是行号和行号的镜像。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "前 i 行的两条斜线都已累加，同一格只被访问一次。第 2 步结束时，i = 0，j = 2，total = 4。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 25。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "mat = [[7]] 时，答案为 7。奇数阶方阵中心的两个列号相同。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "按行看，两条对角线对应列是行号和行号的镜像。"
+  ],
+  "pitfalls": [
+    "奇数阶方阵中心的两个列号相同。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "按行看，两条对角线对应列是行号和行号的镜像。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func matrixDiagonalSum(mat [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func matrixDiagonalSum(mat [][]int) int {\n\ttrace(\"开始：按行看，两条对角线对应列是行号和行号的镜像。\", map[string]any{\"matrix\": mat})\n\tanswer := func() int {\n\t\ttotal := 0\n\t\tfor i := range mat {\n\t\t\trow := mat[i]\n\t\t\tj := len(mat) - 1 - i\n\t\t\ttotal += row[i]\n\t\t\tif i != j {\n\t\t\t\ttotal += row[j]\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，累计值 = %v\", i, j, total), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"total\": total}, \"matrix\": mat, \"cell\": []int{i, j}})\n\t\t}\n\t\treturn total\n\t}()\n\ttrace(\"完成：前 i 行的两条斜线都已累加，同一格只被访问一次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "matrixDiagonalSum",
+  "parameters": [
+    {
+      "name": "mat",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "mat": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      },
+      "expected": 25,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            7
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 total 的值是多少？",
+    "options": [
+      "9",
+      "4",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "前 i 行的两条斜线都已累加，同一格只被访问一次。前一步 total = 4，这一步 i = 1，j = 1，total = 9。"
+  }
+}

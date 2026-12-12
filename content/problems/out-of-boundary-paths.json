@@ -1,0 +1,149 @@
+{
+  "id": "out-of-boundary-paths",
+  "number": 576,
+  "title": "出界的路径数",
+  "englishTitle": "Out of Boundary Paths",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10576,
+  "description": "在 m 行 n 列网格的给定格出发，每步向上下左右之一移动，求不超过 maxMove 步首次走出网格的路径数。对 1000000007 取余，m、n、步数均不超过五十。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 m = 2，n = 2，maxMove = 2，startRow = 0，startColumn = 0 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按步数逐层扩展，记录尚未出界的路径分别停在哪一格。跨出边界的转移直接加入答案。",
+  "invariant": "每轮开始时，表中每条路径长度相同，且此前每一步都留在网格内。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "m = 2，n = 2，maxMove = 2，startRow = 0，startColumn = 0。按步数逐层扩展，记录尚未出界的路径分别停在哪一格。跨出边界的转移直接加入答案。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每轮开始时，表中每条路径长度相同，且此前每一步都留在网格内。第 2 步结束时，ans = 2，p = 0，step = 1，v = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "m = 1，n = 3，maxMove = 3，startRow = 0，startColumn = 1 时，答案为 12。出界后不再继续走。同一个角落可能有两个不同方向可以越界。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按步数逐层扩展，记录尚未出界的路径分别停在哪一格。跨出边界的转移直接加入答案。"
+  ],
+  "pitfalls": [
+    "出界后不再继续走。同一个角落可能有两个不同方向可以越界。"
+  ],
+  "complexity": {
+    "time": "O(mn·maxMove)",
+    "space": "O(mn)",
+    "explanation": "按步数逐层扩展，记录尚未出界的路径分别停在哪一格。跨出边界的转移直接加入答案。按这一路径，时间为 O(mn·maxMove)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func findPaths(m int, n int, maxMove int, startRow int, startColumn int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findPaths(m int, n int, maxMove int, startRow int, startColumn int) int {\n\ttrace(\"开始：按步数逐层扩展，记录尚未出界的路径分别停在哪一格。跨出边界的转移直接加入答案。\", map[string]any{\"variables\": map[string]any{\"m\": m, \"n\": n, \"maxMove\": maxMove, \"startRow\": startRow, \"startColumn\": startColumn}})\n\tanswer := func() int {\n\t\tconst mod = 1000000007\n\t\tdp := make([]int, m*n)\n\t\tdp[startRow*n+startColumn] = 1\n\t\tans := 0\n\t\tfor step := 1; step <= maxMove; step++ {\n\t\t\tnext := make([]int, m*n)\n\t\t\tfor p, v := range dp {\n\t\t\t\tif v == 0 {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tfor _, dir := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {\n\t\t\t\t\tr, c := p/n+dir[0], p%n+dir[1]\n\t\t\t\t\tif r < 0 || c < 0 || r >= m || c >= n {\n\t\t\t\t\t\tans = (ans + v) % mod\n\t\t\t\t\t} else {\n\t\t\t\t\t\tk := r*n + c\n\t\t\t\t\t\tnext[k] = (next[k] + v) % mod\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"步数 = %v，p = %v，当前值 = %v\", step, p, v), map[string]any{\"variables\": map[string]any{\"step\": step, \"p\": p, \"v\": v, \"ans\": ans}})\n\t\t\t}\n\t\t\tdp = next\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每轮开始时，表中每条路径长度相同，且此前每一步都留在网格内。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findPaths",
+  "parameters": [
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "maxMove",
+      "goType": "int"
+    },
+    {
+      "name": "startRow",
+      "goType": "int"
+    },
+    {
+      "name": "startColumn",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "m": 2,
+    "n": 2,
+    "maxMove": 2,
+    "startRow": 0,
+    "startColumn": 0
+  },
+  "tests": [
+    {
+      "input": {
+        "m": 2,
+        "n": 2,
+        "maxMove": 2,
+        "startRow": 0,
+        "startColumn": 0
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 3,
+        "maxMove": 3,
+        "startRow": 0,
+        "startColumn": 1
+      },
+      "expected": 12,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 1,
+        "maxMove": 1,
+        "startRow": 0,
+        "startColumn": 0
+      },
+      "expected": 4,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 1,
+        "maxMove": 0,
+        "startRow": 0,
+        "startColumn": 0
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "m": 3,
+        "n": 3,
+        "maxMove": 1,
+        "startRow": 1,
+        "startColumn": 1
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "每轮开始时，表中每条路径长度相同，且此前每一步都留在网格内。前一步 ans = 2，这一步 p = 1，step = 2，v = 1，ans = 4。"
+  }
+}

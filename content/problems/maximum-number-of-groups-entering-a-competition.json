@@ -1,0 +1,143 @@
+{
+  "id": "maximum-number-of-groups-entering-a-competition",
+  "number": 2358,
+  "title": "分组的最大数量",
+  "englishTitle": "Maximum Number of Groups Entering a Competition",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12358,
+  "description": "将正分数分组，后一组人数与总分都严格大于前组，最多分几组？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grades = [10,6,12,7,3,5] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "按人数从 1 开始累加，直到余量不足。",
+  "invariant": "按分数升序取连续组，后一组至少多一人且分数不低，多余的人放末组。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grades = [10,6,12,7,3,5]。按人数从 1 开始累加，直到余量不足。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "按分数升序取连续组，后一组至少多一人且分数不低，多余的人放末组。第 2 步结束时，k = 1，n = 5。先推算 n，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grades = [1] 时，答案为 1。不用真的排序，存在性已由构造证明。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "按人数从 1 开始累加，直到余量不足。"
+  ],
+  "pitfalls": [
+    "不用真的排序，存在性已由构造证明。"
+  ],
+  "complexity": {
+    "time": "O(√n)",
+    "space": "O(1)",
+    "explanation": "按人数从 1 开始累加，直到余量不足。按这一路径，时间为 O(√n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumNumberOfGroupsEnteringACompetition(grades []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumNumberOfGroupsEnteringACompetition(grades []int) int {\n\ttrace(\"开始：按人数从 1 开始累加，直到余量不足。\", map[string]any{\"array\": grades})\n\tanswer := func() int {\n\t\tn, k := len(grades), 0\n\t\tfor n > k {\n\t\t\tk++\n\t\t\tn -= k\n\t\t\ttrace(fmt.Sprintf(\"k = %v，规模 = %v\", k, n), map[string]any{\"variables\": map[string]any{\"k\": k, \"n\": n}, \"array\": grades})\n\t\t}\n\t\treturn k\n\t}()\n\ttrace(\"完成：按分数升序取连续组，后一组至少多一人且分数不低，多余的人放末组。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumNumberOfGroupsEnteringACompetition",
+  "parameters": [
+    {
+      "name": "grades",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grades": [
+      10,
+      6,
+      12,
+      7,
+      3,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grades": [
+          10,
+          6,
+          12,
+          7,
+          3,
+          5
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grades": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grades": [
+          2,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "grades": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "grades": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 n 的值是多少？",
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "按分数升序取连续组，后一组至少多一人且分数不低，多余的人放末组。前一步 n = 5，这一步 k = 2，n = 3。"
+  }
+}

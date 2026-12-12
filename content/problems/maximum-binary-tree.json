@@ -1,0 +1,153 @@
+{
+  "id": "maximum-binary-tree",
+  "number": 654,
+  "title": "最大二叉树",
+  "englishTitle": "Maximum Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 1154,
+  "minutes": 40,
+  "description": "互异数组构造最大二叉树：最大值为根，其左侧数组递归构造左子树，右侧构造右子树。",
+  "constraints": [
+    "nums互异，允许为空。"
+  ],
+  "story": "更高的新山峰会接管前面低峰形成的右侧山脊。",
+  "intuition": "递减栈保存树的右脊；新值弹出的最后一棵子树成为它的左孩子，它成为剩余栈顶的右孩子。",
+  "invariant": "栈从底到顶值递减，表示当前最大树的右脊。",
+  "walkthrough": [
+    {
+      "title": "新建节点",
+      "text": "按数组原顺序处理，保持中序等于数组。"
+    },
+    {
+      "title": "接收低峰",
+      "text": "弹出所有较小栈顶，最后弹出者接为左孩子。"
+    },
+    {
+      "title": "接回高峰",
+      "text": "若栈还有节点，它的Right指向新节点。"
+    }
+  ],
+  "hints": [
+    "按数组原顺序处理，保持中序等于数组。",
+    "弹出所有较小栈顶，最后弹出者接为左孩子。"
+  ],
+  "pitfalls": [
+    "只记最后弹出节点作为左孩子；更早弹出已在其下。",
+    "按值排序会丢失原数组左右关系。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每节点入栈出栈各一次，输出树另占O(n)。"
+  },
+  "functionName": "exercise654",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise654(nums []int) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise654(nums []int) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(nums []int) *TreeNode {\n\tstack := []*TreeNode{}\n\tfor _, v := range nums {\n\t\tnode := &TreeNode{Val: v}\n\t\tfor len(stack) > 0 && stack[len(stack)-1].Val < v {\n\t\t\tnode.Left = stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t}\n\t\tif len(stack) > 0 {\n\t\t\tstack[len(stack)-1].Right = node\n\t\t}\n\t\tstack = append(stack, node)\n\t\ttrace(\"新高峰接管较低的右脊\", map[string]any{\"array\": treeView(stack[0]), \"variables\": map[string]any{\"incoming\": v}})\n\t}\n\tif len(stack) == 0 {\n\t\treturn nil\n\t}\n\treturn stack[0]\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "nums": [
+      3,
+      2,
+      1,
+      6,
+      0,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1,
+          6,
+          0,
+          5
+        ]
+      },
+      "expected": [
+        6,
+        3,
+        5,
+        null,
+        2,
+        0,
+        null,
+        null,
+        1
+      ],
+      "name": "最大数为根"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单值"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        null,
+        1
+      ],
+      "name": "递增"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        3,
+        null,
+        2,
+        null,
+        1
+      ],
+      "name": "递减"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "栈从底到顶值递减，表示当前最大树的右脊。",
+      "只记最后弹出节点作为左孩子；更早弹出已在其下。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "递减栈保存树的右脊；新值弹出的最后一棵子树成为它的左孩子，它成为剩余栈顶的右孩子。 栈从底到顶值递减，表示当前最大树的右脊。"
+  }
+}

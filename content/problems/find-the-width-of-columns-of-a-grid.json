@@ -1,0 +1,161 @@
+{
+  "id": "find-the-width-of-columns-of-a-grid",
+  "number": 2639,
+  "title": "查询网格图中每一列的宽度",
+  "englishTitle": "Find the Width of Columns of a Grid",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12639,
+  "description": "给定 m 行 n 列整数矩阵，返回每列所有元素十进制表示的最大字符数。U 是最大绝对值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,-23],[333,0]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "用整数转字符串得到实际显示宽度，逐列更新最大值。",
+  "invariant": "处理完前 i 行时，每列的宽度足以容纳已处理的所有值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,-23],[333,0]]。用整数转字符串得到实际显示宽度，逐列更新最大值。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "处理完前 i 行时，每列的宽度足以容纳已处理的所有值。第 2 步结束时，i = 0，j = 0，out[j] = 1。先推算 out[j]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [3,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[0]] 时，答案为 [1]。负号占一个字符，零也占一个字符。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "用整数转字符串得到实际显示宽度，逐列更新最大值。"
+  ],
+  "pitfalls": [
+    "负号占一个字符，零也占一个字符。"
+  ],
+  "complexity": {
+    "time": "O(mn log(U+2))",
+    "space": "O(log(U+2))",
+    "explanation": "用整数转字符串得到实际显示宽度，逐列更新最大值。按这一路径，时间为 O(mn log(U+2))，辅助空间为 O(log(U+2))。"
+  },
+  "starterCode": "func findTheWidthOfColumnsOfAGrid(grid [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findTheWidthOfColumnsOfAGrid(grid [][]int) []int {\n\ttrace(\"开始：用整数转字符串得到实际显示宽度，逐列更新最大值。\", map[string]any{\"matrix\": grid})\n\tanswer := func() []int {\n\t\tout := make([]int, len(grid[0]))\n\t\tfor i := range grid {\n\t\t\trow := grid[i]\n\t\t\tfor j, x := range row {\n\t\t\t\tout[j] = max(out[j], len(strconv.Itoa(x)))\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，out[j] = %v\", i, j, out[j]), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"out[j]\": out[j]}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：处理完前 i 行时，每列的宽度足以容纳已处理的所有值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheWidthOfColumnsOfAGrid",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        -23
+      ],
+      [
+        333,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            -23
+          ],
+          [
+            333,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        3,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            -1
+          ]
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            20,
+            300
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            -123
+          ],
+          [
+            9
+          ]
+        ]
+      },
+      "expected": [
+        4
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 out[j] 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "处理完前 i 行时，每列的宽度足以容纳已处理的所有值。前一步 out[j] = 1，这一步 i = 0，j = 1，out[j] = 3。"
+  }
+}

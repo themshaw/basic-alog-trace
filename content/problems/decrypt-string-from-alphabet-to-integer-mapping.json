@@ -1,0 +1,110 @@
+{
+  "id": "decrypt-string-from-alphabet-to-integer-mapping",
+  "number": 1309,
+  "title": "解码字母到整数映射",
+  "englishTitle": "Decrypt String from Alphabet to Integer Mapping",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11309,
+  "description": "合法编码串 s 中的 1 到 9 对应 a 到 i，10# 至 26# 对应 j 到 z。还原原小写字母串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"10#11#12\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "从左向右读，查看当前位置后两格是否为井号，决定读取一位数还是两位数。",
+  "invariant": "遇到两位编码一定在其后紧跟井号，合法输入保证当前选择唯一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"10#11#12\"。从左向右读，查看当前位置后两格是否为井号，决定读取一位数还是两位数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "遇到两位编码一定在其后紧跟井号，合法输入保证当前选择唯一。第 3 步结束时，i = 5，out.Len() = 2，v = 11。先推算 out.Len()，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 \"jkab\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"1326#\" 时，答案为 \"acz\"。编码从 1 开始，转换为字母偏移时要减去 1。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "从左向右读，查看当前位置后两格是否为井号，决定读取一位数还是两位数。"
+  ],
+  "pitfalls": [
+    "编码从 1 开始，转换为字母偏移时要减去 1。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "从左向右读，查看当前位置后两格是否为井号，决定读取一位数还是两位数。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func decryptStringFromAlphabetToIntegerMapping(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func decryptStringFromAlphabetToIntegerMapping(s string) string {\n\ttrace(\"开始：从左向右读，查看当前位置后两格是否为井号，决定读取一位数还是两位数。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tvar out strings.Builder\n\t\tfor i := 0; i < len(s); {\n\t\t\tv := s[i] - '0'\n\t\t\tif i+2 < len(s) && s[i+2] == '#' {\n\t\t\t\tv = v*10 + s[i+1] - '0'\n\t\t\t\ti += 2\n\t\t\t}\n\t\t\tout.WriteByte('a' + v - 1)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，out.Len() = %v\", i, v, out.Len()), map[string]any{\"variables\": map[string]any{\"i\": i, \"v\": v, \"out.Len()\": out.Len()}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t\ti++\n\t\t}\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：遇到两位编码一定在其后紧跟井号，合法输入保证当前选择唯一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "decryptStringFromAlphabetToIntegerMapping",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "10#11#12"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "10#11#12"
+      },
+      "expected": "jkab",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "1326#"
+      },
+      "expected": "acz",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "25#"
+      },
+      "expected": "y",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "123"
+      },
+      "expected": "abc",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "26#1"
+      },
+      "expected": "za",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 out.Len() 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "遇到两位编码一定在其后紧跟井号，合法输入保证当前选择唯一。前一步 out.Len() = 2，这一步 i = 6，v = 1，out.Len() = 3。"
+  }
+}

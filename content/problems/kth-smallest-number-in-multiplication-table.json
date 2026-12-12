@@ -1,0 +1,129 @@
+{
+  "id": "kth-smallest-number-in-multiplication-table",
+  "number": 668,
+  "title": "乘法表中第 k 小的数",
+  "englishTitle": "Kth Smallest Number in Multiplication Table",
+  "topic": "binary-search",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10668,
+  "description": "m 行 n 列乘法表从一编号，每格为行号乘列号。包含重复项，从小到大第 k 个数是多少？1≤k≤mn。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 m = 3，n = 3，k = 5 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分候选值，逐行计算不大于它的数有多少个。",
+  "invariant": "第 i 行按 i 的倍数排列，合格项数是候选除以 i 向下取整，再截到 n。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "m = 3，n = 3，k = 5。二分候选值，逐行计算不大于它的数有多少个。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "第 i 行按 i 的倍数排列，合格项数是候选除以 i 向下取整，再截到 n。第 2 步结束时，cnt = 6，l = 1，mid = 5，r = 5。先推算 cnt，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "m = 2，n = 3，k = 6 时，答案为 6。多个格子可能有相同值，应找累计数量至少为 k 的最小值。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分候选值，逐行计算不大于它的数有多少个。"
+  ],
+  "pitfalls": [
+    "多个格子可能有相同值，应找累计数量至少为 k 的最小值。"
+  ],
+  "complexity": {
+    "time": "O(m log(mn))",
+    "space": "O(1)",
+    "explanation": "二分候选值，逐行计算不大于它的数有多少个。按这一路径，时间为 O(m log(mn))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findKthNumber(m int, n int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findKthNumber(m int, n int, k int) int {\n\ttrace(\"开始：二分候选值，逐行计算不大于它的数有多少个。\", map[string]any{\"variables\": map[string]any{\"m\": m, \"n\": n, \"k\": k}})\n\tanswer := func() int {\n\t\tl, r := 1, m*n\n\t\tfor l < r {\n\t\t\tmid := (l + r) / 2\n\t\t\tcnt := 0\n\t\t\tfor i := 1; i <= m; i++ {\n\t\t\t\tcnt += min(n, mid/i)\n\t\t\t}\n\t\t\tif cnt >= k {\n\t\t\t\tr = mid\n\t\t\t} else {\n\t\t\t\tl = mid + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，计数 = %v，左界 = %v\", mid, cnt, l), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"cnt\": cnt, \"l\": l, \"r\": r}})\n\t\t}\n\t\treturn l\n\t}()\n\ttrace(\"完成：第 i 行按 i 的倍数排列，合格项数是候选除以 i 向下取整，再截到 n。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findKthNumber",
+  "parameters": [
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "m": 3,
+    "n": 3,
+    "k": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "m": 3,
+        "n": 3,
+        "k": 5
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "m": 2,
+        "n": 3,
+        "k": 6
+      },
+      "expected": 6,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 1,
+        "k": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "m": 4,
+        "n": 4,
+        "k": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "m": 2,
+        "n": 2,
+        "k": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 cnt 的值是多少？",
+    "options": [
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "第 i 行按 i 的倍数排列，合格项数是候选除以 i 向下取整，再截到 n。前一步 cnt = 6，这一步 l = 1，mid = 3，r = 3，cnt = 5。"
+  }
+}

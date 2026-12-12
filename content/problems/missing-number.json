@@ -1,0 +1,113 @@
+{
+  "id": "missing-number",
+  "number": 268,
+  "title": "丢失的数字",
+  "englishTitle": "Missing Number",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 27,
+  "minutes": 15,
+  "description": "长度 n 的数组包含 0 到 n 中互不相同的 n 个数，返回缺少的那个数。",
+  "constraints": [
+    "每个值在 [0,n]，无重复，恰好缺一个；n 可为0",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "编号 0 到 n 的卡片少了一张，把完整清单和现有卡片逐对抵消。",
+  "intuition": "异或满足 x^x=0、0^x=x。把应有编号与已有数都异或，成对出现的数消失。",
+  "invariant": "answer 等于已处理的应有编号与已有值的异或，最后只剩缺失值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 补上终点",
+      "text": "answer 先放 n，因为循环下标只到 n-1。"
+    },
+    {
+      "title": "第2步 · 逐对抵消",
+      "text": "每次异或下标 i 与 nums[i]。"
+    },
+    {
+      "title": "第3步 · 读取剩余",
+      "text": "完整编号里只有缺失值无法配对。"
+    }
+  ],
+  "hints": [
+    "answer 先放 n，因为循环下标只到 n-1。",
+    "异或满足 x^x=0、0^x=x。把应有编号与已有数都异或，成对出现的数消失。"
+  ],
+  "pitfalls": [
+    "不要漏掉编号 n。",
+    "这个方法依赖没有重复且恰好缺一项。"
+  ],
+  "quiz": {
+    "question": "answer 初始为什么是 n？",
+    "options": [
+      "因为缺失值总是 n",
+      "因为异或必须从正数开始",
+      "循环下标不包含 n，需单独纳入完整编号"
+    ],
+    "answer": 2,
+    "explanation": "完整集合是 0..n，下标集合只覆盖 0..n-1。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "一次异或扫描，没有辅助集合。"
+  },
+  "functionName": "missingNumber",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func missingNumber(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func missingNumber(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tanswer := len(nums)\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tanswer ^= i ^ x\n\t\ttrace(\"应有编号与已有编号成对抵消\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"index\": i, \"value\": x, \"xor\": answer}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      3,
+      0,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          0,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "中间缺失"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空数组"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "缺末尾"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "缺零"
+    }
+  ]
+}

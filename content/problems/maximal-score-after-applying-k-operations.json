@@ -1,0 +1,139 @@
+{
+  "id": "maximal-score-after-applying-k-operations",
+  "number": 2530,
+  "title": "执行 K 次操作后的最大分数",
+  "englishTitle": "Maximal Score After Applying K Operations",
+  "topic": "heap",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12530,
+  "description": "正整数数组每次取一数加到得分，再将它改为除以三向上取整。恰好 k 次的最高分是多少？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [10,10,10]，k = 4 开始。每次选择之前，最需要知道的候选是谁？",
+  "intuition": "建大根堆，每次取堆顶，将变小的根向下调整。",
+  "invariant": "每个位置未来能给出的分数单调不增，当前最大值可以先取。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [10,10,10]，k = 4。建大根堆，每次取堆顶，将变小的根向下调整。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每个位置未来能给出的分数单调不增，当前最大值可以先取。第 3 步结束时，ans = 20，nums[0] = 10，step = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 34。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [9]，k = 3 时，答案为 13。更新时要向上取整。"
+    }
+  ],
+  "hints": [
+    "每次选择之前，最需要知道的候选是谁？",
+    "建大根堆，每次取堆顶，将变小的根向下调整。"
+  ],
+  "pitfalls": [
+    "更新时要向上取整。"
+  ],
+  "complexity": {
+    "time": "O(n+k log(n+1))",
+    "space": "O(log n)",
+    "explanation": "建大根堆，每次取堆顶，将变小的根向下调整。按这一路径，时间为 O(n+k log(n+1))，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func maximalScoreAfterApplyingKOperations(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximalScoreAfterApplyingKOperations(nums []int, k int) int {\n\ttrace(\"开始：建大根堆，每次取堆顶，将变小的根向下调整。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tvar down func(int)\n\t\tdown = func(i int) {\n\t\t\tj := i*2 + 1\n\t\t\tif j >= len(nums) {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tif j+1 < len(nums) && nums[j+1] > nums[j] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tif nums[i] < nums[j] {\n\t\t\t\tnums[i], nums[j] = nums[j], nums[i]\n\t\t\t\tdown(j)\n\t\t\t}\n\t\t}\n\t\tfor i := len(nums)/2 - 1; i >= 0; i-- {\n\t\t\tdown(i)\n\t\t}\n\t\tans := 0\n\t\tfor step := 0; step < k; step++ {\n\t\t\tans += nums[0]\n\t\t\tnums[0] = (nums[0] + 2) / 3\n\t\t\tdown(0)\n\t\t\ttrace(fmt.Sprintf(\"步数 = %v，答案 = %v，nums[0] = %v\", step, ans, nums[0]), map[string]any{\"variables\": map[string]any{\"step\": step, \"ans\": ans, \"nums[0]\": nums[0]}, \"array\": nums})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每个位置未来能给出的分数单调不增，当前最大值可以先取。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximalScoreAfterApplyingKOperations",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      10,
+      10,
+      10
+    ],
+    "k": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          10,
+          10,
+          10
+        ],
+        "k": 4
+      },
+      "expected": 34,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          9
+        ],
+        "k": 3
+      },
+      "expected": 13,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ],
+        "k": 5
+      },
+      "expected": 5,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          8
+        ],
+        "k": 2
+      },
+      "expected": 11,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          3,
+          6
+        ],
+        "k": 2
+      },
+      "expected": 13,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "20",
+      "31",
+      "30"
+    ],
+    "answer": 2,
+    "explanation": "每个位置未来能给出的分数单调不增，当前最大值可以先取。前一步 ans = 20，这一步 nums[0] = 4，step = 2，ans = 30。"
+  }
+}

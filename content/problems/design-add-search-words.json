@@ -1,0 +1,178 @@
+{
+  "id": "design-add-search-words",
+  "number": 211,
+  "title": "添加与搜索单词",
+  "englishTitle": "Design Add and Search Words Data Structure",
+  "topic": "trie",
+  "difficulty": "medium",
+  "order": 711,
+  "minutes": 40,
+  "description": "addWord插入非空小写单词并输出0；search可包含.，代表恰好一个任意字母，输出1或0。数组等长。",
+  "constraints": [
+    "操作addWord/search；插入小写非空单词，查询可额外含.；两数组等长。"
+  ],
+  "story": "路标是具体字母时只能走一条路；遇见通配符时要查看所有可能出口。",
+  "intuition": "普通字符沿单边继续，点号递归所有孩子；只有模式耗尽且词尾成立才匹配。",
+  "invariant": "search(node,i)只判断从当前前缀开始能否匹配模式后缀。",
+  "walkthrough": [
+    {
+      "title": "建字典树",
+      "text": "插入共享前缀并标记词尾。"
+    },
+    {
+      "title": "处理字符",
+      "text": "字母沿对应孩子，点号尝试每个非空孩子。"
+    },
+    {
+      "title": "严格收尾",
+      "text": "模式用完后必须停在完整单词节点。"
+    }
+  ],
+  "hints": [
+    "插入共享前缀并标记词尾。",
+    "字母沿对应孩子，点号尝试每个非空孩子。"
+  ],
+  "pitfalls": [
+    "点号不是任意长度，只匹配一个字符。",
+    "路径存在不代表完整单词存在。"
+  ],
+  "complexity": {
+    "time": "插入 O(L)，查询最坏 O(访问节点数)",
+    "space": "O(总字符数+L)",
+    "explanation": "查询有通配符时可能访问多个分支，递归深度至多模式长度。"
+  },
+  "functionName": "exercise211",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise211(ops []string, words []string) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise211(ops []string, words []string) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, words)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, words []string) []int {\n\troot := &TrieNode{}\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tword := words[i]\n\t\tv := 0\n\t\tif op == \"addWord\" {\n\t\t\ttrieInsert(root, word)\n\t\t} else {\n\t\t\tvar search func(*TrieNode, int) bool\n\t\t\tsearch = func(node *TrieNode, j int) bool {\n\t\t\t\tif node == nil {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t\tif j == len(word) {\n\t\t\t\t\treturn node.End\n\t\t\t\t}\n\t\t\t\tif word[j] != '.' {\n\t\t\t\t\treturn search(node.Next[word[j]-'a'], j+1)\n\t\t\t\t}\n\t\t\t\tfor _, child := range node.Next {\n\t\t\t\t\tif child != nil && search(child, j+1) {\n\t\t\t\t\t\treturn true\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif search(root, 0) {\n\t\t\t\tv = 1\n\t\t\t}\n\t\t}\n\t\tout = append(out, v)\n\t\ttrace(\"通配点在同一深度探索所有字母分支\", trieState(root, word))\n\t}\n\treturn out\n}\n\ntype TrieNode struct {\n\tNext [26]*TrieNode\n\tEnd  bool\n\tWord string\n\tSum  int\n}\n\nfunc trieInsert(root *TrieNode, word string) {\n\tnode := root\n\tfor i := range word {\n\t\tk := word[i] - 'a'\n\t\tif node.Next[k] == nil {\n\t\t\tnode.Next[k] = &TrieNode{}\n\t\t}\n\t\tnode = node.Next[k]\n\t}\n\tnode.End = true\n\tnode.Word = word\n}\nfunc trieFind(root *TrieNode, word string) *TrieNode {\n\tnode := root\n\tfor i := range word {\n\t\tnode = node.Next[word[i]-'a']\n\t\tif node == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn node\n}\nfunc trieState(root *TrieNode, word string) map[string]any {\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tvar visit func(*TrieNode, string)\n\tvisit = func(n *TrieNode, p string) {\n\t\tlabel := \"起点\"\n\t\tif p != \"\" {\n\t\t\tlabel = p[len(p)-1:]\n\t\t}\n\t\tif n.End {\n\t\t\tlabel += \"✓\"\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": \"root\" + p, \"label\": label})\n\t\tfor i, c := range n.Next {\n\t\t\tif c != nil {\n\t\t\t\tnext := p + string(rune('a'+i))\n\t\t\t\tedges = append(edges, map[string]any{\"from\": \"root\" + p, \"to\": \"root\" + next})\n\t\t\t\tvisit(c, next)\n\t\t\t}\n\t\t}\n\t}\n\tvisit(root, \"\")\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"word\": word}}\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "ops": [
+      "addWord",
+      "addWord",
+      "addWord",
+      "search",
+      "search",
+      "search"
+    ],
+    "words": [
+      "bad",
+      "dad",
+      "mad",
+      "pad",
+      ".ad",
+      "b.."
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "addWord",
+          "addWord",
+          "addWord",
+          "search",
+          "search",
+          "search"
+        ],
+        "words": [
+          "bad",
+          "dad",
+          "mad",
+          "pad",
+          ".ad",
+          "b.."
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "name": "通配符探索分支"
+    },
+    {
+      "input": {
+        "ops": [],
+        "words": []
+      },
+      "expected": [],
+      "name": "空操作"
+    },
+    {
+      "input": {
+        "ops": [
+          "search"
+        ],
+        "words": [
+          "."
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "空词库"
+    },
+    {
+      "input": {
+        "ops": [
+          "addWord",
+          "search",
+          "search"
+        ],
+        "words": [
+          "a",
+          "a",
+          ".."
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "name": "长度必须一致"
+    },
+    {
+      "input": {
+        "ops": [
+          "addWord",
+          "search"
+        ],
+        "words": [
+          "abc",
+          "a.c"
+        ]
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "中间通配"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "点号不是任意长度，只匹配一个字符。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "search(node,i)只判断从当前前缀开始能否匹配模式后缀。"
+    ],
+    "answer": 2,
+    "explanation": "普通字符沿单边继续，点号递归所有孩子；只有模式耗尽且词尾成立才匹配。 search(node,i)只判断从当前前缀开始能否匹配模式后缀。"
+  }
+}

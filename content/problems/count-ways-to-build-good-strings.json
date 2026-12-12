@@ -1,0 +1,139 @@
+{
+  "id": "count-ways-to-build-good-strings",
+  "number": 2466,
+  "title": "统计构造好字符串的方案数",
+  "englishTitle": "Count Ways To Build Good Strings",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12466,
+  "description": "从空串起，每次追加 zero 个零或 one 个一，参数均为正。统计长度在闭区间内的不同结果，模 1000000007。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 low = 3，high = 3，zero = 1，one = 1 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按长度记录方案数，分最后一次追加哪种字符。",
+  "invariant": "不同末字符的两类方案互不重叠，长度零有一种起步方式。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "low = 3，high = 3，zero = 1，one = 1。按长度记录方案数，分最后一次追加哪种字符。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "不同末字符的两类方案互不重叠，长度零有一种起步方式。第 3 步结束时，ans = 0，dp[i] = 4，i = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "low = 2，high = 3，zero = 1，one = 2 时，答案为 5。两种块等长也不能合并成一种选择。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按长度记录方案数，分最后一次追加哪种字符。"
+  ],
+  "pitfalls": [
+    "两种块等长也不能合并成一种选择。"
+  ],
+  "complexity": {
+    "time": "O(high)",
+    "space": "O(high)",
+    "explanation": "按长度记录方案数，分最后一次追加哪种字符。按这一路径，时间为 O(high)，辅助空间为 O(high)。"
+  },
+  "starterCode": "func countWaysToBuildGoodStrings(low int, high int, zero int, one int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countWaysToBuildGoodStrings(low int, high int, zero int, one int) int {\n\ttrace(\"开始：按长度记录方案数，分最后一次追加哪种字符。\", map[string]any{\"variables\": map[string]any{\"low\": low, \"high\": high, \"zero\": zero, \"one\": one}})\n\tanswer := func() int {\n\t\tdp := make([]int, high+1)\n\t\tdp[0] = 1\n\t\tans := 0\n\t\tfor i := 1; i <= high; i++ {\n\t\t\tif i >= zero {\n\t\t\t\tdp[i] += dp[i-zero]\n\t\t\t}\n\t\t\tif i >= one {\n\t\t\t\tdp[i] += dp[i-one]\n\t\t\t}\n\t\t\tdp[i] %= 1000000007\n\t\t\tif i >= low {\n\t\t\t\tans = (ans + dp[i]) % 1000000007\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，dp[i] = %v，答案 = %v\", i, dp[i], ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"dp[i]\": dp[i], \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：不同末字符的两类方案互不重叠，长度零有一种起步方式。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countWaysToBuildGoodStrings",
+  "parameters": [
+    {
+      "name": "low",
+      "goType": "int"
+    },
+    {
+      "name": "high",
+      "goType": "int"
+    },
+    {
+      "name": "zero",
+      "goType": "int"
+    },
+    {
+      "name": "one",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "low": 3,
+    "high": 3,
+    "zero": 1,
+    "one": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "low": 3,
+        "high": 3,
+        "zero": 1,
+        "one": 1
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "low": 2,
+        "high": 3,
+        "zero": 1,
+        "one": 2
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "low": 2,
+        "high": 2,
+        "zero": 2,
+        "one": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "low": 3,
+        "high": 3,
+        "zero": 2,
+        "one": 2
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "low": 1,
+        "high": 4,
+        "zero": 1,
+        "one": 1
+      },
+      "expected": 30,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "8",
+      "0",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "不同末字符的两类方案互不重叠，长度零有一种起步方式。前一步 ans = 0，这一步 dp[i] = 8，i = 3，ans = 8。"
+  }
+}

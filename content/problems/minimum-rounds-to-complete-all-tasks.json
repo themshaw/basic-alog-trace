@@ -1,0 +1,150 @@
+{
+  "id": "minimum-rounds-to-complete-all-tasks",
+  "number": 2244,
+  "title": "完成所有任务需要的最少轮数",
+  "englishTitle": "Minimum Rounds to Complete All Tasks",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12244,
+  "description": "每轮只能完成同难度的两项或三项任务。求做完所需最少轮数，不可能时返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 tasks = [2,2,3,3,2,4,4,4,4,4] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "分组统计难度，再优先把每组三个一批处理。",
+  "invariant": "数量至少为二时，总能达到除以三向上取整的下界；余一时改用两个二人组。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "tasks = [2,2,3,3,2,4,4,4,4,4]。分组统计难度，再优先把每组三个一批处理。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "数量至少为二时，总能达到除以三向上取整的下界；余一时改用两个二人组。第 2 步结束时，ans = 1，count = 3，i = 0，x = 2。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "tasks = [2,3,3] 时，答案为 -1。某种难度只有一个任务则无解。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "分组统计难度，再优先把每组三个一批处理。"
+  ],
+  "pitfalls": [
+    "某种难度只有一个任务则无解。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "分组统计难度，再优先把每组三个一批处理。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func minimumRoundsToCompleteAllTasks(tasks []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumRoundsToCompleteAllTasks(tasks []int) int {\n\ttrace(\"开始：分组统计难度，再优先把每组三个一批处理。\", map[string]any{\"array\": tasks})\n\tanswer := func() int {\n\t\tfreq := map[int]int{}\n\t\tfor _, x := range tasks {\n\t\t\tfreq[x]++\n\t\t}\n\t\tans := 0\n\t\tfor i := range tasks {\n\t\t\tx := tasks[i]\n\t\t\tcount := freq[x]\n\t\t\tif count == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif count == 1 {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tans += (count + 2) / 3\n\t\t\tdelete(freq, x)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，计数 = %v\", i, x, count), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"count\": count, \"ans\": ans}, \"array\": tasks, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：数量至少为二时，总能达到除以三向上取整的下界；余一时改用两个二人组。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumRoundsToCompleteAllTasks",
+  "parameters": [
+    {
+      "name": "tasks",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "tasks": [
+      2,
+      2,
+      3,
+      3,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "tasks": [
+          2,
+          2,
+          3,
+          3,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "tasks": [
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "tasks": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "tasks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "tasks": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 count 的值是多少？",
+    "options": [
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "数量至少为二时，总能达到除以三向上取整的下界；余一时改用两个二人组。前一步 count = 3，这一步 ans = 2，i = 2，x = 3，count = 2。"
+  }
+}

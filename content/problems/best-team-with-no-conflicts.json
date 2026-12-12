@@ -1,0 +1,163 @@
+{
+  "id": "best-team-with-no-conflicts",
+  "number": 1626,
+  "title": "无矛盾的最佳球队",
+  "englishTitle": "Best Team With No Conflicts",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11626,
+  "description": "从等长的正整数得分和年龄表选人，要求年轻人的得分不能高于年长者，同龄不限。求最高总分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 scores = [4,5,6,5]，ages = [2,1,2,1] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按年龄升序、同龄得分升序排列，再找和最大的非递减得分子序列。",
+  "invariant": "dp[i] 是以第 i 人结尾的合法队伍最高总分。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "scores = [4,5,6,5]，ages = [2,1,2,1]。按年龄升序、同龄得分升序排列，再找和最大的非递减得分子序列。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "dp[i] 是以第 i 人结尾的合法队伍最高总分。第 4 步结束时，best = 10，dp[i] = 4，i = 2，u = 0。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 16。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "scores = [2]，ages = [1] 时，答案为 2。同龄人能一起入队，得分比较要允许相等。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按年龄升序、同龄得分升序排列，再找和最大的非递减得分子序列。"
+  ],
+  "pitfalls": [
+    "同龄人能一起入队，得分比较要允许相等。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "按年龄升序、同龄得分升序排列，再找和最大的非递减得分子序列。按这一路径，时间为 O(n²)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func bestTeamWithNoConflicts(scores []int, ages []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func bestTeamWithNoConflicts(scores []int, ages []int) int {\n\ttrace(\"开始：按年龄升序、同龄得分升序排列，再找和最大的非递减得分子序列。\", map[string]any{\"array\": scores})\n\tanswer := func() int {\n\t\tn := len(ages)\n\t\tids := make([]int, n)\n\t\tfor i := range ids {\n\t\t\tids[i] = i\n\t\t}\n\t\tsort.Slice(ids, func(i, j int) bool {\n\t\t\ta, b := ids[i], ids[j]\n\t\t\tif ages[a] == ages[b] {\n\t\t\t\treturn scores[a] < scores[b]\n\t\t\t}\n\t\t\treturn ages[a] < ages[b]\n\t\t})\n\t\tdp := make([]int, n)\n\t\tbest := 0\n\t\tfor i, u := range ids {\n\t\t\tdp[i] = scores[u]\n\t\t\tfor j, v := range ids[:i] {\n\t\t\t\tif scores[v] <= scores[u] {\n\t\t\t\t\tdp[i] = max(dp[i], dp[j]+scores[u])\n\t\t\t\t}\n\t\t\t}\n\t\t\tbest = max(best, dp[i])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，u = %v，dp[i] = %v\", i, u, dp[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"u\": u, \"dp[i]\": dp[i], \"best\": best}, \"array\": scores, \"active\": []int{u}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：dp[i] 是以第 i 人结尾的合法队伍最高总分。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "bestTeamWithNoConflicts",
+  "parameters": [
+    {
+      "name": "scores",
+      "goType": "[]int"
+    },
+    {
+      "name": "ages",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "scores": [
+      4,
+      5,
+      6,
+      5
+    ],
+    "ages": [
+      2,
+      1,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "scores": [
+          4,
+          5,
+          6,
+          5
+        ],
+        "ages": [
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 16,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "scores": [
+          2
+        ],
+        "ages": [
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "scores": [
+          3,
+          1
+        ],
+        "ages": [
+          1,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "scores": [
+          4,
+          2
+        ],
+        "ages": [
+          3,
+          3
+        ]
+      },
+      "expected": 6,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "scores": [
+          1,
+          3,
+          2
+        ],
+        "ages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 best 的值是多少？",
+    "options": [
+      "16",
+      "10",
+      "17"
+    ],
+    "answer": 0,
+    "explanation": "dp[i] 是以第 i 人结尾的合法队伍最高总分。前一步 best = 10，这一步 dp[i] = 16，i = 3，u = 2，best = 16。"
+  }
+}

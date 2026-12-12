@@ -1,0 +1,136 @@
+{
+  "id": "find-lucky-integer-in-an-array",
+  "number": 1394,
+  "title": "找出数组中的幸运数",
+  "englishTitle": "Find Lucky Integer in an Array",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11394,
+  "description": "正整数数组里，如果某个数出现的次数等于它本身，就称它为幸运数。返回最大的幸运数，没有则返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [2,2,3,4] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先数完整个数组，再核对每个数字与频次并保留最大合法值。",
+  "invariant": "只需检测在数组中出现过的数字，最终频次一旦固定，就能判定是否相等。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [2,2,3,4]。先数完整个数组，再核对每个数字与频次并保留最大合法值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "只需检测在数组中出现过的数字，最终频次一旦固定，就能判定是否相等。第 3 步结束时，count[x] = 2，x = 2。先推算 count[x]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1,2,2,3,3,3] 时，答案为 3。中途次数碰巧相等并不保证最终仍然满足。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先数完整个数组，再核对每个数字与频次并保留最大合法值。"
+  ],
+  "pitfalls": [
+    "中途次数碰巧相等并不保证最终仍然满足。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先数完整个数组，再核对每个数字与频次并保留最大合法值。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findLuckyIntegerInAnArray(arr []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findLuckyIntegerInAnArray(arr []int) int {\n\ttrace(\"开始：先数完整个数组，再核对每个数字与频次并保留最大合法值。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tcount := map[int]int{}\n\t\tfor _, x := range arr {\n\t\t\tcount[x]++\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，count[x] = %v\", x, count[x]), map[string]any{\"variables\": map[string]any{\"x\": x, \"count[x]\": count[x]}, \"array\": arr})\n\t\t}\n\t\tans := -1\n\t\tfor x, n := range count {\n\t\t\tif x == n {\n\t\t\t\tans = max(ans, x)\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：只需检测在数组中出现过的数字，最终频次一旦固定，就能判定是否相等。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findLuckyIntegerInAnArray",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          2,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": -1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          4
+        ]
+      },
+      "expected": -1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 count[x] 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "只需检测在数组中出现过的数字，最终频次一旦固定，就能判定是否相等。前一步 count[x] = 2，这一步 x = 3，count[x] = 1。"
+  }
+}

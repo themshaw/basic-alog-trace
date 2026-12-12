@@ -1,0 +1,161 @@
+{
+  "id": "earliest-possible-day-of-full-bloom",
+  "number": 2136,
+  "title": "全部开花的最早一天",
+  "englishTitle": "Earliest Possible Day of Full Bloom",
+  "topic": "greedy",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 12136,
+  "description": "每颗种子需 plantTime 天人工播种，再独立生长 growTime 天。每天只能为一颗种子播种，允许暂停。两数组等长。求从第 0 天起全部开花的最早日。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 plantTime = [1,4,3]，growTime = [2,3,1] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "按各颗完成播种的顺序连续播种，再让生长期最长的优先。",
+  "invariant": "消除播种中断不会推迟相同顺序下的完成时间；相邻两颗让生长期长的先种也不会推迟两者较晚的花期。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "plantTime = [1,4,3]，growTime = [2,3,1]。按各颗完成播种的顺序连续播种，再让生长期最长的优先。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "消除播种中断不会推迟相同顺序下的完成时间；相邻两颗让生长期长的先种也不会推迟两者较晚的花期。第 3 步结束时，best = 7，idx = 0，spent = 5。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 9。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "plantTime = [1,2,3,2]，growTime = [2,1,2,1] 时，答案为 9。人工时间累计，生长期可并行，不能把所有天数全加起来。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "按各颗完成播种的顺序连续播种，再让生长期最长的优先。"
+  ],
+  "pitfalls": [
+    "人工时间累计，生长期可并行，不能把所有天数全加起来。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "按各颗完成播种的顺序连续播种，再让生长期最长的优先。按这一路径，时间为 O(n log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func earliestPossibleDayOfFullBloom(plantTime []int, growTime []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func earliestPossibleDayOfFullBloom(plantTime []int, growTime []int) int {\n\ttrace(\"开始：按各颗完成播种的顺序连续播种，再让生长期最长的优先。\", map[string]any{\"array\": plantTime})\n\tanswer := func() int {\n\t\tids := make([]int, len(plantTime))\n\t\tfor i := range ids {\n\t\t\tids[i] = i\n\t\t}\n\t\tsort.Slice(ids, func(i, j int) bool { return growTime[ids[i]] > growTime[ids[j]] })\n\t\tspent, best := 0, 0\n\t\tfor _, idx := range ids {\n\t\t\tspent += plantTime[idx]\n\t\t\tbest = max(best, spent+growTime[idx])\n\t\t\ttrace(fmt.Sprintf(\"下标 = %v，spent = %v，当前最优 = %v\", idx, spent, best), map[string]any{\"variables\": map[string]any{\"idx\": idx, \"spent\": spent, \"best\": best}, \"array\": plantTime})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：消除播种中断不会推迟相同顺序下的完成时间；相邻两颗让生长期长的先种也不会推迟两者较晚的花期。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "earliestPossibleDayOfFullBloom",
+  "parameters": [
+    {
+      "name": "plantTime",
+      "goType": "[]int"
+    },
+    {
+      "name": "growTime",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "plantTime": [
+      1,
+      4,
+      3
+    ],
+    "growTime": [
+      2,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "plantTime": [
+          1,
+          4,
+          3
+        ],
+        "growTime": [
+          2,
+          3,
+          1
+        ]
+      },
+      "expected": 9,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "plantTime": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "growTime": [
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 9,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "plantTime": [
+          1
+        ],
+        "growTime": [
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "plantTime": [
+          2,
+          2
+        ],
+        "growTime": [
+          5,
+          1
+        ]
+      },
+      "expected": 7,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "plantTime": [
+          1,
+          2
+        ],
+        "growTime": [
+          2,
+          2
+        ]
+      },
+      "expected": 5,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "9",
+      "7",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "消除播种中断不会推迟相同顺序下的完成时间；相邻两颗让生长期长的先种也不会推迟两者较晚的花期。前一步 best = 7，这一步 idx = 2，spent = 8，best = 9。"
+  }
+}

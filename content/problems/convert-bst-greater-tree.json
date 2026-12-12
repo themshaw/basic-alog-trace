@@ -1,0 +1,174 @@
+{
+  "id": "convert-bst-greater-tree",
+  "number": 538,
+  "title": "把二叉搜索树转换为累加树",
+  "englishTitle": "Convert BST to Greater Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 1038,
+  "minutes": 40,
+  "description": "将BST每个节点的值改为原树中所有大于等于该值的节点值之和。保持树形。原节点值互异。",
+  "constraints": [
+    "输入严格BST；累计和保证不溢出Go int。"
+  ],
+  "story": "从最大号往回发累计账单，当前人的账单包含之前所有更大号。",
+  "intuition": "右、根、左的逆中序从大到小访问，用一个累计和即可完成。",
+  "invariant": "访问当前节点之前，sum等于原树中严格大于当前值的所有值之和。",
+  "walkthrough": [
+    {
+      "title": "先右子树",
+      "text": "先累计更大的值。"
+    },
+    {
+      "title": "更新当前",
+      "text": "sum加原值，再写回节点。"
+    },
+    {
+      "title": "再左子树",
+      "text": "较小节点会继承当前累计结果。"
+    }
+  ],
+  "hints": [
+    "先累计更大的值。",
+    "sum加原值，再写回节点。"
+  ],
+  "pitfalls": [
+    "中序从小到大只能得到较小值之和。",
+    "必须先把原值加入sum再覆盖。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "每节点一次，递归高度h。"
+  },
+  "functionName": "exercise538",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise538(root *TreeNode) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise538(root *TreeNode) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(root *TreeNode) *TreeNode {\n\tsum := 0\n\tvar dfs func(*TreeNode)\n\tdfs = func(n *TreeNode) {\n\t\tif n == nil {\n\t\t\treturn\n\t\t}\n\t\tdfs(n.Right)\n\t\tsum += n.Val\n\t\tn.Val = sum\n\t\ttrace(\"累计更大值后写回当前节点\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"sum\": sum}})\n\t\tdfs(n.Left)\n\t}\n\tdfs(root)\n\treturn root\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      4,
+      1,
+      6,
+      0,
+      2,
+      5,
+      7,
+      null,
+      null,
+      null,
+      3,
+      null,
+      null,
+      null,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          4,
+          1,
+          6,
+          0,
+          2,
+          5,
+          7,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          8
+        ]
+      },
+      "expected": [
+        30,
+        36,
+        21,
+        36,
+        35,
+        26,
+        15,
+        null,
+        null,
+        null,
+        33,
+        null,
+        null,
+        null,
+        8
+      ],
+      "name": "逆中序累加"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单值"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": [
+        5,
+        6,
+        3
+      ],
+      "name": "三值"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          -1,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "name": "负数"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "中序从小到大只能得到较小值之和。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "访问当前节点之前，sum等于原树中严格大于当前值的所有值之和。"
+    ],
+    "answer": 2,
+    "explanation": "右、根、左的逆中序从大到小访问，用一个累计和即可完成。 访问当前节点之前，sum等于原树中严格大于当前值的所有值之和。"
+  }
+}

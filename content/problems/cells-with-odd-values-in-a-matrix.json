@@ -1,0 +1,175 @@
+{
+  "id": "cells-with-odd-values-in-a-matrix",
+  "number": 1252,
+  "title": "奇数值单元格的数目",
+  "englishTitle": "Cells with Odd Values in a Matrix",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11252,
+  "description": "初始为 m×n 全零矩阵，q 次操作 [行,列] 把对应整行和整列都加一。求最终奇数格数量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 m = 2，n = 3，indices = [[0,1],[1,1]] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "只跟踪每行和每列被操作次数的奇偶性，最后将异奇偶的行列配对。",
+  "invariant": "一个格子的值是所属行和列的贡献之和，两种贡献奇偶不同才为奇数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "m = 2，n = 3，indices = [[0,1],[1,1]]。只跟踪每行和每列被操作次数的奇偶性，最后将异奇偶的行列配对。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "一个格子的值是所属行和列的贡献之和，两种贡献奇偶不同才为奇数。第 2 步结束时，cols[j] = 1，e = [0,1]，rows[i] = 1。先推算 cols[j]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "m = 2，n = 2，indices = [[1,1],[0,0]] 时，答案为 0。行列交叉点被加两次，奇偶性保持不变。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "只跟踪每行和每列被操作次数的奇偶性，最后将异奇偶的行列配对。"
+  ],
+  "pitfalls": [
+    "行列交叉点被加两次，奇偶性保持不变。"
+  ],
+  "complexity": {
+    "time": "O(m+n+q)",
+    "space": "O(m+n)",
+    "explanation": "只跟踪每行和每列被操作次数的奇偶性，最后将异奇偶的行列配对。按这一路径，时间为 O(m+n+q)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func cellsWithOddValuesInAMatrix(m int, n int, indices [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func cellsWithOddValuesInAMatrix(m int, n int, indices [][]int) int {\n\ttrace(\"开始：只跟踪每行和每列被操作次数的奇偶性，最后将异奇偶的行列配对。\", map[string]any{\"matrix\": indices})\n\tanswer := func() int {\n\t\trows, cols := make([]int, m), make([]int, n)\n\t\tfor _, e := range indices {\n\t\t\ti, j := e[0], e[1]\n\t\t\trows[i] ^= 1\n\t\t\tcols[j] ^= 1\n\t\t\ttrace(fmt.Sprintf(\"rows[i] = %v，cols[j] = %v，e = %v\", rows[i], cols[j], e), map[string]any{\"variables\": map[string]any{\"rows[i]\": rows[i], \"cols[j]\": cols[j], \"e\": e}, \"matrix\": indices})\n\t\t}\n\t\ta, b := 0, 0\n\t\tfor _, v := range rows {\n\t\t\ta += v\n\t\t}\n\t\tfor _, v := range cols {\n\t\t\tb += v\n\t\t}\n\t\treturn a*(n-b) + b*(m-a)\n\t}()\n\ttrace(\"完成：一个格子的值是所属行和列的贡献之和，两种贡献奇偶不同才为奇数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "cellsWithOddValuesInAMatrix",
+  "parameters": [
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "indices",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "m": 2,
+    "n": 3,
+    "indices": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "m": 2,
+        "n": 3,
+        "indices": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "m": 2,
+        "n": 2,
+        "indices": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 1,
+        "indices": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "m": 3,
+        "n": 3,
+        "indices": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "m": 2,
+        "n": 3,
+        "indices": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 cols[j] 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "一个格子的值是所属行和列的贡献之和，两种贡献奇偶不同才为奇数。前一步 cols[j] = 1，这一步 e = [1,1]，rows[i] = 1，cols[j] = 0。"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "integer-to-roman",
+  "number": 12,
+  "title": "整数转罗马数字",
+  "englishTitle": "Integer to Roman",
+  "topic": "math",
+  "difficulty": "medium",
+  "order": 1012,
+  "minutes": 30,
+  "description": "把1到3999的整数转换为规范罗马数字。使用I,V,X,L,C,D,M，并允许IV,IX,XL,XC,CD,CM六种减法组合。",
+  "story": "用有特殊面额的纪念币凑金额，大面额能用时先用大面额。",
+  "intuition": "把900、400等减法组合也当成面额，从大到小扣除。",
+  "invariant": "已经输出的符号值与剩余num相加，等于最初输入。",
+  "walkthrough": [
+    {
+      "title": "列出面额",
+      "text": "按1000,900,500等降序保存值和符号。"
+    },
+    {
+      "title": "依次兑换",
+      "text": "当前面额能扣就追加符号并扣除。"
+    },
+    {
+      "title": "结束读取",
+      "text": "余数变成0时所有数值都已编码。"
+    }
+  ],
+  "pitfalls": [
+    "不能仅列七个基本符号，否则4会写成IIII。"
+  ],
+  "hints": [
+    "按1000,900,500等降序保存值和符号。",
+    "把900、400等减法组合也当成面额，从大到小扣除。"
+  ],
+  "quiz": {
+    "question": "为什么需要把9单独列为IX？",
+    "options": [
+      "规范表示要求使用减法组合，不能重复九次I",
+      "因为IX表示11",
+      "因为I不能重复出现"
+    ],
+    "answer": 0,
+    "explanation": "规范表示要求使用减法组合，不能重复九次I。已经输出的符号值与剩余num相加，等于最初输入。"
+  },
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "输入上限3999，符号数量和候选面额都被常数限制。"
+  },
+  "constraints": [
+    "1 <= num <= 3999。"
+  ],
+  "functionName": "integerToRoman",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func integerToRoman(num int) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func integerToRoman(num int) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tanswer := func() string {\n\t\tvalues := []int{1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1}\n\t\tsymbols := []string{\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"}\n\t\tanswer := \"\"\n\t\tfor i := range values {\n\t\t\tv := values[i]\n\t\t\tfor num >= v {\n\t\t\t\tanswer += symbols[i]\n\t\t\t\tnum -= v\n\n\t\t\t\ttrace(\"兑换当前最大可用符号\", map[string]any{\"array\": symbols, \"active\": []int{i}, \"variables\": map[string]any{\"remaining\": num, \"roman\": answer}})\n\n\t\t\t}\n\t\t}\n\t\treturn answer\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "num": 58
+  },
+  "tests": [
+    {
+      "name": "组合加法",
+      "input": {
+        "num": 58
+      },
+      "expected": "LVIII"
+    },
+    {
+      "name": "多个减法组合",
+      "input": {
+        "num": 1994
+      },
+      "expected": "MCMXCIV"
+    },
+    {
+      "name": "四",
+      "input": {
+        "num": 4
+      },
+      "expected": "IV"
+    },
+    {
+      "name": "九",
+      "input": {
+        "num": 9
+      },
+      "expected": "IX"
+    },
+    {
+      "name": "上边界",
+      "input": {
+        "num": 3999
+      },
+      "expected": "MMMCMXCIX"
+    }
+  ]
+}

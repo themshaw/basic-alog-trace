@@ -1,0 +1,145 @@
+{
+  "id": "reorder-list",
+  "number": 143,
+  "title": "重排链表",
+  "englishTitle": "Reorder List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 643,
+  "minutes": 40,
+  "description": "把链表改为首节点、末节点、第二节点、倒数第二节点交替连接。只能改连接，返回原头。",
+  "constraints": [
+    "把链表改为首节点、末节点、第二节点、倒数第二节点交替连接。只能改连接，返回原头。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "把一摞卡片的前半和倒序后半像拉链一样交错扣上。",
+  "intuition": "中点把链分两半，反转后半后，交替合并即可实现首尾顺序。",
+  "invariant": "前半与反转后半中的剩余节点都是待拼接部分，已经拼好的前缀顺序正确。",
+  "walkthrough": [
+    {
+      "title": "分半",
+      "text": "快慢指针找前半尾，切断连接。"
+    },
+    {
+      "title": "逆转后半",
+      "text": "普通链表反转使最末节点来到后半头部。"
+    },
+    {
+      "title": "交替插入",
+      "text": "每次保存两边后继，把后半当前节点插入前半两个节点之间。"
+    }
+  ],
+  "hints": [
+    "快慢指针找前半尾，切断连接。",
+    "普通链表反转使最末节点来到后半头部。"
+  ],
+  "pitfalls": [
+    "分半后不切断会在合并时成环。",
+    "奇数长度时中间节点属于前半。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "找中点、反转与合并都是线性，节点原地重连；算法O(1)辅助空间，动画另存O(n)节点身份用于稳定展示。"
+  },
+  "functionName": "exercise143",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise143(head *ListNode) *ListNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise143(head *ListNode) *ListNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head)\n\ttrace(\"汇总结果\", map[string]any{\"result\": listView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode) *ListNode {\n\tif head == nil || head.Next == nil {\n\t\treturn head\n\t}\n\tids := chainIDs(head)\n\t_ = ids\n\tslow, fast := head, head\n\tfor fast.Next != nil && fast.Next.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next.Next\n\t}\n\tsecond := slow.Next\n\tslow.Next = nil\n\tvar prev *ListNode\n\tfor second != nil {\n\t\tnext := second.Next\n\t\tsecond.Next = prev\n\t\tprev = second\n\t\tsecond = next\n\t}\n\ttrace(\"后半段已逆转，准备拉链合并\", chainState(ids, map[string]*ListNode{\"first\": head, \"second\": prev}))\n\tfirst := head\n\tfor prev != nil {\n\t\ta, b := first.Next, prev.Next\n\t\tfirst.Next = prev\n\t\tprev.Next = a\n\t\tfirst = a\n\t\tprev = b\n\t\ttrace(\"交替接入一个尾部节点\", chainState(ids, map[string]*ListNode{\"first\": first, \"second\": prev}))\n\t}\n\treturn head\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "name": "奇数长度"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "head": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "两个节点"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "name": "偶数长度"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "前半与反转后半中的剩余节点都是待拼接部分，已经拼好的前缀顺序正确。",
+      "分半后不切断会在合并时成环。"
+    ],
+    "answer": 1,
+    "explanation": "中点把链分两半，反转后半后，交替合并即可实现首尾顺序。 前半与反转后半中的剩余节点都是待拼接部分，已经拼好的前缀顺序正确。"
+  }
+}

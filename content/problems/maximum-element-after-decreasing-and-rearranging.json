@@ -1,0 +1,135 @@
+{
+  "id": "maximum-element-after-decreasing-and-rearranging",
+  "number": 1846,
+  "title": "减小和重新排列数组后的最大元素",
+  "englishTitle": "Maximum Element After Decreasing and Rearranging",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11846,
+  "description": "可以重排正整数数组并将任意项减到更小正数。要求首项为 1、相邻差绝对值至多 1，求最终最大元素的最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [2,2,1,2,1] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "升序处理，下一项取原值与当前高度加一中的较小值。",
+  "invariant": "想达到某个高度，必须依次备齐从一到它的台阶，先用最小可用数建下一阶最省。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [2,2,1,2,1]。升序处理，下一项取原值与当前高度加一中的较小值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "想达到某个高度，必须依次备齐从一到它的台阶，先用最小可用数建下一阶最省。第 3 步结束时，i = 1，level = 1，x = 1。先推算 level，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [100,1,1000] 时，答案为 3。排序后也不能跨过一个高度直接提升两级。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "升序处理，下一项取原值与当前高度加一中的较小值。"
+  ],
+  "pitfalls": [
+    "排序后也不能跨过一个高度直接提升两级。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "升序处理，下一项取原值与当前高度加一中的较小值。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func maximumElementAfterDecreasingAndRearranging(arr []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumElementAfterDecreasingAndRearranging(arr []int) int {\n\ttrace(\"开始：升序处理，下一项取原值与当前高度加一中的较小值。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tsort.Ints(arr)\n\t\tlevel := 0\n\t\tfor i := range arr {\n\t\t\tx := arr[i]\n\t\t\tlevel = min(x, level+1)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，level = %v\", i, x, level), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"level\": level}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn level\n\t}()\n\ttrace(\"完成：想达到某个高度，必须依次备齐从一到它的台阶，先用最小可用数建下一阶最省。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumElementAfterDecreasingAndRearranging",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      2,
+      2,
+      1,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          2,
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          100,
+          1,
+          1000
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          7
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 level 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "想达到某个高度，必须依次备齐从一到它的台阶，先用最小可用数建下一阶最省。前一步 level = 1，这一步 i = 2，x = 2，level = 2。"
+  }
+}

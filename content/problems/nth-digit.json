@@ -1,0 +1,116 @@
+{
+  "id": "nth-digit",
+  "number": 400,
+  "title": "第 N 位数字",
+  "englishTitle": "Nth Digit",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10400,
+  "description": "把正整数依次写成 1234567891011…，求从一开始编号的第 n 位数字。n 在正 32 位整数内。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 11 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先扣掉完整的等长数字组，再用商定位具体整数、余数定位整数内的位置。",
+  "invariant": "每组首个整数是 start，组内共计九倍 start 个整数，每个占相同位数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 11。先扣掉完整的等长数字组，再用商定位具体整数、余数定位整数内的位置。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "每组首个整数是 start，组内共计九倍 start 个整数，每个占相同位数。第 1 步结束时，n = 11。先推算 width，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 0。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。组内索引必须先减一，否则会在组末跳到下一个数。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先扣掉完整的等长数字组，再用商定位具体整数、余数定位整数内的位置。"
+  ],
+  "pitfalls": [
+    "组内索引必须先减一，否则会在组末跳到下一个数。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(log n)",
+    "explanation": "先扣掉完整的等长数字组，再用商定位具体整数、余数定位整数内的位置。按这一路径，时间为 O(log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func findNthDigit(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findNthDigit(n int) int {\n\ttrace(\"开始：先扣掉完整的等长数字组，再用商定位具体整数、余数定位整数内的位置。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\twidth, start := 1, 1\n\t\tfor n > 9*start*width {\n\t\t\tn -= 9 * start * width\n\t\t\tstart *= 10\n\t\t\twidth++\n\t\t}\n\t\tvalue := start + (n-1)/width\n\t\ti := (n - 1) % width\n\t\ttrace(fmt.Sprintf(\"width = %v，value = %v，下标 i = %v\", width, value, i), map[string]any{\"variables\": map[string]any{\"width\": width, \"value\": value, \"i\": i}})\n\t\treturn int(strconv.Itoa(value)[i] - 48)\n\t}()\n\ttrace(\"完成：每组首个整数是 start，组内共计九倍 start 个整数，每个占相同位数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findNthDigit",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 11
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 11
+      },
+      "expected": 0,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 9
+      },
+      "expected": 9,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 189
+      },
+      "expected": 9,
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "n": 190
+      },
+      "expected": 1,
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 width 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "每组首个整数是 start，组内共计九倍 start 个整数，每个占相同位数。这一步 i = 1，value = 10，width = 2。"
+  }
+}

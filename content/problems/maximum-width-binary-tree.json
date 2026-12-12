@@ -1,0 +1,134 @@
+{
+  "id": "maximum-width-binary-tree",
+  "number": 662,
+  "title": "二叉树最大宽度",
+  "englishTitle": "Maximum Width of Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 1162,
+  "minutes": 40,
+  "description": "每层宽度是最左和最右非空节点之间的位置数，包含中间缺失位置；返回最大宽度。",
+  "constraints": [
+    "树可为空；任意一层真实宽度≤1000000000。"
+  ],
+  "story": "剧场一排最左和最右有人，中间空座也属于这排占用跨度。",
+  "intuition": "给节点编号，左右孩子为2i和2i+1；每层减去首编号以防深链编号无限增长。",
+  "invariant": "同一层编号差保持完全二叉树中的真实水平间隔。",
+  "walkthrough": [
+    {
+      "title": "层序遍历",
+      "text": "队列保存节点与位置编号。"
+    },
+    {
+      "title": "按层归零",
+      "text": "本层编号减去本层首编号。"
+    },
+    {
+      "title": "计算跨度",
+      "text": "末编号减首编号加1更新最大值。"
+    }
+  ],
+  "hints": [
+    "队列保存节点与位置编号。",
+    "本层编号减去本层首编号。"
+  ],
+  "pitfalls": [
+    "节点数量不等于宽度，空洞也计入。",
+    "未按层归零会让细长深树编号溢出。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(w)",
+    "explanation": "每节点访问一次，队列最多保存某层非空节点。"
+  },
+  "functionName": "exercise662",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise662(root *TreeNode) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise662(root *TreeNode) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\ttype entry struct {\n\t\tn *TreeNode\n\t\ti int\n\t}\n\tq := []entry{{root, 0}}\n\tbest := 1\n\tfor len(q) > 0 {\n\t\tsize := len(q)\n\t\tbase := q[0].i\n\t\tlast := 0\n\t\tfor j := 0; j < size; j++ {\n\t\t\te := q[0]\n\t\t\tq = q[1:]\n\t\t\tidx := e.i - base\n\t\t\tlast = idx\n\t\t\tif e.n.Left != nil {\n\t\t\t\tq = append(q, entry{e.n.Left, 2 * idx})\n\t\t\t}\n\t\t\tif e.n.Right != nil {\n\t\t\t\tq = append(q, entry{e.n.Right, 2*idx + 1})\n\t\t\t}\n\t\t}\n\t\tbest = max(best, last+1)\n\t\ttrace(\"编号差保留中间空位\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"levelWidth\": last + 1, \"best\": best}})\n\t}\n\treturn best\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      3,
+      2,
+      5,
+      3,
+      null,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          3,
+          2,
+          5,
+          3,
+          null,
+          9
+        ]
+      },
+      "expected": 4,
+      "name": "包含中间空位"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": 0,
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单值"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          3,
+          null,
+          5
+        ]
+      },
+      "expected": 1,
+      "name": "单链"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          3,
+          2,
+          5
+        ]
+      },
+      "expected": 2,
+      "name": "根下最宽"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "同一层编号差保持完全二叉树中的真实水平间隔。",
+      "节点数量不等于宽度，空洞也计入。"
+    ],
+    "answer": 1,
+    "explanation": "给节点编号，左右孩子为2i和2i+1；每层减去首编号以防深链编号无限增长。 同一层编号差保持完全二叉树中的真实水平间隔。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "longest-common-subsequence",
+  "number": 1143,
+  "title": "最长公共子序列",
+  "englishTitle": "Longest Common Subsequence",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 16,
+  "minutes": 35,
+  "description": "从两个字符串各自删除任意字符但保持相对顺序，求能得到的最长相同序列长度。本练习字符串仅含 ASCII 字母。\n\n题号参考：https://leetcode.com/problems/longest-common-subsequence/",
+  "constraints": [
+    "text1、text2 仅含 ASCII 英文字母。",
+    "每串长度 0..200；动画建议每串 ≤ 8。"
+  ],
+  "story": "两排书要选出一条共同阅读顺序。看末尾两本：若同名可一起保留；若不同，只能先放弃某一排的末书，再看哪种选择更好。",
+  "intuition": "dp[i][j] 是 text1 前 i 个字符和 text2 前 j 个字符的最长公共子序列长度；空前缀对应第 0 行和第 0 列，初始为 0。 若 text1[i-1]==text2[j-1]，当前字符可接在 dp[i-1][j-1] 后，长度加一。 否则取 dp[i-1][j] 与 dp[i][j-1] 的较大值；逐行计算保证上、左和左上都可用。",
+  "invariant": "填入 dp[i][j] 前，上方、左方和左上方的前缀问题都已正确求解。",
+  "walkthrough": [
+    {
+      "title": "定义前缀状态",
+      "text": "dp[i][j] 是 text1 前 i 个字符和 text2 前 j 个字符的最长公共子序列长度；空前缀对应第 0 行和第 0 列，初始为 0。"
+    },
+    {
+      "title": "相同就接上",
+      "text": "若 text1[i-1]==text2[j-1]，当前字符可接在 dp[i-1][j-1] 后，长度加一。"
+    },
+    {
+      "title": "不同就择优跳过",
+      "text": "否则取 dp[i-1][j] 与 dp[i][j-1] 的较大值；逐行计算保证上、左和左上都可用。"
+    }
+  ],
+  "hints": [
+    "dp[i][j] 是 text1 前 i 个字符和 text2 前 j 个字符的最长公共子序列长度；空前缀对应第 0 行和第 0 列，初始为 0。",
+    "若 text1[i-1]==text2[j-1]，当前字符可接在 dp[i-1][j-1] 后，长度加一。",
+    "填入 dp[i][j] 前，上方、左方和左上方的前缀问题都已正确求解。"
+  ],
+  "pitfalls": [
+    "子序列允许不连续，不能遇到不等字符就把状态归零。",
+    "dp 的下标表示前缀长度，访问字符需要减一。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "m、n 是两串长度，每对前缀计算一次。"
+  },
+  "functionName": "longestCommonSubsequence",
+  "parameters": [
+    {
+      "name": "text1",
+      "goType": "string"
+    },
+    {
+      "name": "text2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func longestCommonSubsequence(text1 string, text2 string) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func longestCommonSubsequence(text1 string, text2 string) int {\n\ttrace(\"开始：dp[i][j] 是 text1 前 i 个字符和 text2 前 j 个字符的最长公共子序列长度；空前缀对应第 0 行和第 0 列，初始为 0。\", map[string]any{\"variables\": map[string]any{\"text1\": text1, \"text2\": text2}})\n\tanswer := solve(text1, text2)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"text1\": text1, \"text2\": text2}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(text1, text2 string) int {\n\tm, n := len(text1), len(text2)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif text1[i-1] == text2[j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j-1] + 1\n\t\t\t} else {\n\t\t\t\tdp[i][j] = dp[i-1][j]\n\t\t\t\tif dp[i][j-1] > dp[i][j] {\n\t\t\t\t\tdp[i][j] = dp[i][j-1]\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(\"根据上、左、左上前缀更新公共子序列长度\", map[string]any{\"matrix\": dp, \"cell\": [2]int{i, j}, \"variables\": map[string]any{\"leftCharacter\": string(text1[i-1]), \"rightCharacter\": string(text2[j-1])}})\n\t\t}\n\t}\n\treturn dp[m][n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "text1": "abcde",
+    "text2": "ace"
+  },
+  "tests": [
+    {
+      "input": {
+        "text1": "abcde",
+        "text2": "ace"
+      },
+      "expected": 3,
+      "name": "可跳过中间字符"
+    },
+    {
+      "input": {
+        "text1": "abc",
+        "text2": "def"
+      },
+      "expected": 0,
+      "name": "没有公共字符"
+    },
+    {
+      "input": {
+        "text1": "",
+        "text2": "abc"
+      },
+      "expected": 0,
+      "name": "空字符串"
+    },
+    {
+      "input": {
+        "text1": "aab",
+        "text2": "azb"
+      },
+      "expected": 2,
+      "name": "重复字符只能按位置使用"
+    }
+  ],
+  "quiz": {
+    "question": "\"abc\" 与 \"ac\" 的最长公共子序列长度是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "可跳过 b，保留 a、c；子序列不要求连续。"
+  }
+}

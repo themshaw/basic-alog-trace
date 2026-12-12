@@ -1,0 +1,129 @@
+{
+  "id": "maximum-score-from-removing-stones",
+  "number": 1753,
+  "title": "移除石子的最大得分",
+  "englishTitle": "Maximum Score From Removing Stones",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11753,
+  "description": "三堆正整数石子，每次从不同两堆各取一颗得一分。求最多得分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 a = 2，b = 4，c = 6 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "比较总数限制与最大堆之外的石子数量。",
+  "invariant": "最大堆过半时每轮与另一堆配对；否则总能从最大的两堆取到只剩零或一颗。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "a = 2，b = 4，c = 6。比较总数限制与最大堆之外的石子数量。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "最大堆过半时每轮与另一堆配对；否则总能从最大的两堆取到只剩零或一颗。第 1 步结束时，a = 2，b = 4，c = 6。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "a = 1，b = 1，c = 1 时，答案为 1。总数为奇数时要向下取整。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "比较总数限制与最大堆之外的石子数量。"
+  ],
+  "pitfalls": [
+    "总数为奇数时要向下取整。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "比较总数限制与最大堆之外的石子数量。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumScoreFromRemovingStones(a int, b int, c int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumScoreFromRemovingStones(a int, b int, c int) int {\n\ttrace(\"开始：比较总数限制与最大堆之外的石子数量。\", map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b, \"c\": c}})\n\tanswer := func() int {\n\t\tsum := a + b + c\n\t\tlargest := max(a, b, c)\n\t\tother := sum - largest\n\t\ttrace(fmt.Sprintf(\"和 = %v，largest = %v，other = %v\", sum, largest, other), map[string]any{\"variables\": map[string]any{\"sum\": sum, \"largest\": largest, \"other\": other}})\n\t\treturn min(sum/2, other)\n\t}()\n\ttrace(\"完成：最大堆过半时每轮与另一堆配对；否则总能从最大的两堆取到只剩零或一颗。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumScoreFromRemovingStones",
+  "parameters": [
+    {
+      "name": "a",
+      "goType": "int"
+    },
+    {
+      "name": "b",
+      "goType": "int"
+    },
+    {
+      "name": "c",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "a": 2,
+    "b": 4,
+    "c": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "a": 2,
+        "b": 4,
+        "c": 6
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "a": 1,
+        "b": 1,
+        "c": 9
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "a": 3,
+        "b": 3,
+        "c": 3
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "a": 4,
+        "b": 4,
+        "c": 6
+      },
+      "expected": 7,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 sum 的值是多少？",
+    "options": [
+      "13",
+      "11",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "最大堆过半时每轮与另一堆配对；否则总能从最大的两堆取到只剩零或一颗。这一步 largest = 6，other = 6，sum = 12。"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "reach-a-number",
+  "number": 754,
+  "title": "到达终点数字",
+  "englishTitle": "Reach a Number",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10754,
+  "description": "从 0 出发，第 i 步必须向左或右移动 i 格。求恰好走到 target 的最少步数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 target = 2 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先全向右，再将若干步翻转来削去多走的距离。",
+  "invariant": "翻转第 i 步会少走 2i；从 1 到 k 的子集和能覆盖总和以内的所有整数，所以只需总和够大且差为偶数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "target = 2。先全向右，再将若干步翻转来削去多走的距离。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "翻转第 i 步会少走 2i；从 1 到 k 的子集和能覆盖总和以内的所有整数，所以只需总和够大且差为偶数。第 2 步结束时，k = 1，sum = 1，target = 2。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "target = 3 时，答案为 2。先取绝对值，走到负数的路径可以镜像。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先全向右，再将若干步翻转来削去多走的距离。"
+  ],
+  "pitfalls": [
+    "先取绝对值，走到负数的路径可以镜像。"
+  ],
+  "complexity": {
+    "time": "O(√|target|)",
+    "space": "O(1)",
+    "explanation": "先全向右，再将若干步翻转来削去多走的距离。按这一路径，时间为 O(√|target|)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func reachANumber(target int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func reachANumber(target int) int {\n\ttrace(\"开始：先全向右，再将若干步翻转来削去多走的距离。\", map[string]any{\"variables\": map[string]any{\"target\": target}})\n\tanswer := func() int {\n\t\tif target < 0 {\n\t\t\ttarget = -target\n\t\t}\n\t\tsum, k := 0, 0\n\t\tfor sum < target || (sum-target)%2 != 0 {\n\t\t\tk++\n\t\t\tsum += k\n\t\t\ttrace(fmt.Sprintf(\"k = %v，和 = %v，target = %v\", k, sum, target), map[string]any{\"variables\": map[string]any{\"k\": k, \"sum\": sum, \"target\": target}})\n\t\t}\n\t\treturn k\n\t}()\n\ttrace(\"完成：翻转第 i 步会少走 2i；从 1 到 k 的子集和能覆盖总和以内的所有整数，所以只需总和够大且差为偶数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "reachANumber",
+  "parameters": [
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "target": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "target": 2
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "target": 3
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "target": -1
+      },
+      "expected": 1,
+      "name": "负值边界 · 3"
+    },
+    {
+      "input": {
+        "target": -4
+      },
+      "expected": 3,
+      "name": "负值边界 · 4"
+    },
+    {
+      "input": {
+        "target": 5
+      },
+      "expected": 5,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "翻转第 i 步会少走 2i；从 1 到 k 的子集和能覆盖总和以内的所有整数，所以只需总和够大且差为偶数。前一步 sum = 1，这一步 k = 2，target = 2，sum = 3。"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "maximum-level-sum-of-a-binary-tree",
+  "number": 1161,
+  "title": "最大层内元素和",
+  "englishTitle": "Maximum Level Sum of a Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11161,
+  "description": "非空二叉树从根开始编号为第 1 层，求节点和最大的那一层的层号。并列时返回最小层号。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,7,0,7,-8] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "按队列逐层遍历，每层只处理开始时队列中的那批节点，分别计算层和。",
+  "invariant": "进入下一轮时队列恰好包含下一整层。按层号递增扫描，只在严格更大时更新，可保留第一个最优层。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,7,0,7,-8]。按队列逐层遍历，每层只处理开始时队列中的那批节点，分别计算层和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "进入下一轮时队列恰好包含下一整层。按层号递增扫描，只在严格更大时更新，可保留第一个最优层。第 2 步结束时，ans = 1，best = 1，level = 1，sum = 1。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [-4,-1,-2] 时，答案为 2。节点可能全为负，不能把最大和初始化为 0。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "按队列逐层遍历，每层只处理开始时队列中的那批节点，分别计算层和。"
+  ],
+  "pitfalls": [
+    "节点可能全为负，不能把最大和初始化为 0。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按队列逐层遍历，每层只处理开始时队列中的那批节点，分别计算层和。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func maximumLevelSumOfABinaryTree(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumLevelSumOfABinaryTree(root *TreeNode) int {\n\ttrace(\"开始：按队列逐层遍历，每层只处理开始时队列中的那批节点，分别计算层和。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tq := []*TreeNode{root}\n\t\tbest, ans := root.Val, 1\n\t\tfor level := 1; len(q) > 0; level++ {\n\t\t\tnext := []*TreeNode{}\n\t\t\tsum := 0\n\t\t\tfor _, p := range q {\n\t\t\t\tsum += p.Val\n\t\t\t\tif p.Left != nil {\n\t\t\t\t\tnext = append(next, p.Left)\n\t\t\t\t}\n\t\t\t\tif p.Right != nil {\n\t\t\t\t\tnext = append(next, p.Right)\n\t\t\t\t}\n\t\t\t}\n\t\t\tif sum > best {\n\t\t\t\tbest, ans = sum, level\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"level = %v，和 = %v，当前最优 = %v\", level, sum, best), map[string]any{\"variables\": map[string]any{\"level\": level, \"sum\": sum, \"best\": best, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\tq = next\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：进入下一轮时队列恰好包含下一整层。按层号递增扫描，只在严格更大时更新，可保留第一个最优层。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumLevelSumOfABinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      7,
+      0,
+      7,
+      -8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          7,
+          0,
+          7,
+          -8
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          -4,
+          -1,
+          -2
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          -1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "7",
+      "1",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "进入下一轮时队列恰好包含下一整层。按层号递增扫描，只在严格更大时更新，可保留第一个最优层。前一步 sum = 1，这一步 ans = 2，best = 7，level = 2，sum = 7。"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "complement-of-base-10-integer",
+  "number": 1009,
+  "title": "十进制整数的反码",
+  "englishTitle": "Complement of Base 10 Integer",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11009,
+  "description": "取非负整数 n 的无前导零二进制表示，反转每一位并返回整数。0 的表示为一位 0。n≤10⁹。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 10 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "用若干个连续的 1 构造与输入等宽的掩码，然后按位异或。",
+  "invariant": "掩码覆盖处原位被翻转，高位的零不受影响。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 10。用若干个连续的 1 构造与输入等宽的掩码，然后按位异或。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "掩码覆盖处原位被翻转，高位的零不受影响。第 2 步结束时，mask = 3，n = 10。先推算 mask，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 5 时，答案为 2。掩码要从一位开始，否则输入 0 时没有位被反转。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "用若干个连续的 1 构造与输入等宽的掩码，然后按位异或。"
+  ],
+  "pitfalls": [
+    "掩码要从一位开始，否则输入 0 时没有位被反转。"
+  ],
+  "complexity": {
+    "time": "O(log(n+2))",
+    "space": "O(1)",
+    "explanation": "用若干个连续的 1 构造与输入等宽的掩码，然后按位异或。按这一路径，时间为 O(log(n+2))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func complementOfBase10Integer(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func complementOfBase10Integer(n int) int {\n\ttrace(\"开始：用若干个连续的 1 构造与输入等宽的掩码，然后按位异或。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tmask := 1\n\t\tfor mask < n {\n\t\t\tmask = mask*2 + 1\n\t\t\ttrace(fmt.Sprintf(\"位掩码 = %v，规模 = %v\", mask, n), map[string]any{\"variables\": map[string]any{\"mask\": mask, \"n\": n}})\n\t\t}\n\t\treturn mask ^ n\n\t}()\n\ttrace(\"完成：掩码覆盖处原位被翻转，高位的零不受影响。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "complementOfBase10Integer",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 7
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 mask 的值是多少？",
+    "options": [
+      "3",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "掩码覆盖处原位被翻转，高位的零不受影响。前一步 mask = 3，这一步 n = 10，mask = 7。"
+  }
+}

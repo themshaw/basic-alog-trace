@@ -1,0 +1,145 @@
+{
+  "id": "top-k-frequent-elements",
+  "number": 347,
+  "title": "前 K 个高频元素",
+  "englishTitle": "Top K Frequent Elements",
+  "topic": "heap",
+  "difficulty": "medium",
+  "order": 5,
+  "minutes": 35,
+  "description": "统计整数出现次数，返回频率最高的 k 个不同整数，输出顺序不限。保证第 k 名与其后的频率没有并列；选中元素内部可以并列。\n\n题号参考：https://leetcode.com/problems/top-k-frequent-elements/",
+  "constraints": [
+    "1 ≤ k ≤ 不同整数数量；第 k 名边界无频率并列。"
+  ],
+  "story": "给每种商品发一张销量卡，卡上写频率。只保留 k 张最畅销卡，频率最低的卡放在堆顶随时等待淘汰。",
+  "intuition": "哈希表把每个不同整数映射到出现次数。 把 [频率,数值] 放入小顶堆，超过 k 张时弹出最低频率。 堆最终保存 k 个高频键；读出它们的数值部分即可。",
+  "invariant": "遍历过的不同数值中，堆始终保存频率最高的至多 k 个。",
+  "walkthrough": [
+    {
+      "title": "先计数",
+      "text": "哈希表把每个不同整数映射到出现次数。"
+    },
+    {
+      "title": "按频率维护堆",
+      "text": "把 [频率,数值] 放入小顶堆，超过 k 张时弹出最低频率。"
+    },
+    {
+      "title": "取出选中数值",
+      "text": "堆最终保存 k 个高频键；读出它们的数值部分即可。"
+    }
+  ],
+  "hints": [
+    "哈希表把每个不同整数映射到出现次数。",
+    "把 [频率,数值] 放入小顶堆，超过 k 张时弹出最低频率。",
+    "遍历过的不同数值中，堆始终保存频率最高的至多 k 个。"
+  ],
+  "pitfalls": [
+    "按数值大小建堆会把排名依据弄错。",
+    "未先汇总频率就逐个原始元素入堆，会让重复值占多个名额。"
+  ],
+  "complexity": {
+    "time": "O(n+u log k)",
+    "space": "O(u+k)",
+    "explanation": "u 是不同值数量，计数表 O(u)，候选堆 O(k)。"
+  },
+  "functionName": "topKFrequentElements",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "starterCode": "func topKFrequentElements(nums []int, k int) []int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func topKFrequentElements(nums []int, k int) []int {\n\ttrace(\"开始：哈希表把每个不同整数映射到出现次数。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums, k)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int, k int) []int {\n\tfreq := map[int]int{}\n\tfor _, v := range nums {\n\t\tfreq[v]++\n\t}\n\tkeys := []int{}\n\tfor v := range freq {\n\t\tkeys = append(keys, v)\n\t}\n\tsort.Ints(keys)\n\th := &pairHeap{}\n\theap.Init(h)\n\tfor _, v := range keys {\n\t\theap.Push(h, []int{freq[v], v})\n\t\tif h.Len() > k {\n\t\t\theap.Pop(h)\n\t\t}\n\t\ttrace(\"按出现次数筛选高频候选\", map[string]any{\"matrix\": [][]int(*h), \"variables\": map[string]any{\"value\": v, \"frequency\": freq[v]}})\n\t}\n\tans := []int{}\n\tfor h.Len() > 0 {\n\t\tans = append(ans, heap.Pop(h).([]int)[1])\n\t}\n\treturn ans\n}\n\ntype pairHeap [][]int\n\nfunc (h pairHeap) Len() int { return len(h) }\nfunc (h pairHeap) Less(i, j int) bool {\n\tif h[i][0] != h[j][0] {\n\t\treturn h[i][0] < h[j][0]\n\t}\n\treturn h[i][1] < h[j][1]\n}\nfunc (h pairHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }\nfunc (h *pairHeap) Push(v any)   { *h = append(*h, v.([]int)) }\nfunc (h *pairHeap) Pop() any     { a := *h; v := a[len(a)-1]; *h = a[:len(a)-1]; return v }",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      4,
+      4,
+      4,
+      2,
+      2,
+      7
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          4,
+          2,
+          2,
+          7
+        ],
+        "k": 2
+      },
+      "expected": [
+        4,
+        2
+      ],
+      "name": "两个高频值"
+    },
+    {
+      "input": {
+        "nums": [
+          9
+        ],
+        "k": 1
+      },
+      "expected": [
+        9
+      ],
+      "name": "单个种类"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          -1,
+          3
+        ],
+        "k": 1
+      },
+      "expected": [
+        -1
+      ],
+      "name": "负数键"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "k": 2
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "选中组内并列"
+    }
+  ],
+  "quiz": {
+    "question": "计数为 4→3次、2→2次、7→1次，k=2 时应淘汰哪个值？",
+    "options": [
+      "4",
+      "2",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "候选按出现次数排名，次数最少的 7 被淘汰。"
+  }
+}

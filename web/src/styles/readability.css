@@ -1,0 +1,259 @@
+/* Teaching content is deliberately stronger than decorative metadata. */
+.page-heading p,
+.page-intro p {
+  color: #6b7f72;
+  font-size: 14px;
+}
+.button,
+.nav-item {
+  font-size: 14px;
+}
+.eyebrow {
+  font-size: 11px;
+  color: #6d8777;
+}
+.text-link {
+  font-size: 13px;
+  color: #567962;
+}
+.lesson-reading p {
+  color: #516b55;
+  font-size: 16px;
+}
+.lesson-reading .walkthrough p,
+.lesson-reading .invariant p,
+.pitfalls {
+  color: #647a59;
+  font-size: 15px;
+}
+.constraints,
+.hint summary {
+  font-size: 13px;
+  color: #718363;
+}
+.frame-explanation p {
+  color: #516d44;
+  font-size: 15px;
+}
+.frame-explanation small,
+.canvas-legend,
+.state-tabs > button,
+.state-table span,
+.raw-state {
+  color: #788e65;
+}
+.state-table code {
+  color: #52763f;
+  font-size: 14px;
+}
+.quiz-options > button {
+  color: #63784e;
+  font-size: 14px;
+}
+.quiz-options > button > span {
+  color: #7d9467;
+}
+.problem-title > span {
+  font-size: 15px;
+}
+.problem-topic {
+  color: #6e836e;
+  font-size: 13px;
+}
+.problem-title small {
+  color: #8b9b8c;
+  font-size: 12px;
+}
+.catalog-topics > button {
+  font-size: 14px;
+}
+.results-caption {
+  color: #6d856e;
+}
+.setting-row strong {
+  font-size: 15px;
+}
+.setting-row p {
+  color: #778c78;
+  font-size: 13px;
+}
+.basics-article > p,
+.basics-thought p {
+  color: #5f7757;
+}
+.basics-subtitle {
+  color: #83947b;
+}
+.learning-rating {
+  padding: 24px 21px;
+  background: #edf4e7;
+  border: 1px solid #dbe6ce;
+  border-radius: 11px;
+  margin-bottom: 24px;
+}
+.learning-rating h3 {
+  font-size: 17px;
+  font-weight: 550;
+}
+.learning-rating p {
+  font-size: 13px;
+  margin: 9px 0 17px;
+  color: #849571;
+}
+.learning-rating > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.learning-rating button {
+  font-size: 12px;
+  border: 1px solid #d7e1cb;
+  border-radius: 6px;
+  background: #ffffffa6;
+  padding: 10px;
+  color: #83936d;
+}
+.learning-rating button.active {
+  background: #62864d;
+  border-color: #62864d;
+  color: #fff;
+}
+.learning-rating > span {
+  font-size: 11px;
+  color: #8b9c75;
+  display: block;
+  margin-top: 15px;
+}
+.workspace {
+  padding-top: 24px;
+}
+.lesson-title {
+  padding: 19px 0 17px;
+}
+.lesson-title h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+.lesson-mode {
+  margin-bottom: 23px;
+}
+.lesson-mode > button {
+  padding-bottom: 14px;
+}
+.lesson-reading .story-block {
+  padding-top: 3px;
+}
+.animation-heading {
+  padding: 14px 18px;
+}
+.algorithm-canvas-wrapper {
+  height: 270px;
+}
+.mode-animate .algorithm-canvas-wrapper {
+  height: 330px;
+}
+.frame-explanation {
+  min-height: 89px;
+}
+.canvas-legend .complete {
+  background: #367f60;
+}
+.canvas-legend .current {
+  background: #c9a15e;
+}
+.home-hero p,
+.hero-copy p {
+  font-size: 14px;
+}
+.submission-history {
+  max-height: 460px;
+}
+.history-list {
+  max-height: 180px;
+  overflow: auto;
+}
+.history-list > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border-bottom: 1px solid #e2eadc;
+  font-size: 12px;
+  color: #829571;
+}
+.history-list > button.selected {
+  background: #edf3e6;
+}
+.history-source {
+  margin-top: 15px;
+  border-top: 1px solid #dce7d3;
+  padding-top: 15px;
+}
+.history-source > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5px 10px;
+}
+.history-source strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: #758b64;
+}
+.history-source .code-view {
+  max-height: 240px;
+}
+.history-source > .button {
+  margin: 10px 0;
+}
+.editor-contract {
+  padding: 12px 17px;
+  border-bottom: 1px solid #e5ecde;
+  font-size: 11px;
+  color: #92a180;
+  background: #f7faf3;
+}
+.editor-contract summary {
+  cursor: pointer;
+}
+.editor-contract p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 12px;
+  color: #7d916a;
+}
+.editor-contract pre {
+  font-size: 11px;
+  line-height: 1.9;
+}
+@media (min-width: 1500px) {
+  .algorithm-canvas-wrapper {
+    height: 310px;
+  }
+  .mode-animate .algorithm-canvas-wrapper {
+    height: 390px;
+  }
+}
+@media (max-width: 550px) {
+  .lesson-reading p {
+    font-size: 16px;
+  }
+  .frame-explanation p {
+    font-size: 14px;
+  }
+  .algorithm-canvas-wrapper,
+  .mode-animate .algorithm-canvas-wrapper {
+    height: 250px;
+  }
+  .problem-title > span {
+    font-size: 14px;
+  }
+  .problem-title small {
+    font-size: 11px;
+  }
+  .button {
+    font-size: 13px;
+  }
+}

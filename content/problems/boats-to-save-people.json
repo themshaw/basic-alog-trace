@@ -1,0 +1,143 @@
+{
+  "id": "boats-to-save-people",
+  "number": 881,
+  "title": "救生艇",
+  "englishTitle": "Boats to Save People",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10881,
+  "description": "每条船最多载两人且总重不超过 limit，每个人均可单独乘船。问运送所有人最少需要几条船。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 people = [3,2,2,1]，limit = 3 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "体重排序后先安排最重的人，尽可能搭配当前最轻的人。",
+  "invariant": "最重者连最轻者都带不动就只能独自出发；能配对时交换出最轻者不会让别的船超重。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "people = [3,2,2,1]，limit = 3。体重排序后先安排最重的人，尽可能搭配当前最轻的人。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "最重者连最轻者都带不动就只能独自出发；能配对时交换出最轻者不会让别的船超重。第 2 步结束时，boats = 1，l = 0，r = 2。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "people = [1,2]，limit = 3 时，答案为 1。不论配对成功与否，最重者都要消耗一条船。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "体重排序后先安排最重的人，尽可能搭配当前最轻的人。"
+  ],
+  "pitfalls": [
+    "不论配对成功与否，最重者都要消耗一条船。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "体重排序后先安排最重的人，尽可能搭配当前最轻的人。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func boatsToSavePeople(people []int, limit int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func boatsToSavePeople(people []int, limit int) int {\n\ttrace(\"开始：体重排序后先安排最重的人，尽可能搭配当前最轻的人。\", map[string]any{\"array\": people})\n\tanswer := func() int {\n\t\tsort.Ints(people)\n\t\tl, r, boats := 0, len(people)-1, 0\n\t\tfor l <= r {\n\t\t\tif l < r && people[l]+people[r] <= limit {\n\t\t\t\tl++\n\t\t\t}\n\t\t\tr--\n\t\t\tboats++\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，boats = %v\", l, r, boats), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"boats\": boats}, \"array\": people})\n\t\t}\n\t\treturn boats\n\t}()\n\ttrace(\"完成：最重者连最轻者都带不动就只能独自出发；能配对时交换出最轻者不会让别的船超重。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "boatsToSavePeople",
+  "parameters": [
+    {
+      "name": "people",
+      "goType": "[]int"
+    },
+    {
+      "name": "limit",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "people": [
+      3,
+      2,
+      2,
+      1
+    ],
+    "limit": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "people": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "limit": 3
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "people": [
+          1,
+          2
+        ],
+        "limit": 3
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "people": [
+          3,
+          5,
+          3,
+          4
+        ],
+        "limit": 5
+      },
+      "expected": 4,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "people": [
+          3
+        ],
+        "limit": 3
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "people": [
+          1,
+          1,
+          1
+        ],
+        "limit": 2
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 r 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "最重者连最轻者都带不动就只能独自出发；能配对时交换出最轻者不会让别的船超重。前一步 r = 2，这一步 boats = 2，l = 1，r = 1。"
+  }
+}

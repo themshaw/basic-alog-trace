@@ -1,0 +1,188 @@
+{
+  "id": "implement-stack-using-queues",
+  "number": 225,
+  "title": "用队列实现栈",
+  "englishTitle": "Implement Stack using Queues",
+  "topic": "design",
+  "difficulty": "easy",
+  "order": 725,
+  "minutes": 25,
+  "description": "用先进先出队列模拟栈；push输出0，pop/top返回值（空时-1），empty返回1或0。values仅push使用。",
+  "constraints": [
+    "ops与values等长，合法操作push/pop/top/empty。"
+  ],
+  "story": "新来的顾客先排到队尾，然后让前面的人依次绕到他后面，使最新的人站到队首。",
+  "intuition": "push后旋转原有元素，新元素成为队首，队首就相当于栈顶。",
+  "invariant": "队列从头到尾保存栈顶到栈底的顺序。",
+  "walkthrough": [
+    {
+      "title": "正常入队",
+      "text": "把新值加入队尾。"
+    },
+    {
+      "title": "旋转旧队",
+      "text": "把旧长度个队首依次挪到队尾。"
+    },
+    {
+      "title": "从头查询",
+      "text": "pop和top只处理队首。"
+    }
+  ],
+  "hints": [
+    "把新值加入队尾。",
+    "把旧长度个队首依次挪到队尾。"
+  ],
+  "pitfalls": [
+    "旋转次数包含新元素会把顺序转回去。",
+    "要诚实计入push的线性时间。"
+  ],
+  "complexity": {
+    "time": "push O(n)，其余 O(1)",
+    "space": "O(n)",
+    "explanation": "数组切片模拟单队列，头部元素搬到尾部。"
+  },
+  "functionName": "exercise225",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise225(ops []string, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise225(ops []string, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, values []int) []int {\n\tq := []int{}\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tv := 0\n\t\tswitch op {\n\t\tcase \"push\":\n\t\t\tn := len(q)\n\t\t\tq = append(q, values[i])\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tx := q[0]\n\t\t\t\tq = q[1:]\n\t\t\t\tq = append(q, x)\n\t\t\t}\n\t\tcase \"pop\", \"top\":\n\t\t\tv = -1\n\t\t\tif len(q) > 0 {\n\t\t\t\tv = q[0]\n\t\t\t\tif op == \"pop\" {\n\t\t\t\t\tq = q[1:]\n\t\t\t\t}\n\t\t\t}\n\t\tcase \"empty\":\n\t\t\tif len(q) == 0 {\n\t\t\t\tv = 1\n\t\t\t}\n\t\t}\n\t\tout = append(out, v)\n\t\ttrace(\"队首保持为最近压入的值\", map[string]any{\"queue\": q, \"variables\": map[string]any{\"operation\": op}, \"result\": out})\n\t}\n\treturn out\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "ops": [
+      "push",
+      "push",
+      "top",
+      "pop",
+      "empty"
+    ],
+    "values": [
+      1,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "top",
+          "pop",
+          "empty"
+        ],
+        "values": [
+          1,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        2,
+        2,
+        0
+      ],
+      "name": "后进先出"
+    },
+    {
+      "input": {
+        "ops": [
+          "empty"
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "初始空"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "pop",
+          "empty"
+        ],
+        "values": [
+          4,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        4,
+        1
+      ],
+      "name": "清空"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "pop",
+          "pop"
+        ],
+        "values": [
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "name": "相同元素"
+    },
+    {
+      "input": {
+        "ops": [
+          "pop",
+          "top"
+        ],
+        "values": [
+          0,
+          0
+        ]
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "空查询"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "队列从头到尾保存栈顶到栈底的顺序。",
+      "旋转次数包含新元素会把顺序转回去。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "push后旋转原有元素，新元素成为队首，队首就相当于栈顶。 队列从头到尾保存栈顶到栈底的顺序。"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "shortest-path-with-alternating-colors",
+  "number": 1129,
+  "title": "颜色交替的最短路径",
+  "englishTitle": "Shortest Path with Alternating Colors",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11129,
+  "description": "n 个点从 0 编号，给定红、蓝两组有向边共 m 条。从 0 出发，相邻两条边颜色须不同。返回到各点的最短边数，不可达填 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 4，redEdges = [[0,1],[2,3]]，blueEdges = [[1,2]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "把下一条边所需颜色并入状态。起点可任选颜色，因此两种状态都从零距离开始。",
+  "invariant": "同一个点如果下一条边颜色不同，可走的方向也不同。单位边权下首次到达某一状态就是最短。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 4，redEdges = [[0,1],[2,3]]，blueEdges = [[1,2]]。把下一条边所需颜色并入状态。起点可任选颜色，因此两种状态都从零距离开始。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "同一个点如果下一条边颜色不同，可走的方向也不同。单位边权下首次到达某一状态就是最短。第 3 步结束时，c = 1，d = 0，v = 0。先推算 d，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 [0,1,2,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 3，redEdges = [[0,1],[1,2]]，blueEdges = [] 时，答案为 [0,1,-1]。对同一点的两种颜色分别判重，最后再选最短距离。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "把下一条边所需颜色并入状态。起点可任选颜色，因此两种状态都从零距离开始。"
+  ],
+  "pitfalls": [
+    "对同一点的两种颜色分别判重，最后再选最短距离。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "把下一条边所需颜色并入状态。起点可任选颜色，因此两种状态都从零距离开始。按这一路径，时间为 O(n+m)，辅助空间为 O(n+m)。"
+  },
+  "starterCode": "func shortestPathWithAlternatingColors(n int, redEdges [][]int, blueEdges [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func shortestPathWithAlternatingColors(n int, redEdges [][]int, blueEdges [][]int) []int {\n\ttrace(\"开始：把下一条边所需颜色并入状态。起点可任选颜色，因此两种状态都从零距离开始。\", map[string]any{\"matrix\": redEdges})\n\tanswer := func() []int {\n\t\tadj := make([][2][]int, n)\n\t\tfor c, edges := range [][][]int{redEdges, blueEdges} {\n\t\t\tfor _, e := range edges {\n\t\t\t\tadj[e[0]][c] = append(adj[e[0]][c], e[1])\n\t\t\t}\n\t\t}\n\t\tans := make([]int, n)\n\t\tfor i := 1; i < n; i++ {\n\t\t\tans[i] = -1\n\t\t}\n\t\tseen := make([][2]bool, n)\n\t\tseen[0] = [2]bool{true, true}\n\t\tq := [][3]int{{0, 0, 0}, {0, 1, 0}}\n\t\tfor h := 0; h < len(q); h++ {\n\t\t\tv, c, d := q[h][0], q[h][1], q[h][2]\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，c = %v，d = %v\", v, c, d), map[string]any{\"variables\": map[string]any{\"v\": v, \"c\": c, \"d\": d}, \"matrix\": redEdges})\n\t\t\tfor _, u := range adj[v][c] {\n\t\t\t\tif seen[u][1-c] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tseen[u][1-c] = true\n\t\t\t\tq = append(q, [3]int{u, 1 - c, d + 1})\n\t\t\t\tif ans[u] < 0 {\n\t\t\t\t\tans[u] = d + 1\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：同一个点如果下一条边颜色不同，可走的方向也不同。单位边权下首次到达某一状态就是最短。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shortestPathWithAlternatingColors",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "redEdges",
+      "goType": "[][]int"
+    },
+    {
+      "name": "blueEdges",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 4,
+    "redEdges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "blueEdges": [
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4,
+        "redEdges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "blueEdges": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 3,
+        "redEdges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blueEdges": []
+      },
+      "expected": [
+        0,
+        1,
+        -1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1,
+        "redEdges": [],
+        "blueEdges": []
+      },
+      "expected": [
+        0
+      ],
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "n": 3,
+        "redEdges": [],
+        "blueEdges": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        -1,
+        1
+      ],
+      "name": "空输入 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "redEdges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blueEdges": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 d 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "同一个点如果下一条边颜色不同，可走的方向也不同。单位边权下首次到达某一状态就是最短。前一步 d = 0，这一步 c = 1，v = 1，d = 1。"
+  }
+}

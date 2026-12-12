@@ -1,0 +1,195 @@
+{
+  "id": "binary-search-tree-iterator",
+  "number": 173,
+  "title": "二叉搜索树迭代器",
+  "englishTitle": "Binary Search Tree Iterator",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 673,
+  "minutes": 40,
+  "description": "按ops调用next或hasNext，next返回下一个中序值（耗尽时-1），hasNext返回1或0。根为无重复BST。",
+  "constraints": [
+    "root为严格BST；ops仅next/hasNext。空next在本地合同下返回-1。"
+  ],
+  "story": "像读一本书，只把通往下一页的书签路径放在手边，不提前抄下整本书。",
+  "intuition": "栈保存未访问祖先；先压左链，弹出节点后再压其右子树的左链。",
+  "invariant": "栈顶始终是所有尚未返回节点中最小的一个。",
+  "walkthrough": [
+    {
+      "title": "初始化左链",
+      "text": "从根持续向左压栈。"
+    },
+    {
+      "title": "弹出最小",
+      "text": "next弹栈顶作为答案。"
+    },
+    {
+      "title": "接续右支",
+      "text": "若该节点有右孩子，压入右孩子开始的整条左链。"
+    }
+  ],
+  "hints": [
+    "从根持续向左压栈。",
+    "next弹栈顶作为答案。"
+  ],
+  "pitfalls": [
+    "next不能每次重新遍历整棵树。",
+    "hasNext不应改变栈。"
+  ],
+  "complexity": {
+    "time": "next均摊 O(1)，hasNext O(1)",
+    "space": "O(h)",
+    "explanation": "每节点入栈出栈各一次，只保留高度h的路径；单次next最坏O(h)。"
+  },
+  "functionName": "exercise173",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "ops",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise173(root *TreeNode, ops []string) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise173(root *TreeNode, ops []string) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root, ops)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode, ops []string) []int {\n\tstack := []*TreeNode{}\n\tpushLeft := func(n *TreeNode) {\n\t\tfor n != nil {\n\t\t\tstack = append(stack, n)\n\t\t\tn = n.Left\n\t\t}\n\t}\n\tpushLeft(root)\n\tout := []int{}\n\tfor _, op := range ops {\n\t\tv := 0\n\t\tif op == \"hasNext\" {\n\t\t\tif len(stack) > 0 {\n\t\t\t\tv = 1\n\t\t\t}\n\t\t} else {\n\t\t\tv = -1\n\t\t\tif len(stack) > 0 {\n\t\t\t\tn := stack[len(stack)-1]\n\t\t\t\tstack = stack[:len(stack)-1]\n\t\t\t\tv = n.Val\n\t\t\t\tpushLeft(n.Right)\n\t\t\t}\n\t\t}\n\t\tout = append(out, v)\n\t\ttrace(\"栈顶保留下一个中序值\", map[string]any{\"array\": treeView(root), \"stack\": nodeStack(stack), \"result\": out})\n\t}\n\treturn out\n}\nfunc nodeStack(s []*TreeNode) []int {\n\tv := []int{}\n\tfor _, n := range s {\n\t\tv = append(v, n.Val)\n\t}\n\treturn v\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      7,
+      3,
+      15,
+      null,
+      null,
+      9,
+      20
+    ],
+    "ops": [
+      "next",
+      "next",
+      "hasNext",
+      "next",
+      "next",
+      "next",
+      "hasNext"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          7,
+          3,
+          15,
+          null,
+          null,
+          9,
+          20
+        ],
+        "ops": [
+          "next",
+          "next",
+          "hasNext",
+          "next",
+          "next",
+          "next",
+          "hasNext"
+        ]
+      },
+      "expected": [
+        3,
+        7,
+        1,
+        9,
+        15,
+        20,
+        0
+      ],
+      "name": "按需中序"
+    },
+    {
+      "input": {
+        "root": [],
+        "ops": [
+          "hasNext",
+          "next"
+        ]
+      },
+      "expected": [
+        0,
+        -1
+      ],
+      "name": "空迭代器"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "ops": [
+          "next",
+          "hasNext"
+        ]
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          2,
+          null,
+          1
+        ],
+        "ops": [
+          "next",
+          "next",
+          "next"
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "左链"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2
+        ],
+        "ops": [
+          "hasNext",
+          "next",
+          "hasNext"
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "name": "查询不消费"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "栈顶始终是所有尚未返回节点中最小的一个。",
+      "next不能每次重新遍历整棵树。"
+    ],
+    "answer": 1,
+    "explanation": "栈保存未访问祖先；先压左链，弹出节点后再压其右子树的左链。 栈顶始终是所有尚未返回节点中最小的一个。"
+  }
+}

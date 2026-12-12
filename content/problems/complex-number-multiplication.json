@@ -1,0 +1,120 @@
+{
+  "id": "complex-number-multiplication",
+  "number": 537,
+  "title": "复数乘法",
+  "englishTitle": "Complex Number Multiplication",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10537,
+  "description": "复数写成 a+bi，即使 b 为负也保留加号。实部虚部均为绝对值不超过一百的整数，求两个复数乘积并按相同格式返回。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 num1 = \"1+1i\"，num2 = \"1+1i\" 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "读出两个实部和两个虚部，展开乘积后分别收集含 i 和不含 i 的项。",
+  "invariant": "两个虚部相乘带来的 i 的平方等于负一，因此要从实部中减掉。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num1 = \"1+1i\"，num2 = \"1+1i\"。读出两个实部和两个虚部，展开乘积后分别收集含 i 和不含 i 的项。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "两个虚部相乘带来的 i 的平方等于负一，因此要从实部中减掉。从输入开始，先看第一轮要处理什么。先推算 y，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 \"0+2i\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num1 = \"1+-1i\"，num2 = \"1+-1i\" 时，答案为 \"0+-2i\"。负虚部的样式是加号后接负号，格式化时仍要保留加号。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "读出两个实部和两个虚部，展开乘积后分别收集含 i 和不含 i 的项。"
+  ],
+  "pitfalls": [
+    "负虚部的样式是加号后接负号，格式化时仍要保留加号。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "读出两个实部和两个虚部，展开乘积后分别收集含 i 和不含 i 的项。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func complexNumberMultiply(num1 string, num2 string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func complexNumberMultiply(num1 string, num2 string) string {\n\ttrace(\"开始：读出两个实部和两个虚部，展开乘积后分别收集含 i 和不含 i 的项。\", map[string]any{\"array\": strings.Split(num1, \"\")})\n\tanswer := func() string {\n\t\tparse := func(s string) (int, int) {\n\t\t\tparts := strings.Split(s[:len(s)-1], \"+\")\n\t\t\ta, _ := strconv.Atoi(parts[0])\n\t\t\tb, _ := strconv.Atoi(parts[1])\n\t\t\treturn a, b\n\t\t}\n\t\ta, b := parse(num1)\n\t\tc, d := parse(num2)\n\t\tx, y := a*c-b*d, a*d+b*c\n\t\ttrace(fmt.Sprintf(\"当前值 = %v，y = %v\", x, y), map[string]any{\"variables\": map[string]any{\"x\": x, \"y\": y}, \"array\": strings.Split(num1, \"\")})\n\t\treturn fmt.Sprintf(\"%d+%di\", x, y)\n\t}()\n\ttrace(\"完成：两个虚部相乘带来的 i 的平方等于负一，因此要从实部中减掉。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "complexNumberMultiply",
+  "parameters": [
+    {
+      "name": "num1",
+      "goType": "string"
+    },
+    {
+      "name": "num2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num1": "1+1i",
+    "num2": "1+1i"
+  },
+  "tests": [
+    {
+      "input": {
+        "num1": "1+1i",
+        "num2": "1+1i"
+      },
+      "expected": "0+2i",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num1": "1+-1i",
+        "num2": "1+-1i"
+      },
+      "expected": "0+-2i",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num1": "0+0i",
+        "num2": "1+3i"
+      },
+      "expected": "0+0i",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "num1": "-2+0i",
+        "num2": "3+0i"
+      },
+      "expected": "-6+0i",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "num1": "2+3i",
+        "num2": "4+-5i"
+      },
+      "expected": "23+2i",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 y 的值是多少？",
+    "options": [
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "两个虚部相乘带来的 i 的平方等于负一，因此要从实部中减掉。这一步 x = 0，y = 2。"
+  }
+}

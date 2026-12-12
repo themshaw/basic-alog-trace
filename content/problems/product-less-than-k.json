@@ -1,0 +1,126 @@
+{
+  "id": "product-less-than-k",
+  "number": 713,
+  "title": "乘积小于 K 的子数组",
+  "englishTitle": "Subarray Product Less Than K",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 80,
+  "minutes": 25,
+  "description": "统计乘积严格小于 k 的非空连续子数组数量。",
+  "constraints": [
+    "nums 每项是1到1000的正整数，可为空；0<=k<=1000000",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "连乘的包裹体积不能越过限额，固定右端后，能留下的每个起点都是一份合格订单。",
+  "intuition": "正整数保证移掉左端不会让乘积变大。窗口可行时，其内部所有以当前右端结尾的后缀也可行。",
+  "invariant": "收缩后 product 是 [left,right] 的乘积且小于k，该右端贡献 right-left+1 个答案。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 排除低限额",
+      "text": "k<=1时正整数乘积无解。"
+    },
+    {
+      "title": "第2步 · 乘入新项",
+      "text": "超限就反复除掉左端。"
+    },
+    {
+      "title": "第3步 · 按后缀计数",
+      "text": "窗口内每个起点都贡献一个有效子数组。"
+    }
+  ],
+  "hints": [
+    "k<=1时正整数乘积无解。",
+    "正整数保证移掉左端不会让乘积变大。窗口可行时，其内部所有以当前右端结尾的后缀也可行。"
+  ],
+  "pitfalls": [
+    "严格小于意味着等于k也必须收缩。",
+    "不是每个窗口只加1，而是加窗口长度。"
+  ],
+  "quiz": {
+    "question": "可行窗口长度为3时，当前右端新增几个答案？",
+    "options": [
+      "6个",
+      "3个",
+      "1个"
+    ],
+    "answer": 1,
+    "explanation": "以当前右端结尾的合法子数组分别从窗口内三个位置开始。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "左右端点各至多移动n次。"
+  },
+  "functionName": "productLessThanK",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func productLessThanK(nums []int, k int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func productLessThanK(nums []int, k int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tif k <= 1 {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": 0})\n\t\treturn 0\n\t}\n\tleft, product, answer := 0, 1, 0\n\tfor right := range nums {\n\t\tx := nums[right]\n\n\t\tproduct *= x\n\t\tfor product >= k && left <= right {\n\t\t\tproduct /= nums[left]\n\t\t\tleft++\n\t\t\ttrace(\"乘积达到上限，除去左端\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"product\": product}})\n\t\t}\n\t\tanswer += right - left + 1\n\t\ttrace(\"当前窗口每个后缀都形成一个新答案\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"product\": product, \"newCount\": right - left + 1, \"total\": answer}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      10,
+      5,
+      2,
+      6
+    ],
+    "k": 100
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          10,
+          5,
+          2,
+          6
+        ],
+        "k": 100
+      },
+      "expected": 8,
+      "name": "多个后缀"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ],
+        "k": 1
+      },
+      "expected": 0,
+      "name": "严格小于1"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 6,
+      "name": "全体子数组"
+    },
+    {
+      "input": {
+        "nums": [],
+        "k": 10
+      },
+      "expected": 0,
+      "name": "空"
+    }
+  ]
+}

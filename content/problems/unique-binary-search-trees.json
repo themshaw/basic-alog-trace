@@ -1,0 +1,106 @@
+{
+  "id": "unique-binary-search-trees",
+  "number": 96,
+  "title": "不同的二叉搜索树",
+  "englishTitle": "Unique Binary Search Trees",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1096,
+  "minutes": 30,
+  "description": "用1到n作为互不相同的节点值，求能构成多少种不同结构的二叉搜索树。n=0时约定空树是一种。",
+  "story": "选一个值当根，较小值必须去左边，较大值必须去右边；左右结构可以自由搭配。",
+  "intuition": "固定根后，左子树方案数乘右子树方案数；枚举所有根再相加。",
+  "invariant": "dp[k]只与节点数量k有关，不依赖实际连续值的起点。",
+  "walkthrough": [
+    {
+      "title": "空树是乘法单位",
+      "text": "dp[0]=1。"
+    },
+    {
+      "title": "枚举节点总数",
+      "text": "从小到大计算。"
+    },
+    {
+      "title": "枚举左树大小",
+      "text": "把左右方案数相乘并累加。"
+    }
+  ],
+  "hints": [
+    "dp[0]=1。",
+    "固定根后，左子树方案数乘右子树方案数；枚举所有根再相加。"
+  ],
+  "pitfalls": [
+    "把dp[0]设0会抹掉只有一个孩子的结构。",
+    "左右组合应相乘，不是相加。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "每个节点数枚举所有根位置。"
+  },
+  "constraints": [
+    "0≤n≤19；结果可用32位有符号整数表示"
+  ],
+  "functionName": "uniqueBinarySearchTrees",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func uniqueBinarySearchTrees(n int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func uniqueBinarySearchTrees(n int) int {\n\ttrace(\"开始：dp[0]=1。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := solve(n)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(n int) int {\n\tdp := make([]int, n+1)\n\tdp[0] = 1\n\tfor k := 1; k <= n; k++ {\n\t\tfor left := 0; left < k; left++ {\n\t\t\tdp[k] += dp[left] * dp[k-1-left]\n\t\t}\n\t\ttrace(\"枚举根的位置，把左右子树结构自由组合\", map[string]any{\"array\": dp, \"active\": []int{k}, \"variables\": map[string]any{\"节点数\": k, \"结构数\": dp[k]}})\n\t}\n\treturn dp[n]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "n": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 5,
+      "name": "三节点"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 1,
+      "name": "空树一种"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 14,
+      "name": "四节点"
+    },
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 42,
+      "name": "五节点"
+    }
+  ],
+  "quiz": {
+    "question": "理解「不同的二叉搜索树」时，哪条性质支撑这套解法？",
+    "options": [
+      "dp[k]只与节点数量k有关，不依赖实际连续值的起点。",
+      "把dp[0]设0会抹掉只有一个孩子的结构。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "固定根后，左子树方案数乘右子树方案数；枚举所有根再相加。 dp[k]只与节点数量k有关，不依赖实际连续值的起点。"
+  }
+}

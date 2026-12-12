@@ -1,0 +1,159 @@
+{
+  "id": "add-to-array-form-of-integer",
+  "number": 989,
+  "title": "数组形式的整数加法",
+  "englishTitle": "Add to Array-Form of Integer",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10989,
+  "description": "非负整数 num 由高位到低位的十进制数字数组表示，无多余前导零。与非负整数 k 相加，返回同格式的和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = [1,2,0,0]，k = 34 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "从个位起将 k 和进位合并为同一个待处理整数，逐位取余。",
+  "invariant": "每次写下个位后，整除 10 的商就是还需加到更高位的值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = [1,2,0,0]，k = 34。从个位起将 k 和进位合并为同一个待处理整数，逐位取余。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每次写下个位后，整除 10 的商就是还需加到更高位的值。第 3 步结束时，k = 0，len(out) = 2。先推算 len(out)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [1,2,3,4]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = [2,7,4]，k = 181 时，答案为 [4,5,5]。原数组用尽后仍可能有多位进位，结果最后还要反转。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "从个位起将 k 和进位合并为同一个待处理整数，逐位取余。"
+  ],
+  "pitfalls": [
+    "原数组用尽后仍可能有多位进位，结果最后还要反转。"
+  ],
+  "complexity": {
+    "time": "O(n+log(k+1))",
+    "space": "O(1)",
+    "explanation": "从个位起将 k 和进位合并为同一个待处理整数，逐位取余。按这一路径，时间为 O(n+log(k+1))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func addToArrayFormOfInteger(num []int, k int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func addToArrayFormOfInteger(num []int, k int) []int {\n\ttrace(\"开始：从个位起将 k 和进位合并为同一个待处理整数，逐位取余。\", map[string]any{\"array\": num})\n\tanswer := func() []int {\n\t\tout := []int{}\n\t\tfor i := len(num) - 1; i >= 0 || k > 0; i-- {\n\t\t\tif i >= 0 {\n\t\t\t\tk += num[i]\n\t\t\t}\n\t\t\tout = append(out, k%10)\n\t\t\tk /= 10\n\t\t\ttrace(fmt.Sprintf(\"k = %v，len(out) = %v\", k, len(out)), map[string]any{\"variables\": map[string]any{\"k\": k, \"len(out)\": len(out)}, \"array\": num})\n\t\t}\n\t\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\t\tout[l], out[r] = out[r], out[l]\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：每次写下个位后，整除 10 的商就是还需加到更高位的值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "addToArrayFormOfInteger",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": [
+      1,
+      2,
+      0,
+      0
+    ],
+    "k": 34
+  },
+  "tests": [
+    {
+      "input": {
+        "num": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "k": 34
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": [
+          2,
+          7,
+          4
+        ],
+        "k": 181
+      },
+      "expected": [
+        4,
+        5,
+        5
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": [
+          9,
+          9
+        ],
+        "k": 1
+      },
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "num": [
+          0
+        ],
+        "k": 0
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "num": [
+          0
+        ],
+        "k": 123
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 len(out) 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "每次写下个位后，整除 10 的商就是还需加到更高位的值。前一步 len(out) = 2，这一步 k = 0，len(out) = 3。"
+  }
+}

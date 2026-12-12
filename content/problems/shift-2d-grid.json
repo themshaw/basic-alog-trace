@@ -1,0 +1,202 @@
+{
+  "id": "shift-2d-grid",
+  "number": 1260,
+  "title": "二维网格迁移",
+  "englishTitle": "Shift 2D Grid",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11260,
+  "description": "非空矩形网格向右移动 k≥0 次，每行末格绕到下一行首格，最后一个格子绕到左上。返回迁移后的矩阵。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,2,3],[4,5,6]]，k = 2 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "将位置按行编号，直接计算平移 k 次后的编号，再还原到二维坐标。",
+  "invariant": "整体右移等价于一维环形数组循环平移，每个原格恰好对应唯一一个新格。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,2,3],[4,5,6]]，k = 2。将位置按行编号，直接计算平移 k 次后的编号，再还原到二维坐标。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "整体右移等价于一维环形数组循环平移，每个原格恰好对应唯一一个新格。第 4 步结束时，i = 0，j = 2，p = 4。先推算 p，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 [[5,6,1],[2,3,4]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[1]]，k = 10 时，答案为 [[1]]。行列数可能不同，拆分编号时除以列数。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "将位置按行编号，直接计算平移 k 次后的编号，再还原到二维坐标。"
+  ],
+  "pitfalls": [
+    "行列数可能不同，拆分编号时除以列数。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "将位置按行编号，直接计算平移 k 次后的编号，再还原到二维坐标。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func shift2dGrid(grid [][]int, k int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func shift2dGrid(grid [][]int, k int) [][]int {\n\ttrace(\"开始：将位置按行编号，直接计算平移 k 次后的编号，再还原到二维坐标。\", map[string]any{\"matrix\": grid})\n\tanswer := func() [][]int {\n\t\tm, n := len(grid), len(grid[0])\n\t\tout := make([][]int, m)\n\t\tfor i := range out {\n\t\t\tout[i] = make([]int, n)\n\t\t}\n\t\tfor i := range grid {\n\t\t\trow := grid[i]\n\t\t\tfor j, x := range row {\n\t\t\t\tp := (i*n + j + k) % (m * n)\n\t\t\t\tout[p/n][p%n] = x\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，p = %v\", i, j, p), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"p\": p}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：整体右移等价于一维环形数组循环平移，每个原格恰好对应唯一一个新格。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shift2dGrid",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "k": 2
+      },
+      "expected": [
+        [
+          5,
+          6,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ]
+        ],
+        "k": 10
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2
+          ]
+        ],
+        "k": 1
+      },
+      "expected": [
+        [
+          2,
+          1
+        ]
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "k": 0
+      },
+      "expected": [
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "k": 5
+      },
+      "expected": [
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 p 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "整体右移等价于一维环形数组循环平移，每个原格恰好对应唯一一个新格。前一步 p = 4，这一步 i = 1，j = 0，p = 5。"
+  }
+}

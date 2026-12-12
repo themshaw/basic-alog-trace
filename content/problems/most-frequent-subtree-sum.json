@@ -1,0 +1,144 @@
+{
+  "id": "most-frequent-subtree-sum",
+  "number": 508,
+  "title": "出现次数最多的子树元素和",
+  "englishTitle": "Most Frequent Subtree Sum",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10508,
+  "description": "每个节点及其全部后代形成一棵子树。返回出现次数最多的所有子树节点和，顺序不限。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [5,2,-5] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "后序遍历求和，按和的值统计频次。最后取出频次最高的那些和。",
+  "invariant": "每个节点恰好代表一棵子树，左右子树返回后就能确定这一棵的和。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [5,2,-5]。后序遍历求和，按和的值统计频次。最后取出频次最高的那些和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个节点恰好代表一棵子树，左右子树返回后就能确定这一棵的和。第 2 步结束时，best = 1，sum = 2，t.Val = 2。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [2]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [5,2,-3] 时，答案为 [2,-3,4]。空子树参与加法时贡献零，但不能把它记成一棵和为零的子树。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "后序遍历求和，按和的值统计频次。最后取出频次最高的那些和。"
+  ],
+  "pitfalls": [
+    "空子树参与加法时贡献零，但不能把它记成一棵和为零的子树。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "后序遍历求和，按和的值统计频次。最后取出频次最高的那些和。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findFrequentTreeSum(root *TreeNode) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findFrequentTreeSum(root *TreeNode) []int {\n\ttrace(\"开始：后序遍历求和，按和的值统计频次。最后取出频次最高的那些和。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() []int {\n\t\tfreq := map[int]int{}\n\t\torder := []int{}\n\t\tbest := 0\n\t\tvar dfs func(*TreeNode) int\n\t\tdfs = func(t *TreeNode) int {\n\t\t\tif t == nil {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tsum := t.Val + dfs(t.Left) + dfs(t.Right)\n\t\t\tif freq[sum] == 0 {\n\t\t\t\torder = append(order, sum)\n\t\t\t}\n\t\t\tfreq[sum]++\n\t\t\tbest = max(best, freq[sum])\n\t\t\ttrace(fmt.Sprintf(\"t.Val = %v，和 = %v，当前最优 = %v\", t.Val, sum, best), map[string]any{\"variables\": map[string]any{\"t.Val\": t.Val, \"sum\": sum, \"best\": best}, \"array\": encodeTree(root)})\n\t\t\treturn sum\n\t\t}\n\t\tdfs(root)\n\t\tout := []int{}\n\t\tfor _, k := range order {\n\t\t\tif freq[k] == best {\n\t\t\t\tout = append(out, k)\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：每个节点恰好代表一棵子树，左右子树返回后就能确定这一棵的和。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findFrequentTreeSum",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "root": [
+      5,
+      2,
+      -5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          2,
+          -5
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          5,
+          2,
+          -3
+        ]
+      },
+      "expected": [
+        2,
+        -3,
+        4
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          -2,
+          -2
+        ]
+      },
+      "expected": [
+        -2
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "2",
+      "-4",
+      "-5"
+    ],
+    "answer": 2,
+    "explanation": "每个节点恰好代表一棵子树，左右子树返回后就能确定这一棵的和。前一步 sum = 2，这一步 best = 1，t.Val = -5，sum = -5。"
+  }
+}

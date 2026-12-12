@@ -1,0 +1,124 @@
+{
+  "id": "jump-game-ii",
+  "number": 45,
+  "title": "跳跃游戏 II",
+  "englishTitle": "Jump Game II",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 2,
+  "minutes": 35,
+  "description": "从数组第 0 项出发，nums[i] 是最多向右跳的距离。保证终点可达，返回到达最后一项的最少跳数。\n\n题号参考：https://leetcode.com/problems/jump-game-ii/",
+  "constraints": [
+    "1 ≤ nums.length ≤ 10000；跳距非负，保证最后位置可达。"
+  ],
+  "story": "把一次跳跃能到的所有位置看成一层。先看完这一层所有站点能扩展多远，才决定下一跳的覆盖层边界。",
+  "intuition": "end 是当前跳数能覆盖到的最远下标，farthest 收集再跳一次的最远范围。 扫描当前层每个位置，更新 farthest=max(farthest,i+nums[i])。 当 i==end，把 jumps 加一并令 end=farthest。只扫描到倒数第二项，终点无需再跳。",
+  "invariant": "扫到 end 时，已经考虑了用当前跳数能站上的所有位置，farthest 因而是下一层的完整边界。",
+  "walkthrough": [
+    {
+      "title": "记录当前层边界",
+      "text": "end 是当前跳数能覆盖到的最远下标，farthest 收集再跳一次的最远范围。"
+    },
+    {
+      "title": "层内全部试探",
+      "text": "扫描当前层每个位置，更新 farthest=max(farthest,i+nums[i])。"
+    },
+    {
+      "title": "扫到边界才多跳一次",
+      "text": "当 i==end，把 jumps 加一并令 end=farthest。只扫描到倒数第二项，终点无需再跳。"
+    }
+  ],
+  "hints": [
+    "end 是当前跳数能覆盖到的最远下标，farthest 收集再跳一次的最远范围。",
+    "扫描当前层每个位置，更新 farthest=max(farthest,i+nums[i])。",
+    "扫到 end 时，已经考虑了用当前跳数能站上的所有位置，farthest 因而是下一层的完整边界。"
+  ],
+  "pitfalls": [
+    "每遇到能扩展边界的位置就加跳数，会重复计算同一层。",
+    "扫描终点并再次加跳数，会多算一步。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "单次扫描并维护两个边界和跳数。"
+  },
+  "functionName": "jumpGameIi",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func jumpGameIi(nums []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func jumpGameIi(nums []int) int {\n\ttrace(\"开始：end 是当前跳数能覆盖到的最远下标，farthest 收集再跳一次的最远范围。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) int {\n\tend, farthest, jumps := 0, 0, 0\n\tfor i := 0; i < len(nums)-1; i++ {\n\t\tif i+nums[i] > farthest {\n\t\t\tfarthest = i + nums[i]\n\t\t}\n\t\tif i == end {\n\t\t\tjumps++\n\t\t\tend = farthest\n\t\t}\n\t\ttrace(\"收集下一层最远位置，当前层结束时才增加跳数\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"currentEnd\": end, \"nextFarthest\": farthest, \"jumps\": jumps}})\n\t}\n\treturn jumps\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      3,
+      1,
+      1,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          1,
+          1,
+          4
+        ]
+      },
+      "expected": 2,
+      "name": "两跳到终点"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "无需跳跃"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "每次只能一步"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "一次直达"
+    }
+  ],
+  "quiz": {
+    "question": "nums 只有一个元素时，最少跳数是多少？",
+    "options": [
+      "0",
+      "1",
+      "取该元素值"
+    ],
+    "answer": 0,
+    "explanation": "已经站在最后位置，不需要任何跳跃。"
+  }
+}

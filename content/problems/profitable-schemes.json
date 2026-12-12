@@ -1,0 +1,173 @@
+{
+  "id": "profitable-schemes",
+  "number": 879,
+  "title": "盈利计划",
+  "englishTitle": "Profitable Schemes",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10879,
+  "description": "有 n 名成员和 m 个可选项目，第 i 个项目需要 group[i] 名成员并产生 profit[i] 的非负收益，每人至多参与一项。求达到收益 P=minProfit 的项目子集数，对 1000000007 取模。人数需求为正。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5，minProfit = 3，group = [2,2]，profit = [2,3] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按已用人数和已达收益分组计数。收益达到门槛后都归到 P 这一列。",
+  "invariant": "后续收益非负，所有达标状态对后续选择完全等价。每个项目从高人数向低人数更新，保证只选一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5，minProfit = 3，group = [2,2]，profit = [2,3]。按已用人数和已达收益分组计数。收益达到门槛后都归到 P 这一列。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "后续收益非负，所有达标状态对后续选择完全等价。每个项目从高人数向低人数更新，保证只选一次。第 2 步结束时，cost = 2，dp[n][p] = 0，i = 0，profit[i] = 2。先推算 profit[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 10，minProfit = 5，group = [2,3,5]，profit = [6,7,8] 时，答案为 7。收益门槛为零时，空方案也满足要求。最终要累加所有不超过 n 的人数。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按已用人数和已达收益分组计数。收益达到门槛后都归到 P 这一列。"
+  ],
+  "pitfalls": [
+    "收益门槛为零时，空方案也满足要求。最终要累加所有不超过 n 的人数。"
+  ],
+  "complexity": {
+    "time": "O(mn(P+1))",
+    "space": "O(n(P+1))",
+    "explanation": "按已用人数和已达收益分组计数。收益达到门槛后都归到 P 这一列。按这一路径，时间为 O(mn(P+1))，辅助空间为 O(n(P+1))。"
+  },
+  "starterCode": "func profitableSchemes(n int, minProfit int, group []int, profit []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func profitableSchemes(n int, minProfit int, group []int, profit []int) int {\n\ttrace(\"开始：按已用人数和已达收益分组计数。收益达到门槛后都归到 P 这一列。\", map[string]any{\"array\": group})\n\tanswer := func() int {\n\t\tp := minProfit\n\t\tdp := make([][]int, n+1)\n\t\tfor j := range dp {\n\t\t\tdp[j] = make([]int, p+1)\n\t\t}\n\t\tdp[0][0] = 1\n\t\tfor i := range group {\n\t\t\tcost := group[i]\n\t\t\tfor j := n; j >= cost; j-- {\n\t\t\t\tfor k, v := range dp[j-cost] {\n\t\t\t\t\tto := min(p, k+profit[i])\n\t\t\t\t\tdp[j][to] = (dp[j][to] + v) % 1000000007\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，代价 = %v，profit[i] = %v\", i, cost, profit[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"cost\": cost, \"profit[i]\": profit[i], \"dp[n][p]\": dp[n][p]}, \"array\": group, \"active\": []int{i}})\n\t\t}\n\t\tans := 0\n\t\tfor _, row := range dp {\n\t\t\tans = (ans + row[p]) % 1000000007\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：后续收益非负，所有达标状态对后续选择完全等价。每个项目从高人数向低人数更新，保证只选一次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "profitableSchemes",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "minProfit",
+      "goType": "int"
+    },
+    {
+      "name": "group",
+      "goType": "[]int"
+    },
+    {
+      "name": "profit",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5,
+    "minProfit": 3,
+    "group": [
+      2,
+      2
+    ],
+    "profit": [
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5,
+        "minProfit": 3,
+        "group": [
+          2,
+          2
+        ],
+        "profit": [
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 10,
+        "minProfit": 5,
+        "group": [
+          2,
+          3,
+          5
+        ],
+        "profit": [
+          6,
+          7,
+          8
+        ]
+      },
+      "expected": 7,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1,
+        "minProfit": 0,
+        "group": [
+          1
+        ],
+        "profit": [
+          0
+        ]
+      },
+      "expected": 2,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "n": 1,
+        "minProfit": 1,
+        "group": [
+          2
+        ],
+        "profit": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "n": 2,
+        "minProfit": 2,
+        "group": [
+          1,
+          1
+        ],
+        "profit": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 profit[i] 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "后续收益非负，所有达标状态对后续选择完全等价。每个项目从高人数向低人数更新，保证只选一次。前一步 profit[i] = 2，这一步 cost = 2，dp[n][p] = 0，i = 1，profit[i] = 3。"
+  }
+}

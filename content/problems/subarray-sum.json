@@ -1,0 +1,126 @@
+{
+  "id": "subarray-sum",
+  "number": 560,
+  "title": "和为 K 的子数组",
+  "englishTitle": "Subarray Sum Equals K",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "order": 64,
+  "minutes": 25,
+  "description": "统计连续且非空的子数组中，元素和恰好等于 k 的个数。",
+  "constraints": [
+    "允许负数、零和空数组；长度不超过10000",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "累计账本来到当前页，想找过去哪一页的累计余额恰好少 k，那两页之间就是一段目标流水。",
+  "intuition": "当前前缀为 sum，需要历史前缀 sum-k。历史前缀可能重复，每次出现都对应不同起点。",
+  "invariant": "freq 只统计当前元素之前的前缀和；freq[0]=1 代表空前缀。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 登记空前缀",
+      "text": "让从第0项开始的答案也能被计数。"
+    },
+    {
+      "title": "第2步 · 查询差额",
+      "text": "加入当前值后，答案增加 freq[sum-k]。"
+    },
+    {
+      "title": "第3步 · 再登记当前",
+      "text": "查询后才增加 freq[sum]，避免统计空子数组。"
+    }
+  ],
+  "hints": [
+    "让从第0项开始的答案也能被计数。",
+    "当前前缀为 sum，需要历史前缀 sum-k。历史前缀可能重复，每次出现都对应不同起点。"
+  ],
+  "pitfalls": [
+    "用集合会丢失同一前缀和的出现次数。",
+    "有负数时窗口和不单调，普通收缩窗口不适用。"
+  ],
+  "quiz": {
+    "question": "为什么查询必须在登记当前前缀之前？",
+    "options": [
+      "因为当前前缀永不复用",
+      "避免 k=0 时把空区间算进去",
+      "为了让前缀和有序"
+    ],
+    "answer": 1,
+    "explanation": "当前前缀减自身对应长度为0，题目只要非空子数组。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个前缀和做常数次平均 O(1) 哈希操作。"
+  },
+  "functionName": "subarraySum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func subarraySum(nums []int, k int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func subarraySum(nums []int, k int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tfreq := map[int]int{0: 1}\n\tsum, answer := 0, 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tsum += x\n\t\tmatches := freq[sum-k]\n\t\tanswer += matches\n\t\tfreq[sum]++\n\t\ttrace(\"统计与当前前缀相差k的历史前缀\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"prefix\": sum, \"need\": sum - k, \"newMatches\": matches, \"count\": answer, \"frequency\": freq}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "name": "重叠区间"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ],
+        "k": 0
+      },
+      "expected": 3,
+      "name": "重复前缀"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          1,
+          0
+        ],
+        "k": 0
+      },
+      "expected": 3,
+      "name": "负数抵消"
+    },
+    {
+      "input": {
+        "nums": [],
+        "k": 2
+      },
+      "expected": 0,
+      "name": "空"
+    }
+  ]
+}

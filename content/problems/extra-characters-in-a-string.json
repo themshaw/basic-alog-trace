@@ -1,0 +1,138 @@
+{
+  "id": "extra-characters-in-a-string",
+  "number": 2707,
+  "title": "字符串中的额外字符",
+  "englishTitle": "Extra Characters in a String",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12707,
+  "description": "把字符串中若干互不重叠的子串匹配到词典单词，允许复用。求最少未被覆盖的字符数。L 是词典总长度，M 为最长词长。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"leetscode\"，dictionary = [\"leet\",\"code\",\"leetcode\"] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "逐个前缀考虑末字符落单，或末尾刚好匹配整个单词。",
+  "invariant": "任意最优分法的最后一步只能是落单或完整单词，前面仍是同一类更短的问题。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"leetscode\"，dictionary = [\"leet\",\"code\",\"leetcode\"]。逐个前缀考虑末字符落单，或末尾刚好匹配整个单词。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "任意最优分法的最后一步只能是落单或完整单词，前面仍是同一类更短的问题。第 5 步结束时，dp = [0,1,2,3,0,0,0,0,0,0]，dp[i] = 0，i = 4。先推算 dp[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"sayhelloworld\"，dictionary = [\"hello\",\"world\"] 时，答案为 3。不能只取当前位置最长的词，可能挡住后续更优组合。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "逐个前缀考虑末字符落单，或末尾刚好匹配整个单词。"
+  ],
+  "pitfalls": [
+    "不能只取当前位置最长的词，可能挡住后续更优组合。"
+  ],
+  "complexity": {
+    "time": "O(L+nM²)",
+    "space": "O(L+n)",
+    "explanation": "逐个前缀考虑末字符落单，或末尾刚好匹配整个单词。按这一路径，时间为 O(L+nM²)，辅助空间为 O(L+n)。"
+  },
+  "starterCode": "func extraCharactersInAString(s string, dictionary []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func extraCharactersInAString(s string, dictionary []string) int {\n\ttrace(\"开始：逐个前缀考虑末字符落单，或末尾刚好匹配整个单词。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\twords := map[string]bool{}\n\t\tm := 0\n\t\tfor _, w := range dictionary {\n\t\t\twords[w] = true\n\t\t\tm = max(m, len(w))\n\t\t}\n\t\tdp := make([]int, len(s)+1)\n\t\tfor i := 1; i <= len(s); i++ {\n\t\t\tdp[i] = dp[i-1] + 1\n\t\t\tfor j := max(0, i-m); j < i; j++ {\n\t\t\t\tif words[s[j:i]] {\n\t\t\t\t\tdp[i] = min(dp[i], dp[j])\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，dp[i] = %v，dp = %v\", i, dp[i], dp), map[string]any{\"variables\": map[string]any{\"i\": i, \"dp[i]\": dp[i], \"dp\": dp}, \"array\": strings.Split(s, \"\"), \"active\": []int{i - 1}})\n\t\t}\n\t\treturn dp[len(s)]\n\t}()\n\ttrace(\"完成：任意最优分法的最后一步只能是落单或完整单词，前面仍是同一类更短的问题。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "extraCharactersInAString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "dictionary",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "leetscode",
+    "dictionary": [
+      "leet",
+      "code",
+      "leetcode"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "leetscode",
+        "dictionary": [
+          "leet",
+          "code",
+          "leetcode"
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "sayhelloworld",
+        "dictionary": [
+          "hello",
+          "world"
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "dictionary": [
+          "a",
+          "bc"
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "s": "zz",
+        "dictionary": [
+          "a"
+        ]
+      },
+      "expected": 2,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "s": "aaaa",
+        "dictionary": [
+          "a"
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 dp[i] 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "任意最优分法的最后一步只能是落单或完整单词，前面仍是同一类更短的问题。前一步 dp[i] = 0，这一步 dp = [0,1,2,3,0,1,0,0,0,0]，i = 5，dp[i] = 1。"
+  }
+}

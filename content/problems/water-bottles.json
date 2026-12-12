@@ -1,0 +1,119 @@
+{
+  "id": "water-bottles",
+  "number": 1518,
+  "title": "换水问题",
+  "englishTitle": "Water Bottles",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11518,
+  "description": "最初有 numBottles 瓶满水，每喝完一瓶得到一个空瓶。每 numExchange≥2 个空瓶可换一瓶满水，最多能喝几瓶？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 numBottles = 9，numExchange = 3 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先喝完最初的水，之后每轮批量兑换，并把余下空瓶和新喝出的空瓶合并。",
+  "invariant": "每轮结束时所有水都已喝完，手里只剩尚未兑换的空瓶，下一轮仍是同样的问题。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "numBottles = 9，numExchange = 3。先喝完最初的水，之后每轮批量兑换，并把余下空瓶和新喝出的空瓶合并。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每轮结束时所有水都已喝完，手里只剩尚未兑换的空瓶，下一轮仍是同样的问题。第 2 步结束时，empty = 3，total = 12，x = 3。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 13。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "numBottles = 15，numExchange = 4 时，答案为 19。余下的空瓶必须保留，它们可能凑够下一次兑换。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先喝完最初的水，之后每轮批量兑换，并把余下空瓶和新喝出的空瓶合并。"
+  ],
+  "pitfalls": [
+    "余下的空瓶必须保留，它们可能凑够下一次兑换。"
+  ],
+  "complexity": {
+    "time": "O(log numBottles)",
+    "space": "O(1)",
+    "explanation": "先喝完最初的水，之后每轮批量兑换，并把余下空瓶和新喝出的空瓶合并。按这一路径，时间为 O(log numBottles)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func waterBottles(numBottles int, numExchange int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func waterBottles(numBottles int, numExchange int) int {\n\ttrace(\"开始：先喝完最初的水，之后每轮批量兑换，并把余下空瓶和新喝出的空瓶合并。\", map[string]any{\"variables\": map[string]any{\"numBottles\": numBottles, \"numExchange\": numExchange}})\n\tanswer := func() int {\n\t\ttotal, empty := numBottles, numBottles\n\t\tfor empty >= numExchange {\n\t\t\tx := empty / numExchange\n\t\t\ttotal += x\n\t\t\tempty = x + empty%numExchange\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，累计值 = %v，empty = %v\", x, total, empty), map[string]any{\"variables\": map[string]any{\"x\": x, \"total\": total, \"empty\": empty}})\n\t\t}\n\t\treturn total\n\t}()\n\ttrace(\"完成：每轮结束时所有水都已喝完，手里只剩尚未兑换的空瓶，下一轮仍是同样的问题。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "waterBottles",
+  "parameters": [
+    {
+      "name": "numBottles",
+      "goType": "int"
+    },
+    {
+      "name": "numExchange",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "numBottles": 9,
+    "numExchange": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "numBottles": 9,
+        "numExchange": 3
+      },
+      "expected": 13,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "numBottles": 15,
+        "numExchange": 4
+      },
+      "expected": 19,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "numBottles": 5,
+        "numExchange": 5
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "numBottles": 2,
+        "numExchange": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "numBottles": 5,
+        "numExchange": 2
+      },
+      "expected": 9,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 total 的值是多少？",
+    "options": [
+      "13",
+      "12",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "每轮结束时所有水都已喝完，手里只剩尚未兑换的空瓶，下一轮仍是同样的问题。前一步 total = 12，这一步 empty = 1，x = 1，total = 13。"
+  }
+}

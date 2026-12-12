@@ -1,0 +1,129 @@
+{
+  "id": "special-array-with-x-elements-greater-than-or-equal-x",
+  "number": 1608,
+  "title": "特殊数组的特征值",
+  "englishTitle": "Special Array With X Elements Greater Than or Equal X",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11608,
+  "description": "给定非空非负整数数组，找整数 x 使恰有 x 个元素不小于 x。不存在返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,5] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "在 0 到数组长度间二分，试探阈值后线性计数。",
+  "invariant": "随着阈值升高，合格人数只会减少，人数减阈值严格下降。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,5]。在 0 到数组长度间二分，试探阈值后线性计数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "随着阈值升高，合格人数只会减少，人数减阈值严格下降。第 2 步结束时，count = 2，hi = 2，lo = 0，x = 1。先推算 lo，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [0,0] 时，答案为 -1。x 不一定出现在数组中。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "在 0 到数组长度间二分，试探阈值后线性计数。"
+  ],
+  "pitfalls": [
+    "x 不一定出现在数组中。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1)",
+    "explanation": "在 0 到数组长度间二分，试探阈值后线性计数。按这一路径，时间为 O(n log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func specialArrayWithXElementsGreaterThanOrEqualX(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func specialArrayWithXElementsGreaterThanOrEqualX(nums []int) int {\n\ttrace(\"开始：在 0 到数组长度间二分，试探阈值后线性计数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tlo, hi := 0, len(nums)\n\t\tfor lo <= hi {\n\t\t\tx := (lo + hi) / 2\n\t\t\tcount := 0\n\t\t\tfor _, v := range nums {\n\t\t\t\tif v >= x {\n\t\t\t\t\tcount++\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，计数 = %v，lo = %v\", x, count, lo), map[string]any{\"variables\": map[string]any{\"x\": x, \"count\": count, \"lo\": lo, \"hi\": hi}, \"array\": nums})\n\t\t\tif count == x {\n\t\t\t\treturn x\n\t\t\t}\n\t\t\tif count > x {\n\t\t\t\tlo = x + 1\n\t\t\t} else {\n\t\t\t\thi = x - 1\n\t\t\t}\n\t\t}\n\t\treturn -1\n\t}()\n\ttrace(\"完成：随着阈值升高，合格人数只会减少，人数减阈值严格下降。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "specialArrayWithXElementsGreaterThanOrEqualX",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          5
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          4,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": -1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 lo 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "随着阈值升高，合格人数只会减少，人数减阈值严格下降。前一步 lo = 0，这一步 count = 2，hi = 2，x = 2，lo = 2。"
+  }
+}

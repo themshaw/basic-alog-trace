@@ -1,0 +1,109 @@
+{
+  "id": "edit-distance",
+  "number": 72,
+  "title": "编辑距离",
+  "englishTitle": "Edit Distance",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 17,
+  "minutes": 35,
+  "description": "可对 word1 执行插入一个字符、删除一个字符、替换一个字符，每次费用为 1。求变成 word2 所需最少操作数。仅使用 ASCII 英文字母。\n\n题号参考：https://leetcode.com/problems/edit-distance/",
+  "constraints": [
+    "word1、word2 仅含 ASCII 英文字母，长度各 0..200。"
+  ],
+  "story": "两份逐字编辑的文稿在末尾对齐：末字相同就保留；不同就考虑删除来源末字、补一个目标末字、或直接替换。",
+  "intuition": "dp[i][j] 表示 word1 前 i 字符变成 word2 前 j 字符的最少次数；dp[i][0]=i，dp[0][j]=j。 若末字符相同，直接沿用左上 dp[i-1][j-1]。 删除用上方+1，插入用左方+1，替换用左上+1，取最小值。",
+  "invariant": "每个状态都完整覆盖两个前缀；最后一次操作后的剩余问题恰好是上、左或左上状态。",
+  "walkthrough": [
+    {
+      "title": "定义前缀编辑距离",
+      "text": "dp[i][j] 表示 word1 前 i 字符变成 word2 前 j 字符的最少次数；dp[i][0]=i，dp[0][j]=j。"
+    },
+    {
+      "title": "末字相同无需付费",
+      "text": "若末字符相同，直接沿用左上 dp[i-1][j-1]。"
+    },
+    {
+      "title": "不同就三选一",
+      "text": "删除用上方+1，插入用左方+1，替换用左上+1，取最小值。"
+    }
+  ],
+  "hints": [
+    "dp[i][j] 表示 word1 前 i 字符变成 word2 前 j 字符的最少次数；dp[i][0]=i，dp[0][j]=j。",
+    "若末字符相同，直接沿用左上 dp[i-1][j-1]。",
+    "每个状态都完整覆盖两个前缀；最后一次操作后的剩余问题恰好是上、左或左上状态。"
+  ],
+  "pitfalls": [
+    "字符相同时无需额外加一。",
+    "插入和删除改变不同一侧的前缀长度，不能把三种操作都写成左上。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "两串每对前缀都计算一次，保存二维编辑表。"
+  },
+  "functionName": "editDistance",
+  "parameters": [
+    {
+      "name": "word1",
+      "goType": "string"
+    },
+    {
+      "name": "word2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func editDistance(word1 string, word2 string) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func editDistance(word1 string, word2 string) int {\n\ttrace(\"开始：dp[i][j] 表示 word1 前 i 字符变成 word2 前 j 字符的最少次数；dp[i][0]=i，dp[0][j]=j。\", map[string]any{\"variables\": map[string]any{\"word1\": word1, \"word2\": word2}})\n\tanswer := solve(word1, word2)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"word1\": word1, \"word2\": word2}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(word1, word2 string) int {\n\tm, n := len(word1), len(word2)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t\tdp[i][0] = i\n\t}\n\tfor j := 0; j <= n; j++ {\n\t\tdp[0][j] = j\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif word1[i-1] == word2[j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j-1]\n\t\t\t} else {\n\t\t\t\tv := dp[i-1][j]\n\t\t\t\tif dp[i][j-1] < v {\n\t\t\t\t\tv = dp[i][j-1]\n\t\t\t\t}\n\t\t\t\tif dp[i-1][j-1] < v {\n\t\t\t\t\tv = dp[i-1][j-1]\n\t\t\t\t}\n\t\t\t\tdp[i][j] = v + 1\n\t\t\t}\n\t\t\ttrace(\"比较末字符，选择保留或最便宜的一次编辑\", map[string]any{\"matrix\": dp, \"cell\": [2]int{i, j}, \"variables\": map[string]any{\"source\": word1[:i], \"target\": word2[:j]}})\n\t\t}\n\t}\n\treturn dp[m][n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "word1": "horse",
+    "word2": "ros"
+  },
+  "tests": [
+    {
+      "input": {
+        "word1": "horse",
+        "word2": "ros"
+      },
+      "expected": 3,
+      "name": "替换与删除"
+    },
+    {
+      "input": {
+        "word1": "",
+        "word2": "abc"
+      },
+      "expected": 3,
+      "name": "连续插入"
+    },
+    {
+      "input": {
+        "word1": "same",
+        "word2": "same"
+      },
+      "expected": 0,
+      "name": "完全相同"
+    },
+    {
+      "input": {
+        "word1": "cat",
+        "word2": "cut"
+      },
+      "expected": 1,
+      "name": "一次替换"
+    }
+  ],
+  "quiz": {
+    "question": "\"cat\" 变成 \"cut\" 的编辑距离是多少？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "只需把 a 替换为 u，其他字符无需操作。"
+  }
+}

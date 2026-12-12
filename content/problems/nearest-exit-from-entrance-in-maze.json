@@ -1,0 +1,158 @@
+{
+  "id": "nearest-exit-from-entrance-in-maze",
+  "number": 1926,
+  "title": "迷宫中离入口最近的出口",
+  "englishTitle": "Nearest Exit from Entrance in Maze",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11926,
+  "description": "矩形迷宫每行是等长字符串，点可走，加号是墙。由给定行列入口走四邻格，求到边界空格最少步数。入口本身不算出口，不可达返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 maze = [\"++.\",\"...\",\"+++\"]，entrance = [1,1] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "用广度优先队列同时保存格子、距离。",
+  "invariant": "按非递减步数出队，首次到达的非入口边界空格最近。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "maze = [\"++.\",\"...\",\"+++\"]，entrance = [1,1]。用广度优先队列同时保存格子、距离。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "按非递减步数出队，首次到达的非入口边界空格最近。第 2 步结束时，c = 1，r = 1，steps = 0。先推算 steps，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "maze = [\".\"]，entrance = [0,0] 时，答案为 -1。入队时标记，不能重复走回入口。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "用广度优先队列同时保存格子、距离。"
+  ],
+  "pitfalls": [
+    "入队时标记，不能重复走回入口。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "用广度优先队列同时保存格子、距离。按这一路径，时间为 O(mn)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func nearestExitFromEntranceInMaze(maze []string, entrance []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func nearestExitFromEntranceInMaze(maze []string, entrance []int) int {\n\ttrace(\"开始：用广度优先队列同时保存格子、距离。\", map[string]any{\"array\": maze})\n\tanswer := func() int {\n\t\tm, n := len(maze), len(maze[0])\n\t\tq := [][3]int{{entrance[0], entrance[1], 0}}\n\t\tseen := map[int]bool{entrance[0]*n + entrance[1]: true}\n\t\tfor len(q) > 0 {\n\t\t\tp := q[0]\n\t\t\tq = q[1:]\n\t\t\tr, c, steps := p[0], p[1], p[2]\n\t\t\ttrace(fmt.Sprintf(\"右界 = %v，c = %v，步数 = %v\", r, c, steps), map[string]any{\"variables\": map[string]any{\"r\": r, \"c\": c, \"steps\": steps}, \"array\": maze})\n\t\t\tif steps > 0 && (r == 0 || r == m-1 || c == 0 || c == n-1) {\n\t\t\t\treturn steps\n\t\t\t}\n\t\t\tfor _, d := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {\n\t\t\t\ta, b := r+d[0], c+d[1]\n\t\t\t\tif a >= 0 && a < m && b >= 0 && b < n && maze[a][b] == 46 && !seen[a*n+b] {\n\t\t\t\t\tseen[a*n+b] = true\n\t\t\t\t\tq = append(q, [3]int{a, b, steps + 1})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn -1\n\t}()\n\ttrace(\"完成：按非递减步数出队，首次到达的非入口边界空格最近。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "nearestExitFromEntranceInMaze",
+  "parameters": [
+    {
+      "name": "maze",
+      "goType": "[]string"
+    },
+    {
+      "name": "entrance",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "maze": [
+      "++.",
+      "...",
+      "+++"
+    ],
+    "entrance": [
+      1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "maze": [
+          "++.",
+          "...",
+          "+++"
+        ],
+        "entrance": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "maze": [
+          "."
+        ],
+        "entrance": [
+          0,
+          0
+        ]
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "maze": [
+          "+++",
+          "...",
+          "+++"
+        ],
+        "entrance": [
+          1,
+          0
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "maze": [
+          "+++",
+          "+.+",
+          "+++"
+        ],
+        "entrance": [
+          1,
+          1
+        ]
+      },
+      "expected": -1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "maze": [
+          ".."
+        ],
+        "entrance": [
+          0,
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 steps 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "按非递减步数出队，首次到达的非入口边界空格最近。前一步 steps = 0，这一步 c = 2，r = 1，steps = 1。"
+  }
+}

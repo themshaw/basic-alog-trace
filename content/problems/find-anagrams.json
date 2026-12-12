@@ -1,0 +1,118 @@
+{
+  "id": "find-anagrams",
+  "number": 438,
+  "title": "找到字符串中所有字母异位词",
+  "englishTitle": "Find All Anagrams in a String",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 75,
+  "minutes": 25,
+  "description": "返回 s 中所有长度与 p 相同、且字母计数相同的子串起始下标，输出顺序不限。",
+  "constraints": [
+    "s、p 仅含ASCII小写字母；p 非空，s 可为空；下标按字节也即字符",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定；p 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "用模板字母袋沿文本滑动，每个位置只比较袋中各字母数量，不要求排列相同。",
+  "intuition": "异位词必须等长，所以固定窗口长度为 len(p)，比较26个字母计数即可。",
+  "invariant": "窗口计数精确描述当前最多 len(p) 个字母；目标计数保持不变。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 建立模板计数",
+      "text": "统计 p 的26种字母。"
+    },
+    {
+      "title": "第2步 · 滑动字母袋",
+      "text": "右侧加一，超过长度时左侧减一。"
+    },
+    {
+      "title": "第3步 · 比较完整袋",
+      "text": "窗口长度达到模板时检查两个计数数组是否相等。"
+    }
+  ],
+  "hints": [
+    "统计 p 的26种字母。",
+    "异位词必须等长，所以固定窗口长度为 len(p)，比较26个字母计数即可。"
+  ],
+  "pitfalls": [
+    "仅比较字符集合会漏掉重复次数。",
+    "s 比 p 短时没有完整窗口，应返回空数组。"
+  ],
+  "quiz": {
+    "question": "p=\"aab\" 时窗口 \"abb\" 为什么不匹配？",
+    "options": [
+      "a和b的次数不同",
+      "字母顺序不同",
+      "窗口长度不同"
+    ],
+    "answer": 0,
+    "explanation": "异位词允许重排但不允许改变任一字母的数量。"
+  },
+  "complexity": {
+    "time": "O(26n)",
+    "space": "O(1) 辅助空间",
+    "explanation": "每个完整窗口比较固定26个计数，输出空间另计。"
+  },
+  "functionName": "findAnagrams",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "p",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "starterCode": "func findAnagrams(s string, p string) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func findAnagrams(s string, p string) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tvar need, window [26]int\n\tfor i := 0; i < len(p); i++ {\n\t\tneed[p[i]-'a']++\n\t}\n\tout := []int{}\n\tfor right := 0; right < len(s); right++ {\n\t\twindow[s[right]-'a']++\n\t\tif right >= len(p) {\n\t\t\twindow[s[right-len(p)]-'a']--\n\t\t}\n\t\tleft := right - len(p) + 1\n\t\tif left >= 0 && window == need {\n\t\t\tout = append(out, left)\n\t\t}\n\t\tif left < 0 {\n\t\t\tleft = 0\n\t\t}\n\t\ttrace(\"比较固定窗口与模板的字母数量\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"auxiliary\": out, \"variables\": map[string]any{\"counts\": window, \"targetCounts\": need}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "cbaebabacd",
+    "p": "abc"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "cbaebabacd",
+        "p": "abc"
+      },
+      "expected": [
+        0,
+        6
+      ],
+      "name": "多处匹配"
+    },
+    {
+      "input": {
+        "s": "abab",
+        "p": "ab"
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "name": "重叠窗口"
+    },
+    {
+      "input": {
+        "s": "a",
+        "p": "aa"
+      },
+      "expected": [],
+      "name": "不足长度"
+    },
+    {
+      "input": {
+        "s": "baa",
+        "p": "aa"
+      },
+      "expected": [
+        1
+      ],
+      "name": "重复字母"
+    }
+  ]
+}

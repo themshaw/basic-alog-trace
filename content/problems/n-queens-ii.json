@@ -1,0 +1,106 @@
+{
+  "id": "n-queens-ii",
+  "number": 52,
+  "title": "N 皇后 II",
+  "englishTitle": "N-Queens II",
+  "topic": "backtracking",
+  "difficulty": "hard",
+  "order": 1052,
+  "minutes": 40,
+  "description": "计算n皇后合法摆放总数，规则与N皇后相同，但只返回数量。n=0约定空棋盘是一种摆放。",
+  "story": "每一行只住一位皇后，选房间之前先检查同列和两条斜线上是否已有邻居。",
+  "intuition": "每行固定一个皇后后，只需检查列、行减列、行加列三个标识，不必扫描整个棋盘。",
+  "invariant": "进入第row行时，前row行各有一个互不攻击的皇后。",
+  "walkthrough": [
+    {
+      "title": "按行放置",
+      "text": "当前层只决定这一行的列。"
+    },
+    {
+      "title": "检查三种冲突",
+      "text": "列号、row-col、row+col均未占用才能选。"
+    },
+    {
+      "title": "回溯释放",
+      "text": "返回时把本次占用的列和斜线恢复。"
+    }
+  ],
+  "hints": [
+    "当前层只决定这一行的列。",
+    "每行固定一个皇后后，只需检查列、行减列、行加列三个标识，不必扫描整个棋盘。"
+  ],
+  "pitfalls": [
+    "只检查同列会漏掉斜线攻击。",
+    "回溯时忘记释放占用标记会误删后续合法方案。"
+  ],
+  "complexity": {
+    "time": "O(n!)",
+    "space": "O(n)",
+    "explanation": "逐行剪枝，只累加计数而不复制棋盘。"
+  },
+  "constraints": [
+    "0≤n≤10"
+  ],
+  "functionName": "nQueensIi",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func nQueensIi(n int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func nQueensIi(n int) int {\n\ttrace(\"开始：当前层只决定这一行的列。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := solve(n)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(n int) int {\n\tused := make([]bool, n)\n\td1, d2 := map[int]bool{}, map[int]bool{}\n\tpath := []int{}\n\tcount := 0\n\tvar dfs func(int)\n\tdfs = func(row int) {\n\t\tif row == n {\n\t\t\tcount++\n\t\t\treturn\n\t\t}\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif used[c] || d1[row-c] || d2[row+c] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tused[c] = true\n\t\t\td1[row-c] = true\n\t\t\td2[row+c] = true\n\t\t\tpath = append(path, c)\n\t\t\ttrace(\"选择一个不冲突的位置，继续搜索下一行\", map[string]any{\"path\": path, \"variables\": map[string]any{\"已完成摆法\": count}})\n\t\t\tdfs(row + 1)\n\t\t\tpath = path[:len(path)-1]\n\t\t\tused[c] = false\n\t\t\tdelete(d1, row-c)\n\t\t\tdelete(d2, row+c)\n\t\t}\n\t}\n\tdfs(0)\n\treturn count\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "n": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 2,
+      "name": "四阶"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "一阶"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 0,
+      "name": "二阶"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 0,
+      "name": "三阶"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 1,
+      "name": "空棋盘"
+    }
+  ],
+  "quiz": {
+    "question": "理解「N 皇后 II」时，哪条性质支撑这套解法？",
+    "options": [
+      "只检查同列会漏掉斜线攻击。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "进入第row行时，前row行各有一个互不攻击的皇后。"
+    ],
+    "answer": 2,
+    "explanation": "每行固定一个皇后后，只需检查列、行减列、行加列三个标识，不必扫描整个棋盘。 进入第row行时，前row行各有一个互不攻击的皇后。"
+  }
+}

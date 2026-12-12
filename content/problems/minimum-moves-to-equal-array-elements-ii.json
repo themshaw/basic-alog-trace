@@ -1,0 +1,132 @@
+{
+  "id": "minimum-moves-to-equal-array-elements-ii",
+  "number": 462,
+  "title": "最小操作次数使数组元素相等 II",
+  "englishTitle": "Minimum Moves to Equal Array Elements II",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10462,
+  "description": "每步只能将一个数加一或减一。求把非空整数数组调整为所有元素相等的最少步数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,10,2,9] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "排序后将最小和最大配对，逐对向内累加差值。",
+  "invariant": "一对数只要最终目标落在两者之间，总花费就恰为二者之差，中位数同时落在所有配对区间。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,10,2,9]。排序后将最小和最大配对，逐对向内累加差值。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "一对数只要最终目标落在两者之间，总花费就恰为二者之差，中位数同时落在所有配对区间。第 2 步结束时，ans = 9，i = 0，j = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 16。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3] 时，答案为 2。偶数长度下两个中位数之间的任意整数都可达到最小花费。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "排序后将最小和最大配对，逐对向内累加差值。"
+  ],
+  "pitfalls": [
+    "偶数长度下两个中位数之间的任意整数都可达到最小花费。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后将最小和最大配对，逐对向内累加差值。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minMoves2(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minMoves2(nums []int) int {\n\ttrace(\"开始：排序后将最小和最大配对，逐对向内累加差值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tans := 0\n\t\tfor i, j := 0, len(nums)-1; i < j; i, j = i+1, j-1 {\n\t\t\tans += nums[j] - nums[i]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，答案 = %v\", i, j, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：一对数只要最终目标落在两者之间，总花费就恰为二者之差，中位数同时落在所有配对区间。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minMoves2",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      10,
+      2,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          10,
+          2,
+          9
+        ]
+      },
+      "expected": 16,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          4
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -5,
+          0,
+          1
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "16",
+      "9",
+      "17"
+    ],
+    "answer": 0,
+    "explanation": "一对数只要最终目标落在两者之间，总花费就恰为二者之差，中位数同时落在所有配对区间。前一步 ans = 9，这一步 i = 1，j = 2，ans = 16。"
+  }
+}

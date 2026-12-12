@@ -1,0 +1,107 @@
+{
+  "id": "longest-valid-parentheses",
+  "number": 32,
+  "title": "最长有效括号",
+  "englishTitle": "Longest Valid Parentheses",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1032,
+  "minutes": 40,
+  "description": "字符串只含圆括号，返回最长连续合法括号子串的长度。",
+  "story": "每遇到右括号，回头找它能够匹配的左括号，并把左括号前已完成的一段接上。",
+  "intuition": "dp[i]记录恰好在i处结束的最长合法段。若前一段长k，可能配对的位置是i-k-1。",
+  "invariant": "dp[i]只表示以i结尾的合法长度；不存在配对时为0。",
+  "walkthrough": [
+    {
+      "title": "建立结尾长度",
+      "text": "所有位置初值为0，左括号不能作为合法段结尾。"
+    },
+    {
+      "title": "越过前一段",
+      "text": "右括号尝试匹配i-dp[i-1]-1位置。"
+    },
+    {
+      "title": "连接更早的合法段",
+      "text": "匹配成功后加2，再接上配对左括号之前的dp。"
+    }
+  ],
+  "hints": [
+    "所有位置初值为0，左括号不能作为合法段结尾。",
+    "dp[i]记录恰好在i处结束的最长合法段。若前一段长k，可能配对的位置是i-k-1。"
+  ],
+  "pitfalls": [
+    "只数左右括号总数无法判断连续合法结构。",
+    "配对位置可能小于0，必须先检查。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个右括号只做常数次索引；dp保存各结尾长度。"
+  },
+  "constraints": [
+    "0≤字符串长度≤10000",
+    "字符只含(和)"
+  ],
+  "functionName": "longestValidParentheses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func longestValidParentheses(s string) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func longestValidParentheses(s string) int {\n\ttrace(\"开始：所有位置初值为0，左括号不能作为合法段结尾。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) int {\n\tdp := make([]int, len(s))\n\tbest := 0\n\tfor i := 1; i < len(s); i++ {\n\t\tif s[i] == ')' {\n\t\t\tj := i - dp[i-1] - 1\n\t\t\tif j >= 0 && s[j] == '(' {\n\t\t\t\tdp[i] = dp[i-1] + 2\n\t\t\t\tif j > 0 {\n\t\t\t\t\tdp[i] += dp[j-1]\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tbest = max(best, dp[i])\n\t\ttrace(\"右括号跨过已匹配段，尝试连接左括号\", map[string]any{\"array\": strings.Split(s, \"\"), \"auxiliary\": dp, \"active\": []int{i}, \"variables\": map[string]any{\"最长合法长度\": best}})\n\t}\n\treturn best\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": ")()())"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": ")()())"
+      },
+      "expected": 4,
+      "name": "两对连续"
+    },
+    {
+      "input": {
+        "s": "(()"
+      },
+      "expected": 2,
+      "name": "未闭合前缀"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": 0,
+      "name": "空串"
+    },
+    {
+      "input": {
+        "s": "()(())"
+      },
+      "expected": 6,
+      "name": "相邻嵌套"
+    },
+    {
+      "input": {
+        "s": "(((("
+      },
+      "expected": 0,
+      "name": "无闭合"
+    }
+  ],
+  "quiz": {
+    "question": "理解「最长有效括号」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[i]只表示以i结尾的合法长度；不存在配对时为0。",
+      "只数左右括号总数无法判断连续合法结构。"
+    ],
+    "answer": 1,
+    "explanation": "dp[i]记录恰好在i处结束的最长合法段。若前一段长k，可能配对的位置是i-k-1。 dp[i]只表示以i结尾的合法长度；不存在配对时为0。"
+  }
+}

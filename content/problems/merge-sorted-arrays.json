@@ -1,0 +1,173 @@
+{
+  "id": "merge-sorted-arrays",
+  "number": 88,
+  "title": "合并两个有序数组",
+  "englishTitle": "Merge Sorted Array",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 44,
+  "minutes": 15,
+  "description": "nums1 的前 m 个数和 nums2 的前 n 个数分别非递减。nums1 总长度为 m+n，尾部是预留位置。原地合并后返回 nums1。",
+  "constraints": [
+    "0<=m，0<=n；len(nums1)=m+n，len(nums2)=n",
+    "只把 nums1 前m项视为数据，尾部值不参与比较",
+    "nums1 的元素/节点数不超过 1000；nums2 的元素/节点数不超过 1000"
+  ],
+  "story": "两个排好的队伍合并到有空位的大队列，先把最高的人安放到最后。",
+  "intuition": "从前写会覆盖还没读的 nums1；从后选较大值写入，预留尾部不会破坏未读数据。",
+  "invariant": "write 右边已是最终最大的有序后缀；left、right 指向各数组尚未合并的末项。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 定位三个尾部",
+      "text": "left=m-1，right=n-1，write=m+n-1。"
+    },
+    {
+      "title": "第2步 · 放较大值",
+      "text": "比较两边末项，把较大者放到 write。"
+    },
+    {
+      "title": "第3步 · 补完第二边",
+      "text": "nums2 用完即可，nums1 剩余项已经在原位。"
+    }
+  ],
+  "hints": [
+    "left=m-1，right=n-1，write=m+n-1。",
+    "从前写会覆盖还没读的 nums1；从后选较大值写入，预留尾部不会破坏未读数据。"
+  ],
+  "pitfalls": [
+    "不能把 nums1 预留的0当成有效数据。",
+    "先从头部写会覆盖待处理元素。"
+  ],
+  "quiz": {
+    "question": "为什么循环只要求 right>=0？",
+    "options": [
+      "nums1 必定先用完",
+      "nums2 必定比 nums1 大",
+      "nums2 用完后 nums1 剩余项已在正确位置"
+    ],
+    "answer": 2,
+    "explanation": "逆向合并过程中若只剩 nums1，它们与空出的前缀位置正好对应。"
+  },
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "每次固定一个末尾位置，原地合并。"
+  },
+  "functionName": "mergeSortedArrays",
+  "parameters": [
+    {
+      "name": "nums1",
+      "goType": "[]int"
+    },
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "nums2",
+      "goType": "[]int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func mergeSortedArrays(nums1 []int, m int, nums2 []int, n int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func mergeSortedArrays(nums1 []int, m int, nums2 []int, n int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums1})\n\tleft, right, write := m-1, n-1, m+n-1\n\tfor right >= 0 {\n\t\tif left >= 0 && nums1[left] > nums2[right] {\n\t\t\tnums1[write] = nums1[left]\n\t\t\tleft--\n\t\t} else {\n\t\t\tnums1[write] = nums2[right]\n\t\t\tright--\n\t\t}\n\t\twrite--\n\t\ttrace(\"从后向前写入当前最大值\", map[string]any{\"array\": nums1, \"auxiliary\": nums2, \"pointers\": map[string]int{\"left\": left, \"right\": right, \"write\": write}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": nums1})\n\treturn nums1\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums1": [
+      1,
+      4,
+      7,
+      0,
+      0
+    ],
+    "m": 3,
+    "nums2": [
+      2,
+      6
+    ],
+    "n": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums1": [
+          1,
+          4,
+          7,
+          0,
+          0
+        ],
+        "m": 3,
+        "nums2": [
+          2,
+          6
+        ],
+        "n": 2
+      },
+      "expected": [
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "name": "交错合并"
+    },
+    {
+      "input": {
+        "nums1": [
+          0,
+          0
+        ],
+        "m": 0,
+        "nums2": [
+          2,
+          3
+        ],
+        "n": 2
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "第一边空"
+    },
+    {
+      "input": {
+        "nums1": [
+          1
+        ],
+        "m": 1,
+        "nums2": [],
+        "n": 0
+      },
+      "expected": [
+        1
+      ],
+      "name": "第二边空"
+    },
+    {
+      "input": {
+        "nums1": [
+          2,
+          0
+        ],
+        "m": 1,
+        "nums2": [
+          2
+        ],
+        "n": 1
+      },
+      "expected": [
+        2,
+        2
+      ],
+      "name": "相等"
+    }
+  ]
+}

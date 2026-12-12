@@ -1,0 +1,100 @@
+{
+  "id": "integer-break",
+  "number": 343,
+  "title": "整数拆分",
+  "englishTitle": "Integer Break",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 8,
+  "minutes": 35,
+  "description": "把正整数 n 拆成至少两个正整数之和，返回这些数的最大乘积。\n\n题号参考：https://leetcode.com/problems/integer-break/",
+  "constraints": [
+    "2 ≤ n ≤ 58。"
+  ],
+  "story": "把一根长度 n 的木条切成几段，价值等于各段长度相乘。第一刀后，右半段可以不再切，也可以继续按它的最佳切法切开。",
+  "intuition": "dp[i] 表示 i 已拆成至少两段后的最大乘积，dp[0]、dp[1] 为 0。 让第一段为 j，剩余 i-j 可以整体保留，得 j*(i-j)，或继续拆，得 j*dp[i-j]。 按 i 递增计算，最终 dp[n] 自动保证至少两段。",
+  "invariant": "dp[i] 从未把不拆分的 i 当作合法最终结果，但转移允许剩余一段暂时不拆。",
+  "walkthrough": [
+    {
+      "title": "状态包含至少一刀",
+      "text": "dp[i] 表示 i 已拆成至少两段后的最大乘积，dp[0]、dp[1] 为 0。"
+    },
+    {
+      "title": "枚举第一段长度",
+      "text": "让第一段为 j，剩余 i-j 可以整体保留，得 j*(i-j)，或继续拆，得 j*dp[i-j]。"
+    },
+    {
+      "title": "取所有第一刀最大值",
+      "text": "按 i 递增计算，最终 dp[n] 自动保证至少两段。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示 i 已拆成至少两段后的最大乘积，dp[0]、dp[1] 为 0。",
+    "让第一段为 j，剩余 i-j 可以整体保留，得 j*(i-j)，或继续拆，得 j*dp[i-j]。",
+    "dp[i] 从未把不拆分的 i 当作合法最终结果，但转移允许剩余一段暂时不拆。"
+  ],
+  "pitfalls": [
+    "把 dp[n] 初始设成 n 可能违反至少拆两段的要求。",
+    "只允许剩余部分继续拆会丢掉 2、3 等不应再拆的小段。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "每个整数枚举所有第一段长度，保存较小整数答案。"
+  },
+  "functionName": "integerBreak",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func integerBreak(n int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func integerBreak(n int) int {\n\ttrace(\"开始：dp[i] 表示 i 已拆成至少两段后的最大乘积，dp[0]、dp[1] 为 0。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := solve(n)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"n\": n}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(n int) int {\n\tdp := make([]int, n+1)\n\tfor i := 2; i <= n; i++ {\n\t\tfor j := 1; j < i; j++ {\n\t\t\ta, b := j*(i-j), j*dp[i-j]\n\t\t\tif a > dp[i] {\n\t\t\t\tdp[i] = a\n\t\t\t}\n\t\t\tif b > dp[i] {\n\t\t\t\tdp[i] = b\n\t\t\t}\n\t\t}\n\t\ttrace(\"比较第一刀位置和剩余部分是否继续拆\", map[string]any{\"array\": dp, \"active\": []int{i}})\n\t}\n\treturn dp[n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 36,
+      "name": "拆为三加三加四"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 1,
+      "name": "必须至少两段"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 2,
+      "name": "不能保持原数"
+    },
+    {
+      "input": {
+        "n": 8
+      },
+      "expected": 18,
+      "name": "三加三加二"
+    }
+  ],
+  "quiz": {
+    "question": "n=2 且必须拆成至少两段，最大乘积是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "唯一拆法是 1+1，乘积为 1，原数不拆不合法。"
+  }
+}

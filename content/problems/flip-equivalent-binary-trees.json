@@ -1,0 +1,165 @@
+{
+  "id": "flip-equivalent-binary-trees",
+  "number": 951,
+  "title": "翻转等价二叉树",
+  "englishTitle": "Flip Equivalent Binary Trees",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10951,
+  "description": "每棵树内部的节点值互不相同。任意次交换某节点的左右子树，能否让第一棵树与第二棵树完全相同？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root1 = [1,2,3,4,5]，root2 = [1,3,2,null,null,5,4] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "先核对两根的值，再递归检查两边孩子是同向匹配还是交叉匹配。",
+  "invariant": "节点值唯一时，一个非空子树根至多与对方一个孩子同值，所以只有一种方向能深入递归。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root1 = [1,2,3,4,5]，root2 = [1,3,2,null,null,5,4]。先核对两根的值，再递归检查两边孩子是同向匹配还是交叉匹配。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "节点值唯一时，一个非空子树根至多与对方一个孩子同值，所以只有一种方向能深入递归。第 4 步结束时，a.Val = 2，b.Val = 2，same = true。先推算 b.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root1 = []，root2 = [] 时，答案为 true。两个空节点相同，仅有一个为空则不相同。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "先核对两根的值，再递归检查两边孩子是同向匹配还是交叉匹配。"
+  ],
+  "pitfalls": [
+    "两个空节点相同，仅有一个为空则不相同。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(h)",
+    "explanation": "先核对两根的值，再递归检查两边孩子是同向匹配还是交叉匹配。按这一路径，时间为 O(m+n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func flipEquivalentBinaryTrees(root1 *TreeNode, root2 *TreeNode) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func flipEquivalentBinaryTrees(root1 *TreeNode, root2 *TreeNode) bool {\n\ttrace(\"开始：先核对两根的值，再递归检查两边孩子是同向匹配还是交叉匹配。\", map[string]any{\"array\": encodeTree(root1)})\n\tanswer := func() bool {\n\t\tvar eq func(*TreeNode, *TreeNode) bool\n\t\teq = func(a, b *TreeNode) bool {\n\t\t\tif a == nil || b == nil {\n\t\t\t\treturn a == b\n\t\t\t}\n\t\t\tsame := a.Val == b.Val\n\t\t\ttrace(fmt.Sprintf(\"a.Val = %v，b.Val = %v，same = %v\", a.Val, b.Val, same), map[string]any{\"variables\": map[string]any{\"a.Val\": a.Val, \"b.Val\": b.Val, \"same\": same}, \"array\": encodeTree(root1)})\n\t\t\tif !same {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\treturn eq(a.Left, b.Left) && eq(a.Right, b.Right) || eq(a.Left, b.Right) && eq(a.Right, b.Left)\n\t\t}\n\t\treturn eq(root1, root2)\n\t}()\n\ttrace(\"完成：节点值唯一时，一个非空子树根至多与对方一个孩子同值，所以只有一种方向能深入递归。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "flipEquivalentBinaryTrees",
+  "parameters": [
+    {
+      "name": "root1",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "root2",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root1": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "root2": [
+      1,
+      3,
+      2,
+      null,
+      null,
+      5,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root1": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "root2": [
+          1,
+          3,
+          2,
+          null,
+          null,
+          5,
+          4
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root1": [],
+        "root2": []
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root1": [
+          1
+        ],
+        "root2": []
+      },
+      "expected": false,
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "root1": [
+          1,
+          2
+        ],
+        "root2": [
+          1,
+          null,
+          2
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root1": [
+          1,
+          2,
+          3
+        ],
+        "root2": [
+          1,
+          2,
+          4
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 b.Val 的值是多少？",
+    "options": [
+      "5",
+      "2",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "节点值唯一时，一个非空子树根至多与对方一个孩子同值，所以只有一种方向能深入递归。前一步 b.Val = 2，这一步 a.Val = 4，same = false，b.Val = 5。"
+  }
+}

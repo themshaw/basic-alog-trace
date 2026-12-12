@@ -1,0 +1,139 @@
+{
+  "id": "minimum-time-to-complete-trips",
+  "number": 2187,
+  "title": "完成旅途的最少时间",
+  "englishTitle": "Minimum Time to Complete Trips",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12187,
+  "description": "每辆车完成一趟的时间为正整数，可并行连续出车。求累计完成至少 totalTrips 趟的最少整数时间，T 为最快车单独完成的耗时。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 time = [1,2,3]，totalTrips = 5 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分时间，分别整除每辆车的用时，再把趟数相加。",
+  "invariant": "累计趟数随时间不减，因此能满足目标的时间形成连续后缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "time = [1,2,3]，totalTrips = 5。二分时间，分别整除每辆车的用时，再把趟数相加。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "累计趟数随时间不减，因此能满足目标的时间形成连续后缀。第 2 步结束时，count = 3，hi = 5，lo = 3，mid = 2。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "time = [2]，totalTrips = 1 时，答案为 2。还在途中不能算已完成，达到需求即可停止累加。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分时间，分别整除每辆车的用时，再把趟数相加。"
+  ],
+  "pitfalls": [
+    "还在途中不能算已完成，达到需求即可停止累加。"
+  ],
+  "complexity": {
+    "time": "O(n log T)",
+    "space": "O(1)",
+    "explanation": "二分时间，分别整除每辆车的用时，再把趟数相加。按这一路径，时间为 O(n log T)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumTimeToCompleteTrips(time []int, totalTrips int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumTimeToCompleteTrips(time []int, totalTrips int) int {\n\ttrace(\"开始：二分时间，分别整除每辆车的用时，再把趟数相加。\", map[string]any{\"array\": time})\n\tanswer := func() int {\n\t\tbest := time[0]\n\t\tfor _, v := range time {\n\t\t\tbest = min(best, v)\n\t\t}\n\t\tlo, hi := 0, best*totalTrips\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi) / 2\n\t\t\tcount := 0\n\t\t\tfor _, v := range time {\n\t\t\t\tcount += mid / v\n\t\t\t\tif count >= totalTrips {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t\tif count >= totalTrips {\n\t\t\t\thi = mid\n\t\t\t} else {\n\t\t\t\tlo = mid + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，计数 = %v，lo = %v\", mid, count, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"count\": count, \"lo\": lo, \"hi\": hi}, \"array\": time})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：累计趟数随时间不减，因此能满足目标的时间形成连续后缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumTimeToCompleteTrips",
+  "parameters": [
+    {
+      "name": "time",
+      "goType": "[]int"
+    },
+    {
+      "name": "totalTrips",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "time": [
+      1,
+      2,
+      3
+    ],
+    "totalTrips": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "time": [
+          1,
+          2,
+          3
+        ],
+        "totalTrips": 5
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "time": [
+          2
+        ],
+        "totalTrips": 1
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "time": [
+          3,
+          3
+        ],
+        "totalTrips": 3
+      },
+      "expected": 6,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "time": [
+          5,
+          10
+        ],
+        "totalTrips": 3
+      },
+      "expected": 10,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "time": [
+          1,
+          1,
+          1
+        ],
+        "totalTrips": 2
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 count 的值是多少？",
+    "options": [
+      "6",
+      "3",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "累计趟数随时间不减，因此能满足目标的时间形成连续后缀。前一步 count = 3，这一步 hi = 4，lo = 3，mid = 4，count = 6。"
+  }
+}

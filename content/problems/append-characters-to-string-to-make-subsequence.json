@@ -1,0 +1,120 @@
+{
+  "id": "append-characters-to-string-to-make-subsequence",
+  "number": 2486,
+  "title": "追加字符以获得子序列",
+  "englishTitle": "Append Characters to String to Make Subsequence",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12486,
+  "description": "只能在 s 末尾追加字符，求使 t 成为其子序列所需的最少追加数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"coaching\"，t = \"coding\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "每次匹配 t 当前需要的字符，尽量早地消耗掉它。",
+  "invariant": "越早匹配同一前缀，留给其余字符的空间越多。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"coaching\"，t = \"coding\"。每次匹配 t 当前需要的字符，尽量早地消耗掉它。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "越早匹配同一前缀，留给其余字符的空间越多。第 5 步结束时，i = 3，j = 2。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abcde\"，t = \"a\" 时，答案为 0。只能在末尾追加，所以缺口之后的字符必须一起补。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "每次匹配 t 当前需要的字符，尽量早地消耗掉它。"
+  ],
+  "pitfalls": [
+    "只能在末尾追加，所以缺口之后的字符必须一起补。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "每次匹配 t 当前需要的字符，尽量早地消耗掉它。按这一路径，时间为 O(n+m)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func appendCharactersToStringToMakeSubsequence(s string, t string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func appendCharactersToStringToMakeSubsequence(s string, t string) int {\n\ttrace(\"开始：每次匹配 t 当前需要的字符，尽量早地消耗掉它。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tj := 0\n\t\tfor i := 0; i < len(s) && j < len(t); i++ {\n\t\t\tif s[i] == t[j] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v\", i, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn len(t) - j\n\t}()\n\ttrace(\"完成：越早匹配同一前缀，留给其余字符的空间越多。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "appendCharactersToStringToMakeSubsequence",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "coaching",
+    "t": "coding"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "coaching",
+        "t": "coding"
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abcde",
+        "t": "a"
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "z",
+        "t": "abcde"
+      },
+      "expected": 5,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "a",
+        "t": "aaa"
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "ac",
+        "t": "abc"
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 i 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "越早匹配同一前缀，留给其余字符的空间越多。前一步 i = 3，这一步 j = 2，i = 4。"
+  }
+}

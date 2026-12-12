@@ -1,0 +1,137 @@
+{
+  "id": "arithmetic-slices",
+  "number": 413,
+  "title": "等差数列划分",
+  "englishTitle": "Arithmetic Slices",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10413,
+  "description": "求长度至少三且相邻差恒定的连续子数组个数。不同的起止下标分别计数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,3,4] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "记录以当前位置结尾的等差连续段数量，再把它累加到总数。",
+  "invariant": "若最近两段差相等，前一位置的每个合法段都能加长，还会新增最后三个元素这一段。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,3,4]。记录以当前位置结尾的等差连续段数量，再把它累加到总数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "若最近两段差相等，前一位置的每个合法段都能加长，还会新增最后三个元素这一段。第 2 步结束时，ans = 1，count = 1，i = 2。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1] 时，答案为 0。一旦差值改变，当前结尾的计数必须归零，历史总数则保留。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "记录以当前位置结尾的等差连续段数量，再把它累加到总数。"
+  ],
+  "pitfalls": [
+    "一旦差值改变，当前结尾的计数必须归零，历史总数则保留。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "记录以当前位置结尾的等差连续段数量，再把它累加到总数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfArithmeticSlices(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfArithmeticSlices(nums []int) int {\n\ttrace(\"开始：记录以当前位置结尾的等差连续段数量，再把它累加到总数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tcount, ans := 0, 0\n\t\tfor i := 2; i < len(nums); i++ {\n\t\t\tif nums[i]-nums[i-1] == nums[i-1]-nums[i-2] {\n\t\t\t\tcount++\n\t\t\t} else {\n\t\t\t\tcount = 0\n\t\t\t}\n\t\t\tans += count\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，计数 = %v，答案 = %v\", i, count, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"count\": count, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：若最近两段差相等，前一位置的每个合法段都能加长，还会新增最后三个元素这一段。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfArithmeticSlices",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 6,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 count 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "若最近两段差相等，前一位置的每个合法段都能加长，还会新增最后三个元素这一段。前一步 count = 1，这一步 ans = 3，i = 3，count = 2。"
+  }
+}

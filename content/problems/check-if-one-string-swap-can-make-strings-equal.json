@@ -1,0 +1,120 @@
+{
+  "id": "check-if-one-string-swap-can-make-strings-equal",
+  "number": 1790,
+  "title": "仅执行一次字符串交换能否使两个字符串相等",
+  "englishTitle": "Check if One String Swap Can Make Strings Equal",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11790,
+  "description": "两个等长小写串，能否在其中一串至多交换两个位置一次，使两串完全相同。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s1 = \"bank\"，s2 = \"kanb\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "记录所有不匹配的下标，到第三处就判失败。",
+  "invariant": "一次交换最多修复两个位置，且这两个位置必须交叉相等。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s1 = \"bank\"，s2 = \"kanb\"。记录所有不匹配的下标，到第三处就判失败。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "一次交换最多修复两个位置，且这两个位置必须交叉相等。第 3 步结束时，i = 1，idx = [0]。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s1 = \"abc\"，s2 = \"abc\" 时，答案为 true。原本相等时无需交换也满足要求。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "记录所有不匹配的下标，到第三处就判失败。"
+  ],
+  "pitfalls": [
+    "原本相等时无需交换也满足要求。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "记录所有不匹配的下标，到第三处就判失败。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfOneStringSwapCanMakeStringsEqual(s1 string, s2 string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfOneStringSwapCanMakeStringsEqual(s1 string, s2 string) bool {\n\ttrace(\"开始：记录所有不匹配的下标，到第三处就判失败。\", map[string]any{\"array\": strings.Split(s1, \"\")})\n\tanswer := func() bool {\n\t\tidx := []int{}\n\t\tfor i := range s1 {\n\t\t\tif s1[i] != s2[i] {\n\t\t\t\tidx = append(idx, i)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 = %v\", i, idx), map[string]any{\"variables\": map[string]any{\"i\": i, \"idx\": idx}, \"array\": strings.Split(s1, \"\"), \"active\": []int{i}})\n\t\t\tif len(idx) > 2 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\tif len(idx) == 0 {\n\t\t\treturn true\n\t\t}\n\t\tif len(idx) != 2 {\n\t\t\treturn false\n\t\t}\n\t\ti, j := idx[0], idx[1]\n\t\treturn s1[i] == s2[j] && s1[j] == s2[i]\n\t}()\n\ttrace(\"完成：一次交换最多修复两个位置，且这两个位置必须交叉相等。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfOneStringSwapCanMakeStringsEqual",
+  "parameters": [
+    {
+      "name": "s1",
+      "goType": "string"
+    },
+    {
+      "name": "s2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s1": "bank",
+    "s2": "kanb"
+  },
+  "tests": [
+    {
+      "input": {
+        "s1": "bank",
+        "s2": "kanb"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s1": "abc",
+        "s2": "abc"
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s1": "a",
+        "s2": "b"
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "s1": "ab",
+        "s2": "cd"
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "s1": "abc",
+        "s2": "bca"
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 i 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "一次交换最多修复两个位置，且这两个位置必须交叉相等。前一步 i = 1，这一步 idx = [0]，i = 2。"
+  }
+}

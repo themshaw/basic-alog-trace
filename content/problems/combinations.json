@@ -1,0 +1,146 @@
+{
+  "id": "combinations",
+  "number": 77,
+  "title": "组合",
+  "englishTitle": "Combinations",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 2,
+  "minutes": 35,
+  "description": "从整数 1..n 中选 k 个不同的数，返回所有组合。组合内的次序无关，本实现按递增顺序保存；k=0 时包含一个空组合。\n\n题号参考：https://leetcode.com/problems/combinations/",
+  "constraints": [
+    "0 ≤ k ≤ n ≤ 12。"
+  ],
+  "story": "从按号码排好的队员中挑 k 人合影。选了一个号码后只看它后面的人，才能避免把同一组成员换顺序再拍一次。",
+  "intuition": "dfs(start) 只允许选择 start..n，path 保存已经选定的人。 path 长度达到 k 是递归基例，复制当前组合到答案。 每个候选 i 追加后递归 i+1，返回时弹出；剩余人数不足时停止尝试。",
+  "invariant": "path 始终严格递增，因此同一组成员只会由一种选择顺序产生。",
+  "walkthrough": [
+    {
+      "title": "记录下一个起点",
+      "text": "dfs(start) 只允许选择 start..n，path 保存已经选定的人。"
+    },
+    {
+      "title": "人数够了就收集",
+      "text": "path 长度达到 k 是递归基例，复制当前组合到答案。"
+    },
+    {
+      "title": "选择、深入、撤销",
+      "text": "每个候选 i 追加后递归 i+1，返回时弹出；剩余人数不足时停止尝试。"
+    }
+  ],
+  "hints": [
+    "dfs(start) 只允许选择 start..n，path 保存已经选定的人。",
+    "path 长度达到 k 是递归基例，复制当前组合到答案。",
+    "path 始终严格递增，因此同一组成员只会由一种选择顺序产生。"
+  ],
+  "pitfalls": [
+    "递归仍从 1 开始会产生排列和重复数字。",
+    "保存结果必须复制当前路径。"
+  ],
+  "complexity": {
+    "time": "O(k·C(n,k))",
+    "space": "O(k)",
+    "explanation": "输出有 C(n,k) 个，每个复制 k 项；递归路径深度 k。"
+  },
+  "functionName": "combinations",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unorderedNested",
+  "starterCode": "func combinations(n int, k int) [][]int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func combinations(n int, k int) [][]int {\n\ttrace(\"开始：dfs(start) 只允许选择 start..n，path 保存已经选定的人。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k}})\n\tanswer := solve(n, k)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(n, k int) [][]int {\n\tans := [][]int{}\n\tpath := []int{}\n\tvar dfs func(int)\n\tdfs = func(start int) {\n\t\tif len(path) == k {\n\t\t\tans = append(ans, append([]int{}, path...))\n\t\t\treturn\n\t\t}\n\t\tfor i := start; i <= n-(k-len(path))+1; i++ {\n\t\t\tpath = append(path, i)\n\t\t\ttrace(\"选当前号码，后面只考虑更大的号码\", map[string]any{\"path\": path, \"variables\": map[string]any{\"next\": i + 1, \"need\": k - len(path)}})\n\t\t\tdfs(i + 1)\n\t\t\tpath = path[:len(path)-1]\n\t\t\ttrace(\"撤销本层选择，换下一个号码\", map[string]any{\"path\": path, \"variables\": map[string]any{\"start\": start}})\n\t\t}\n\t}\n\tdfs(1)\n\treturn ans\n}",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "n": 4,
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4,
+        "k": 2
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "name": "四选二"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "一选一"
+    },
+    {
+      "input": {
+        "n": 3,
+        "k": 0
+      },
+      "expected": [
+        []
+      ],
+      "name": "空组合"
+    },
+    {
+      "input": {
+        "n": 3,
+        "k": 3
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "name": "全部选中"
+    }
+  ],
+  "quiz": {
+    "question": "从 1..4 选两人，路径已为 [2]，下一步可选哪些？",
+    "options": [
+      "1、3、4",
+      "2、3、4",
+      "3 或 4"
+    ],
+    "answer": 2,
+    "explanation": "组合使用递增下标避免重复顺序，已经选择 2 后只向后选。"
+  }
+}

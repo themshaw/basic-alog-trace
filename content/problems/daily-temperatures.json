@@ -1,0 +1,143 @@
+{
+  "id": "daily-temperatures",
+  "number": 739,
+  "title": "每日温度",
+  "englishTitle": "Daily Temperatures",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 114,
+  "minutes": 25,
+  "description": "对每一天返回还要等几天才会出现更高温度；未来没有更高温度则记0。",
+  "constraints": [
+    "允许空数组；温度为整数，重复温度不算升温",
+    "temperatures 的元素/节点数不超过 1000"
+  ],
+  "story": "每一天都领一张等待升温的号码牌，暖和的新一天可以替很多旧日子结束等待。",
+  "intuition": "递减栈存日期下标，当前温度高于栈顶那天时，用日期差回答等待天数。",
+  "invariant": "栈里日期尚未等到升温，对应温度从底到顶非递增。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 按日扫描",
+      "text": "新温度到来。"
+    },
+    {
+      "title": "第2步 · 回答较冷日",
+      "text": "反复弹出温度更低的日期，答案为今天减那天。"
+    },
+    {
+      "title": "第3步 · 登记今天",
+      "text": "今天还没未来信息，压入等待栈。"
+    }
+  ],
+  "hints": [
+    "新温度到来。",
+    "递减栈存日期下标，当前温度高于栈顶那天时，用日期差回答等待天数。"
+  ],
+  "pitfalls": [
+    "答案是天数差，不是温度差。",
+    "相同温度不能结束等待。"
+  ],
+  "quiz": {
+    "question": "第2天温度30、第5天首次升到31，等待几天？",
+    "options": [
+      "1天",
+      "4天",
+      "3天"
+    ],
+    "answer": 2,
+    "explanation": "等待长度按下标相减5-2，不按温差计算。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个日期最多入栈一次、出栈一次。"
+  },
+  "functionName": "dailyTemperatures",
+  "parameters": [
+    {
+      "name": "temperatures",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func dailyTemperatures(temperatures []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func dailyTemperatures(temperatures []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": temperatures})\n\tout := make([]int, len(temperatures))\n\tstack := []int{}\n\tfor day := range temperatures {\n\t\ttemp := temperatures[day]\n\n\t\tfor len(stack) > 0 && temperatures[stack[len(stack)-1]] < temp {\n\t\t\told := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tout[old] = day - old\n\t\t\ttrace(\"更暖的一天到来，结算等待天数\", map[string]any{\"array\": temperatures, \"stack\": stack, \"auxiliary\": out, \"pointers\": map[string]int{\"today\": day, \"answered\": old}, \"variables\": map[string]any{\"wait\": day - old}})\n\t\t}\n\t\tstack = append(stack, day)\n\t\ttrace(\"今天进入等待栈\", map[string]any{\"array\": temperatures, \"stack\": stack, \"auxiliary\": out, \"pointers\": map[string]int{\"today\": day}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "temperatures": [
+      73,
+      74,
+      75,
+      71,
+      69,
+      72,
+      76,
+      73
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "temperatures": [
+          73,
+          74,
+          75,
+          71,
+          69,
+          72,
+          76,
+          73
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        4,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "name": "多次弹栈"
+    },
+    {
+      "input": {
+        "temperatures": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "temperatures": [
+          30,
+          30,
+          31
+        ]
+      },
+      "expected": [
+        2,
+        1,
+        0
+      ],
+      "name": "相同需继续等"
+    },
+    {
+      "input": {
+        "temperatures": [
+          5,
+          4,
+          3
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "name": "持续下降"
+    }
+  ]
+}

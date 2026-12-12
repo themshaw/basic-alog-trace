@@ -1,0 +1,145 @@
+{
+  "id": "house-robber-iv",
+  "number": 2560,
+  "title": "打家劫舍 IV",
+  "englishTitle": "House Robber IV",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12560,
+  "description": "选择至少 k 个不相邻位置，最小化选中值的最大值。正整数数组保证能选够，U 为最大元素。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,3,5,9]，k = 2 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分能力上限，遇到可选位置就取并跳过下一格。",
+  "invariant": "最早可取的位置比任何更晚的第一选择留出更多空间，因此贪心能准确判断可行性。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,3,5,9]，k = 2。二分能力上限，遇到可选位置就取并跳过下一格。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "最早可取的位置比任何更晚的第一选择留出更多空间，因此贪心能准确判断可行性。第 3 步结束时，c = 2，hi = 9，lo = 5，mid = 7。先推算 mid，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,7,9,3,1]，k = 2 时，答案为 2。不能二分选中值的总和。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分能力上限，遇到可选位置就取并跳过下一格。"
+  ],
+  "pitfalls": [
+    "不能二分选中值的总和。"
+  ],
+  "complexity": {
+    "time": "O(n log(U+1))",
+    "space": "O(1)",
+    "explanation": "二分能力上限，遇到可选位置就取并跳过下一格。按这一路径，时间为 O(n log(U+1))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func houseRobberIv(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func houseRobberIv(nums []int, k int) int {\n\ttrace(\"开始：二分能力上限，遇到可选位置就取并跳过下一格。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tlo, hi := 0, 0\n\t\tfor _, x := range nums {\n\t\t\thi = max(hi, x)\n\t\t}\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi) / 2\n\t\t\tc := 0\n\t\t\tfor i := 0; i < len(nums); i++ {\n\t\t\t\tif nums[i] <= mid {\n\t\t\t\t\tc++\n\t\t\t\t\ti++\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"lo = %v，hi = %v，中点 = %v\", lo, hi, mid), map[string]any{\"variables\": map[string]any{\"lo\": lo, \"hi\": hi, \"mid\": mid, \"c\": c}, \"array\": nums})\n\t\t\tif c >= k {\n\t\t\t\thi = mid\n\t\t\t} else {\n\t\t\t\tlo = mid + 1\n\t\t\t}\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：最早可取的位置比任何更晚的第一选择留出更多空间，因此贪心能准确判断可行性。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "houseRobberIv",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      3,
+      5,
+      9
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          5,
+          9
+        ],
+        "k": 2
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          7,
+          9,
+          3,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          6
+        ],
+        "k": 1
+      },
+      "expected": 6,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          9
+        ],
+        "k": 2
+      },
+      "expected": 9,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          8,
+          4,
+          1
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 mid 的值是多少？",
+    "options": [
+      "7",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "最早可取的位置比任何更晚的第一选择留出更多空间，因此贪心能准确判断可行性。前一步 mid = 7，这一步 c = 2，hi = 7，lo = 5，mid = 6。"
+  }
+}

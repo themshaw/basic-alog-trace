@@ -1,0 +1,148 @@
+{
+  "id": "keys-and-rooms",
+  "number": 841,
+  "title": "钥匙和房间",
+  "englishTitle": "Keys and Rooms",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 6,
+  "minutes": 35,
+  "description": "只有房间 0 起初打开，房间 i 内的整数都是能打开其他房间的钥匙编号。判断能否进入所有房间。\n\n题号参考：https://leetcode.com/problems/keys-and-rooms/",
+  "constraints": [
+    "1 ≤ 房间数 ≤ 200；钥匙编号都是有效房间编号。",
+    "允许重复钥匙、指向自身的钥匙和循环。"
+  ],
+  "story": "像探索密室：进入一个房间才能拿它的钥匙。纸上存在一把钥匙并不意味着已经拿到，关键是能否从 0 一路抵达。",
+  "intuition": "把房间 0 标记已访问并放入队列。 处理房间内每把钥匙，把尚未进入的目标房间标记并入队。 队列用尽时，若访问数量等于总房间数就成功。",
+  "invariant": "队列中的房间都已通过真实拿到的钥匙解锁，且每间房最多入队一次。",
+  "walkthrough": [
+    {
+      "title": "从零号开始",
+      "text": "把房间 0 标记已访问并放入队列。"
+    },
+    {
+      "title": "拿到钥匙再开门",
+      "text": "处理房间内每把钥匙，把尚未进入的目标房间标记并入队。"
+    },
+    {
+      "title": "统计已进入房间",
+      "text": "队列用尽时，若访问数量等于总房间数就成功。"
+    }
+  ],
+  "hints": [
+    "把房间 0 标记已访问并放入队列。",
+    "处理房间内每把钥匙，把尚未进入的目标房间标记并入队。",
+    "队列中的房间都已通过真实拿到的钥匙解锁，且每间房最多入队一次。"
+  ],
+  "pitfalls": [
+    "统计所有房间里出现过的钥匙，包含还无法拿到的钥匙，会误判。",
+    "循环钥匙需要访问标记，防止无限重复开门。"
+  ],
+  "complexity": {
+    "time": "O(V+K)",
+    "space": "O(V)",
+    "explanation": "V 为房间数、K 为钥匙总数；每间房检查一次。"
+  },
+  "functionName": "keysAndRooms",
+  "parameters": [
+    {
+      "name": "rooms",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func keysAndRooms(rooms [][]int) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func keysAndRooms(rooms [][]int) bool {\n\ttrace(\"开始：把房间 0 标记已访问并放入队列。\", map[string]any{\"matrix\": rooms})\n\tanswer := solve(rooms)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": rooms, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(rooms [][]int) bool {\n\tseen := make([]bool, len(rooms))\n\tseen[0] = true\n\tq := []int{0}\n\tcount := 1\n\tfor len(q) > 0 {\n\t\tu := q[0]\n\t\tq = q[1:]\n\t\tfor _, v := range rooms[u] {\n\t\t\tif !seen[v] {\n\t\t\t\tseen[v] = true\n\t\t\t\tcount++\n\t\t\t\tq = append(q, v)\n\t\t\t}\n\t\t}\n\t\ttrace(\"取出本房间钥匙，把新解锁房间加入待探索队列\", map[string]any{\"matrix\": rooms, \"queue\": q, \"variables\": map[string]any{\"room\": u, \"entered\": count, \"seen\": seen}})\n\t}\n\treturn count == len(rooms)\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "rooms": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      []
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "rooms": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          []
+        ]
+      },
+      "expected": true,
+      "name": "钥匙串成链"
+    },
+    {
+      "input": {
+        "rooms": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "房间二无法进入"
+    },
+    {
+      "input": {
+        "rooms": [
+          []
+        ]
+      },
+      "expected": true,
+      "name": "只有起始房间"
+    },
+    {
+      "input": {
+        "rooms": [
+          [
+            1,
+            2
+          ],
+          [],
+          []
+        ]
+      },
+      "expected": true,
+      "name": "一次拿到所有钥匙"
+    }
+  ],
+  "quiz": {
+    "question": "房间 2 里有进入房间 2 的钥匙，但从 0 到不了 2，这把钥匙有帮助吗？",
+    "options": [
+      "等所有其他房间访问完就有用",
+      "没有",
+      "可以直接解锁 2"
+    ],
+    "answer": 1,
+    "explanation": "钥匙只有进入所在房间后才能取得，不能使用未抵达房间的物品。"
+  }
+}

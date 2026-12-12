@@ -1,0 +1,142 @@
+{
+  "id": "open-the-lock",
+  "number": 752,
+  "title": "打开转盘锁",
+  "englishTitle": "Open the Lock",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 1752,
+  "minutes": 30,
+  "description": "四位转盘从0000开始，每次将一位数字加1或减1，9与0循环。不得经过deadends中的状态，求到target的最少拨动次数；无路返回-1。",
+  "story": "一把锁的每种数字组合都是一个房间，每次拨动通向八个邻居房间。",
+  "intuition": "状态空间只有10000种，BFS可以找到最少拨动次数，禁止状态相当于封闭房间。",
+  "invariant": "seen中的合法状态只入队一次，队列按拨动次数逐层展开。",
+  "walkthrough": [
+    {
+      "title": "先排除死起点",
+      "text": "0000禁止就不能迈出第一步。"
+    },
+    {
+      "title": "生成八个邻居",
+      "text": "四个位置各尝试正反一格。"
+    },
+    {
+      "title": "标记后入队",
+      "text": "避免反复来回拨动形成循环。"
+    }
+  ],
+  "hints": [
+    "0000禁止就不能迈出第一步。",
+    "状态空间只有10000种，BFS可以找到最少拨动次数，禁止状态相当于封闭房间。"
+  ],
+  "pitfalls": [
+    "忘记9与0循环会断开合法边。",
+    "目标等于0000时，仍应先检查起点是否被禁止。"
+  ],
+  "complexity": {
+    "time": "O(10000·4)",
+    "space": "O(10000)",
+    "explanation": "每个四位状态只访问一次，生成八个邻居。"
+  },
+  "constraints": [
+    "target和deadends每项都为四位十进制数字串",
+    "deadends最多500个互异状态"
+  ],
+  "functionName": "openTheLock",
+  "parameters": [
+    {
+      "name": "deadends",
+      "goType": "[]string"
+    },
+    {
+      "name": "target",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func openTheLock(deadends []string, target string) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func openTheLock(deadends []string, target string) int {\n\ttrace(\"开始：0000禁止就不能迈出第一步。\", map[string]any{\"array\": deadends})\n\tanswer := solve(deadends, target)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(deadends []string, target string) int {\n\tseen := map[string]bool{}\n\tfor _, s := range deadends {\n\t\tseen[s] = true\n\t}\n\tif seen[\"0000\"] {\n\t\treturn -1\n\t}\n\tseen[\"0000\"] = true\n\tq := []string{\"0000\"}\n\tdepth := 0\n\tfor head := 0; head < len(q); {\n\t\tend := len(q)\n\t\ttrace(\"同一波候选拥有相同拨动次数\", map[string]any{\"queue\": q[head:min(end, head+12)], \"variables\": map[string]any{\"拨动次数\": depth, \"本层状态数\": end - head, \"目标\": target}})\n\t\tfor head < end {\n\t\t\ts := q[head]\n\t\t\thead++\n\t\t\tif s == target {\n\t\t\t\treturn depth\n\t\t\t}\n\t\t\tfor i := 0; i < 4; i++ {\n\t\t\t\tfor _, d := range []int{-1, 1} {\n\t\t\t\t\tb := []byte(s)\n\t\t\t\t\tb[i] = byte((int(b[i]-'0')+d+10)%10) + '0'\n\t\t\t\t\tt := string(b)\n\t\t\t\t\tif !seen[t] {\n\t\t\t\t\t\tseen[t] = true\n\t\t\t\t\t\tq = append(q, t)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tdepth++\n\t}\n\treturn -1\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "deadends": [
+      "0201",
+      "0101",
+      "0102",
+      "1212",
+      "2002"
+    ],
+    "target": "0202"
+  },
+  "tests": [
+    {
+      "input": {
+        "deadends": [
+          "0201",
+          "0101",
+          "0102",
+          "1212",
+          "2002"
+        ],
+        "target": "0202"
+      },
+      "expected": 6,
+      "name": "绕开禁止状态"
+    },
+    {
+      "input": {
+        "deadends": [
+          "8888"
+        ],
+        "target": "0009"
+      },
+      "expected": 1,
+      "name": "可向下拨动"
+    },
+    {
+      "input": {
+        "deadends": [
+          "0000"
+        ],
+        "target": "8888"
+      },
+      "expected": -1,
+      "name": "起点禁止"
+    },
+    {
+      "input": {
+        "deadends": [],
+        "target": "0000"
+      },
+      "expected": 0,
+      "name": "已经打开"
+    },
+    {
+      "input": {
+        "deadends": [
+          "8887",
+          "8889",
+          "8878",
+          "8898",
+          "8788",
+          "8988",
+          "7888",
+          "9888"
+        ],
+        "target": "8888"
+      },
+      "expected": -1,
+      "name": "目标被围"
+    }
+  ],
+  "quiz": {
+    "question": "理解「打开转盘锁」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "seen中的合法状态只入队一次，队列按拨动次数逐层展开。",
+      "忘记9与0循环会断开合法边。"
+    ],
+    "answer": 1,
+    "explanation": "状态空间只有10000种，BFS可以找到最少拨动次数，禁止状态相当于封闭房间。 seen中的合法状态只入队一次，队列按拨动次数逐层展开。"
+  }
+}

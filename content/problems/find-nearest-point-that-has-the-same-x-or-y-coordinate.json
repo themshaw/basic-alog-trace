@@ -1,0 +1,191 @@
+{
+  "id": "find-nearest-point-that-has-the-same-x-or-y-coordinate",
+  "number": 1779,
+  "title": "找到最近的有相同 X 或 Y 坐标的点",
+  "englishTitle": "Find Nearest Point That Has the Same X or Y Coordinate",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11779,
+  "description": "从给定点中选出横或纵坐标与 (x,y) 相同，且曼哈顿距离最小的点。返回最小合格下标，无则 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 x = 3，y = 4，points = [[1,2],[3,1],[2,4],[3,5]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先排除两维都不同的点，再比较两坐标差的绝对值之和。",
+  "invariant": "扫描次序就是下标优先级，严格更近才覆盖。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "x = 3，y = 4，points = [[1,2],[3,1],[2,4],[3,5]]。先排除两维都不同的点，再比较两坐标差的绝对值之和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "扫描次序就是下标优先级，严格更近才覆盖。第 2 步结束时，dist = 3，i = 1，idx = 1。先推算 dist，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "x = 2，y = 2，points = [[2,2]] 时，答案为 0。与目标点重合时距离为零也有效。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先排除两维都不同的点，再比较两坐标差的绝对值之和。"
+  ],
+  "pitfalls": [
+    "与目标点重合时距离为零也有效。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先排除两维都不同的点，再比较两坐标差的绝对值之和。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findNearestPointThatHasTheSameXOrYCoordinate(x int, y int, points [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findNearestPointThatHasTheSameXOrYCoordinate(x int, y int, points [][]int) int {\n\ttrace(\"开始：先排除两维都不同的点，再比较两坐标差的绝对值之和。\", map[string]any{\"matrix\": points})\n\tanswer := func() int {\n\t\tidx, best := -1, 0\n\t\tfor i := range points {\n\t\t\tp := points[i]\n\t\t\ta, b := p[0]-x, p[1]-y\n\t\t\tif a != 0 && b != 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdist := max(a, -a) + max(b, -b)\n\t\t\tif idx < 0 || dist < best {\n\t\t\t\tidx, best = i, dist\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，距离 = %v，下标 = %v\", i, dist, idx), map[string]any{\"variables\": map[string]any{\"i\": i, \"dist\": dist, \"idx\": idx}, \"matrix\": points})\n\t\t}\n\t\treturn idx\n\t}()\n\ttrace(\"完成：扫描次序就是下标优先级，严格更近才覆盖。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findNearestPointThatHasTheSameXOrYCoordinate",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "int"
+    },
+    {
+      "name": "y",
+      "goType": "int"
+    },
+    {
+      "name": "points",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "x": 3,
+    "y": 4,
+    "points": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "x": 3,
+        "y": 4,
+        "points": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "x": 2,
+        "y": 2,
+        "points": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "x": 3,
+        "y": 1,
+        "points": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": -1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "x": 4,
+        "y": 4,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "x": 1,
+        "y": 1,
+        "points": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 dist 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "扫描次序就是下标优先级，严格更近才覆盖。前一步 dist = 3，这一步 i = 2，idx = 2，dist = 1。"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "count-of-matches-in-tournament",
+  "number": 1688,
+  "title": "比赛中的配对次数",
+  "englishTitle": "Count of Matches in Tournament",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11688,
+  "description": "n 支球队参加单败淘汰赛，每轮奇数时一队轮空，直到只剩冠军。求总场数，n≥1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 7 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "换个角度，数有多少支队伍必须被淘汰。",
+  "invariant": "一场恰好淘汰一队，最终只保留一个冠军。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 7。换个角度，数有多少支队伍必须被淘汰。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "一场恰好淘汰一队，最终只保留一个冠军。第 1 步结束时，n = 7。先推算 matches，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 0。轮空没有淘汰，不计比赛。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "换个角度，数有多少支队伍必须被淘汰。"
+  ],
+  "pitfalls": [
+    "轮空没有淘汰，不计比赛。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "换个角度，数有多少支队伍必须被淘汰。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countOfMatchesInTournament(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countOfMatchesInTournament(n int) int {\n\ttrace(\"开始：换个角度，数有多少支队伍必须被淘汰。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tmatches := n - 1\n\t\ttrace(fmt.Sprintf(\"规模 = %v，matches = %v\", n, matches), map[string]any{\"variables\": map[string]any{\"n\": n, \"matches\": matches}})\n\t\treturn matches\n\t}()\n\ttrace(\"完成：一场恰好淘汰一队，最终只保留一个冠军。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countOfMatchesInTournament",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 7
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 7
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 8
+      },
+      "expected": 7,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 14
+      },
+      "expected": 13,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 matches 的值是多少？",
+    "options": [
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "一场恰好淘汰一队，最终只保留一个冠军。这一步 n = 7，matches = 6。"
+  }
+}

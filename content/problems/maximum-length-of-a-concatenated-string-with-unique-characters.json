@@ -1,0 +1,133 @@
+{
+  "id": "maximum-length-of-a-concatenated-string-with-unique-characters",
+  "number": 1239,
+  "title": "串联字符串的最大长度",
+  "englishTitle": "Maximum Length of a Concatenated String with Unique Characters",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11239,
+  "description": "从不超过 16 个小写串里按原顺序挑选若干个并连接，要求最终每个字母只出现一次。返回最大长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 arr = [\"un\",\"iq\",\"ue\"] 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "递归选择或跳过每个词，用 26 位整数记录当前已经占用的字母。",
+  "invariant": "把新字母逐个加入掩码，若该位已置一，无论是词内还是跨词重复，此分支都无效。L 为输入总字符数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [\"un\",\"iq\",\"ue\"]。递归选择或跳过每个词，用 26 位整数记录当前已经占用的字母。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "把新字母逐个加入掩码，若该位已置一，无论是词内还是跨词重复，此分支都无效。L 为输入总字符数。第 3 步结束时，best = 2，i = 2，next = 1114384。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [\"cha\",\"r\",\"act\",\"ers\"] 时，答案为 6。跳过当前词的分支也要探索，较长的词可能挡住更好的组合。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "递归选择或跳过每个词，用 26 位整数记录当前已经占用的字母。"
+  ],
+  "pitfalls": [
+    "跳过当前词的分支也要探索，较长的词可能挡住更好的组合。"
+  ],
+  "complexity": {
+    "time": "O(L·2ⁿ)",
+    "space": "O(n)",
+    "explanation": "递归选择或跳过每个词，用 26 位整数记录当前已经占用的字母。按这一路径，时间为 O(L·2ⁿ)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func maximumLengthOfAConcatenatedStringWithUniqueCharacters(arr []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumLengthOfAConcatenatedStringWithUniqueCharacters(arr []string) int {\n\ttrace(\"开始：递归选择或跳过每个词，用 26 位整数记录当前已经占用的字母。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tvar dfs func(int, int) int\n\t\tdfs = func(i, mask int) int {\n\t\t\tif i == len(arr) {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tbest := dfs(i+1, mask)\n\t\t\tnext := mask\n\t\t\tfor _, c := range arr[i] {\n\t\t\t\tbit := 1 << (c - 'a')\n\t\t\t\tif next&bit != 0 {\n\t\t\t\t\treturn best\n\t\t\t\t}\n\t\t\t\tnext |= bit\n\t\t\t}\n\t\t\tbest = max(best, len(arr[i])+dfs(i+1, next))\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，next = %v，当前最优 = %v\", i, next, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"next\": next, \"best\": best}, \"array\": arr})\n\t\t\treturn best\n\t\t}\n\t\treturn dfs(0, 0)\n\t}()\n\ttrace(\"完成：把新字母逐个加入掩码，若该位已置一，无论是词内还是跨词重复，此分支都无效。L 为输入总字符数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumLengthOfAConcatenatedStringWithUniqueCharacters",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      "un",
+      "iq",
+      "ue"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          "un",
+          "iq",
+          "ue"
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          "cha",
+          "r",
+          "act",
+          "ers"
+        ]
+      },
+      "expected": 6,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          "aa",
+          "bb"
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          "abc",
+          "abc"
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "把新字母逐个加入掩码，若该位已置一，无论是词内还是跨词重复，此分支都无效。L 为输入总字符数。前一步 best = 2，这一步 i = 1，next = 65792，best = 4。"
+  }
+}

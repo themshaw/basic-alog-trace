@@ -1,0 +1,136 @@
+{
+  "id": "single-number-ii",
+  "number": 137,
+  "title": "只出现一次的数字 II",
+  "englishTitle": "Single Number II",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10137,
+  "description": "非空数组中，恰有一个 32 位有符号整数出现一次，其他数字各出现三次。找出这个数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,2,3,2] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "对每个二进制位单独统计一的个数，再对三取余。",
+  "invariant": "出现三次的数在每个位上的总贡献都是三的倍数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,2,3,2]。对每个二进制位单独统计一的个数，再对三取余。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "出现三次的数在每个位上的总贡献都是三的倍数。第 3 步结束时，bit = 1，count = 4，int32(ans) = 3。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 34 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1] 时，答案为 1。用 uint32 看补码，最后转成 int32 才能还原负数。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "对每个二进制位单独统计一的个数，再对三取余。"
+  ],
+  "pitfalls": [
+    "用 uint32 看补码，最后转成 int32 才能还原负数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "对每个二进制位单独统计一的个数，再对三取余。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func singleNumber(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func singleNumber(nums []int) int {\n\ttrace(\"开始：对每个二进制位单独统计一的个数，再对三取余。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tvar ans uint32\n\t\tfor bit := 0; bit < 32; bit++ {\n\t\t\tcount := 0\n\t\t\tfor _, x := range nums {\n\t\t\t\tcount += int(uint32(x) >> bit & 1)\n\t\t\t}\n\t\t\tif count%3 != 0 {\n\t\t\t\tans |= 1 << bit\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"bit = %v，计数 = %v，int32(ans) = %v\", bit, count, int32(ans)), map[string]any{\"variables\": map[string]any{\"bit\": bit, \"count\": count, \"int32(ans)\": int32(ans)}, \"array\": nums})\n\t\t}\n\t\treturn int(int32(ans))\n\t}()\n\ttrace(\"完成：出现三次的数在每个位上的总贡献都是三的倍数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "singleNumber",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      2,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          3,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          -4,
+          0,
+          0
+        ]
+      },
+      "expected": -4,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          -1,
+          -1,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -2147483648,
+          8,
+          8,
+          8
+        ]
+      },
+      "expected": -2147483648,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 count 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "出现三次的数在每个位上的总贡献都是三的倍数。前一步 count = 4，这一步 bit = 2，int32(ans) = 3，count = 0。"
+  }
+}

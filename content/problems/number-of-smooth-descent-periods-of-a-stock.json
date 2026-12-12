@@ -1,0 +1,135 @@
+{
+  "id": "number-of-smooth-descent-periods-of-a-stock",
+  "number": 2110,
+  "title": "股票平滑下跌阶段的数目",
+  "englishTitle": "Number of Smooth Descent Periods of a Stock",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12110,
+  "description": "统计连续每天恰好下跌 1 的非空价格区间数，单日也算。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 prices = [3,2,1,4] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "记录以今天结束的最长平滑段长度。",
+  "invariant": "这个段的任一后缀都是合格阶段，贡献正好等于长度。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "prices = [3,2,1,4]。记录以今天结束的最长平滑段长度。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "这个段的任一后缀都是合格阶段，贡献正好等于长度。第 3 步结束时，ans = 3，i = 1，run = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "prices = [8,6,7,7] 时，答案为 4。一次下跌多于 1 也要重开新段。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "记录以今天结束的最长平滑段长度。"
+  ],
+  "pitfalls": [
+    "一次下跌多于 1 也要重开新段。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "记录以今天结束的最长平滑段长度。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfSmoothDescentPeriodsOfAStock(prices []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfSmoothDescentPeriodsOfAStock(prices []int) int {\n\ttrace(\"开始：记录以今天结束的最长平滑段长度。\", map[string]any{\"array\": prices})\n\tanswer := func() int {\n\t\trun, ans := 0, 0\n\t\tfor i := range prices {\n\t\t\tx := prices[i]\n\t\t\tif i == 0 || prices[i-1]-x != 1 {\n\t\t\t\trun = 0\n\t\t\t}\n\t\t\trun++\n\t\t\tans += run\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，run = %v，答案 = %v\", i, run, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"run\": run, \"ans\": ans}, \"array\": prices, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：这个段的任一后缀都是合格阶段，贡献正好等于长度。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfSmoothDescentPeriodsOfAStock",
+  "parameters": [
+    {
+      "name": "prices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "prices": [
+      3,
+      2,
+      1,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "prices": [
+          3,
+          2,
+          1,
+          4
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "prices": [
+          8,
+          6,
+          7,
+          7
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "prices": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "prices": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "prices": [
+          3,
+          2,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "这个段的任一后缀都是合格阶段，贡献正好等于长度。前一步 ans = 3，这一步 i = 2，run = 3，ans = 6。"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "pairs-of-songs-with-total-durations-divisible-by-60",
+  "number": 1010,
+  "title": "总持续时间可被 60 整除的歌曲",
+  "englishTitle": "Pairs of Songs With Total Durations Divisible by 60",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11010,
+  "description": "给定一组正整数秒数，求选取两个不同下标使时长和为 60 倍数的无序选法数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 time = [30,20,150,100,40] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "记录之前每种余数出现了几次，当前歌曲只查它的互补余数。",
+  "invariant": "每一对只在较晚的歌曲到达时计入，天然不会重复。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "time = [30,20,150,100,40]。记录之前每种余数出现了几次，当前歌曲只查它的互补余数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每一对只在较晚的歌曲到达时计入，天然不会重复。第 3 步结束时，ans = 0，r = 20，x = 20。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "time = [60,60,60] 时，答案为 3。互补值也要对 60 取余，余数 0 与自己配对。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "记录之前每种余数出现了几次，当前歌曲只查它的互补余数。"
+  ],
+  "pitfalls": [
+    "互补值也要对 60 取余，余数 0 与自己配对。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "记录之前每种余数出现了几次，当前歌曲只查它的互补余数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func pairsOfSongsWithTotalDurationsDivisibleBy60(time []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func pairsOfSongsWithTotalDurationsDivisibleBy60(time []int) int {\n\ttrace(\"开始：记录之前每种余数出现了几次，当前歌曲只查它的互补余数。\", map[string]any{\"array\": time})\n\tanswer := func() int {\n\t\tvar cnt [60]int\n\t\tans := 0\n\t\tfor _, x := range time {\n\t\t\tr := x % 60\n\t\t\tans += cnt[(60-r)%60]\n\t\t\tcnt[r]++\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，右界 = %v，答案 = %v\", x, r, ans), map[string]any{\"variables\": map[string]any{\"x\": x, \"r\": r, \"ans\": ans}, \"array\": time})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每一对只在较晚的歌曲到达时计入，天然不会重复。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "pairsOfSongsWithTotalDurationsDivisibleBy60",
+  "parameters": [
+    {
+      "name": "time",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "time": [
+      30,
+      20,
+      150,
+      100,
+      40
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "time": [
+          30,
+          20,
+          150,
+          100,
+          40
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "time": [
+          60,
+          60,
+          60
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "time": [
+          10
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "time": [
+          30,
+          30
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "time": [
+          1,
+          59,
+          61,
+          119
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "每一对只在较晚的歌曲到达时计入，天然不会重复。前一步 ans = 0，这一步 r = 30，x = 150，ans = 1。"
+  }
+}

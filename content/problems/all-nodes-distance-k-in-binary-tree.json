@@ -1,0 +1,180 @@
+{
+  "id": "all-nodes-distance-k-in-binary-tree",
+  "number": 863,
+  "title": "二叉树中所有距离为 K 的结点",
+  "englishTitle": "All Nodes Distance K in Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10863,
+  "description": "非空二叉树节点值互异，target 是其中的节点值。沿父子边可双向走，返回与该节点相距恰好 k 条边的所有节点值，顺序任意。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,5,1,6,2,0,8,null,null,7,4]，target = 5，k = 2 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "先把每条父子关系变成双向连接，再从目标节点按层向外扩张。",
+  "invariant": "第 d 层队列中的节点与起点的最短距离都恰好为 d。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,5,1,6,2,0,8,null,null,7,4]，target = 5，k = 2。先把每条父子关系变成双向连接，再从目标节点按层向外扩张。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "第 d 层队列中的节点与起点的最短距离都恰好为 d。第 2 步结束时，d+1 = 1，q = [3,6,2]。先推算 d+1，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [1,7,4]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1]，target = 1，k = 0 时，答案为 [1]。入队即标记，避免沿刚走过的边返回。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "先把每条父子关系变成双向连接，再从目标节点按层向外扩张。"
+  ],
+  "pitfalls": [
+    "入队即标记，避免沿刚走过的边返回。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先把每条父子关系变成双向连接，再从目标节点按层向外扩张。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func allNodesDistanceKInBinaryTree(root *TreeNode, target int, k int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func allNodesDistanceKInBinaryTree(root *TreeNode, target int, k int) []int {\n\ttrace(\"开始：先把每条父子关系变成双向连接，再从目标节点按层向外扩张。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() []int {\n\t\tadj := map[int][]int{}\n\t\tvar visit func(*TreeNode)\n\t\tvisit = func(p *TreeNode) {\n\t\t\tfor _, c := range []*TreeNode{p.Left, p.Right} {\n\t\t\t\tif c != nil {\n\t\t\t\t\tadj[p.Val] = append(adj[p.Val], c.Val)\n\t\t\t\t\tadj[c.Val] = append(adj[c.Val], p.Val)\n\t\t\t\t\tvisit(c)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tvisit(root)\n\t\tq := []int{target}\n\t\tseen := map[int]bool{target: true}\n\t\tfor d := 0; d < k && len(q) > 0; d++ {\n\t\t\tnext := []int{}\n\t\t\tfor _, v := range q {\n\t\t\t\tfor _, u := range adj[v] {\n\t\t\t\t\tif !seen[u] {\n\t\t\t\t\t\tseen[u] = true\n\t\t\t\t\t\tnext = append(next, u)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tq = next\n\t\t\ttrace(fmt.Sprintf(\"d+1 = %v，q = %v\", d+1, q), map[string]any{\"variables\": map[string]any{\"d+1\": d + 1, \"q\": q}, \"array\": encodeTree(root)})\n\t\t}\n\t\treturn q\n\t}()\n\ttrace(\"完成：第 d 层队列中的节点与起点的最短距离都恰好为 d。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "allNodesDistanceKInBinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "root": [
+      3,
+      5,
+      1,
+      6,
+      2,
+      0,
+      8,
+      null,
+      null,
+      7,
+      4
+    ],
+    "target": 5,
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8,
+          null,
+          null,
+          7,
+          4
+        ],
+        "target": 5,
+        "k": 2
+      },
+      "expected": [
+        7,
+        4,
+        1
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "target": 1,
+        "k": 0
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "target": 1,
+        "k": 3
+      },
+      "expected": [],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ],
+        "target": 2,
+        "k": 2
+      },
+      "expected": [
+        3
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          4,
+          2,
+          6,
+          1,
+          3
+        ],
+        "target": 2,
+        "k": 1
+      },
+      "expected": [
+        1,
+        3,
+        4
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 d+1 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "第 d 层队列中的节点与起点的最短距离都恰好为 d。前一步 d+1 = 1，这一步 q = [1,7,4]，d+1 = 2。"
+  }
+}

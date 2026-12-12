@@ -1,0 +1,125 @@
+{
+  "id": "palindrome-partitioning",
+  "number": 131,
+  "title": "分割回文串",
+  "englishTitle": "Palindrome Partitioning",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 9,
+  "minutes": 35,
+  "description": "把字符串切成若干非空连续片段，使每个片段从左读和从右读相同。返回所有切分方案；片段顺序必须保持原串顺序。本练习仅含 ASCII 小写字母。\n\n题号参考：https://leetcode.com/problems/palindrome-partitioning/",
+  "constraints": [
+    "s 只含小写 ASCII 英文字母，长度 0..12。"
+  ],
+  "story": "在一条字母纸带上落剪刀，每次剪下的一段必须左右对称。当前剪法不妨碍试另一处剪口，回退后重新选择。",
+  "intuition": "start 表示还没有切分的后缀起点；start==len(s) 时复制片段列表。 枚举 end，双指针检查 s[start:end+1] 是否回文，不是就跳过。 把合法回文片段加入 path，递归 end+1；回来后弹出末片段。",
+  "invariant": "path 中每段都是回文，且按顺序恰好覆盖 s[0:start]，既不遗漏也不重叠。",
+  "walkthrough": [
+    {
+      "title": "从未切位置出发",
+      "text": "start 表示还没有切分的后缀起点；start==len(s) 时复制片段列表。"
+    },
+    {
+      "title": "尝试所有终点",
+      "text": "枚举 end，双指针检查 s[start:end+1] 是否回文，不是就跳过。"
+    },
+    {
+      "title": "保存片段再撤销",
+      "text": "把合法回文片段加入 path，递归 end+1；回来后弹出末片段。"
+    }
+  ],
+  "hints": [
+    "start 表示还没有切分的后缀起点；start==len(s) 时复制片段列表。",
+    "枚举 end，双指针检查 s[start:end+1] 是否回文，不是就跳过。",
+    "path 中每段都是回文，且按顺序恰好覆盖 s[0:start]，既不遗漏也不重叠。"
+  ],
+  "pitfalls": [
+    "不能把子序列当成片段，每段必须连续。",
+    "答案只忽略方案列表顺序，片段内部排列不能打乱。"
+  ],
+  "complexity": {
+    "time": "O(n²·2^n)",
+    "space": "O(n)",
+    "explanation": "枚举切点最坏指数级，每次回文检查 O(n)；给出宽松上界，路径和栈 O(n)。"
+  },
+  "functionName": "palindromePartitioning",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[][]string",
+  "judgeMode": "unordered",
+  "starterCode": "func palindromePartitioning(s string) [][]string {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func palindromePartitioning(s string) [][]string {\n\ttrace(\"开始：start 表示还没有切分的后缀起点；start==len(s) 时复制片段列表。\", map[string]any{\"variables\": map[string]any{\"s\": s}})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"s\": s}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(s string) [][]string {\n\tans := [][]string{}\n\tpath := []string{}\n\tpal := func(l, r int) bool {\n\t\tfor l < r {\n\t\t\tif s[l] != s[r] {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tl++\n\t\t\tr--\n\t\t}\n\t\treturn true\n\t}\n\tvar dfs func(int)\n\tdfs = func(start int) {\n\t\tif start == len(s) {\n\t\t\tans = append(ans, append([]string{}, path...))\n\t\t\treturn\n\t\t}\n\t\tfor end := start; end < len(s); end++ {\n\t\t\tif !pal(start, end) {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tpath = append(path, s[start:end+1])\n\t\t\ttrace(\"剪下一段回文，继续切分剩余后缀\", map[string]any{\"path\": path, \"variables\": map[string]any{\"start\": start, \"end\": end, \"remaining\": s[end+1:]}})\n\t\t\tdfs(end + 1)\n\t\t\tpath = path[:len(path)-1]\n\t\t\ttrace(\"撤销这一刀，尝试更长片段\", map[string]any{\"path\": path, \"variables\": map[string]any{\"start\": start}})\n\t\t}\n\t}\n\tdfs(0)\n\treturn ans\n}",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "s": "aab"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aab"
+      },
+      "expected": [
+        [
+          "a",
+          "a",
+          "b"
+        ],
+        [
+          "aa",
+          "b"
+        ]
+      ],
+      "name": "长短回文切分"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": [
+        []
+      ],
+      "name": "空串的一种空切分"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": [
+        [
+          "a"
+        ]
+      ],
+      "name": "单字符"
+    },
+    {
+      "input": {
+        "s": "aba"
+      },
+      "expected": [
+        [
+          "a",
+          "b",
+          "a"
+        ],
+        [
+          "aba"
+        ]
+      ],
+      "name": "整个字符串也是回文"
+    }
+  ],
+  "quiz": {
+    "question": "\"aab\" 的 [\"aa\",\"b\"] 是否是合法切分？",
+    "options": [
+      "否，片段长度必须相同",
+      "否，每段必须至少两字",
+      "是"
+    ],
+    "answer": 2,
+    "explanation": "aa 和 b 都是回文，且连续覆盖原串，每段长度可以不同。"
+  }
+}

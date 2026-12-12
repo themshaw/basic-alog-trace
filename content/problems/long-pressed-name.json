@@ -1,0 +1,120 @@
+{
+  "id": "long-pressed-name",
+  "number": 925,
+  "title": "长按键入",
+  "englishTitle": "Long Pressed Name",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10925,
+  "description": "输入小写名字 name 时，某些按键可能使同一字母额外重复若干次。typed 是否可能由此产生？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 name = \"alex\"，typed = \"aaleex\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "按 typed 顺序，优先匹配下一个尚未输入的字母，匹配不上时检查能否解释为长按。",
+  "invariant": "额外字符只能重复刚才的字符。相同字母出现时先用于推进名字不会损失可行方案。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "name = \"alex\"，typed = \"aaleex\"。按 typed 顺序，优先匹配下一个尚未输入的字母，匹配不上时检查能否解释为长按。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "额外字符只能重复刚才的字符。相同字母出现时先用于推进名字不会损失可行方案。第 4 步结束时，i = 2，j = 2。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "name = \"saeed\"，typed = \"ssaaedd\" 时，答案为 false。最后还要验证整个名字都已输入。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "按 typed 顺序，优先匹配下一个尚未输入的字母，匹配不上时检查能否解释为长按。"
+  ],
+  "pitfalls": [
+    "最后还要验证整个名字都已输入。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "按 typed 顺序，优先匹配下一个尚未输入的字母，匹配不上时检查能否解释为长按。按这一路径，时间为 O(n+m)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func longPressedName(name string, typed string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func longPressedName(name string, typed string) bool {\n\ttrace(\"开始：按 typed 顺序，优先匹配下一个尚未输入的字母，匹配不上时检查能否解释为长按。\", map[string]any{\"array\": strings.Split(name, \"\")})\n\tanswer := func() bool {\n\t\ti := 0\n\t\tfor j := range typed {\n\t\t\tif i < len(name) && name[i] == typed[j] {\n\t\t\t\ti++\n\t\t\t} else if j == 0 || typed[j] != typed[j-1] {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v\", i, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j}, \"array\": strings.Split(name, \"\")})\n\t\t}\n\t\treturn i == len(name)\n\t}()\n\ttrace(\"完成：额外字符只能重复刚才的字符。相同字母出现时先用于推进名字不会损失可行方案。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longPressedName",
+  "parameters": [
+    {
+      "name": "name",
+      "goType": "string"
+    },
+    {
+      "name": "typed",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "name": "alex",
+    "typed": "aaleex"
+  },
+  "tests": [
+    {
+      "input": {
+        "name": "alex",
+        "typed": "aaleex"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "name": "saeed",
+        "typed": "ssaaedd"
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "name": "a",
+        "typed": "aa"
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "name": "ab",
+        "typed": "aba"
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "name": "aa",
+        "typed": "a"
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 j 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "额外字符只能重复刚才的字符。相同字母出现时先用于推进名字不会损失可行方案。前一步 j = 2，这一步 i = 3，j = 3。"
+  }
+}

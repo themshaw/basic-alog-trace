@@ -1,0 +1,155 @@
+{
+  "id": "partition-to-k-equal-sum-subsets",
+  "number": 698,
+  "title": "划分为 k 个相等的子集",
+  "englishTitle": "Partition to K Equal Sum Subsets",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 1698,
+  "minutes": 30,
+  "description": "把非空正整数数组分成k个非空子集，使各子集元素和相同，每个元素恰好使用一次。",
+  "story": "把货物分到k个等容量箱子，大件先放能更早暴露装不下的分支。",
+  "intuition": "总和必须被k整除；降序放入不超容量的桶，同层相同桶和只试一次。",
+  "invariant": "每件已处理物品恰在一个桶内，任一桶的和不超过目标容量。",
+  "walkthrough": [
+    {
+      "title": "计算桶容量",
+      "text": "总和不可整除或最大值超容量就失败。"
+    },
+    {
+      "title": "大数先放",
+      "text": "降序尝试每个可容纳的桶。"
+    },
+    {
+      "title": "剪掉等价桶",
+      "text": "桶和相同只选一个，放回时撤销增加的值。"
+    }
+  ],
+  "hints": [
+    "总和不可整除或最大值超容量就失败。",
+    "总和必须被k整除；降序放入不超容量的桶，同层相同桶和只试一次。"
+  ],
+  "pitfalls": [
+    "只检查总和整除，不能保证确实可以分组。",
+    "没有撤销桶和会污染其他分支。"
+  ],
+  "complexity": {
+    "time": "O(kⁿ)",
+    "space": "O(n+k)",
+    "explanation": "最坏每件有k个去处，排序和对称剪枝改善实际搜索。"
+  },
+  "constraints": [
+    "1≤元素数≤16；元素是正整数；1≤k≤元素数"
+  ],
+  "functionName": "partitionToKEqualSumSubsets",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func partitionToKEqualSumSubsets(nums []int, k int) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func partitionToKEqualSumSubsets(nums []int, k int) bool {\n\ttrace(\"开始：总和不可整除或最大值超容量就失败。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums, k)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int, k int) bool {\n\tif k < 1 || k > len(nums) {\n\t\treturn false\n\t}\n\tsum := 0\n\tfor _, x := range nums {\n\t\tsum += x\n\t}\n\tif sum%k != 0 {\n\t\treturn false\n\t}\n\ttarget := sum / k\n\tsort.Sort(sort.Reverse(sort.IntSlice(nums)))\n\tif nums[0] > target {\n\t\treturn false\n\t}\n\tbucket := make([]int, k)\n\tvar dfs func(int) bool\n\tdfs = func(i int) bool {\n\t\tif i == len(nums) {\n\t\t\treturn true\n\t\t}\n\t\tseen := map[int]bool{}\n\t\tfor b := range bucket {\n\t\t\tif seen[bucket[b]] || bucket[b]+nums[i] > target {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tseen[bucket[b]] = true\n\t\t\tbucket[b] += nums[i]\n\t\t\ttrace(\"把当前数字放入一个未超容量的桶\", map[string]any{\"array\": nums, \"active\": []int{i}, \"auxiliary\": bucket, \"variables\": map[string]any{\"目标容量\": target}})\n\t\t\tif dfs(i + 1) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tbucket[b] -= nums[i]\n\t\t}\n\t\treturn false\n\t}\n\treturn dfs(0)\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "nums": [
+      4,
+      3,
+      2,
+      3,
+      5,
+      2,
+      1
+    ],
+    "k": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          3,
+          2,
+          3,
+          5,
+          2,
+          1
+        ],
+        "k": 4
+      },
+      "expected": true,
+      "name": "四个等和桶"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "k": 3
+      },
+      "expected": false,
+      "name": "总和不可整除"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 4
+      },
+      "expected": false,
+      "name": "可整除仍不一定可分"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "k": 4
+      },
+      "expected": true,
+      "name": "每桶一个"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "k": 2
+      },
+      "expected": true,
+      "name": "每桶两个"
+    }
+  ],
+  "quiz": {
+    "question": "理解「划分为 k 个相等的子集」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "每件已处理物品恰在一个桶内，任一桶的和不超过目标容量。",
+      "只检查总和整除，不能保证确实可以分组。"
+    ],
+    "answer": 1,
+    "explanation": "总和必须被k整除；降序放入不超容量的桶，同层相同桶和只试一次。 每件已处理物品恰在一个桶内，任一桶的和不超过目标容量。"
+  }
+}

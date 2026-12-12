@@ -1,0 +1,131 @@
+{
+  "id": "disappeared-numbers",
+  "number": 448,
+  "title": "找到数组中消失的数字",
+  "englishTitle": "Find All Numbers Disappeared in an Array",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 29,
+  "minutes": 15,
+  "description": "长度 n 的数组，每项在 1 到 n 之间，可重复。返回这个范围内没出现的数，输出顺序不限。",
+  "constraints": [
+    "1 <= nums[i] <= n；允许 n=0",
+    "参考实现会修改 nums 的正负号",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "n 个编号箱子各有一盏灯，看到编号 x 就把第 x 个箱子的灯标成已到。",
+  "intuition": "值域恰好对应数组下标，可用对应位置的负号记一次“出现过”，不另建集合。",
+  "invariant": "已处理值的绝对值对应位置都已被置负；负号只表示访问，不改变原编号绝对值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 读取原编号",
+      "text": "遇到负数先取绝对值。"
+    },
+    {
+      "title": "第2步 · 标记出现",
+      "text": "把 x-1 位置改为负数，重复访问保持负。"
+    },
+    {
+      "title": "第3步 · 收集未到",
+      "text": "仍为正的位置 i 对应缺失编号 i+1。"
+    }
+  ],
+  "hints": [
+    "遇到负数先取绝对值。",
+    "值域恰好对应数组下标，可用对应位置的负号记一次“出现过”，不另建集合。"
+  ],
+  "pitfalls": [
+    "重复时不能简单翻转符号，否则会恢复成未出现。",
+    "扫描时必须取绝对值，因为数组已被用作标记。"
+  ],
+  "quiz": {
+    "question": "看到同一编号两次，标记应怎样变化？",
+    "options": [
+      "翻转两次变回正号",
+      "删除该位置",
+      "一直保持负号"
+    ],
+    "answer": 2,
+    "explanation": "出现标记是幂等的，重复出现不应取消登记。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) 额外空间",
+    "explanation": "两遍扫描；结果数组不计入辅助空间，输入被原地标记。"
+  },
+  "functionName": "disappearedNumbers",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "starterCode": "func disappearedNumbers(nums []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func disappearedNumbers(nums []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tfor i := 0; i < len(nums); i++ {\n\t\tx := nums[i]\n\t\tif x < 0 {\n\t\t\tx = -x\n\t\t}\n\t\tif nums[x-1] > 0 {\n\t\t\tnums[x-1] = -nums[x-1]\n\t\t}\n\t\ttrace(\"用目标位置的负号登记出现\", map[string]any{\"array\": nums, \"active\": []int{i, x - 1}, \"variables\": map[string]any{\"number\": x}})\n\t}\n\tresult := []int{}\n\tfor i := range nums {\n\t\tx := nums[i]\n\t\tif x > 0 {\n\t\t\tresult = append(result, i+1)\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": result})\n\treturn result\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      4,
+      3,
+      2,
+      7,
+      8,
+      2,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          3,
+          2,
+          7,
+          8,
+          2,
+          3,
+          1
+        ]
+      },
+      "expected": [
+        5,
+        6
+      ],
+      "name": "多项缺失"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "重复"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空范围"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [],
+      "name": "全出现"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "capacity-to-ship-packages-within-d-days",
+  "number": 1011,
+  "title": "在 D 天内送达包裹的能力",
+  "englishTitle": "Capacity To Ship Packages Within D Days",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11011,
+  "description": "按给定顺序运输正重量包裹，单个包裹不可拆分。每天能运的总重量不超过固定运力，求 days 个正整数天内运完所需最小运力。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 weights = [1,2,3,4,5,6,7,8,9,10]，days = 5 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "在最大单件重量与总重 S 之间二分运力，每天装入尽量长的前缀。",
+  "invariant": "运力增大不会使所需天数增加。对于固定运力，尽量多装使每一天结束时的进度都不落后于其他安排。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "weights = [1,2,3,4,5,6,7,8,9,10]，days = 5。在最大单件重量与总重 S 之间二分运力，每天装入尽量长的前缀。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "运力增大不会使所需天数增加。对于固定运力，尽量多装使每一天结束时的进度都不落后于其他安排。第 3 步结束时，hi = 21，lo = 10，mid = 21，used = 3。先推算 used，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 15。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "weights = [3,2,2,4,1,4]，days = 3 时，答案为 6。装满恰好允许，只有严格超重时才换天。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "在最大单件重量与总重 S 之间二分运力，每天装入尽量长的前缀。"
+  ],
+  "pitfalls": [
+    "装满恰好允许，只有严格超重时才换天。"
+  ],
+  "complexity": {
+    "time": "O(n log S)",
+    "space": "O(1)",
+    "explanation": "在最大单件重量与总重 S 之间二分运力，每天装入尽量长的前缀。按这一路径，时间为 O(n log S)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func capacityToShipPackagesWithinDDays(weights []int, days int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func capacityToShipPackagesWithinDDays(weights []int, days int) int {\n\ttrace(\"开始：在最大单件重量与总重 S 之间二分运力，每天装入尽量长的前缀。\", map[string]any{\"array\": weights})\n\tanswer := func() int {\n\t\tlo, hi := 0, 0\n\t\tfor _, x := range weights {\n\t\t\tlo = max(lo, x)\n\t\t\thi += x\n\t\t}\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi) / 2\n\t\t\tused, load := 1, 0\n\t\t\tfor _, x := range weights {\n\t\t\t\tif load+x > mid {\n\t\t\t\t\tused++\n\t\t\t\t\tload = 0\n\t\t\t\t}\n\t\t\t\tload += x\n\t\t\t}\n\t\t\tif used <= days {\n\t\t\t\thi = mid\n\t\t\t} else {\n\t\t\t\tlo = mid + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，used = %v，lo = %v\", mid, used, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"used\": used, \"lo\": lo, \"hi\": hi}, \"array\": weights})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：运力增大不会使所需天数增加。对于固定运力，尽量多装使每一天结束时的进度都不落后于其他安排。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "capacityToShipPackagesWithinDDays",
+  "parameters": [
+    {
+      "name": "weights",
+      "goType": "[]int"
+    },
+    {
+      "name": "days",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "days": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "days": 5
+      },
+      "expected": 15,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "weights": [
+          3,
+          2,
+          2,
+          4,
+          1,
+          4
+        ],
+        "days": 3
+      },
+      "expected": 6,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "weights": [
+          1,
+          2,
+          3,
+          1,
+          1
+        ],
+        "days": 4
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "weights": [
+          8
+        ],
+        "days": 1
+      },
+      "expected": 8,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "weights": [
+          4,
+          5,
+          6
+        ],
+        "days": 1
+      },
+      "expected": 15,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 used 的值是多少？",
+    "options": [
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "运力增大不会使所需天数增加。对于固定运力，尽量多装使每一天结束时的进度都不落后于其他安排。前一步 used = 3，这一步 hi = 15，lo = 10，mid = 15，used = 5。"
+  }
+}

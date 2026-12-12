@@ -1,0 +1,112 @@
+{
+  "id": "palindrome-number",
+  "number": 9,
+  "title": "回文数",
+  "englishTitle": "Palindrome Number",
+  "topic": "math",
+  "difficulty": "easy",
+  "order": 1009,
+  "minutes": 18,
+  "description": "判断整数从左往右和从右往左是否相同，不转换成字符串。负数不是回文，0是回文。",
+  "story": "把一排数字从右端折向左端，只翻转一半就能看两边是否重合。",
+  "intuition": "反转末尾一半数字；偶数位直接比较两半，奇数位去掉中间一位再比较。",
+  "invariant": "reversed保存右半段的反向顺序，x保留尚未翻转的左半段。",
+  "walkthrough": [
+    {
+      "title": "排除不可能",
+      "text": "负数和非零的末位零直接失败。"
+    },
+    {
+      "title": "翻转一半",
+      "text": "直到reversed不少于剩余x。"
+    },
+    {
+      "title": "比较两半",
+      "text": "奇数长度忽略中间那一位。"
+    }
+  ],
+  "pitfalls": [
+    "不能把所有末位为0的数都排除，0本身是回文。"
+  ],
+  "hints": [
+    "负数和非零的末位零直接失败。",
+    "反转末尾一半数字；偶数位直接比较两半，奇数位去掉中间一位再比较。"
+  ],
+  "quiz": {
+    "question": "奇数位数字为什么比较x与reversed/10？",
+    "options": [
+      "reversed多出来的最低位正是无需配对的中心数字",
+      "除10能删除负号",
+      "所有回文数都以0结尾"
+    ],
+    "answer": 0,
+    "explanation": "reversed多出来的最低位正是无需配对的中心数字。reversed保存右半段的反向顺序，x保留尚未翻转的左半段。"
+  },
+  "complexity": {
+    "time": "O(log x)",
+    "space": "O(1)",
+    "explanation": "只处理约一半数位，变量数量固定。"
+  },
+  "constraints": [
+    "x是32位有符号整数。"
+  ],
+  "functionName": "palindromeNumber",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func palindromeNumber(x int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func palindromeNumber(x int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"x\": x}})\n\tanswer := func() bool {\n\t\tif x < 0 || (x%10 == 0 && x != 0) {\n\t\t\ttrace(\"符号或末位零破坏对称\", map[string]any{\"variables\": map[string]any{\"x\": x}})\n\t\t\treturn false\n\t\t}\n\t\trev := 0\n\t\tfor x > rev {\n\t\t\trev = rev*10 + x%10\n\t\t\tx /= 10\n\n\t\t\ttrace(\"只翻转右侧一半数字\", map[string]any{\"variables\": map[string]any{\"left\": x, \"reversedRight\": rev}})\n\n\t\t}\n\t\treturn x == rev || x == rev/10\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "x": 1221
+  },
+  "tests": [
+    {
+      "name": "偶数位",
+      "input": {
+        "x": 1221
+      },
+      "expected": true
+    },
+    {
+      "name": "奇数位",
+      "input": {
+        "x": 121
+      },
+      "expected": true
+    },
+    {
+      "name": "负数",
+      "input": {
+        "x": -121
+      },
+      "expected": false
+    },
+    {
+      "name": "末尾零",
+      "input": {
+        "x": 10
+      },
+      "expected": false
+    },
+    {
+      "name": "零",
+      "input": {
+        "x": 0
+      },
+      "expected": true
+    },
+    {
+      "name": "不对称",
+      "input": {
+        "x": 123
+      },
+      "expected": false
+    }
+  ]
+}

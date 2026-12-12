@@ -1,0 +1,260 @@
+{
+  "id": "interval-list-intersections",
+  "number": 986,
+  "title": "区间列表的交集",
+  "englishTitle": "Interval List Intersections",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10986,
+  "description": "两份闭区间列表各自互不重叠，并按起点升序排列。按顺序返回所有非空交集。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 firstList = [[0,2],[5,10],[13,23],[24,25]]，secondList = [[1,5],[8,12],[15,24],[25,26]] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "分别指向两边最早未处理的区间，取左端较大值与右端较小值之间的交集。",
+  "invariant": "结束更早的区间无法再与另一份列表后续区间相交，可安全丢弃。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "firstList = [[0,2],[5,10],[13,23],[24,25]]，secondList = [[1,5],[8,12],[15,24],[25,26]]。分别指向两边最早未处理的区间，取左端较大值与右端较小值之间的交集。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "结束更早的区间无法再与另一份列表后续区间相交，可安全丢弃。第 4 步结束时，a = 1，b = 1，hi = 10，lo = 8。先推算 lo，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 [[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "firstList = [[1,3]]，secondList = [] 时，答案为 []。闭区间在端点相遇也算交集，保留长度为零的点区间。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "分别指向两边最早未处理的区间，取左端较大值与右端较小值之间的交集。"
+  ],
+  "pitfalls": [
+    "闭区间在端点相遇也算交集，保留长度为零的点区间。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "分别指向两边最早未处理的区间，取左端较大值与右端较小值之间的交集。按这一路径，时间为 O(m+n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func intervalListIntersections(firstList [][]int, secondList [][]int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func intervalListIntersections(firstList [][]int, secondList [][]int) [][]int {\n\ttrace(\"开始：分别指向两边最早未处理的区间，取左端较大值与右端较小值之间的交集。\", map[string]any{\"matrix\": firstList})\n\tanswer := func() [][]int {\n\t\ta, b := 0, 0\n\t\tout := [][]int{}\n\t\tfor a < len(firstList) && b < len(secondList) {\n\t\t\tx, y := firstList[a], secondList[b]\n\t\t\tlo, hi := max(x[0], y[0]), min(x[1], y[1])\n\t\t\tif lo <= hi {\n\t\t\t\tout = append(out, []int{lo, hi})\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"a = %v，b = %v，lo = %v\", a, b, lo), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b, \"lo\": lo, \"hi\": hi}, \"matrix\": firstList})\n\t\t\tif x[1] <= y[1] {\n\t\t\t\ta++\n\t\t\t} else {\n\t\t\t\tb++\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：结束更早的区间无法再与另一份列表后续区间相交，可安全丢弃。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "intervalListIntersections",
+  "parameters": [
+    {
+      "name": "firstList",
+      "goType": "[][]int"
+    },
+    {
+      "name": "secondList",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "firstList": [
+      [
+        0,
+        2
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        13,
+        23
+      ],
+      [
+        24,
+        25
+      ]
+    ],
+    "secondList": [
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        15,
+        24
+      ],
+      [
+        25,
+        26
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "firstList": [
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            24,
+            25
+          ]
+        ],
+        "secondList": [
+          [
+            1,
+            5
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            15,
+            24
+          ],
+          [
+            25,
+            26
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "firstList": [
+          [
+            1,
+            3
+          ]
+        ],
+        "secondList": []
+      },
+      "expected": [],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "firstList": [],
+        "secondList": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "expected": [],
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "firstList": [
+          [
+            1,
+            2
+          ]
+        ],
+        "secondList": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          2,
+          2
+        ]
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "firstList": [
+          [
+            0,
+            8
+          ]
+        ],
+        "secondList": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 lo 的值是多少？",
+    "options": [
+      "14",
+      "13",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "结束更早的区间无法再与另一份列表后续区间相交，可安全丢弃。前一步 lo = 8，这一步 a = 2，b = 1，hi = 12，lo = 13。"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "climbing-stairs",
+  "number": 70,
+  "title": "爬楼梯",
+  "englishTitle": "Climbing Stairs",
+  "topic": "dp",
+  "difficulty": "easy",
+  "order": 1,
+  "minutes": 20,
+  "description": "每步可爬 1 级或 2 级，求恰好到达第 n 级的不同步序数量。本练习扩展 n=0，空步序算一种方案。\n\n题号参考：https://leetcode.com/problems/climbing-stairs/",
+  "constraints": [
+    "0 ≤ n ≤ 45。"
+  ],
+  "story": "站在第 n 级向后看：最后一步要么来自 n-1，要么来自 n-2。两条入口互不重叠，把各自的走法相加即可。",
+  "intuition": "dp[i] 表示恰好到第 i 级的走法数；dp[0]=1，表示还没迈步的空方案。 若最后一步走 1 级，贡献 dp[i-1]；若走 2 级且 i≥2，贡献 dp[i-2]。 依赖都来自较低台阶，因此按 i 递增计算，最后取 dp[n]。",
+  "invariant": "计算 dp[i] 前，所有更低台阶的方案数已经正确且不会再改变。",
+  "walkthrough": [
+    {
+      "title": "定义状态",
+      "text": "dp[i] 表示恰好到第 i 级的走法数；dp[0]=1，表示还没迈步的空方案。"
+    },
+    {
+      "title": "分开最后一步",
+      "text": "若最后一步走 1 级，贡献 dp[i-1]；若走 2 级且 i≥2，贡献 dp[i-2]。"
+    },
+    {
+      "title": "从低到高填表",
+      "text": "依赖都来自较低台阶，因此按 i 递增计算，最后取 dp[n]。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示恰好到第 i 级的走法数；dp[0]=1，表示还没迈步的空方案。",
+    "若最后一步走 1 级，贡献 dp[i-1]；若走 2 级且 i≥2，贡献 dp[i-2]。",
+    "计算 dp[i] 前，所有更低台阶的方案数已经正确且不会再改变。"
+  ],
+  "pitfalls": [
+    "把 dp[0] 设为 0，会丢掉直接迈向第 1 或第 2 级的方案。",
+    "把走法当成无序组合，1+2 和 2+1 应算两种。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每级只读取前两个状态；保留整张表便于观察，可再压缩到两个数。"
+  },
+  "functionName": "climbingStairs",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func climbingStairs(n int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func climbingStairs(n int) int {\n\ttrace(\"开始：dp[i] 表示恰好到第 i 级的走法数；dp[0]=1，表示还没迈步的空方案。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := solve(n)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"n\": n}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(n int) int {\n\tdp := make([]int, n+1)\n\tdp[0] = 1\n\tfor i := 1; i <= n; i++ {\n\t\tdp[i] = dp[i-1]\n\t\tif i >= 2 {\n\t\t\tdp[i] += dp[i-2]\n\t\t}\n\t\ttrace(\"把最后走一级和最后走两级的方案相加\", map[string]any{\"array\": dp, \"active\": []int{i}, \"variables\": map[string]any{\"step\": i}})\n\t}\n\treturn dp[n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "n": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 8,
+      "name": "五级台阶"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 1,
+      "name": "不走也是一种方案"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "一级台阶"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 2,
+      "name": "两级台阶"
+    }
+  ],
+  "quiz": {
+    "question": "到第 5 级有 8 种走法，到第 4 级有 5 种；第 6 级有几种？",
+    "options": [
+      "40",
+      "13",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "最后一步来自第 5 级或第 4 级，两类方案相加为 8+5。"
+  }
+}

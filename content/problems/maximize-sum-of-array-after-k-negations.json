@@ -1,0 +1,142 @@
+{
+  "id": "maximize-sum-of-array-after-k-negations",
+  "number": 1005,
+  "title": "K 次取反后最大化的数组和",
+  "englishTitle": "Maximize Sum Of Array After K Negations",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11005,
+  "description": "对非空整数数组恰好执行 k 次取反，每次任选一个元素变号，可反复选同一位置。返回最大的最终元素和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,-1,0,2]，k = 3 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "从最负的数开始翻转，剩余次数两两抵消，若为奇数则翻转绝对值最小的数。",
+  "invariant": "翻转负数的收益是其绝对值的两倍，翻转正数的损失也是其两倍。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,-1,0,2]，k = 3。从最负的数开始翻转，剩余次数两两抵消，若为奇数则翻转绝对值最小的数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "翻转负数的收益是其绝对值的两倍，翻转正数的损失也是其两倍。第 3 步结束时，i = 1，k = 2，sum = 1，x = 0。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [4,2,3]，k = 1 时，答案为 5。即使没有负数也必须用完次数，存在零时可用它吸收剩余次数。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "从最负的数开始翻转，剩余次数两两抵消，若为奇数则翻转绝对值最小的数。"
+  ],
+  "pitfalls": [
+    "即使没有负数也必须用完次数，存在零时可用它吸收剩余次数。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "从最负的数开始翻转，剩余次数两两抵消，若为奇数则翻转绝对值最小的数。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func maximizeSumOfArrayAfterKNegations(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximizeSumOfArrayAfterKNegations(nums []int, k int) int {\n\ttrace(\"开始：从最负的数开始翻转，剩余次数两两抵消，若为奇数则翻转绝对值最小的数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tsum, low := 0, max(nums[len(nums)-1], -nums[0])\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif x < 0 && k > 0 {\n\t\t\t\tx = -x\n\t\t\t\tk--\n\t\t\t}\n\t\t\tlow = min(low, max(x, -x))\n\t\t\tsum += x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，k = %v\", i, x, k), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"k\": k, \"sum\": sum}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn sum - 2*low*(k%2)\n\t}()\n\ttrace(\"完成：翻转负数的收益是其绝对值的两倍，翻转正数的损失也是其两倍。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximizeSumOfArrayAfterKNegations",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      -1,
+      0,
+      2
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          -1,
+          0,
+          2
+        ],
+        "k": 3
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          2,
+          3
+        ],
+        "k": 1
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          -1
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          -4,
+          -3,
+          -2
+        ],
+        "k": 1
+      },
+      "expected": -1,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          5
+        ],
+        "k": 2
+      },
+      "expected": 5,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sum 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "翻转负数的收益是其绝对值的两倍，翻转正数的损失也是其两倍。前一步 sum = 1，这一步 i = 2，k = 2，x = 2，sum = 3。"
+  }
+}

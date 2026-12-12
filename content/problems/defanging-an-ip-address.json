@@ -1,0 +1,110 @@
+{
+  "id": "defanging-an-ip-address",
+  "number": 1108,
+  "title": "IP 地址无效化",
+  "englishTitle": "Defanging an IP Address",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11108,
+  "description": "将一个合法 IPv4 地址中的每个句点替换成 [.]，保留所有数字的原顺序，返回新字符串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 address = \"1.1.1.1\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "按原串逐字节扫描，用构造器为不同字符写入不同长度的片段。",
+  "invariant": "扫描到任意位置，构造器里的内容恰好等于已处理前缀完成替换后的结果。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "address = \"1.1.1.1\"。按原串逐字节扫描，用构造器为不同字符写入不同长度的片段。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "扫描到任意位置，构造器里的内容恰好等于已处理前缀完成替换后的结果。第 4 步结束时，i = 2，out.Len() = 5。先推算 out.Len()，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 \"1[.]1[.]1[.]1\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "address = \"255.100.50.0\" 时，答案为 \"255[.]100[.]50[.]0\"。只扫描原始地址，替换结果中的句点不应重复处理。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "按原串逐字节扫描，用构造器为不同字符写入不同长度的片段。"
+  ],
+  "pitfalls": [
+    "只扫描原始地址，替换结果中的句点不应重复处理。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按原串逐字节扫描，用构造器为不同字符写入不同长度的片段。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func defangingAnIpAddress(address string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func defangingAnIpAddress(address string) string {\n\ttrace(\"开始：按原串逐字节扫描，用构造器为不同字符写入不同长度的片段。\", map[string]any{\"array\": strings.Split(address, \"\")})\n\tanswer := func() string {\n\t\tvar out strings.Builder\n\t\tfor i := range address {\n\t\t\tif address[i] == '.' {\n\t\t\t\tout.WriteString(\"[.]\")\n\t\t\t} else {\n\t\t\t\tout.WriteByte(address[i])\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，out.Len() = %v\", i, out.Len()), map[string]any{\"variables\": map[string]any{\"i\": i, \"out.Len()\": out.Len()}, \"array\": strings.Split(address, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：扫描到任意位置，构造器里的内容恰好等于已处理前缀完成替换后的结果。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "defangingAnIpAddress",
+  "parameters": [
+    {
+      "name": "address",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "address": "1.1.1.1"
+  },
+  "tests": [
+    {
+      "input": {
+        "address": "1.1.1.1"
+      },
+      "expected": "1[.]1[.]1[.]1",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "address": "255.100.50.0"
+      },
+      "expected": "255[.]100[.]50[.]0",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "address": "0.0.0.0"
+      },
+      "expected": "0[.]0[.]0[.]0",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "address": "10.0.1.2"
+      },
+      "expected": "10[.]0[.]1[.]2",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "address": "127.0.0.1"
+      },
+      "expected": "127[.]0[.]0[.]1",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 out.Len() 的值是多少？",
+    "options": [
+      "5",
+      "9",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "扫描到任意位置，构造器里的内容恰好等于已处理前缀完成替换后的结果。前一步 out.Len() = 5，这一步 i = 3，out.Len() = 8。"
+  }
+}

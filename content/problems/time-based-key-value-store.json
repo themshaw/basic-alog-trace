@@ -1,0 +1,269 @@
+{
+  "id": "time-based-key-value-store",
+  "number": 981,
+  "title": "基于时间的键值存储",
+  "englishTitle": "Time Based Key-Value Store",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 1481,
+  "minutes": 40,
+  "description": "set(key,value,t)写入时间版本并输出空串，get(key,t)返回该键时间≤t的最新值，无则空串。所有set时间严格递增，四数组等长。",
+  "constraints": [
+    "四数组等长；ops仅set/get；所有set时间严格递增，时间非负；键非空。"
+  ],
+  "story": "查历史档案时，要找到查询日期之前最后一次改动，而不是离日期最近的一次。",
+  "intuition": "每键版本按时间有序，二分找第一个大于查询时间的位置，再退一步。",
+  "invariant": "二分结束前，lo左侧时间≤查询值，hi及其右侧时间>查询值。",
+  "walkthrough": [
+    {
+      "title": "追加版本",
+      "text": "set保证时间增长，直接加入键对应列表。"
+    },
+    {
+      "title": "上界查找",
+      "text": "get寻找第一个timestamp>t的位置。"
+    },
+    {
+      "title": "回退读取",
+      "text": "位置0表示没有历史，否则取前一个版本。"
+    }
+  ],
+  "hints": [
+    "set保证时间增长，直接加入键对应列表。",
+    "get寻找第一个timestamp>t的位置。"
+  ],
+  "pitfalls": [
+    "取绝对时间距离最近会错误读到未来。",
+    "查询不能改动历史列表。"
+  ],
+  "complexity": {
+    "time": "set均摊 O(1)，get O(log m)",
+    "space": "O(版本数)",
+    "explanation": "m为查询键的版本数量。"
+  },
+  "functionName": "exercise981",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "keys",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]string"
+    },
+    {
+      "name": "timestamps",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "starterCode": "func exercise981(ops []string, keys []string, values []string, timestamps []int) []string {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise981(ops []string, keys []string, values []string, timestamps []int) []string {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, keys, values, timestamps)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, keys []string, values []string, timestamps []int) []string {\n\ttype version struct {\n\t\tt int\n\t\tv string\n\t}\n\tdata := map[string][]version{}\n\tout := []string{}\n\tfor i, op := range ops {\n\t\tanswer := \"\"\n\t\tif op == \"set\" {\n\t\t\tdata[keys[i]] = append(data[keys[i]], version{timestamps[i], values[i]})\n\t\t} else {\n\t\t\tversions := data[keys[i]]\n\t\t\tj := sort.Search(len(versions), func(j int) bool { return versions[j].t > timestamps[i] })\n\t\t\tif j > 0 {\n\t\t\t\tanswer = versions[j-1].v\n\t\t\t}\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"时间上界的前一项是最近历史版本\", map[string]any{\"array\": out, \"variables\": map[string]any{\"key\": keys[i], \"time\": timestamps[i], \"operation\": op}})\n\t}\n\treturn out\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "ops": [
+      "set",
+      "get",
+      "get",
+      "set",
+      "get",
+      "get"
+    ],
+    "keys": [
+      "foo",
+      "foo",
+      "foo",
+      "foo",
+      "foo",
+      "foo"
+    ],
+    "values": [
+      "bar",
+      "",
+      "",
+      "bar2",
+      "",
+      ""
+    ],
+    "timestamps": [
+      1,
+      1,
+      3,
+      4,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "set",
+          "get",
+          "get",
+          "set",
+          "get",
+          "get"
+        ],
+        "keys": [
+          "foo",
+          "foo",
+          "foo",
+          "foo",
+          "foo",
+          "foo"
+        ],
+        "values": [
+          "bar",
+          "",
+          "",
+          "bar2",
+          "",
+          ""
+        ],
+        "timestamps": [
+          1,
+          1,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "expected": [
+        "",
+        "bar",
+        "bar",
+        "",
+        "bar2",
+        "bar2"
+      ],
+      "name": "查询不晚于给定时间"
+    },
+    {
+      "input": {
+        "ops": [
+          "get"
+        ],
+        "keys": [
+          "missing"
+        ],
+        "values": [
+          ""
+        ],
+        "timestamps": [
+          9
+        ]
+      },
+      "expected": [
+        ""
+      ],
+      "name": "缺失键"
+    },
+    {
+      "input": {
+        "ops": [
+          "set",
+          "get"
+        ],
+        "keys": [
+          "x",
+          "x"
+        ],
+        "values": [
+          "a",
+          ""
+        ],
+        "timestamps": [
+          4,
+          3
+        ]
+      },
+      "expected": [
+        "",
+        ""
+      ],
+      "name": "早于最早记录"
+    },
+    {
+      "input": {
+        "ops": [
+          "set",
+          "set",
+          "get",
+          "get"
+        ],
+        "keys": [
+          "a",
+          "b",
+          "a",
+          "b"
+        ],
+        "values": [
+          "x",
+          "y",
+          "",
+          ""
+        ],
+        "timestamps": [
+          1,
+          2,
+          9,
+          9
+        ]
+      },
+      "expected": [
+        "",
+        "",
+        "x",
+        "y"
+      ],
+      "name": "多键独立"
+    },
+    {
+      "input": {
+        "ops": [
+          "set",
+          "set",
+          "get"
+        ],
+        "keys": [
+          "k",
+          "k",
+          "k"
+        ],
+        "values": [
+          "v1",
+          "v2",
+          ""
+        ],
+        "timestamps": [
+          2,
+          7,
+          5
+        ]
+      },
+      "expected": [
+        "",
+        "",
+        "v1"
+      ],
+      "name": "两版本间"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "二分结束前，lo左侧时间≤查询值，hi及其右侧时间>查询值。",
+      "取绝对时间距离最近会错误读到未来。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "每键版本按时间有序，二分找第一个大于查询时间的位置，再退一步。 二分结束前，lo左侧时间≤查询值，hi及其右侧时间>查询值。"
+  }
+}

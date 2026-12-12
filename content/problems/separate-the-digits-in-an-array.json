@@ -1,0 +1,143 @@
+{
+  "id": "separate-the-digits-in-an-array",
+  "number": 2553,
+  "title": "分割数组中数字的数位",
+  "englishTitle": "Separate the Digits in an Array",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12553,
+  "description": "依次拆出每个正整数的所有数位，按原来从左到右的顺序返回。L 是总位数，U 是最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [13,25] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "按十进制文本顺序读取字符。",
+  "invariant": "当前输出是前面全部数字展开后的连接。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [13,25]。按十进制文本顺序读取字符。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "当前输出是前面全部数字展开后的连接。第 2 步结束时，i = 0，out = [1,3]，x = 13。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [1,3,2,5]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [100] 时，答案为 [1,0,0]。数字内部的零必须保留。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "按十进制文本顺序读取字符。"
+  ],
+  "pitfalls": [
+    "数字内部的零必须保留。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(log U)",
+    "explanation": "按十进制文本顺序读取字符。按这一路径，时间为 O(L)，辅助空间为 O(log U)。"
+  },
+  "starterCode": "func separateTheDigitsInAnArray(nums []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func separateTheDigitsInAnArray(nums []int) []int {\n\ttrace(\"开始：按十进制文本顺序读取字符。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tout := []int{}\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tfor _, c := range strconv.Itoa(x) {\n\t\t\t\tout = append(out, int(c-48))\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，out = %v\", i, x, out), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"out\": out}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：当前输出是前面全部数字展开后的连接。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "separateTheDigitsInAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      13,
+      25
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          13,
+          25
+        ]
+      },
+      "expected": [
+        1,
+        3,
+        2,
+        5
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          100
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          8
+        ]
+      },
+      "expected": [
+        7,
+        8
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          90,
+          1
+        ]
+      },
+      "expected": [
+        9,
+        0,
+        1
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 x 的值是多少？",
+    "options": [
+      "25",
+      "13",
+      "26"
+    ],
+    "answer": 0,
+    "explanation": "当前输出是前面全部数字展开后的连接。前一步 x = 13，这一步 i = 1，out = [1,3,2,5]，x = 25。"
+  }
+}

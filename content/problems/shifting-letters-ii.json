@@ -1,0 +1,181 @@
+{
+  "id": "shifting-letters-ii",
+  "number": 2381,
+  "title": "字母移位 II",
+  "englishTitle": "Shifting Letters II",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12381,
+  "description": "对小写串执行 m 次 [l,r,d] 操作。闭区间向后移一位表示 d=1，前移表示 d=0，字母循环。返回最终串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abc\"，shifts = [[0,1,0],[1,2,1],[0,2,1]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "用差分数组记录操作的起点和停止点，最后做前缀和。",
+  "invariant": "处理到位置 i 时，累计量等于所有覆盖该点的净位移。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abc\"，shifts = [[0,1,0],[1,2,1],[0,2,1]]。用差分数组记录操作的起点和停止点，最后做前缀和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "处理到位置 i 时，累计量等于所有覆盖该点的净位移。第 2 步结束时，d = 0，i = 0，string(out) = \"abc\"。先推算 d，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"ace\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"a\"，shifts = [[0,0,0]] 时，答案为 \"z\"。负数取模后要调整成 0 到 25。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "用差分数组记录操作的起点和停止点，最后做前缀和。"
+  ],
+  "pitfalls": [
+    "负数取模后要调整成 0 到 25。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n)",
+    "explanation": "用差分数组记录操作的起点和停止点，最后做前缀和。按这一路径，时间为 O(n+m)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func shiftingLettersIi(s string, shifts [][]int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func shiftingLettersIi(s string, shifts [][]int) string {\n\ttrace(\"开始：用差分数组记录操作的起点和停止点，最后做前缀和。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\ta := make([]int, len(s)+1)\n\t\tfor _, p := range shifts {\n\t\t\tv := 2*p[2] - 1\n\t\t\ta[p[0]] += v\n\t\t\ta[p[1]+1] -= v\n\t\t}\n\t\tout := []byte(s)\n\t\td := 0\n\t\tfor i := range out {\n\t\t\td += a[i]\n\t\t\tout[i] = byte((int(s[i]-97)+d%26+26)%26 + 97)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，d = %v，string(out) = %v\", i, d, string(out)), map[string]any{\"variables\": map[string]any{\"i\": i, \"d\": d, \"string(out)\": string(out)}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：处理到位置 i 时，累计量等于所有覆盖该点的净位移。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shiftingLettersIi",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "shifts",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abc",
+    "shifts": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abc",
+        "shifts": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": "ace",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "a",
+        "shifts": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": "z",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "z",
+        "shifts": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": "a",
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "s": "bb",
+        "shifts": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": "bb",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "az",
+        "shifts": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": "ba",
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 d 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "处理到位置 i 时，累计量等于所有覆盖该点的净位移。前一步 d = 0，这一步 i = 1，string(out) = \"acc\"，d = 1。"
+  }
+}

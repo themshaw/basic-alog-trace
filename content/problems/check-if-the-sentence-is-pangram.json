@@ -1,0 +1,110 @@
+{
+  "id": "check-if-the-sentence-is-pangram",
+  "number": 1832,
+  "title": "判断句子是否为全字母句",
+  "englishTitle": "Check if the Sentence Is Pangram",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11832,
+  "description": "判断给定小写串是否覆盖全部 26 个字母。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 sentence = \"thequickbrownfoxjumpsoverthelazydog\" 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "用一个整数的低 26 位标记字母是否出现。",
+  "invariant": "每个位置只能从未见变成已见。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "sentence = \"thequickbrownfoxjumpsoverthelazydog\"。用一个整数的低 26 位标记字母是否出现。"
+    },
+    {
+      "title": "停在第 19 步",
+      "text": "每个位置只能从未见变成已见。第 19 步结束时，i = 17，mask = 14378934。先推算 mask，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 37 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "sentence = \"leetcode\" 时，答案为 false。重复字母用按位或，不能用加法进位。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "用一个整数的低 26 位标记字母是否出现。"
+  ],
+  "pitfalls": [
+    "重复字母用按位或，不能用加法进位。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "用一个整数的低 26 位标记字母是否出现。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfTheSentenceIsPangram(sentence string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfTheSentenceIsPangram(sentence string) bool {\n\ttrace(\"开始：用一个整数的低 26 位标记字母是否出现。\", map[string]any{\"array\": strings.Split(sentence, \"\")})\n\tanswer := func() bool {\n\t\tmask := 0\n\t\tfor i := 0; i < len(sentence); i++ {\n\t\t\tc := rune(sentence[i])\n\t\t\tmask |= 1 << (c - 97)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，位掩码 = %v\", i, mask), map[string]any{\"variables\": map[string]any{\"i\": i, \"mask\": mask}, \"array\": strings.Split(sentence, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn mask == (1<<26)-1\n\t}()\n\ttrace(\"完成：每个位置只能从未见变成已见。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfTheSentenceIsPangram",
+  "parameters": [
+    {
+      "name": "sentence",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "sentence": "thequickbrownfoxjumpsoverthelazydog"
+  },
+  "tests": [
+    {
+      "input": {
+        "sentence": "thequickbrownfoxjumpsoverthelazydog"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "sentence": "leetcode"
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "sentence": "a"
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "sentence": "abcdefghijklmnopqrstuvwxyz"
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "sentence": "abcdefghijklmnopqrstuvwxyy"
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 20 步。此时 mask 的值是多少？",
+    "options": [
+      "14383031",
+      "14383030",
+      "14378934"
+    ],
+    "answer": 1,
+    "explanation": "每个位置只能从未见变成已见。前一步 mask = 14378934，这一步 i = 18，mask = 14383030。"
+  }
+}

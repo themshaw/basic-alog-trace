@@ -1,0 +1,132 @@
+{
+  "id": "ways-to-make-a-fair-array",
+  "number": 1664,
+  "title": "生成平衡数组的方案数",
+  "englishTitle": "Ways to Make a Fair Array",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11664,
+  "description": "恰好删除一个下标后，令新数组偶数下标与奇数下标的元素和相同。求可删除下标数，下标从 0 起。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,1,6,4] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "将偶数下标视作正贡献、奇数视作负贡献，分别维护左右两段的差。",
+  "invariant": "删除后左边符号不变，右边符号全部反转，因此原左右差相等时新数组平衡。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,1,6,4]。将偶数下标视作正贡献、奇数视作负贡献，分别维护左右两段的差。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "删除后左边符号不变，右边符号全部反转，因此原左右差相等时新数组平衡。第 3 步结束时，i = 1，left = 2，right = 2，ways = 1。先推算 right，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1] 时，答案为 1。比较时要先从右侧扣掉待删除的值。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "将偶数下标视作正贡献、奇数视作负贡献，分别维护左右两段的差。"
+  ],
+  "pitfalls": [
+    "比较时要先从右侧扣掉待删除的值。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "将偶数下标视作正贡献、奇数视作负贡献，分别维护左右两段的差。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func waysToMakeAFairArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func waysToMakeAFairArray(nums []int) int {\n\ttrace(\"开始：将偶数下标视作正贡献、奇数视作负贡献，分别维护左右两段的差。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tleft, right, ways := 0, 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif i%2 == 0 {\n\t\t\t\tright += x\n\t\t\t} else {\n\t\t\t\tright -= x\n\t\t\t}\n\t\t}\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif i%2 == 1 {\n\t\t\t\tx = -x\n\t\t\t}\n\t\t\tright -= x\n\t\t\tif left == right {\n\t\t\t\tways++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，右界 = %v\", i, left, right), map[string]any{\"variables\": map[string]any{\"i\": i, \"left\": left, \"right\": right, \"ways\": ways}, \"array\": nums, \"active\": []int{i}})\n\t\t\tleft += x\n\t\t}\n\t\treturn ways\n\t}()\n\ttrace(\"完成：删除后左边符号不变，右边符号全部反转，因此原左右差相等时新数组平衡。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "waysToMakeAFairArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      1,
+      6,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          6,
+          4
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 right 的值是多少？",
+    "options": [
+      "-3",
+      "-4",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "删除后左边符号不变，右边符号全部反转，因此原左右差相等时新数组平衡。前一步 right = 2，这一步 i = 2，left = 1，ways = 1，right = -4。"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "maximize-the-confusion-of-an-exam",
+  "number": 2024,
+  "title": "考试的最大困扰度",
+  "englishTitle": "Maximize the Confusion of an Exam",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12024,
+  "description": "将由 T、F 组成的答案串至多修改 k 个位置，求能得到的最长相同字符连续段。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 answerKey = \"TTFF\"，k = 2 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "窗口维护两种字符数量，较少的那种就是需要修改的数量。",
+  "invariant": "某个窗口两种字符都超过预算时，向右扩展也不可能恢复，必须收缩左端。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "answerKey = \"TTFF\"，k = 2。窗口维护两种字符数量，较少的那种就是需要修改的数量。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "某个窗口两种字符都超过预算时，向右扩展也不可能恢复，必须收缩左端。第 3 步结束时，best = 2，i = 1，left = 0。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "answerKey = \"TFFT\"，k = 1 时，答案为 3。目标字母可以随窗口变化。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "窗口维护两种字符数量，较少的那种就是需要修改的数量。"
+  ],
+  "pitfalls": [
+    "目标字母可以随窗口变化。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "窗口维护两种字符数量，较少的那种就是需要修改的数量。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximizeTheConfusionOfAnExam(answerKey string, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximizeTheConfusionOfAnExam(answerKey string, k int) int {\n\ttrace(\"开始：窗口维护两种字符数量，较少的那种就是需要修改的数量。\", map[string]any{\"array\": strings.Split(answerKey, \"\")})\n\tanswer := func() int {\n\t\tfreq := [128]int{}\n\t\tleft, best := 0, 0\n\t\tfor i := range answerKey {\n\t\t\tfreq[answerKey[i]]++\n\t\t\tfor min(freq[70], freq[84]) > k {\n\t\t\t\tfreq[answerKey[left]]--\n\t\t\t\tleft++\n\t\t\t}\n\t\t\tbest = max(best, i-left+1)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，当前最优 = %v\", i, left, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"left\": left, \"best\": best}, \"array\": strings.Split(answerKey, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：某个窗口两种字符都超过预算时，向右扩展也不可能恢复，必须收缩左端。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximizeTheConfusionOfAnExam",
+  "parameters": [
+    {
+      "name": "answerKey",
+      "goType": "string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "answerKey": "TTFF",
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "answerKey": "TTFF",
+        "k": 2
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "answerKey": "TFFT",
+        "k": 1
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "answerKey": "TTFTTFTT",
+        "k": 1
+      },
+      "expected": 5,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "answerKey": "T",
+        "k": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "answerKey": "TFTFT",
+        "k": 1
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "某个窗口两种字符都超过预算时，向右扩展也不可能恢复，必须收缩左端。前一步 best = 2，这一步 i = 2，left = 0，best = 3。"
+  }
+}

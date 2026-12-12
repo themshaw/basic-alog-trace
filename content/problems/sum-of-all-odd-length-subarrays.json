@@ -1,0 +1,135 @@
+{
+  "id": "sum-of-all-odd-length-subarrays",
+  "number": 1588,
+  "title": "所有奇数长度子数组的和",
+  "englishTitle": "Sum of All Odd Length Subarrays",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11588,
+  "description": "求正整数数组中所有奇数长度连续子数组的元素总和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [1,4,2,5,3] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "反过来固定一个元素，数有多少个奇数长度的区间把它圈在里面。",
+  "invariant": "左端有 i+1 种，右端有 n−i 种。左右延伸量同奇偶时长度为奇数，占组合数的一半向上取整。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [1,4,2,5,3]。反过来固定一个元素，数有多少个奇数长度的区间把它圈在里面。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "左端有 i+1 种，右端有 n−i 种。左右延伸量同奇偶时长度为奇数，占组合数的一半向上取整。第 3 步结束时，ans = 19，i = 1，ways = 4，x = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 58。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [2] 时，答案为 2。先求组合数再向上取整，不能把两个因子分别折半。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "反过来固定一个元素，数有多少个奇数长度的区间把它圈在里面。"
+  ],
+  "pitfalls": [
+    "先求组合数再向上取整，不能把两个因子分别折半。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "反过来固定一个元素，数有多少个奇数长度的区间把它圈在里面。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func sumOfAllOddLengthSubarrays(arr []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func sumOfAllOddLengthSubarrays(arr []int) int {\n\ttrace(\"开始：反过来固定一个元素，数有多少个奇数长度的区间把它圈在里面。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range arr {\n\t\t\tx := arr[i]\n\t\t\tways := ((i+1)*(len(arr)-i) + 1) / 2\n\t\t\tans += x * ways\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，ways = %v\", i, x, ways), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"ways\": ways, \"ans\": ans}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：左端有 i+1 种，右端有 n−i 种。左右延伸量同奇偶时长度为奇数，占组合数的一半向上取整。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumOfAllOddLengthSubarrays",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      1,
+      4,
+      2,
+      5,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          1,
+          4,
+          2,
+          5,
+          3
+        ]
+      },
+      "expected": 58,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 12,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 10,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "19",
+      "30",
+      "29"
+    ],
+    "answer": 2,
+    "explanation": "左端有 i+1 种，右端有 n−i 种。左右延伸量同奇偶时长度为奇数，占组合数的一半向上取整。前一步 ans = 19，这一步 i = 2，ways = 5，x = 2，ans = 29。"
+  }
+}

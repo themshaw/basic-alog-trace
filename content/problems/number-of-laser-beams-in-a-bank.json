@@ -1,0 +1,132 @@
+{
+  "id": "number-of-laser-beams-in-a-bank",
+  "number": 2125,
+  "title": "银行中的激光束数量",
+  "englishTitle": "Number of Laser Beams in a Bank",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12125,
+  "description": "银行平面图每行是二进制串，1 表示设备。位于不同行的两个设备之间，若中间所有行都无设备，则有一道光束。求光束总数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 bank = [\"011001\",\"000000\",\"010100\",\"001000\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "跳过空行，记录上一非空行的设备数。",
+  "invariant": "相邻两条非空行之间任取一对设备都能连线，数量为两行计数的乘积。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "bank = [\"011001\",\"000000\",\"010100\",\"001000\"]。跳过空行，记录上一非空行的设备数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "相邻两条非空行之间任取一对设备都能连线，数量为两行计数的乘积。第 3 步结束时，ans = 0，count = 0，i = 1。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "bank = [\"0\"] 时，答案为 0。遇到空行不能清除上一个计数。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "跳过空行，记录上一非空行的设备数。"
+  ],
+  "pitfalls": [
+    "遇到空行不能清除上一个计数。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "跳过空行，记录上一非空行的设备数。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfLaserBeamsInABank(bank []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfLaserBeamsInABank(bank []string) int {\n\ttrace(\"开始：跳过空行，记录上一非空行的设备数。\", map[string]any{\"array\": bank})\n\tanswer := func() int {\n\t\tprev, ans := 0, 0\n\t\tfor i := range bank {\n\t\t\trow := bank[i]\n\t\t\tcount := strings.Count(row, \"1\")\n\t\t\tif count > 0 {\n\t\t\t\tans += prev * count\n\t\t\t\tprev = count\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，计数 = %v，答案 = %v\", i, count, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"count\": count, \"ans\": ans}, \"array\": bank, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：相邻两条非空行之间任取一对设备都能连线，数量为两行计数的乘积。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfLaserBeamsInABank",
+  "parameters": [
+    {
+      "name": "bank",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "bank": [
+      "011001",
+      "000000",
+      "010100",
+      "001000"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "bank": [
+          "011001",
+          "000000",
+          "010100",
+          "001000"
+        ]
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "bank": [
+          "0"
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "bank": [
+          "1"
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "bank": [
+          "11",
+          "11"
+        ]
+      },
+      "expected": 4,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "bank": [
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 count 的值是多少？",
+    "options": [
+      "0",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "相邻两条非空行之间任取一对设备都能连线，数量为两行计数的乘积。前一步 count = 0，这一步 ans = 6，i = 2，count = 2。"
+  }
+}

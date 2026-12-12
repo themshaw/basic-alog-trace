@@ -1,0 +1,194 @@
+{
+  "id": "number-of-operations-to-make-network-connected",
+  "number": 1319,
+  "title": "连通网络的操作次数",
+  "englishTitle": "Number of Operations to Make Network Connected",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 2319,
+  "minutes": 30,
+  "description": "n台电脑编号0到n-1，已有无向线缆connections。一次操作可拔下一条线缆改接任意两台电脑，求让网络连通的最少次数；不可能返回-1。",
+  "story": "已经连通的一团电脑可以视为一个大节点，连接c个大节点至少需要c-1根可移动线。",
+  "intuition": "总线缆不足n-1直接不可能；否则多余线缆足以把全部连通分量接起来。",
+  "invariant": "并查集中的分量数随成功合并减少1，最终分量数决定需要的新连接数。",
+  "walkthrough": [
+    {
+      "title": "先数线缆",
+      "text": "不足n-1时无需继续搜索。"
+    },
+    {
+      "title": "合并已有连接",
+      "text": "每次连接不同分量才减少计数。"
+    },
+    {
+      "title": "连接各分量",
+      "text": "返回components-1。"
+    }
+  ],
+  "hints": [
+    "不足n-1时无需继续搜索。",
+    "总线缆不足n-1直接不可能；否则多余线缆足以把全部连通分量接起来。"
+  ],
+  "pitfalls": [
+    "把每条边都当作成功合并，会把环算成减少分量。",
+    "只看分量数量而不检查线缆总量可能错误返回可行。"
+  ],
+  "complexity": {
+    "time": "O(n+E·α(n))",
+    "space": "O(n)",
+    "explanation": "初始化n个分量，压缩路径并按大小合并。"
+  },
+  "constraints": [
+    "1≤n≤10000；边端点为0到n-1",
+    "无自环、无重复无向边"
+  ],
+  "functionName": "numberOfOperationsToMakeNetworkConnected",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "connections",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func numberOfOperationsToMakeNetworkConnected(n int, connections [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func numberOfOperationsToMakeNetworkConnected(n int, connections [][]int) int {\n\ttrace(\"开始：不足n-1时无需继续搜索。\", map[string]any{\"variables\": map[string]any{\"电脑数\": n, \"线缆数\": len(connections)}})\n\tanswer := solve(n, connections)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(n int, connections [][]int) int {\n\tif len(connections) < n-1 {\n\t\treturn -1\n\t}\n\tparent, size := make([]int, n), make([]int, n)\n\tfor i := range parent {\n\t\tparent[i] = i\n\t\tsize[i] = 1\n\t}\n\tcount := n\n\tvar find func(int) int\n\tfind = func(x int) int {\n\t\tif parent[x] != x {\n\t\t\tparent[x] = find(parent[x])\n\t\t}\n\t\treturn parent[x]\n\t}\n\tfor _, e := range connections {\n\t\ta, b := find(e[0]), find(e[1])\n\t\tif a != b {\n\t\t\tif size[a] < size[b] {\n\t\t\t\ta, b = b, a\n\t\t\t}\n\t\t\tparent[b] = a\n\t\t\tsize[a] += size[b]\n\t\t\tcount--\n\t\t}\n\t\ttrace(\"连接不同分量才减少一次分量计数\", map[string]any{\"array\": parent, \"variables\": map[string]any{\"连通分量\": count, \"还需重接\": count - 1}})\n\t}\n\treturn count - 1\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "n": 4,
+    "connections": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4,
+        "connections": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "挪一条冗余线"
+    },
+    {
+      "input": {
+        "n": 6,
+        "connections": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "三个分量"
+    },
+    {
+      "input": {
+        "n": 6,
+        "connections": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": -1,
+      "name": "线缆不足"
+    },
+    {
+      "input": {
+        "n": 1,
+        "connections": []
+      },
+      "expected": 0,
+      "name": "一台电脑"
+    },
+    {
+      "input": {
+        "n": 4,
+        "connections": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "已经连通"
+    }
+  ],
+  "quiz": {
+    "question": "理解「连通网络的操作次数」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "并查集中的分量数随成功合并减少1，最终分量数决定需要的新连接数。",
+      "把每条边都当作成功合并，会把环算成减少分量。"
+    ],
+    "answer": 1,
+    "explanation": "总线缆不足n-1直接不可能；否则多余线缆足以把全部连通分量接起来。 并查集中的分量数随成功合并减少1，最终分量数决定需要的新连接数。"
+  }
+}

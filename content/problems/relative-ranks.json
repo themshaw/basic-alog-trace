@@ -1,0 +1,137 @@
+{
+  "id": "relative-ranks",
+  "number": 506,
+  "title": "相对名次",
+  "englishTitle": "Relative Ranks",
+  "topic": "heap",
+  "difficulty": "easy",
+  "order": 3,
+  "minutes": 20,
+  "description": "成绩互不相同。按成绩降序给前三名标注 Gold Medal、Silver Medal、Bronze Medal，其余标注名次字符串，结果保持选手原输入顺序。\n\n题号参考：https://leetcode.com/problems/relative-ranks/",
+  "constraints": [
+    "1 ≤ score.length ≤ 1000；所有成绩互不相同。"
+  ],
+  "story": "颁奖时按成绩叫人上台，但成绩单必须按原座位发回。每个堆元素随身带着自己的原始座位号。",
+  "intuition": "保存 [-成绩,原下标]，让最高分先弹出。 第 1 到 3 名用奖牌文字，之后用数字字符串。 把标签写到答案的原下标，避免输出颁奖顺序。",
+  "invariant": "每次弹出者的排名等于已弹出人数加一，答案写入位置始终对应原选手。",
+  "walkthrough": [
+    {
+      "title": "成绩和下标一起入堆",
+      "text": "保存 [-成绩,原下标]，让最高分先弹出。"
+    },
+    {
+      "title": "依次授予名次",
+      "text": "第 1 到 3 名用奖牌文字，之后用数字字符串。"
+    },
+    {
+      "title": "放回原座位",
+      "text": "把标签写到答案的原下标，避免输出颁奖顺序。"
+    }
+  ],
+  "hints": [
+    "保存 [-成绩,原下标]，让最高分先弹出。",
+    "第 1 到 3 名用奖牌文字，之后用数字字符串。",
+    "每次弹出者的排名等于已弹出人数加一，答案写入位置始终对应原选手。"
+  ],
+  "pitfalls": [
+    "直接 append 奖牌会得到按成绩排序的列表，丢失原输入位置。",
+    "第 4 名开始应写数字字符串而不是奖牌。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "建堆 O(n)，弹出 n 次；堆与结果数组各 O(n)。"
+  },
+  "functionName": "relativeRanks",
+  "parameters": [
+    {
+      "name": "score",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "starterCode": "func relativeRanks(score []int) []string {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func relativeRanks(score []int) []string {\n\ttrace(\"开始：保存 [-成绩,原下标]，让最高分先弹出。\", map[string]any{\"array\": score})\n\tanswer := solve(score)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": score, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(score []int) []string {\n\th := &pairHeap{}\n\tfor i, s := range score {\n\t\t*h = append(*h, []int{-s, i})\n\t}\n\theap.Init(h)\n\tans := make([]string, len(score))\n\tmedals := []string{\"Gold Medal\", \"Silver Medal\", \"Bronze Medal\"}\n\tfor rank := 1; h.Len() > 0; rank++ {\n\t\tp := heap.Pop(h).([]int)\n\t\tlabel := strconv.Itoa(rank)\n\t\tif rank <= 3 {\n\t\t\tlabel = medals[rank-1]\n\t\t}\n\t\tans[p[1]] = label\n\t\ttrace(\"按成绩授予名次，再写回原选手位置\", map[string]any{\"array\": score, \"active\": []int{p[1]}, \"auxiliary\": ans, \"variables\": map[string]any{\"rank\": rank}})\n\t}\n\treturn ans\n}\n\ntype pairHeap [][]int\n\nfunc (h pairHeap) Len() int { return len(h) }\nfunc (h pairHeap) Less(i, j int) bool {\n\tif h[i][0] != h[j][0] {\n\t\treturn h[i][0] < h[j][0]\n\t}\n\treturn h[i][1] < h[j][1]\n}\nfunc (h pairHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }\nfunc (h *pairHeap) Push(v any)   { *h = append(*h, v.([]int)) }\nfunc (h *pairHeap) Pop() any     { a := *h; v := a[len(a)-1]; *h = a[:len(a)-1]; return v }",
+  "visualization": "array",
+  "defaultInput": {
+    "score": [
+      40,
+      10,
+      30,
+      20
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "score": [
+          40,
+          10,
+          30,
+          20
+        ]
+      },
+      "expected": [
+        "Gold Medal",
+        "4",
+        "Silver Medal",
+        "Bronze Medal"
+      ],
+      "name": "还原输入顺序"
+    },
+    {
+      "input": {
+        "score": [
+          7
+        ]
+      },
+      "expected": [
+        "Gold Medal"
+      ],
+      "name": "一个选手"
+    },
+    {
+      "input": {
+        "score": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        "Silver Medal",
+        "Gold Medal"
+      ],
+      "name": "两名选手"
+    },
+    {
+      "input": {
+        "score": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        "Gold Medal",
+        "Silver Medal",
+        "Bronze Medal",
+        "4",
+        "5"
+      ],
+      "name": "完整领奖台"
+    }
+  ],
+  "quiz": {
+    "question": "成绩 [10,30,20] 对应的标签应该怎样放？",
+    "options": [
+      "[Gold,Silver,Bronze]",
+      "[Silver,Gold,Bronze]",
+      "[Bronze,Gold,Silver]"
+    ],
+    "answer": 2,
+    "explanation": "排名按成绩确定，结果位置仍按原输入下标恢复。"
+  }
+}

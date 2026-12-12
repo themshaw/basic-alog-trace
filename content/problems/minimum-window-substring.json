@@ -1,0 +1,124 @@
+{
+  "id": "minimum-window-substring",
+  "number": 76,
+  "title": "最小覆盖子串",
+  "englishTitle": "Minimum Window Substring",
+  "topic": "sliding-window",
+  "difficulty": "hard",
+  "order": 1076,
+  "minutes": 40,
+  "description": "返回s中覆盖t所有字符及其重复次数的最短连续子串。不存在或t为空返回空串，允许任意并列最短合法答案。",
+  "story": "从一排货架上圈出一段，清单上的每种货物数量都要够，货齐后尽量从左边退掉多余货。",
+  "intuition": "右端补足缺货量，满足后不断收缩左端直到再次不足。",
+  "invariant": "missing记录当前窗口仍缺少的字符总数量，重复需求逐个计算。",
+  "walkthrough": [
+    {
+      "title": "建立需求",
+      "text": "统计t每种字符次数。"
+    },
+    {
+      "title": "扩张补货",
+      "text": "右端加入一个字符，确有需求才减少missing。"
+    },
+    {
+      "title": "收缩优化",
+      "text": "missing为0时记录更短窗口，并尝试移除左端。"
+    }
+  ],
+  "pitfalls": [
+    "t中的重复字符需要足够次数，仅比较种类数不够。",
+    "移除左端后可能重新变得无效。"
+  ],
+  "hints": [
+    "统计t每种字符次数。",
+    "右端补足缺货量，满足后不断收缩左端直到再次不足。"
+  ],
+  "quiz": {
+    "question": "什么时候移除左端会让窗口失效？",
+    "options": [
+      "窗口长度是偶数时",
+      "移除的字符曾在t出现就一定失效",
+      "该字符数量从刚好够用变为不足"
+    ],
+    "answer": 2,
+    "explanation": "该字符数量从刚好够用变为不足。missing记录当前窗口仍缺少的字符总数量，重复需求逐个计算。"
+  },
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "每个指针只向右走一次，ASCII需求表固定256格。"
+  },
+  "constraints": [
+    "s、t为ASCII字符串，长度0到2000；t为空时返回空串。"
+  ],
+  "functionName": "minimumWindowSubstring",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func minimumWindowSubstring(s string, t string) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func minimumWindowSubstring(s string, t string) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tif len(t) == 0 {\n\t\t\ttrace(\"空需求按约定返回空串\", map[string]any{\"result\": \"\"})\n\t\t\treturn \"\"\n\t\t}\n\t\tneed := [256]int{}\n\t\tfor i := 0; i < len(t); i++ {\n\t\t\tneed[t[i]]++\n\t\t}\n\t\tmissing, left, start, best := len(t), 0, 0, len(s)+1\n\t\tfor right := 0; right < len(s); right++ {\n\t\t\tc := s[right]\n\t\t\tif need[c] > 0 {\n\t\t\t\tmissing--\n\t\t\t}\n\t\t\tneed[c]--\n\n\t\t\ttrace(\"右端加入字符，补齐缺少的数量\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"missing\": missing}})\n\n\t\t\tfor missing == 0 {\n\t\t\t\tif right-left+1 < best {\n\t\t\t\t\tstart, best = left, right-left+1\n\t\t\t\t}\n\t\t\t\tc = s[left]\n\t\t\t\tneed[c]++\n\t\t\t\tif need[c] > 0 {\n\t\t\t\t\tmissing++\n\t\t\t\t}\n\t\t\t\tleft++\n\n\t\t\t\ttrace(\"货物已齐，尝试缩短左边界\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"missing\": missing, \"best\": best}})\n\n\t\t\t}\n\t\t}\n\t\tif best > len(s) {\n\t\t\treturn \"\"\n\t\t}\n\t\treturn s[start : start+best]\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "ADOBECODEBANC",
+    "t": "ABC"
+  },
+  "tests": [
+    {
+      "name": "多次扩缩",
+      "input": {
+        "s": "ADOBECODEBANC",
+        "t": "ABC"
+      },
+      "expected": "BANC"
+    },
+    {
+      "name": "完全相同",
+      "input": {
+        "s": "a",
+        "t": "a"
+      },
+      "expected": "a"
+    },
+    {
+      "name": "数量不足",
+      "input": {
+        "s": "a",
+        "t": "aa"
+      },
+      "expected": ""
+    },
+    {
+      "name": "重复需求",
+      "input": {
+        "s": "aaab",
+        "t": "aab"
+      },
+      "expected": "aab"
+    },
+    {
+      "name": "空需求",
+      "input": {
+        "s": "ab",
+        "t": ""
+      },
+      "expected": ""
+    },
+    {
+      "name": "并列最短",
+      "input": {
+        "s": "abxba",
+        "t": "ab"
+      },
+      "expected": "ab"
+    }
+  ]
+}

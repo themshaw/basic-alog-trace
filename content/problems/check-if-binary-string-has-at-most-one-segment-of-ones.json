@@ -1,0 +1,110 @@
+{
+  "id": "check-if-binary-string-has-at-most-one-segment-of-ones",
+  "number": 1784,
+  "title": "检查二进制字符串字段",
+  "englishTitle": "Check if Binary String Has at Most One Segment of Ones",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11784,
+  "description": "给定以 1 开头的二进制串，判断所有的 1 是否连续成单独一段。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"1001\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "从第二位起检查是否出现从 0 到 1 的回升。",
+  "invariant": "首位已经开启第一段，此后的每次回升都会开启多余的一段。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"1001\"。从第二位起检查是否出现从 0 到 1 的回升。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "首位已经开启第一段，此后的每次回升都会开启多余的一段。第 2 步结束时，i = 1，rise = false。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 false。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"1\" 时，答案为 true。初始为 1 是判据成立的前提。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "从第二位起检查是否出现从 0 到 1 的回升。"
+  ],
+  "pitfalls": [
+    "初始为 1 是判据成立的前提。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从第二位起检查是否出现从 0 到 1 的回升。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfBinaryStringHasAtMostOneSegmentOfOnes(s string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfBinaryStringHasAtMostOneSegmentOfOnes(s string) bool {\n\ttrace(\"开始：从第二位起检查是否出现从 0 到 1 的回升。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() bool {\n\t\tfor i := 1; i < len(s); i++ {\n\t\t\trise := s[i-1] == 48 && s[i] == 49\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，rise = %v\", i, rise), map[string]any{\"variables\": map[string]any{\"i\": i, \"rise\": rise}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t\tif rise {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：首位已经开启第一段，此后的每次回升都会开启多余的一段。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfBinaryStringHasAtMostOneSegmentOfOnes",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "1001"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "1001"
+      },
+      "expected": false,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "1"
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "1100"
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "111"
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "1010"
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 i 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "首位已经开启第一段，此后的每次回升都会开启多余的一段。前一步 i = 1，这一步 rise = false，i = 2。"
+  }
+}

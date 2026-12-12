@@ -1,0 +1,112 @@
+{
+  "id": "power-of-four",
+  "number": 342,
+  "title": "4的幂",
+  "englishTitle": "Power of Four",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1342,
+  "minutes": 18,
+  "description": "判断n是否等于4的某个非负整数次幂。负数与0不满足。",
+  "story": "4的幂在二进制中只有一盏灯，而且只能亮在从右起第1、3、5等奇数编号的位置。",
+  "intuition": "先确认是2的幂，再要求唯一1落在掩码0x55555555允许的位置。",
+  "invariant": "掩码保留二进制下标0、2、4等偶数位置。",
+  "walkthrough": [
+    {
+      "title": "检查正数",
+      "text": "避免零和负数。"
+    },
+    {
+      "title": "检查单个1",
+      "text": "使用n&(n-1)==0。"
+    },
+    {
+      "title": "检查位置",
+      "text": "唯一1必须与偶数位掩码相交。"
+    }
+  ],
+  "pitfalls": [
+    "8是2的幂但不是4的幂，不能只检查一个1。"
+  ],
+  "hints": [
+    "避免零和负数。",
+    "先确认是2的幂，再要求唯一1落在掩码0x55555555允许的位置。"
+  ],
+  "quiz": {
+    "question": "为什么16通过而8失败？",
+    "options": [
+      "16的1在下标4，8的1在下标3",
+      "16有四个1",
+      "8不是2的幂"
+    ],
+    "answer": 0,
+    "explanation": "16的1在下标4，8的1在下标3。掩码保留二进制下标0、2、4等偶数位置。"
+  },
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "固定32位掩码与常数次位操作。"
+  },
+  "constraints": [
+    "n为32位有符号整数。"
+  ],
+  "functionName": "powerOfFour",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func powerOfFour(n int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func powerOfFour(n int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tsingle := n > 0 && (n&(n-1)) == 0\n\t\tposition := n & 0x55555555\n\n\t\ttrace(\"检查唯一1是否位于偶数下标\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%032b\", uint32(n)), \"\"), \"auxiliary\": strings.Split(fmt.Sprintf(\"%032b\", uint32(position)), \"\"), \"variables\": map[string]any{\"singleBit\": single, \"allowedBit\": position, \"mask\": \"01010101010101010101010101010101\"}})\n\n\t\treturn single && position != 0\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 16
+  },
+  "tests": [
+    {
+      "name": "偶数位",
+      "input": {
+        "n": 16
+      },
+      "expected": true
+    },
+    {
+      "name": "零次幂",
+      "input": {
+        "n": 1
+      },
+      "expected": true
+    },
+    {
+      "name": "奇数位",
+      "input": {
+        "n": 8
+      },
+      "expected": false
+    },
+    {
+      "name": "零",
+      "input": {
+        "n": 0
+      },
+      "expected": false
+    },
+    {
+      "name": "负数",
+      "input": {
+        "n": -4
+      },
+      "expected": false
+    },
+    {
+      "name": "更高偶数位",
+      "input": {
+        "n": 64
+      },
+      "expected": true
+    }
+  ]
+}

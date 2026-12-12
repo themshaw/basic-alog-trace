@@ -1,0 +1,174 @@
+{
+  "id": "plates-between-candles",
+  "number": 2055,
+  "title": "蜡烛之间的盘子",
+  "englishTitle": "Plates Between Candles",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12055,
+  "description": "字符串用星号表示盘子，竖线表示蜡烛。对每个闭区间查询 [l,r]，统计该区间内左右都至少有一根蜡烛的盘子数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"**|**|***|\"，queries = [[2,5],[5,9]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "预处理每个位置左侧和右侧最近蜡烛下标，以及盘子前缀和。",
+  "invariant": "所有有效盘子严格位于区间首末两根蜡烛之间。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"**|**|***|\"，queries = [[2,5],[5,9]]。预处理每个位置左侧和右侧最近蜡烛下标，以及盘子前缀和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "所有有效盘子严格位于区间首末两根蜡烛之间。第 2 步结束时，ans[j] = 2，j = 0，l = 2，r = 5。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [2,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"|||\"，queries = [[0,2]] 时，答案为 [0]。少于两根蜡烛时不能直接拿无效下标访问前缀表。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "预处理每个位置左侧和右侧最近蜡烛下标，以及盘子前缀和。"
+  ],
+  "pitfalls": [
+    "少于两根蜡烛时不能直接拿无效下标访问前缀表。"
+  ],
+  "complexity": {
+    "time": "O(n+q)",
+    "space": "O(n)",
+    "explanation": "预处理每个位置左侧和右侧最近蜡烛下标，以及盘子前缀和。按这一路径，时间为 O(n+q)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func platesBetweenCandles(s string, queries [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func platesBetweenCandles(s string, queries [][]int) []int {\n\ttrace(\"开始：预处理每个位置左侧和右侧最近蜡烛下标，以及盘子前缀和。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() []int {\n\t\tn := len(s)\n\t\tleft, right, sum := make([]int, n), make([]int, n), make([]int, n+1)\n\t\tlast := -1\n\t\tfor i := range s {\n\t\t\tsum[i+1] = sum[i]\n\t\t\tif s[i] == 124 {\n\t\t\t\tlast = i\n\t\t\t} else {\n\t\t\t\tsum[i+1]++\n\t\t\t}\n\t\t\tleft[i] = last\n\t\t}\n\t\tlast = n\n\t\tfor i := n - 1; i >= 0; i-- {\n\t\t\tif s[i] == 124 {\n\t\t\t\tlast = i\n\t\t\t}\n\t\t\tright[i] = last\n\t\t}\n\t\tans := make([]int, len(queries))\n\t\tfor j := range queries {\n\t\t\tq := queries[j]\n\t\t\tl, r := right[q[0]], left[q[1]]\n\t\t\tif l < r {\n\t\t\t\tans[j] = sum[r] - sum[l]\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，左界 = %v，右界 = %v\", j, l, r), map[string]any{\"variables\": map[string]any{\"j\": j, \"l\": l, \"r\": r, \"ans[j]\": ans[j]}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：所有有效盘子严格位于区间首末两根蜡烛之间。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "platesBetweenCandles",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "queries",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "**|**|***|",
+    "queries": [
+      [
+        2,
+        5
+      ],
+      [
+        5,
+        9
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "**|**|***|",
+        "queries": [
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "|||",
+        "queries": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "*",
+        "queries": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "s": "|*|**|",
+        "queries": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        3,
+        0
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "**|**",
+        "queries": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 r 的值是多少？",
+    "options": [
+      "9",
+      "5",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "所有有效盘子严格位于区间首末两根蜡烛之间。前一步 r = 5，这一步 ans[j] = 3，j = 1，l = 5，r = 9。"
+  }
+}

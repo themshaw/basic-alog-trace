@@ -1,0 +1,180 @@
+{
+  "id": "maximal-network-rank",
+  "number": 1615,
+  "title": "最大网络秩",
+  "englishTitle": "Maximal Network Rank",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11615,
+  "description": "n≥2 座城市组成无重边无自环的无向图，城市编号从 0 开始。任选两城，求与它们中至少一个相连的道路数最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 4，roads = [[0,1],[0,3],[1,2],[1,3]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "先统计每城度数与邻接关系，再枚举两个不同城市。",
+  "invariant": "两城度数相加时，只有直接相连的那条路可能被算两次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 4，roads = [[0,1],[0,3],[1,2],[1,3]]。先统计每城度数与邻接关系，再枚举两个不同城市。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "两城度数相加时，只有直接相连的那条路可能被算两次。第 4 步结束时，best = 4，rank = 3，u = 0，v = 3。先推算 u，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 2，roads = [] 时，答案为 0。共同邻居引出的两条不同道路无需去重。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "先统计每城度数与邻接关系，再枚举两个不同城市。"
+  ],
+  "pitfalls": [
+    "共同邻居引出的两条不同道路无需去重。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "explanation": "先统计每城度数与邻接关系，再枚举两个不同城市。按这一路径，时间为 O(n²)，辅助空间为 O(n²)。"
+  },
+  "starterCode": "func maximalNetworkRank(n int, roads [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximalNetworkRank(n int, roads [][]int) int {\n\ttrace(\"开始：先统计每城度数与邻接关系，再枚举两个不同城市。\", map[string]any{\"matrix\": roads})\n\tanswer := func() int {\n\t\tdeg := make([]int, n)\n\t\tlink := make([][]int, n)\n\t\tfor i := range link {\n\t\t\tlink[i] = make([]int, n)\n\t\t}\n\t\tfor _, e := range roads {\n\t\t\tu, v := e[0], e[1]\n\t\t\tdeg[u]++\n\t\t\tdeg[v]++\n\t\t\tlink[u][v], link[v][u] = 1, 1\n\t\t}\n\t\tbest := 0\n\t\tfor u := 0; u < n; u++ {\n\t\t\tfor v := u + 1; v < n; v++ {\n\t\t\t\trank := deg[u] + deg[v] - link[u][v]\n\t\t\t\tbest = max(best, rank)\n\t\t\t\ttrace(fmt.Sprintf(\"u = %v，当前值 = %v，rank = %v\", u, v, rank), map[string]any{\"variables\": map[string]any{\"u\": u, \"v\": v, \"rank\": rank, \"best\": best}, \"matrix\": roads})\n\t\t\t}\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：两城度数相加时，只有直接相连的那条路可能被算两次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximalNetworkRank",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "roads",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 4,
+    "roads": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4,
+        "roads": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 2,
+        "roads": []
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "roads": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "n": 3,
+        "roads": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 4,
+        "roads": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 u 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "两城度数相加时，只有直接相连的那条路可能被算两次。前一步 u = 0，这一步 best = 4，rank = 3，v = 2，u = 1。"
+  }
+}

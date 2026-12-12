@@ -1,0 +1,156 @@
+{
+  "id": "next-greater-node-in-linked-list",
+  "number": 1019,
+  "title": "链表中的下一个更大节点",
+  "englishTitle": "Next Greater Node In Linked List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11019,
+  "description": "给定链表，按原顺序返回每个节点右边第一个严格更大节点的值，找不到则填 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 head = [2,7,4,3,5] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "栈里保存尚未找到答案的下标和值，遇到更大值就逐个结算。",
+  "invariant": "未结算值从栈底到栈顶非递增。某节点第一次被弹出时，当前值恰好是它等到的首个更大值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "head = [2,7,4,3,5]。栈里保存尚未找到答案的下标和值，遇到更大值就逐个结算。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "未结算值从栈底到栈顶非递增。某节点第一次被弹出时，当前值恰好是它等到的首个更大值。第 3 步结束时，ans = [7,0]，len(st) = 1，p.Val = 7。先推算 p.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 [7,0,5,5,0]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "head = [2,1,5] 时，答案为 [5,5,0]。相等值不能触发弹栈。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "栈里保存尚未找到答案的下标和值，遇到更大值就逐个结算。"
+  ],
+  "pitfalls": [
+    "相等值不能触发弹栈。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "栈里保存尚未找到答案的下标和值，遇到更大值就逐个结算。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func nextGreaterNodeInLinkedList(head *ListNode) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func nextGreaterNodeInLinkedList(head *ListNode) []int {\n\ttrace(\"开始：栈里保存尚未找到答案的下标和值，遇到更大值就逐个结算。\", map[string]any{\"array\": encodeList(head)})\n\tanswer := func() []int {\n\t\tst := [][2]int{}\n\t\tans := []int{}\n\t\tfor p := head; p != nil; p = p.Next {\n\t\t\tfor len(st) > 0 && st[len(st)-1][1] < p.Val {\n\t\t\t\tans[st[len(st)-1][0]] = p.Val\n\t\t\t\tst = st[:len(st)-1]\n\t\t\t}\n\t\t\tst = append(st, [2]int{len(ans), p.Val})\n\t\t\tans = append(ans, 0)\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，len(st) = %v，答案 = %v\", p.Val, len(st), ans), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"len(st)\": len(st), \"ans\": ans}, \"array\": encodeList(head)})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：未结算值从栈底到栈顶非递增。某节点第一次被弹出时，当前值恰好是它等到的首个更大值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "nextGreaterNodeInLinkedList",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "head": [
+      2,
+      7,
+      4,
+      3,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          2,
+          7,
+          4,
+          3,
+          5
+        ]
+      },
+      "expected": [
+        7,
+        0,
+        5,
+        5,
+        0
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "head": [
+          2,
+          1,
+          5
+        ]
+      },
+      "expected": [
+        5,
+        5,
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "head": [
+          1
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "head": [
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "head": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 p.Val 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "未结算值从栈底到栈顶非递增。某节点第一次被弹出时，当前值恰好是它等到的首个更大值。前一步 p.Val = 7，这一步 ans = [7,0,0]，len(st) = 2，p.Val = 4。"
+  }
+}

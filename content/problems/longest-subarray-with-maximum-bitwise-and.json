@@ -1,0 +1,136 @@
+{
+  "id": "longest-subarray-with-maximum-bitwise-and",
+  "number": 2419,
+  "title": "按位与最大的最长子数组",
+  "englishTitle": "Longest Subarray With Maximum Bitwise AND",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12419,
+  "description": "给定非空非负数组，求按位与取得全局最大值的连续段的最大长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,3,3,2,2] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "求数组最大值，数它最长连续出现次数。",
+  "invariant": "按位与不会比任一参与值更大，达到最大值时整段只能由最大值组成。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,3,3,2,2]。求数组最大值，数它最长连续出现次数。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "按位与不会比任一参与值更大，达到最大值时整段只能由最大值组成。第 4 步结束时，best = 1，i = 2，peak = 3，run = 1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1] 时，答案为 1。相隔的两段不能拼接。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "求数组最大值，数它最长连续出现次数。"
+  ],
+  "pitfalls": [
+    "相隔的两段不能拼接。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "求数组最大值，数它最长连续出现次数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func longestSubarrayWithMaximumBitwiseAnd(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func longestSubarrayWithMaximumBitwiseAnd(nums []int) int {\n\ttrace(\"开始：求数组最大值，数它最长连续出现次数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tpeak := 0\n\t\tfor _, x := range nums {\n\t\t\tpeak = max(peak, x)\n\t\t}\n\t\trun, best := 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif x == peak {\n\t\t\t\trun++\n\t\t\t} else {\n\t\t\t\trun = 0\n\t\t\t}\n\t\t\tbest = max(best, run)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，peak = %v，run = %v\", i, peak, run), map[string]any{\"variables\": map[string]any{\"i\": i, \"peak\": peak, \"run\": run, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：按位与不会比任一参与值更大，达到最大值时整段只能由最大值组成。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestSubarrayWithMaximumBitwiseAnd",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      3,
+      2,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          1,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 best 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "按位与不会比任一参与值更大，达到最大值时整段只能由最大值组成。前一步 best = 1，这一步 i = 3，peak = 3，run = 2，best = 2。"
+  }
+}

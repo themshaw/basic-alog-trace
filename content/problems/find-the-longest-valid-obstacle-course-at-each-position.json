@@ -1,0 +1,154 @@
+{
+  "id": "find-the-longest-valid-obstacle-course-at-each-position",
+  "number": 1964,
+  "title": "找出到每个位置为止最长的有效障碍赛跑路线",
+  "englishTitle": "Find the Longest Valid Obstacle Course at Each Position",
+  "topic": "binary-search",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11964,
+  "description": "对每个位置，求必须以该项结尾的最长非递减子序列长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 obstacles = [1,2,3,2] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "维护各长度子序列的最小末值，二分第一个严格大于当前值的位置。",
+  "invariant": "前面所有长度都能接上当前值，插入下标加一就是以它结尾的最优长度。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "obstacles = [1,2,3,2]。维护各长度子序列的最小末值，二分第一个严格大于当前值的位置。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "前面所有长度都能接上当前值，插入下标加一就是以它结尾的最优长度。第 3 步结束时，i = 1，pos = 1，tails = [1,2]。先推算 pos，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [1,2,3,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "obstacles = [2,2,1] 时，答案为 [1,2,1]。相等的障碍能接续，要查严格大于。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "维护各长度子序列的最小末值，二分第一个严格大于当前值的位置。"
+  ],
+  "pitfalls": [
+    "相等的障碍能接续，要查严格大于。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "维护各长度子序列的最小末值，二分第一个严格大于当前值的位置。按这一路径，时间为 O(n log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findTheLongestValidObstacleCourseAtEachPosition(obstacles []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findTheLongestValidObstacleCourseAtEachPosition(obstacles []int) []int {\n\ttrace(\"开始：维护各长度子序列的最小末值，二分第一个严格大于当前值的位置。\", map[string]any{\"array\": obstacles})\n\tanswer := func() []int {\n\t\ttails, out := []int{}, []int{}\n\t\tfor i := range obstacles {\n\t\t\tx := obstacles[i]\n\t\t\tpos := sort.Search(len(tails), func(j int) bool { return tails[j] > x })\n\t\t\tif pos == len(tails) {\n\t\t\t\ttails = append(tails, x)\n\t\t\t} else {\n\t\t\t\ttails[pos] = x\n\t\t\t}\n\t\t\tout = append(out, pos+1)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，pos = %v，tails = %v\", i, pos, tails), map[string]any{\"variables\": map[string]any{\"i\": i, \"pos\": pos, \"tails\": tails}, \"array\": obstacles, \"active\": []int{i}})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：前面所有长度都能接上当前值，插入下标加一就是以它结尾的最优长度。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheLongestValidObstacleCourseAtEachPosition",
+  "parameters": [
+    {
+      "name": "obstacles",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "obstacles": [
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "obstacles": [
+          1,
+          2,
+          3,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "obstacles": [
+          2,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "obstacles": [
+          3
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "obstacles": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "obstacles": [
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 pos 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "前面所有长度都能接上当前值，插入下标加一就是以它结尾的最优长度。前一步 pos = 1，这一步 i = 2，tails = [1,2,3]，pos = 2。"
+  }
+}

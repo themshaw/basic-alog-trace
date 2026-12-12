@@ -1,0 +1,101 @@
+{
+  "id": "decode-ways",
+  "number": 91,
+  "title": "解码方法",
+  "englishTitle": "Decode Ways",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 15,
+  "minutes": 35,
+  "description": "编码 1..26 对应英文字母 A..Z。给定非空数字字符串，求将其完整解码的方法数。单独的 0 不能解码，双位编码不能以 0 开头。\n\n题号参考：https://leetcode.com/problems/decode-ways/",
+  "constraints": [
+    "s 只含 ASCII 数字，长度 1..40；允许前导零。",
+    "返回解码方案数，不能解码时为 0。"
+  ],
+  "story": "数字纸带每次可以切一位或两位，但每块必须代表 1 到 26。到达每个切点的方法数来自最后一块的合法长度。",
+  "intuition": "dp[i] 表示前 i 个数字的解码数量，dp[0]=1。 若 s[i-1] 不是 0，可以把它单独解码，贡献 dp[i-1]。 i≥2 且末两位在 10..26 时，再贡献 dp[i-2]；否则不加。",
+  "invariant": "dp[i] 仅由合法的最后一位或最后两位编码扩展而来，不包含任何以零开头的编码片段。",
+  "walkthrough": [
+    {
+      "title": "定义前缀方案数",
+      "text": "dp[i] 表示前 i 个数字的解码数量，dp[0]=1。"
+    },
+    {
+      "title": "检查一位编码",
+      "text": "若 s[i-1] 不是 0，可以把它单独解码，贡献 dp[i-1]。"
+    },
+    {
+      "title": "检查两位编码",
+      "text": "i≥2 且末两位在 10..26 时，再贡献 dp[i-2]；否则不加。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示前 i 个数字的解码数量，dp[0]=1。",
+    "若 s[i-1] 不是 0，可以把它单独解码，贡献 dp[i-1]。",
+    "dp[i] 仅由合法的最后一位或最后两位编码扩展而来，不包含任何以零开头的编码片段。"
+  ],
+  "pitfalls": [
+    "把 0 当作一种字母会错误接受 06。",
+    "双位数只有 10..26 合法，不能仅检查是否 ≤26。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个前缀检查两种最后片段。"
+  },
+  "functionName": "decodeWays",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func decodeWays(s string) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func decodeWays(s string) int {\n\ttrace(\"开始：dp[i] 表示前 i 个数字的解码数量，dp[0]=1。\", map[string]any{\"variables\": map[string]any{\"s\": s}})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"s\": s}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(s string) int {\n\tdp := make([]int, len(s)+1)\n\tdp[0] = 1\n\tfor i := 1; i <= len(s); i++ {\n\t\tif s[i-1] != '0' {\n\t\t\tdp[i] += dp[i-1]\n\t\t}\n\t\tif i >= 2 {\n\t\t\tv := int(s[i-2]-'0')*10 + int(s[i-1]-'0')\n\t\t\tif v >= 10 && v <= 26 {\n\t\t\t\tdp[i] += dp[i-2]\n\t\t\t}\n\t\t}\n\t\ttrace(\"分别检查最后一位和最后两位是否有效编码\", map[string]any{\"array\": dp, \"active\": []int{i}, \"variables\": map[string]any{\"prefix\": s[:i]}})\n\t}\n\treturn dp[len(s)]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": "226"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "226"
+      },
+      "expected": 3,
+      "name": "二二六与二十六等组合"
+    },
+    {
+      "input": {
+        "s": "06"
+      },
+      "expected": 0,
+      "name": "前导零无效"
+    },
+    {
+      "input": {
+        "s": "10"
+      },
+      "expected": 1,
+      "name": "零只能参与十或二十"
+    },
+    {
+      "input": {
+        "s": "111"
+      },
+      "expected": 3,
+      "name": "单字符与双字符混合"
+    }
+  ],
+  "quiz": {
+    "question": "字符串 \"06\" 有几种解码？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "0 不能单独解码，06 也不是有效两位编码 10..26。"
+  }
+}

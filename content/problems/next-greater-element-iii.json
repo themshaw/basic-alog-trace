@@ -1,0 +1,109 @@
+{
+  "id": "next-greater-element-iii",
+  "number": 556,
+  "title": "下一个更大元素 III",
+  "englishTitle": "Next Greater Element III",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10556,
+  "description": "给正的 32 位整数 n，用相同数字重新排列，求严格大于 n 的最小 32 位有符号整数。无解返回 −1，d 为位数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 1243 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "从个位向前找最后一个上升位置，换入刚好比它大的数位，再把后缀变成升序。",
+  "invariant": "下降后缀已经是其中最大的排列，最后一个能上调的位置决定最小的前缀增量。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 1243。从个位向前找最后一个上升位置，换入刚好比它大的数位，再把后缀变成升序。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "下降后缀已经是其中最大的排列，最后一个能上调的位置决定最小的前缀增量。第 1 步结束时，n = 1243。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 1324。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 12 时，答案为 21。交换后要检查是否溢出，即使原数没有越界。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "从个位向前找最后一个上升位置，换入刚好比它大的数位，再把后缀变成升序。"
+  ],
+  "pitfalls": [
+    "交换后要检查是否溢出，即使原数没有越界。"
+  ],
+  "complexity": {
+    "time": "O(d)",
+    "space": "O(d)",
+    "explanation": "从个位向前找最后一个上升位置，换入刚好比它大的数位，再把后缀变成升序。按这一路径，时间为 O(d)，辅助空间为 O(d)。"
+  },
+  "starterCode": "func nextGreaterElement(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func nextGreaterElement(n int) int {\n\ttrace(\"开始：从个位向前找最后一个上升位置，换入刚好比它大的数位，再把后缀变成升序。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\ta := []byte(strconv.Itoa(n))\n\t\ti := len(a) - 2\n\t\tfor i >= 0 && a[i] >= a[i+1] {\n\t\t\ti--\n\t\t}\n\t\tif i < 0 {\n\t\t\treturn -1\n\t\t}\n\t\tj := len(a) - 1\n\t\tfor a[j] <= a[i] {\n\t\t\tj--\n\t\t}\n\t\ta[i], a[j] = a[j], a[i]\n\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，string(a) = %v\", i, j, string(a)), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"string(a)\": string(a)}})\n\t\tfor l, r := i+1, len(a)-1; l < r; l, r = l+1, r-1 {\n\t\t\ta[l], a[r] = a[r], a[l]\n\t\t}\n\t\tv, _ := strconv.Atoi(string(a))\n\t\tif v > 2147483647 {\n\t\t\treturn -1\n\t\t}\n\t\treturn v\n\t}()\n\ttrace(\"完成：下降后缀已经是其中最大的排列，最后一个能上调的位置决定最小的前缀增量。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "nextGreaterElement",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 1243
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 1243
+      },
+      "expected": 1324,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 12
+      },
+      "expected": 21,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 21
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "n": 115
+      },
+      "expected": 151,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 2147483647
+      },
+      "expected": -1,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 j 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "下降后缀已经是其中最大的排列，最后一个能上调的位置决定最小的前缀增量。这一步 i = 1，string(a) = \"1342\"，j = 3。"
+  }
+}

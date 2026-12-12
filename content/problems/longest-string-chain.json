@@ -1,0 +1,139 @@
+{
+  "id": "longest-string-chain",
+  "number": 1048,
+  "title": "最长字符串链",
+  "englishTitle": "Longest String Chain",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11048,
+  "description": "给定非空小写单词列表。每次在前一个词中插入一个字符得到下一个词，要求每个词都在列表中，求最长链的单词数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"a\",\"b\",\"ba\",\"bca\",\"bda\",\"bdca\"] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "先按长度排序，从每个词尝试删除一个字符，在哈希表查找前驱。",
+  "invariant": "所有前驱都短一位，处理当前词时它们的最优链长已经确定。L 为最大单词长度。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"a\",\"b\",\"ba\",\"bca\",\"bda\",\"bdca\"]。先按长度排序，从每个词尝试删除一个字符，在哈希表查找前驱。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "所有前驱都短一位，处理当前词时它们的最优链长已经确定。L 为最大单词长度。第 4 步结束时，ans = 2，v = 2，w = \"ba\"。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"xbc\",\"pcxbcf\",\"xb\",\"cxbc\",\"pcxbc\"] 时，答案为 5。不改变原字符相对次序，不能用排序字母后的结果来匹配。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "先按长度排序，从每个词尝试删除一个字符，在哈希表查找前驱。"
+  ],
+  "pitfalls": [
+    "不改变原字符相对次序，不能用排序字母后的结果来匹配。"
+  ],
+  "complexity": {
+    "time": "O(nL²+n log n)",
+    "space": "O(n+L)",
+    "explanation": "先按长度排序，从每个词尝试删除一个字符，在哈希表查找前驱。按这一路径，时间为 O(nL²+n log n)，辅助空间为 O(n+L)。"
+  },
+  "starterCode": "func longestStringChain(words []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func longestStringChain(words []string) int {\n\ttrace(\"开始：先按长度排序，从每个词尝试删除一个字符，在哈希表查找前驱。\", map[string]any{\"array\": words})\n\tanswer := func() int {\n\t\tsort.Slice(words, func(i, j int) bool { return len(words[i]) < len(words[j]) })\n\t\tdp := map[string]int{}\n\t\tans := 0\n\t\tfor _, w := range words {\n\t\t\tv := 1\n\t\t\tfor j := range w {\n\t\t\t\tv = max(v, 1+dp[w[:j]+w[j+1:]])\n\t\t\t}\n\t\t\tdp[w] = v\n\t\t\tans = max(ans, v)\n\t\t\ttrace(fmt.Sprintf(\"w = %v，当前值 = %v，答案 = %v\", w, v, ans), map[string]any{\"variables\": map[string]any{\"w\": w, \"v\": v, \"ans\": ans}, \"array\": words})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：所有前驱都短一位，处理当前词时它们的最优链长已经确定。L 为最大单词长度。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestStringChain",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "words": [
+      "a",
+      "b",
+      "ba",
+      "bca",
+      "bda",
+      "bdca"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "a",
+          "b",
+          "ba",
+          "bca",
+          "bda",
+          "bdca"
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "xbc",
+          "pcxbcf",
+          "xb",
+          "cxbc",
+          "pcxbc"
+        ]
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "abcd",
+          "dbqca"
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "x"
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "ab",
+          "ba",
+          "abc"
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "所有前驱都短一位，处理当前词时它们的最优链长已经确定。L 为最大单词长度。前一步 ans = 2，这一步 v = 3，w = \"bca\"，ans = 3。"
+  }
+}

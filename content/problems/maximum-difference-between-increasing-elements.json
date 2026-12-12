@@ -1,0 +1,135 @@
+{
+  "id": "maximum-difference-between-increasing-elements",
+  "number": 2016,
+  "title": "增量元素之间的最大差值",
+  "englishTitle": "Maximum Difference Between Increasing Elements",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12016,
+  "description": "选 i<j 且 nums[i]<nums[j]，最大化右值减左值。不存在返回 −1，数组至少两项。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [7,1,5,4] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "每个右端只与之前的最小值比较。",
+  "invariant": "同一右端搭配越小的左值，差就越大。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [7,1,5,4]。每个右端只与之前的最小值比较。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "同一右端搭配越小的左值，差就越大。第 2 步结束时，best = -1，i = 1，low = 1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [9,4,3,2] 时，答案为 -1。差值为零不合法。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "每个右端只与之前的最小值比较。"
+  ],
+  "pitfalls": [
+    "差值为零不合法。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个右端只与之前的最小值比较。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumDifferenceBetweenIncreasingElements(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumDifferenceBetweenIncreasingElements(nums []int) int {\n\ttrace(\"开始：每个右端只与之前的最小值比较。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tlow, best := nums[0], -1\n\t\tfor i := 1; i < len(nums); i++ {\n\t\t\tx := nums[i]\n\t\t\tif x > low {\n\t\t\t\tbest = max(best, x-low)\n\t\t\t}\n\t\t\tlow = min(low, x)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，low = %v，当前最优 = %v\", i, low, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"low\": low, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：同一右端搭配越小的左值，差就越大。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumDifferenceBetweenIncreasingElements",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      7,
+      1,
+      5,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          7,
+          1,
+          5,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          9,
+          4,
+          3,
+          2
+        ]
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": -1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          5,
+          2,
+          10
+        ]
+      },
+      "expected": 9,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          9
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "4",
+      "-1",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "同一右端搭配越小的左值，差就越大。前一步 best = -1，这一步 i = 2，low = 1，best = 4。"
+  }
+}

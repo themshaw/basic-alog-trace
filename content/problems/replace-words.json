@@ -1,0 +1,131 @@
+{
+  "id": "replace-words",
+  "number": 648,
+  "title": "单词替换",
+  "englishTitle": "Replace Words",
+  "topic": "trie",
+  "difficulty": "medium",
+  "order": 1148,
+  "minutes": 40,
+  "description": "用dictionary中最短的前缀词根替换句子里的单词；没有词根保持原词。输入为小写英文单词，以单个空格分隔。",
+  "constraints": [
+    "字典为非空小写单词；句子非空，单词间恰有一个空格。"
+  ],
+  "story": "读到第一个能独立成词的前缀，就可以把后面的长尾省略。",
+  "intuition": "字典树从左到右找第一个词尾，天然给出最短匹配词根。",
+  "invariant": "扫描到第一个End之前，没有更短字典词根匹配该单词。",
+  "walkthrough": [
+    {
+      "title": "建词根树",
+      "text": "把字典词根插入并标记结束。"
+    },
+    {
+      "title": "寻找最短",
+      "text": "每个单词逐字走，遇词尾马上停止。"
+    },
+    {
+      "title": "保持句序",
+      "text": "按原顺序拼接替换后的词。"
+    }
+  ],
+  "hints": [
+    "把字典词根插入并标记结束。",
+    "每个单词逐字走，遇词尾马上停止。"
+  ],
+  "pitfalls": [
+    "走到最长词根才停止会违反最短要求。",
+    "找不到分支时应保留原词而非截断。"
+  ],
+  "complexity": {
+    "time": "O(字典总字符数+句子长度)",
+    "space": "O(字典总字符数+句子长度)",
+    "explanation": "每个字母最多沿Trie走一次，输出长度与句子同阶。"
+  },
+  "functionName": "exercise648",
+  "parameters": [
+    {
+      "name": "dictionary",
+      "goType": "[]string"
+    },
+    {
+      "name": "sentence",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func exercise648(dictionary []string, sentence string) string {\n // 先明确结构的不变量，再实现更新步骤。\n return \"\"\n}",
+  "referenceCode": "func exercise648(dictionary []string, sentence string) string {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": dictionary})\n\tanswer := solve(dictionary, sentence)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(dictionary []string, sentence string) string {\n\troot := &TrieNode{}\n\tfor _, w := range dictionary {\n\t\ttrieInsert(root, w)\n\t}\n\tparts := strings.Split(sentence, \" \")\n\tfor i, w := range parts {\n\t\tnode := root\n\t\tfor j := range w {\n\t\t\tnode = node.Next[w[j]-'a']\n\t\t\tif node == nil {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tif node.End {\n\t\t\t\tparts[i] = w[:j+1]\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\ttrace(\"首个词尾就是最短词根\", map[string]any{\"array\": parts, \"pointers\": map[string]int{\"word\": i}})\n\t}\n\treturn strings.Join(parts, \" \")\n}\n\ntype TrieNode struct {\n\tNext [26]*TrieNode\n\tEnd  bool\n\tWord string\n\tSum  int\n}\n\nfunc trieInsert(root *TrieNode, word string) {\n\tnode := root\n\tfor i := range word {\n\t\tk := word[i] - 'a'\n\t\tif node.Next[k] == nil {\n\t\t\tnode.Next[k] = &TrieNode{}\n\t\t}\n\t\tnode = node.Next[k]\n\t}\n\tnode.End = true\n\tnode.Word = word\n}\nfunc trieFind(root *TrieNode, word string) *TrieNode {\n\tnode := root\n\tfor i := range word {\n\t\tnode = node.Next[word[i]-'a']\n\t\tif node == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn node\n}\nfunc trieState(root *TrieNode, word string) map[string]any {\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tvar visit func(*TrieNode, string)\n\tvisit = func(n *TrieNode, p string) {\n\t\tlabel := \"起点\"\n\t\tif p != \"\" {\n\t\t\tlabel = p[len(p)-1:]\n\t\t}\n\t\tif n.End {\n\t\t\tlabel += \"✓\"\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": \"root\" + p, \"label\": label})\n\t\tfor i, c := range n.Next {\n\t\t\tif c != nil {\n\t\t\t\tnext := p + string(rune('a'+i))\n\t\t\t\tedges = append(edges, map[string]any{\"from\": \"root\" + p, \"to\": \"root\" + next})\n\t\t\t\tvisit(c, next)\n\t\t\t}\n\t\t}\n\t}\n\tvisit(root, \"\")\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"word\": word}}\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "dictionary": [
+      "cat",
+      "bat",
+      "rat"
+    ],
+    "sentence": "the cattle was rattled by the battery"
+  },
+  "tests": [
+    {
+      "input": {
+        "dictionary": [
+          "cat",
+          "bat",
+          "rat"
+        ],
+        "sentence": "the cattle was rattled by the battery"
+      },
+      "expected": "the cat was rat by the bat",
+      "name": "最短词根替换"
+    },
+    {
+      "input": {
+        "dictionary": [],
+        "sentence": "a b"
+      },
+      "expected": "a b",
+      "name": "空字典"
+    },
+    {
+      "input": {
+        "dictionary": [
+          "a",
+          "aa"
+        ],
+        "sentence": "aaa aa a"
+      },
+      "expected": "a a a",
+      "name": "最短优先"
+    },
+    {
+      "input": {
+        "dictionary": [
+          "dog"
+        ],
+        "sentence": "cat"
+      },
+      "expected": "cat",
+      "name": "不匹配"
+    },
+    {
+      "input": {
+        "dictionary": [
+          "ab"
+        ],
+        "sentence": "abc abacus"
+      },
+      "expected": "ab ab",
+      "name": "共享前缀"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "扫描到第一个End之前，没有更短字典词根匹配该单词。",
+      "走到最长词根才停止会违反最短要求。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "字典树从左到右找第一个词尾，天然给出最短匹配词根。 扫描到第一个End之前，没有更短字典词根匹配该单词。"
+  }
+}

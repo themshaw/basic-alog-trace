@@ -1,0 +1,204 @@
+{
+  "id": "maximum-profit-in-job-scheduling",
+  "number": 1235,
+  "title": "规划兼职工作",
+  "englishTitle": "Maximum Profit in Job Scheduling",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11235,
+  "description": "等长数组描述每份工作的开始、结束和收益。每份开始严格早于结束。选择时间不重叠的工作，上一份结束时可立即开始下一份。求最大总收益。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 startTime = [1,2,3,3]，endTime = [3,4,5,6]，profit = [50,10,40,70] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按结束时间排序。考虑最后一份工作选或不选，用二分找它开始之前已经完成的工作前缀。",
+  "invariant": "若选这一份，只有结束时间不大于当前开始时间的工作可兼容，且它们恰好构成一个连续前缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "startTime = [1,2,3,3]，endTime = [3,4,5,6]，profit = [50,10,40,70]。按结束时间排序。考虑最后一份工作选或不选，用二分找它开始之前已经完成的工作前缀。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "若选这一份，只有结束时间不大于当前开始时间的工作可兼容，且它们恰好构成一个连续前缀。第 3 步结束时，dp[j+1] = 50，j = 1，k = 0。先推算 dp[j+1]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 120。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "startTime = [1,2,3,4,6]，endTime = [3,5,10,6,9]，profit = [20,20,100,70,60] 时，答案为 150。查找第一个大于开始时间的结束时刻，不能漏掉恰好接上的工作。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按结束时间排序。考虑最后一份工作选或不选，用二分找它开始之前已经完成的工作前缀。"
+  ],
+  "pitfalls": [
+    "查找第一个大于开始时间的结束时刻，不能漏掉恰好接上的工作。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "按结束时间排序。考虑最后一份工作选或不选，用二分找它开始之前已经完成的工作前缀。按这一路径，时间为 O(n log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func maximumProfitInJobScheduling(startTime []int, endTime []int, profit []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumProfitInJobScheduling(startTime []int, endTime []int, profit []int) int {\n\ttrace(\"开始：按结束时间排序。考虑最后一份工作选或不选，用二分找它开始之前已经完成的工作前缀。\", map[string]any{\"array\": startTime})\n\tanswer := func() int {\n\t\tjobs := make([][3]int, len(profit))\n\t\tfor i := range profit {\n\t\t\tv := profit[i]\n\t\t\tjobs[i] = [3]int{startTime[i], endTime[i], v}\n\t\t}\n\t\tsort.Slice(jobs, func(i, j int) bool { return jobs[i][1] < jobs[j][1] })\n\t\tdp := make([]int, len(jobs)+1)\n\t\tfor j, job := range jobs {\n\t\t\tk := sort.Search(j, func(i int) bool { return jobs[i][1] > job[0] })\n\t\t\tdp[j+1] = max(dp[j], dp[k]+job[2])\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，k = %v，dp[j+1] = %v\", j, k, dp[j+1]), map[string]any{\"variables\": map[string]any{\"j\": j, \"k\": k, \"dp[j+1]\": dp[j+1]}, \"array\": startTime})\n\t\t}\n\t\treturn dp[len(jobs)]\n\t}()\n\ttrace(\"完成：若选这一份，只有结束时间不大于当前开始时间的工作可兼容，且它们恰好构成一个连续前缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumProfitInJobScheduling",
+  "parameters": [
+    {
+      "name": "startTime",
+      "goType": "[]int"
+    },
+    {
+      "name": "endTime",
+      "goType": "[]int"
+    },
+    {
+      "name": "profit",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "startTime": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "endTime": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "profit": [
+      50,
+      10,
+      40,
+      70
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "startTime": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "endTime": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "profit": [
+          50,
+          10,
+          40,
+          70
+        ]
+      },
+      "expected": 120,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "startTime": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "endTime": [
+          3,
+          5,
+          10,
+          6,
+          9
+        ],
+        "profit": [
+          20,
+          20,
+          100,
+          70,
+          60
+        ]
+      },
+      "expected": 150,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "startTime": [
+          1,
+          1,
+          1
+        ],
+        "endTime": [
+          2,
+          3,
+          4
+        ],
+        "profit": [
+          5,
+          6,
+          4
+        ]
+      },
+      "expected": 6,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "startTime": [
+          1
+        ],
+        "endTime": [
+          2
+        ],
+        "profit": [
+          7
+        ]
+      },
+      "expected": 7,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "startTime": [
+          2,
+          1
+        ],
+        "endTime": [
+          3,
+          2
+        ],
+        "profit": [
+          4,
+          3
+        ]
+      },
+      "expected": 7,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 dp[j+1] 的值是多少？",
+    "options": [
+      "91",
+      "90",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "若选这一份，只有结束时间不大于当前开始时间的工作可兼容，且它们恰好构成一个连续前缀。前一步 dp[j+1] = 50，这一步 j = 2，k = 1，dp[j+1] = 90。"
+  }
+}

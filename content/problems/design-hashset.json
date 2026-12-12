@@ -1,0 +1,178 @@
+{
+  "id": "design-hashset",
+  "number": 705,
+  "title": "设计哈希集合",
+  "englishTitle": "Design HashSet",
+  "topic": "design",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10705,
+  "description": "设计初始为空的整数集合，不调用内置集合。按等长 ops、keys 执行 add、remove、contains。仅返回每次 contains 的 1 或 0。键的范围为 0 到一百万，U 为键空间大小，q 为操作数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 ops = [\"add\",\"contains\",\"remove\",\"contains\"]，keys = [4,4,4,4] 开始。逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+  "intuition": "键被限制在连续的小范围内，直接用键作为布尔表的下标。",
+  "invariant": "位置 k 为真当且仅当最后一次修改该键的操作是添加，重复添加不会改变集合大小。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "ops = [\"add\",\"contains\",\"remove\",\"contains\"]，keys = [4,4,4,4]。键被限制在连续的小范围内，直接用键作为布尔表的下标。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "位置 k 为真当且仅当最后一次修改该键的操作是添加，重复添加不会改变集合大小。第 3 步结束时，i = 1，k = 4，op = \"contains\"，seen[k] = true。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [1,0]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "ops = [\"contains\"]，keys = [0] 时，答案为 [0]。删除不存在的键无需报错，只有查询才向结果追加值。"
+    }
+  ],
+  "hints": [
+    "逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+    "键被限制在连续的小范围内，直接用键作为布尔表的下标。"
+  ],
+  "pitfalls": [
+    "删除不存在的键无需报错，只有查询才向结果追加值。"
+  ],
+  "complexity": {
+    "time": "O(q+U)",
+    "space": "O(U)",
+    "explanation": "键被限制在连续的小范围内，直接用键作为布尔表的下标。按这一路径，时间为 O(q+U)，辅助空间为 O(U)。"
+  },
+  "starterCode": "func runHashSet(ops []string, keys []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func runHashSet(ops []string, keys []int) []int {\n\ttrace(\"开始：键被限制在连续的小范围内，直接用键作为布尔表的下标。\", map[string]any{\"array\": ops})\n\tanswer := func() []int {\n\t\tseen := make([]bool, 1000001)\n\t\tout := []int{}\n\t\tfor i := range ops {\n\t\t\top := ops[i]\n\t\t\tk := keys[i]\n\t\t\tswitch op {\n\t\t\tcase \"add\":\n\t\t\t\tseen[k] = true\n\t\t\tcase \"remove\":\n\t\t\t\tseen[k] = false\n\t\t\tcase \"contains\":\n\t\t\t\tv := 0\n\t\t\t\tif seen[k] {\n\t\t\t\t\tv = 1\n\t\t\t\t}\n\t\t\t\tout = append(out, v)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，op = %v，k = %v\", i, op, k), map[string]any{\"variables\": map[string]any{\"i\": i, \"op\": op, \"k\": k, \"seen[k]\": seen[k]}, \"array\": ops, \"active\": []int{i}})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：位置 k 为真当且仅当最后一次修改该键的操作是添加，重复添加不会改变集合大小。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "runHashSet",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "keys",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "ops": [
+      "add",
+      "contains",
+      "remove",
+      "contains"
+    ],
+    "keys": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "add",
+          "contains",
+          "remove",
+          "contains"
+        ],
+        "keys": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "ops": [
+          "contains"
+        ],
+        "keys": [
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "ops": [
+          "add",
+          "add",
+          "contains"
+        ],
+        "keys": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "ops": [
+          "remove",
+          "contains"
+        ],
+        "keys": [
+          3,
+          3
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "ops": [
+          "add",
+          "contains",
+          "contains"
+        ],
+        "keys": [
+          1000000,
+          0,
+          1000000
+        ]
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 i 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "位置 k 为真当且仅当最后一次修改该键的操作是添加，重复添加不会改变集合大小。前一步 i = 1，这一步 k = 4，op = \"remove\"，seen[k] = false，i = 2。"
+  }
+}

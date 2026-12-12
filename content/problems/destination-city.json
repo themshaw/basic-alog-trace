@@ -1,0 +1,162 @@
+{
+  "id": "destination-city",
+  "number": 1436,
+  "title": "旅行终点站",
+  "englishTitle": "Destination City",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11436,
+  "description": "一条无环且不分叉的单一路线被拆成乱序的直达行程。等长列表 starts、ends 的同下标项分别代表起点和终点。返回旅程最后一站。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 starts = [\"London\",\"New York\",\"Lima\"]，ends = [\"New York\",\"Lima\",\"Sao Paulo\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "把所有出发城市放进集合，再逐个检查到达城市。",
+  "invariant": "除了最后一站外，每个到达过的城市都必须还有一条出发的行程。城市名长度视作有界。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "starts = [\"London\",\"New York\",\"Lima\"]，ends = [\"New York\",\"Lima\",\"Sao Paulo\"]。把所有出发城市放进集合，再逐个检查到达城市。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "除了最后一站外，每个到达过的城市都必须还有一条出发的行程。城市名长度视作有界。第 2 步结束时，ok = false，v = \"New York\"。试着预测下一步。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"Sao Paulo\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "starts = [\"B\",\"D\",\"C\"]，ends = [\"C\",\"B\",\"A\"] 时，答案为 \"A\"。行程无序，列表最后一项不一定就是终点。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "把所有出发城市放进集合，再逐个检查到达城市。"
+  ],
+  "pitfalls": [
+    "行程无序，列表最后一项不一定就是终点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "把所有出发城市放进集合，再逐个检查到达城市。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func destinationCity(starts []string, ends []string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func destinationCity(starts []string, ends []string) string {\n\ttrace(\"开始：把所有出发城市放进集合，再逐个检查到达城市。\", map[string]any{\"array\": starts})\n\tanswer := func() string {\n\t\tseen := map[string]bool{}\n\t\tfor _, s := range starts {\n\t\t\tseen[s] = true\n\t\t}\n\t\tfor _, v := range ends {\n\t\t\tok := !seen[v]\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，条件成立 = %v\", v, ok), map[string]any{\"variables\": map[string]any{\"v\": v, \"ok\": ok}, \"array\": starts})\n\t\t\tif ok {\n\t\t\t\treturn v\n\t\t\t}\n\t\t}\n\t\treturn \"\"\n\t}()\n\ttrace(\"完成：除了最后一站外，每个到达过的城市都必须还有一条出发的行程。城市名长度视作有界。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "destinationCity",
+  "parameters": [
+    {
+      "name": "starts",
+      "goType": "[]string"
+    },
+    {
+      "name": "ends",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "starts": [
+      "London",
+      "New York",
+      "Lima"
+    ],
+    "ends": [
+      "New York",
+      "Lima",
+      "Sao Paulo"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "starts": [
+          "London",
+          "New York",
+          "Lima"
+        ],
+        "ends": [
+          "New York",
+          "Lima",
+          "Sao Paulo"
+        ]
+      },
+      "expected": "Sao Paulo",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "starts": [
+          "B",
+          "D",
+          "C"
+        ],
+        "ends": [
+          "C",
+          "B",
+          "A"
+        ]
+      },
+      "expected": "A",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "starts": [
+          "A"
+        ],
+        "ends": [
+          "Z"
+        ]
+      },
+      "expected": "Z",
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "starts": [
+          "B",
+          "A"
+        ],
+        "ends": [
+          "C",
+          "B"
+        ]
+      },
+      "expected": "C",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "starts": [
+          "x",
+          "z",
+          "y"
+        ],
+        "ends": [
+          "y",
+          "w",
+          "z"
+        ]
+      },
+      "expected": "w",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "默认行程里，为什么 Lima 不能是终点？",
+    "options": [
+      "它不在第一段行程里",
+      "它还有出发的行程",
+      "它有一条到达的行程"
+    ],
+    "answer": 1,
+    "explanation": "除了最后一站外，每个到达过的城市都必须还有一条出发的行程。城市名长度视作有界。Lima 还通往 Sao Paulo。"
+  }
+}

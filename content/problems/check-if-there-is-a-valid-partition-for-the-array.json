@@ -1,0 +1,147 @@
+{
+  "id": "check-if-there-is-a-valid-partition-for-the-array",
+  "number": 2369,
+  "title": "检查数组是否存在有效划分",
+  "englishTitle": "Check if There is a Valid Partition For The Array",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12369,
+  "description": "能否把数组切成若干连续块？每块只能是两个相等数、三个相等数或三个连续递增整数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [4,4,4,5,6] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按最后一块的长度从前缀状态转移。",
+  "invariant": "dp[i] 表示前 i 项可完整划分，末块之前必须也能分完。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [4,4,4,5,6]。按最后一块的长度从前缀状态转移。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "dp[i] 表示前 i 项可完整划分，末块之前必须也能分完。第 3 步结束时，dp = [true,false,true,true,false,false]，dp[i] = true，i = 3。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,1,1,2] 时，答案为 false。连续递增要求两次差都是一。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按最后一块的长度从前缀状态转移。"
+  ],
+  "pitfalls": [
+    "连续递增要求两次差都是一。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按最后一块的长度从前缀状态转移。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func checkIfThereIsAValidPartitionForTheArray(nums []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfThereIsAValidPartitionForTheArray(nums []int) bool {\n\ttrace(\"开始：按最后一块的长度从前缀状态转移。\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\tn := len(nums)\n\t\tdp := make([]bool, n+1)\n\t\tdp[0] = true\n\t\tfor i := 2; i <= n; i++ {\n\t\t\tx, y := nums[i-2], nums[i-1]\n\t\t\tdp[i] = dp[i-2] && x == y\n\t\t\tif i >= 3 && dp[i-3] {\n\t\t\t\tz := nums[i-3]\n\t\t\t\tdp[i] = dp[i] || z == x && x == y || z+1 == x && x+1 == y\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，dp[i] = %v，dp = %v\", i, dp[i], dp), map[string]any{\"variables\": map[string]any{\"i\": i, \"dp[i]\": dp[i], \"dp\": dp}, \"array\": nums, \"active\": []int{i - 1}})\n\t\t}\n\t\treturn dp[n]\n\t}()\n\ttrace(\"完成：dp[i] 表示前 i 项可完整划分，末块之前必须也能分完。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfThereIsAValidPartitionForTheArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      4,
+      4,
+      4,
+      5,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          4,
+          5,
+          6
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          3
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 i 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "dp[i] 表示前 i 项可完整划分，末块之前必须也能分完。前一步 i = 3，这一步 dp = [true,false,true,true,f…，dp[i] = false，i = 4。"
+  }
+}

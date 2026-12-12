@@ -1,0 +1,146 @@
+{
+  "id": "path-sum",
+  "number": 112,
+  "title": "路径总和",
+  "englishTitle": "Path Sum",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 10,
+  "minutes": 20,
+  "description": "判断是否存在一条从根到叶节点的路径，其节点值之和等于 targetSum。路径必须止于叶节点。\n\n题号参考：https://leetcode.com/problems/path-sum/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。",
+    "-200000 ≤ targetSum ≤ 200000。"
+  ],
+  "story": "带着一张目标预算走到出口，每经过一个节点就扣掉它的价格。只有走到真正叶子时预算恰好用完，才算成功。",
+  "intuition": "nil 不代表一条根到叶子的路径，直接返回 false。 剩余目标减去当前节点值；若当前是叶子，检查剩余是否为 0。 非叶节点继续尝试左或右子树，任一成功即可。负值存在时不能按剩余正负提前剪枝。",
+  "invariant": "递归参数 target 表示进入当前节点之前，路径还需要凑出的和。",
+  "walkthrough": [
+    {
+      "title": "空树失败",
+      "text": "nil 不代表一条根到叶子的路径，直接返回 false。"
+    },
+    {
+      "title": "扣除当前值",
+      "text": "剩余目标减去当前节点值；若当前是叶子，检查剩余是否为 0。"
+    },
+    {
+      "title": "递归寻找出口",
+      "text": "非叶节点继续尝试左或右子树，任一成功即可。负值存在时不能按剩余正负提前剪枝。"
+    }
+  ],
+  "hints": [
+    "nil 不代表一条根到叶子的路径，直接返回 false。",
+    "剩余目标减去当前节点值；若当前是叶子，检查剩余是否为 0。",
+    "递归参数 target 表示进入当前节点之前，路径还需要凑出的和。"
+  ],
+  "pitfalls": [
+    "在任意中间节点凑够目标就返回 true，违反根到叶条件。",
+    "剩余目标为负不一定失败，后面可能有负数节点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "最坏检查所有节点，路径递归栈 O(h)。"
+  },
+  "functionName": "pathSum",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "targetSum",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func pathSum(root *TreeNode, targetSum int) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func pathSum(root *TreeNode, targetSum int) bool {\n\ttrace(\"开始：nil 不代表一条根到叶子的路径，直接返回 false。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root, targetSum)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": answer})\n\treturn answer\n}\n\nfunc solve(root *TreeNode, targetSum int) bool {\n\tif root == nil {\n\t\treturn false\n\t}\n\tremain := targetSum - root.Val\n\ttrace(\"走过当前节点，扣除节点值\", map[string]any{\"array\": treeValues(root), \"variables\": map[string]any{\"value\": root.Val, \"remaining\": remain}})\n\tif root.Left == nil && root.Right == nil {\n\t\treturn remain == 0\n\t}\n\treturn solve(root.Left, remain) || solve(root.Right, remain)\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      5,
+      4,
+      8,
+      11,
+      null,
+      13,
+      4,
+      7,
+      2,
+      null,
+      null,
+      null,
+      1
+    ],
+    "targetSum": 22
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          4,
+          8,
+          11,
+          null,
+          13,
+          4,
+          7,
+          2,
+          null,
+          null,
+          null,
+          1
+        ],
+        "targetSum": 22
+      },
+      "expected": true,
+      "name": "左侧叶子路径"
+    },
+    {
+      "input": {
+        "root": [],
+        "targetSum": 0
+      },
+      "expected": false,
+      "name": "空树没有根叶路径"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2
+        ],
+        "targetSum": 1
+      },
+      "expected": false,
+      "name": "不能在非叶节点停下"
+    },
+    {
+      "input": {
+        "root": [
+          -2,
+          null,
+          -3
+        ],
+        "targetSum": -5
+      },
+      "expected": true,
+      "name": "允许负值"
+    }
+  ],
+  "quiz": {
+    "question": "树 [1,2] 的 targetSum=1，答案是什么？",
+    "options": [
+      "取决于是否有负值",
+      "false",
+      "true"
+    ],
+    "answer": 1,
+    "explanation": "在根已经凑够但根不是叶子，不能提前结束。"
+  }
+}

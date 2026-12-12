@@ -1,0 +1,131 @@
+{
+  "id": "1-bit-and-2-bit-characters",
+  "number": 717,
+  "title": "1 比特与 2 比特字符",
+  "englishTitle": "1-bit and 2-bit Characters",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10717,
+  "description": "编码只有 0、10、11 三种。给以零结尾的非空比特数组，判断最后一位是否独立表示单比特字符。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 bits = [1,0,0] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "从头按字符边界跳跃，遇到一跳两格，遇到零跳一格，直到到达或越过最后一位。",
+  "invariant": "编码前缀没有歧义，每次跳完的位置恰好是下一个字符的起点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "bits = [1,0,0]。从头按字符边界跳跃，遇到一跳两格，遇到零跳一格，直到到达或越过最后一位。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "编码前缀没有歧义，每次跳完的位置恰好是下一个字符的起点。从输入开始，先看第一轮要处理什么。先推算 step，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "bits = [1,1,1,0] 时，答案为 false。末尾为零也可能属于 10，不能只看最后一位。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "从头按字符边界跳跃，遇到一跳两格，遇到零跳一格，直到到达或越过最后一位。"
+  ],
+  "pitfalls": [
+    "末尾为零也可能属于 10，不能只看最后一位。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从头按字符边界跳跃，遇到一跳两格，遇到零跳一格，直到到达或越过最后一位。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func isOneBitCharacter(bits []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func isOneBitCharacter(bits []int) bool {\n\ttrace(\"开始：从头按字符边界跳跃，遇到一跳两格，遇到零跳一格，直到到达或越过最后一位。\", map[string]any{\"array\": bits})\n\tanswer := func() bool {\n\t\ti := 0\n\t\tfor i < len(bits)-1 {\n\t\t\tstep := 1 + bits[i]\n\t\t\ti += step\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，步数 = %v\", i, step), map[string]any{\"variables\": map[string]any{\"i\": i, \"step\": step}, \"array\": bits, \"active\": []int{i}})\n\t\t}\n\t\treturn i == len(bits)-1\n\t}()\n\ttrace(\"完成：编码前缀没有歧义，每次跳完的位置恰好是下一个字符的起点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "isOneBitCharacter",
+  "parameters": [
+    {
+      "name": "bits",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "bits": [
+      1,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "bits": [
+          1,
+          0,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "bits": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "bits": [
+          0
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "bits": [
+          1,
+          0
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "bits": [
+          1,
+          1,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 step 的值是多少？",
+    "options": [
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "编码前缀没有歧义，每次跳完的位置恰好是下一个字符的起点。这一步 i = 2，step = 2。"
+  }
+}

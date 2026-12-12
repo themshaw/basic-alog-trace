@@ -1,0 +1,171 @@
+{
+  "id": "transpose-matrix",
+  "number": 867,
+  "title": "转置矩阵",
+  "englishTitle": "Transpose Matrix",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 35,
+  "minutes": 15,
+  "description": "将矩阵的行与列互换：原位置 [r][c] 的值放到新位置 [c][r]。",
+  "constraints": [
+    "matrix 非空且为矩形，每行非空",
+    "matrix 的总元素数不超过 1000，且最多 100 行"
+  ],
+  "story": "把课程表的“每天一行”改成“每节课一行”，格子的两个坐标交换。",
+  "intuition": "转置不是把每行倒序，而是行列角色互换。输出行数等于原列数。",
+  "invariant": "已经扫描的原坐标都被准确写到交换后的坐标。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 确定尺寸",
+      "text": "m行n列变为n行m列。"
+    },
+    {
+      "title": "第2步 · 独立分配",
+      "text": "为每个新行创建 m 个位置。"
+    },
+    {
+      "title": "第3步 · 交换坐标",
+      "text": "逐格执行 out[c][r]=matrix[r][c]。"
+    }
+  ],
+  "hints": [
+    "m行n列变为n行m列。",
+    "转置不是把每行倒序，而是行列角色互换。输出行数等于原列数。"
+  ],
+  "pitfalls": [
+    "非方阵转置后尺寸会变化，不能沿用原尺寸。",
+    "转置不是顺时针旋转。"
+  ],
+  "quiz": {
+    "question": "2行3列矩阵转置后尺寸是什么？",
+    "options": [
+      "3行2列",
+      "2行3列",
+      "6行1列"
+    ],
+    "answer": 0,
+    "explanation": "原列变成新行，原行变成新列。"
+  },
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每格访问一次，为转置结果分配空间。"
+  },
+  "functionName": "transposeMatrix",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func transposeMatrix(matrix [][]int) [][]int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn [][]int{}\n}",
+  "referenceCode": "func transposeMatrix(matrix [][]int) [][]int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"matrix\": matrix})\n\tm, n := len(matrix), len(matrix[0])\n\tout := make([][]int, n)\n\tfor i := range out {\n\t\tout[i] = make([]int, m)\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tout[c][r] = matrix[r][c]\n\t\t\ttrace(\"交换行列坐标\", map[string]any{\"matrix\": out, \"cell\": []int{c, r}, \"variables\": map[string]any{\"sourceRow\": r, \"sourceColumn\": c}})\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "matrix",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "name": "非方阵"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            7
+          ]
+        ]
+      },
+      "expected": [
+        [
+          7
+        ]
+      ],
+      "name": "单格"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "name": "单行"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "name": "单列"
+    }
+  ]
+}

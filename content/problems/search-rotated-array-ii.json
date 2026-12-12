@@ -1,0 +1,149 @@
+{
+  "id": "search-rotated-array-ii",
+  "number": 81,
+  "title": "搜索旋转排序数组 II",
+  "englishTitle": "Search in Rotated Sorted Array II",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 1081,
+  "minutes": 30,
+  "description": "非递减数组经过一次旋转且可含重复值，判断target是否存在。重复边界可能让二分退化。",
+  "story": "一排排序卡片被从中间切开接到前面，但重复号码可能遮住断点在哪里。",
+  "intuition": "能确定有序半边时按范围排除；左右与中点相等时只缩去两端重复值。",
+  "invariant": "目标若未命中，仍保留在当前搜索区间内。",
+  "walkthrough": [
+    {
+      "title": "检查中点",
+      "text": "相等立即返回true。"
+    },
+    {
+      "title": "处理模糊重复",
+      "text": "三端相同只能安全缩边。"
+    },
+    {
+      "title": "利用有序半边",
+      "text": "判断目标是否落入该半边再收缩。"
+    }
+  ],
+  "pitfalls": [
+    "有重复时不能永远断言某一边严格有序。"
+  ],
+  "hints": [
+    "相等立即返回true。",
+    "能确定有序半边时按范围排除；左右与中点相等时只缩去两端重复值。"
+  ],
+  "quiz": {
+    "question": "为什么全相同值可能需要线性时间？",
+    "options": [
+      "比较无法确定断点，只能逐步缩掉重复边界",
+      "二分必须先排序",
+      "数组长度总为1"
+    ],
+    "answer": 0,
+    "explanation": "比较无法确定断点，只能逐步缩掉重复边界。目标若未命中，仍保留在当前搜索区间内。"
+  },
+  "complexity": {
+    "time": "平均O(log n)，最坏O(n)",
+    "space": "O(1)",
+    "explanation": "重复边界可能一次只能排除常数个元素。"
+  },
+  "constraints": [
+    "nums由非递减数组旋转得到，可含重复值，长度0到10000。"
+  ],
+  "functionName": "searchRotatedArrayIi",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func searchRotatedArrayIi(nums []int, target int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func searchRotatedArrayIi(nums []int, target int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\tl, r := 0, len(nums)-1\n\t\tfor l <= r {\n\t\t\tmid := l + (r-l)/2\n\n\t\t\ttrace(\"检查中点，并辨认可确定的有序半边\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": l, \"mid\": mid, \"right\": r}, \"variables\": map[string]any{\"target\": target}})\n\n\t\t\tif nums[mid] == target {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif nums[l] == nums[mid] && nums[mid] == nums[r] {\n\t\t\t\tl++\n\t\t\t\tr--\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif nums[l] <= nums[mid] {\n\t\t\t\tif nums[l] <= target && target < nums[mid] {\n\t\t\t\t\tr = mid - 1\n\t\t\t\t} else {\n\t\t\t\t\tl = mid + 1\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tif nums[mid] < target && target <= nums[r] {\n\t\t\t\t\tl = mid + 1\n\t\t\t\t} else {\n\t\t\t\t\tr = mid - 1\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      5,
+      6,
+      0,
+      0,
+      1,
+      2
+    ],
+    "target": 0
+  },
+  "tests": [
+    {
+      "name": "重复旋转命中",
+      "input": {
+        "nums": [
+          2,
+          5,
+          6,
+          0,
+          0,
+          1,
+          2
+        ],
+        "target": 0
+      },
+      "expected": true
+    },
+    {
+      "name": "无目标",
+      "input": {
+        "nums": [
+          2,
+          5,
+          6,
+          0,
+          0,
+          1,
+          2
+        ],
+        "target": 3
+      },
+      "expected": false
+    },
+    {
+      "name": "重复遮挡断点",
+      "input": {
+        "nums": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "target": 0
+      },
+      "expected": true
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": [],
+        "target": 2
+      },
+      "expected": false
+    },
+    {
+      "name": "全重复无目标",
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ],
+        "target": 2
+      },
+      "expected": false
+    }
+  ]
+}

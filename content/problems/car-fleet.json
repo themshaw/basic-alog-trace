@@ -1,0 +1,166 @@
+{
+  "id": "car-fleet",
+  "number": 853,
+  "title": "车队",
+  "englishTitle": "Car Fleet",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 1353,
+  "minutes": 40,
+  "description": "车辆朝target同向行驶，不能超车，追上前车后同速组成车队。返回抵达终点的车队数；恰在终点追上也算同队。",
+  "constraints": [
+    "position与speed等长；位置互异且小于target；速度为正。"
+  ],
+  "story": "从最靠近终点的车向后观察：后车到达得更早，也只能排到前车后面。",
+  "intuition": "按位置倒序，只需维护前方车队的到达时间。",
+  "invariant": "已扫描的车辆已经划分车队，最近一个车队的到达时间不小于其成员原始时间。",
+  "walkthrough": [
+    {
+      "title": "位置排序",
+      "text": "按距终点从近到远处理。"
+    },
+    {
+      "title": "算到达时间",
+      "text": "时间=(target-position)/speed。"
+    },
+    {
+      "title": "决定新队",
+      "text": "时间大于前方队伍才新建，否则并入。"
+    }
+  ],
+  "hints": [
+    "按距终点从近到远处理。",
+    "时间=(target-position)/speed。"
+  ],
+  "pitfalls": [
+    "按速度排序不能反映道路相对位置。",
+    "到达时间相等时也会合并。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "排序车辆占主导，保存下标和车队时间。"
+  },
+  "functionName": "exercise853",
+  "parameters": [
+    {
+      "name": "target",
+      "goType": "int"
+    },
+    {
+      "name": "position",
+      "goType": "[]int"
+    },
+    {
+      "name": "speed",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise853(target int, position []int, speed []int) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise853(target int, position []int, speed []int) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"variables\": map[string]any{\"target\": target, \"position\": position, \"speed\": speed}})\n\tanswer := solve(target, position, speed)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(target int, position []int, speed []int) int {\n\tids := make([]int, len(position))\n\tfor i := range ids {\n\t\tids[i] = i\n\t}\n\tsort.Slice(ids, func(i, j int) bool { return position[ids[i]] > position[ids[j]] })\n\tcount := 0\n\tlast := -1.0\n\tfor _, i := range ids {\n\t\tt := float64(target-position[i]) / float64(speed[i])\n\t\tif t > last {\n\t\t\tcount++\n\t\t\tlast = t\n\t\t}\n\t\ttrace(\"不能超车，较快后车并入前队\", map[string]any{\"array\": position, \"variables\": map[string]any{\"arrival\": t, \"fleetArrival\": last, \"fleets\": count}})\n\t}\n\treturn count\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "target": 12,
+    "position": [
+      10,
+      8,
+      0,
+      5,
+      3
+    ],
+    "speed": [
+      2,
+      4,
+      1,
+      1,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "target": 12,
+        "position": [
+          10,
+          8,
+          0,
+          5,
+          3
+        ],
+        "speed": [
+          2,
+          4,
+          1,
+          1,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "追上前车形成队伍"
+    },
+    {
+      "input": {
+        "target": 10,
+        "position": [],
+        "speed": []
+      },
+      "expected": 0,
+      "name": "无车辆"
+    },
+    {
+      "input": {
+        "target": 10,
+        "position": [
+          3
+        ],
+        "speed": [
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "一车"
+    },
+    {
+      "input": {
+        "target": 10,
+        "position": [
+          6,
+          8
+        ],
+        "speed": [
+          4,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "后车赶上"
+    },
+    {
+      "input": {
+        "target": 10,
+        "position": [
+          0,
+          5
+        ],
+        "speed": [
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "同速不能赶上"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "按速度排序不能反映道路相对位置。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "已扫描的车辆已经划分车队，最近一个车队的到达时间不小于其成员原始时间。"
+    ],
+    "answer": 2,
+    "explanation": "按位置倒序，只需维护前方车队的到达时间。 已扫描的车辆已经划分车队，最近一个车队的到达时间不小于其成员原始时间。"
+  }
+}

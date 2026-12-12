@@ -1,0 +1,133 @@
+{
+  "id": "maximum-count-of-positive-integer-and-negative-integer",
+  "number": 2529,
+  "title": "正整数和负整数的最大计数",
+  "englishTitle": "Maximum Count of Positive Integer and Negative Integer",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12529,
+  "description": "给出升序可重复整数数组，返回正数个数与负数个数的较大者。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [-2,-1,0,3] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分第一个非负数和第一个正数。",
+  "invariant": "负数聚集在第一个边界左边，正数从第二个边界开始。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [-2,-1,0,3]。二分第一个非负数和第一个正数。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "负数聚集在第一个边界左边，正数从第二个边界开始。从输入开始，先看第一轮要处理什么。先推算 start，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [0] 时，答案为 0。零不计入任一类。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分第一个非负数和第一个正数。"
+  ],
+  "pitfalls": [
+    "零不计入任一类。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "二分第一个非负数和第一个正数。按这一路径，时间为 O(log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumCountOfPositiveIntegerAndNegativeInteger(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumCountOfPositiveIntegerAndNegativeInteger(nums []int) int {\n\ttrace(\"开始：二分第一个非负数和第一个正数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tn := len(nums)\n\t\tneg := sort.Search(n, func(i int) bool { return nums[i] >= 0 })\n\t\tstart := sort.Search(n, func(i int) bool { return nums[i] > 0 })\n\t\ttrace(fmt.Sprintf(\"neg = %v，start = %v\", neg, start), map[string]any{\"variables\": map[string]any{\"neg\": neg, \"start\": start}, \"array\": nums})\n\t\treturn max(neg, n-start)\n\t}()\n\ttrace(\"完成：负数聚集在第一个边界左边，正数从第二个边界开始。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumCountOfPositiveIntegerAndNegativeInteger",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      -2,
+      -1,
+      0,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -2,
+          -1,
+          0,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          -4,
+          -2,
+          -1
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 start 的值是多少？",
+    "options": [
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "负数聚集在第一个边界左边，正数从第二个边界开始。这一步 neg = 2，start = 3。"
+  }
+}

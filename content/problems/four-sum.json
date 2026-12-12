@@ -1,0 +1,171 @@
+{
+  "id": "four-sum",
+  "number": 18,
+  "title": "四数之和",
+  "englishTitle": "4Sum",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1018,
+  "minutes": 30,
+  "description": "从nums中选择四个不同下标，使对应数之和为target，返回所有不重复的数值四元组。组顺序不限，重复值可来自不同位置。",
+  "story": "四个人分摊账单，先固定前两个人，再让剩下两个人从便宜与昂贵两端寻找平衡。",
+  "intuition": "排序后枚举前两项，用双指针找后两项，跳过同层重复值。",
+  "invariant": "固定i、j时，只需在j之后的闭区间内寻找剩余两个数。",
+  "walkthrough": [
+    {
+      "title": "排序与固定",
+      "text": "排序后枚举前两项，避免同层重复。"
+    },
+    {
+      "title": "两端求和",
+      "text": "和小移左，和大移右，相等时记录。"
+    },
+    {
+      "title": "跳过重复",
+      "text": "命中后移动两端并越过相同值。"
+    }
+  ],
+  "pitfalls": [
+    "去重按数值组合，但四个下标必须不同。",
+    "用int64求和避免四个大整数溢出。"
+  ],
+  "hints": [
+    "排序后枚举前两项，避免同层重复。",
+    "排序后枚举前两项，用双指针找后两项，跳过同层重复值。"
+  ],
+  "quiz": {
+    "question": "为什么内层左指针从j+1开始？",
+    "options": [
+      "保证四个下标互不相同且每组只按一个顺序枚举",
+      "为了跳过所有负数",
+      "因为j之前的值都无效"
+    ],
+    "answer": 0,
+    "explanation": "保证四个下标互不相同且每组只按一个顺序枚举。固定i、j时，只需在j之后的闭区间内寻找剩余两个数。"
+  },
+  "complexity": {
+    "time": "O(n³)",
+    "space": "O(log n)，不计输出",
+    "explanation": "排序后两层固定、一层双指针，总工作量为立方级。"
+  },
+  "constraints": [
+    "nums长度0到200，数值与target绝对值不超过1000000000。"
+  ],
+  "functionName": "fourSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unorderedNested",
+  "starterCode": "func fourSum(nums []int, target int) [][]int {\n    // 先定义状态的含义，再写更新步骤。\n    return [][]int{}\n}",
+  "referenceCode": "func fourSum(nums []int, target int) [][]int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() [][]int {\n\t\tsort.Ints(nums)\n\t\tout := [][]int{}\n\t\tn := len(nums)\n\t\tfor i := 0; i < n-3; i++ {\n\t\t\tif i > 0 && nums[i] == nums[i-1] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor j := i + 1; j < n-2; j++ {\n\t\t\t\tif j > i+1 && nums[j] == nums[j-1] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tleft, right := j+1, n-1\n\t\t\t\tfor left < right {\n\t\t\t\t\tsum := int64(nums[i]) + int64(nums[j]) + int64(nums[left]) + int64(nums[right])\n\n\t\t\t\t\ttrace(\"固定前两项，比较后两端的总和\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"first\": i, \"second\": j, \"left\": left, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"target\": target}})\n\n\t\t\t\t\tif sum < int64(target) {\n\t\t\t\t\t\tleft++\n\t\t\t\t\t} else if sum > int64(target) {\n\t\t\t\t\t\tright--\n\t\t\t\t\t} else {\n\t\t\t\t\t\tout = append(out, []int{nums[i], nums[j], nums[left], nums[right]})\n\t\t\t\t\t\tleft++\n\t\t\t\t\t\tright--\n\t\t\t\t\t\tfor left < right && nums[left] == nums[left-1] {\n\t\t\t\t\t\t\tleft++\n\t\t\t\t\t\t}\n\t\t\t\t\t\tfor left < right && nums[right] == nums[right+1] {\n\t\t\t\t\t\t\tright--\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      0,
+      -1,
+      0,
+      -2,
+      2
+    ],
+    "target": 0
+  },
+  "tests": [
+    {
+      "name": "多种组合",
+      "input": {
+        "nums": [
+          1,
+          0,
+          -1,
+          0,
+          -2,
+          2
+        ],
+        "target": 0
+      },
+      "expected": [
+        [
+          -2,
+          -1,
+          1,
+          2
+        ],
+        [
+          -2,
+          0,
+          0,
+          2
+        ],
+        [
+          -1,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "重复去重",
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "target": 8
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": [],
+        "target": 0
+      },
+      "expected": []
+    },
+    {
+      "name": "不足四项",
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ],
+        "target": 6
+      },
+      "expected": []
+    },
+    {
+      "name": "无解",
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "target": 50
+      },
+      "expected": []
+    }
+  ]
+}

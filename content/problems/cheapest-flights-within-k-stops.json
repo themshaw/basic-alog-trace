@@ -1,0 +1,218 @@
+{
+  "id": "cheapest-flights-within-k-stops",
+  "number": 787,
+  "title": "K 站中转内最便宜的航班",
+  "englishTitle": "Cheapest Flights Within K Stops",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 1787,
+  "minutes": 30,
+  "description": "节点编号0到n-1，flights每项[出发,到达,价格]。从src到dst最多经过k个中间站，即最多乘k+1段航班，求最低价格，无法到达返回-1。",
+  "story": "按最多能飞几段航班逐层算账，本轮只能用上轮的价格继续飞一段。",
+  "intuition": "受边数限制的Bellman-Ford每轮必须复制旧距离，避免一轮串联多段航班。",
+  "invariant": "第r轮结束的dist[v]是至多r段航班到达v的最低费用。",
+  "walkthrough": [
+    {
+      "title": "起点费用为0",
+      "text": "其他机场不可达。"
+    },
+    {
+      "title": "逐轮放宽一段",
+      "text": "所有航班只从上一轮dist读取。"
+    },
+    {
+      "title": "执行k+1轮",
+      "text": "读取目的地费用，仍无穷则无解。"
+    }
+  ],
+  "hints": [
+    "其他机场不可达。",
+    "受边数限制的Bellman-Ford每轮必须复制旧距离，避免一轮串联多段航班。"
+  ],
+  "pitfalls": [
+    "原地修改dist会在一轮内使用多段航班。",
+    "把k个中转站误当成k段航班会少飞一段。"
+  ],
+  "complexity": {
+    "time": "O((k+1)·(E+n))",
+    "space": "O(n)",
+    "explanation": "每轮复制n个距离并扫描全部航班。"
+  },
+  "constraints": [
+    "1≤n≤100；0≤src,dst<n；0≤k<n",
+    "flights每项[u,v,price]，价格非负且≤10000"
+  ],
+  "functionName": "cheapestFlightsWithinKStops",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "flights",
+      "goType": "[][]int"
+    },
+    {
+      "name": "src",
+      "goType": "int"
+    },
+    {
+      "name": "dst",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func cheapestFlightsWithinKStops(n int, flights [][]int, src int, dst int, k int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func cheapestFlightsWithinKStops(n int, flights [][]int, src int, dst int, k int) int {\n\ttrace(\"开始：其他机场不可达。\", map[string]any{\"variables\": map[string]any{\"机场数\": n, \"起点\": src, \"终点\": dst, \"最多中转\": k}})\n\tanswer := solve(n, flights, src, dst, k)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(n int, flights [][]int, src, dst, k int) int {\n\tconst inf = int(1e15)\n\tdist := make([]int, n)\n\tfor i := range dist {\n\t\tdist[i] = inf\n\t}\n\tdist[src] = 0\n\tfor round := 0; round <= k; round++ {\n\t\tnext := append([]int{}, dist...)\n\t\tfor _, f := range flights {\n\t\t\tif dist[f[0]] != inf {\n\t\t\t\tnext[f[1]] = min(next[f[1]], dist[f[0]]+f[2])\n\t\t\t}\n\t\t}\n\t\tdist = next\n\t\ttrace(\"本轮只从上一轮费用出发，恰好多允许一段航班\", map[string]any{\"array\": dist, \"variables\": map[string]any{\"最多航班段数\": round + 1}})\n\t}\n\tif dist[dst] == inf {\n\t\treturn -1\n\t}\n\treturn dist[dst]\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "n": 3,
+    "flights": [
+      [
+        0,
+        1,
+        100
+      ],
+      [
+        1,
+        2,
+        100
+      ],
+      [
+        0,
+        2,
+        500
+      ]
+    ],
+    "src": 0,
+    "dst": 2,
+    "k": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3,
+        "flights": [
+          [
+            0,
+            1,
+            100
+          ],
+          [
+            1,
+            2,
+            100
+          ],
+          [
+            0,
+            2,
+            500
+          ]
+        ],
+        "src": 0,
+        "dst": 2,
+        "k": 1
+      },
+      "expected": 200,
+      "name": "允许一次中转"
+    },
+    {
+      "input": {
+        "n": 3,
+        "flights": [
+          [
+            0,
+            1,
+            100
+          ],
+          [
+            1,
+            2,
+            100
+          ],
+          [
+            0,
+            2,
+            500
+          ]
+        ],
+        "src": 0,
+        "dst": 2,
+        "k": 0
+      },
+      "expected": 500,
+      "name": "仅直飞"
+    },
+    {
+      "input": {
+        "n": 3,
+        "flights": [
+          [
+            0,
+            1,
+            100
+          ]
+        ],
+        "src": 0,
+        "dst": 2,
+        "k": 2
+      },
+      "expected": -1,
+      "name": "无法到达"
+    },
+    {
+      "input": {
+        "n": 2,
+        "flights": [
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "src": 0,
+        "dst": 0,
+        "k": 0
+      },
+      "expected": 0,
+      "name": "无需出发"
+    },
+    {
+      "input": {
+        "n": 3,
+        "flights": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "src": 0,
+        "dst": 2,
+        "k": 1
+      },
+      "expected": 0,
+      "name": "零价路线"
+    }
+  ],
+  "quiz": {
+    "question": "理解「K 站中转内最便宜的航班」时，哪条性质支撑这套解法？",
+    "options": [
+      "原地修改dist会在一轮内使用多段航班。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "第r轮结束的dist[v]是至多r段航班到达v的最低费用。"
+    ],
+    "answer": 2,
+    "explanation": "受边数限制的Bellman-Ford每轮必须复制旧距离，避免一轮串联多段航班。 第r轮结束的dist[v]是至多r段航班到达v的最低费用。"
+  }
+}

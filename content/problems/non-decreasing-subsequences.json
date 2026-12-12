@@ -1,0 +1,197 @@
+{
+  "id": "non-decreasing-subsequences",
+  "number": 491,
+  "title": "非递减子序列",
+  "englishTitle": "Non-decreasing Subsequences",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10491,
+  "description": "在长度不超过十五的整数数组中找出所有至少含两个元素的非递减子序列。相同值序列只报一次，外层顺序不限。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [4,6,7,7] 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "递归枚举下一项的位置，只选不小于末项的数，在同一层用集合跳过重复值。",
+  "invariant": "同一层更靠前的相同值能接上更靠后那一项的全部后缀，保留最早的选择即可。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [4,6,7,7]。递归枚举下一项的位置，只选不小于末项的数，在同一层用集合跳过重复值。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "同一层更靠前的相同值能接上更靠后那一项的全部后缀，保留最早的选择即可。第 6 步结束时，i = 2，path = [4,7]，x = 7。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 13 步，函数返回 [[4,6],[4,6,7],[4,6,7,7],[4,7],[4,7,7],[6,7],[6,7,7],[7,7]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [4,4,3,2,1] 时，答案为 [[4,4]]。去重集合只在本层有效。同一个值可以在路径的不同层反复出现。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "递归枚举下一项的位置，只选不小于末项的数，在同一层用集合跳过重复值。"
+  ],
+  "pitfalls": [
+    "去重集合只在本层有效。同一个值可以在路径的不同层反复出现。"
+  ],
+  "complexity": {
+    "time": "O(n·2ⁿ)",
+    "space": "O(n²)",
+    "explanation": "递归枚举下一项的位置，只选不小于末项的数，在同一层用集合跳过重复值。按这一路径，时间为 O(n·2ⁿ)，辅助空间为 O(n²)。"
+  },
+  "starterCode": "func findSubsequences(nums []int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findSubsequences(nums []int) [][]int {\n\ttrace(\"开始：递归枚举下一项的位置，只选不小于末项的数，在同一层用集合跳过重复值。\", map[string]any{\"array\": nums})\n\tanswer := func() [][]int {\n\t\tout := [][]int{}\n\t\tpath := []int{}\n\t\tvar dfs func(int)\n\t\tdfs = func(start int) {\n\t\t\tif len(path) > 1 {\n\t\t\t\tout = append(out, append([]int{}, path...))\n\t\t\t}\n\t\t\tused := map[int]bool{}\n\t\t\tfor i := start; i < len(nums); i++ {\n\t\t\t\tx := nums[i]\n\t\t\t\tif used[x] || len(path) > 0 && x < path[len(path)-1] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tused[x] = true\n\t\t\t\tpath = append(path, x)\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，path = %v\", i, x, path), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"path\": path}, \"array\": nums, \"active\": []int{i}})\n\t\t\t\tdfs(i + 1)\n\t\t\t\tpath = path[:len(path)-1]\n\t\t\t}\n\t\t}\n\t\tdfs(0)\n\t\treturn out\n\t}()\n\ttrace(\"完成：同一层更靠前的相同值能接上更靠后那一项的全部后缀，保留最早的选择即可。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findSubsequences",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "nums": [
+      4,
+      6,
+      7,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          6,
+          7,
+          7
+        ]
+      },
+      "expected": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          4,
+          6,
+          7,
+          7
+        ],
+        [
+          4,
+          7,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        [
+          4,
+          4
+        ]
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          2
+        ]
+      },
+      "expected": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 i 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "同一层更靠前的相同值能接上更靠后那一项的全部后缀，保留最早的选择即可。前一步 i = 2，这一步 path = [4,7,7]，x = 7，i = 3。"
+  }
+}

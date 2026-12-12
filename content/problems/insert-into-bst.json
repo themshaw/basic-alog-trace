@@ -1,0 +1,159 @@
+{
+  "id": "insert-into-bst",
+  "number": 701,
+  "title": "二叉搜索树中的插入操作",
+  "englishTitle": "Insert into a Binary Search Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 1201,
+  "minutes": 40,
+  "description": "将原树中不存在的值val插入严格BST，本地约定保持原节点结构，仅在搜索路径的空孩子位置创建新叶节点。",
+  "constraints": [
+    "严格BST；val不在原树中；按空叶插入，不旋转原结构。"
+  ],
+  "story": "顺着编号规则找到唯一空座位，把新成员安在那里。",
+  "intuition": "查找不存在的值时停下的空位置，正好满足所有祖先范围约束。",
+  "invariant": "递归返回的子树包含原有节点与新值，并保持原有结构和BST性质。",
+  "walkthrough": [
+    {
+      "title": "寻找空位",
+      "text": "目标小递归左，大递归右。"
+    },
+    {
+      "title": "创建叶子",
+      "text": "空节点返回一个新节点。"
+    },
+    {
+      "title": "接回子树",
+      "text": "把递归结果重新赋给原孩子指针。"
+    }
+  ],
+  "hints": [
+    "目标小递归左，大递归右。",
+    "空节点返回一个新节点。"
+  ],
+  "pitfalls": [
+    "递归返回后忘记赋给孩子，插入会丢失。",
+    "题面约定不允许重复值。"
+  ],
+  "complexity": {
+    "time": "O(h)",
+    "space": "O(h)",
+    "explanation": "递归沿单一路径，最坏退化成链。"
+  },
+  "functionName": "exercise701",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "val",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise701(root *TreeNode, val int) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise701(root *TreeNode, val int) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root, val)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(root *TreeNode, val int) *TreeNode {\n\tif root == nil {\n\t\treturn &TreeNode{Val: val}\n\t}\n\ttrace(\"沿大小关系寻找空孩子\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"insert\": val, \"current\": root.Val}})\n\tif val < root.Val {\n\t\troot.Left = solve(root.Left, val)\n\t} else {\n\t\troot.Right = solve(root.Right, val)\n\t}\n\treturn root\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      4,
+      2,
+      7,
+      1,
+      3
+    ],
+    "val": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          4,
+          2,
+          7,
+          1,
+          3
+        ],
+        "val": 5
+      },
+      "expected": [
+        4,
+        2,
+        7,
+        1,
+        3,
+        5
+      ],
+      "name": "插到右子树左叶"
+    },
+    {
+      "input": {
+        "root": [],
+        "val": 2
+      },
+      "expected": [
+        2
+      ],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          2
+        ],
+        "val": 1
+      },
+      "expected": [
+        2,
+        1
+      ],
+      "name": "左叶"
+    },
+    {
+      "input": {
+        "root": [
+          2
+        ],
+        "val": 3
+      },
+      "expected": [
+        2,
+        null,
+        3
+      ],
+      "name": "右叶"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          1,
+          5
+        ],
+        "val": 4
+      },
+      "expected": [
+        3,
+        1,
+        5,
+        null,
+        null,
+        4
+      ],
+      "name": "更深"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "递归返回的子树包含原有节点与新值，并保持原有结构和BST性质。",
+      "递归返回后忘记赋给孩子，插入会丢失。"
+    ],
+    "answer": 1,
+    "explanation": "查找不存在的值时停下的空位置，正好满足所有祖先范围约束。 递归返回的子树包含原有节点与新值，并保持原有结构和BST性质。"
+  }
+}

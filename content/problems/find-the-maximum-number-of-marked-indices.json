@@ -1,0 +1,136 @@
+{
+  "id": "find-the-maximum-number-of-marked-indices",
+  "number": 2576,
+  "title": "求出最多标记下标",
+  "englishTitle": "Find the Maximum Number of Marked Indices",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12576,
+  "description": "每次选两个尚未标记的正数，下标不同且较大值至少是较小值的两倍。最多能标记多少个下标？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,5,2,4] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "排序后让小数从头开始，大数从后半段开始，逐一寻找最小够用值。",
+  "invariant": "能配 k 对就能用最小 k 项与最大 k 项配，优先给最小需求找最小可用项不会妨碍后续。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,5,2,4]。排序后让小数从头开始，大数从后半段开始，逐一寻找最小够用值。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "能配 k 对就能用最小 k 项与最大 k 项配，优先给最小需求找最小可用项不会妨碍后续。第 2 步结束时，i = 1，j = 2。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [9,2,5,4] 时，答案为 4。返回标记下标数，是匹配对数的两倍。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "排序后让小数从头开始，大数从后半段开始，逐一寻找最小够用值。"
+  ],
+  "pitfalls": [
+    "返回标记下标数，是匹配对数的两倍。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后让小数从头开始，大数从后半段开始，逐一寻找最小够用值。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func findTheMaximumNumberOfMarkedIndices(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findTheMaximumNumberOfMarkedIndices(nums []int) int {\n\ttrace(\"开始：排序后让小数从头开始，大数从后半段开始，逐一寻找最小够用值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\ti := 0\n\t\tfor j := (len(nums) + 1) / 2; j < len(nums); j++ {\n\t\t\tif nums[i]*2 <= nums[j] {\n\t\t\t\ti++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v\", i, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j}, \"array\": nums})\n\t\t}\n\t\treturn 2 * i\n\t}()\n\ttrace(\"完成：能配 k 对就能用最小 k 项与最大 k 项配，优先给最小需求找最小可用项不会妨碍后续。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheMaximumNumberOfMarkedIndices",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      5,
+      2,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          5,
+          2,
+          4
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          9,
+          2,
+          5,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          7,
+          7
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      "expected": 4,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 j 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "能配 k 对就能用最小 k 项与最大 k 项配，优先给最小需求找最小可用项不会妨碍后续。前一步 j = 2，这一步 i = 1，j = 3。"
+  }
+}

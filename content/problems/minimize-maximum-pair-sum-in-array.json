@@ -1,0 +1,139 @@
+{
+  "id": "minimize-maximum-pair-sum-in-array",
+  "number": 1877,
+  "title": "数组中最大数对和的最小值",
+  "englishTitle": "Minimize Maximum Pair Sum in Array",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11877,
+  "description": "将偶数个正整数两两配对，求所有方案中最大一对和的最小可能值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,5,2,3] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "排序后把最小值与最大值配对，再向内收缩。",
+  "invariant": "把最大值的搭档换成最小值，余下两位的新和也不会超过原来含最大值的那一对。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,5,2,3]。排序后把最小值与最大值配对，再向内收缩。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "把最大值的搭档换成最小值，余下两位的新和也不会超过原来含最大值的那一对。第 2 步结束时，best = 7，i = 0，j = 3，sum = 7。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [3,5,4,2,4,6] 时，答案为 8。要求每个元素都使用一次。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "排序后把最小值与最大值配对，再向内收缩。"
+  ],
+  "pitfalls": [
+    "要求每个元素都使用一次。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后把最小值与最大值配对，再向内收缩。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimizeMaximumPairSumInArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimizeMaximumPairSumInArray(nums []int) int {\n\ttrace(\"开始：排序后把最小值与最大值配对，再向内收缩。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tbest := 0\n\t\tfor i := 0; i < len(nums)/2; i++ {\n\t\t\tj := len(nums) - 1 - i\n\t\t\tsum := nums[i] + nums[j]\n\t\t\tbest = max(best, sum)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，和 = %v\", i, j, sum), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"sum\": sum, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：把最大值的搭档换成最小值，余下两位的新和也不会超过原来含最大值的那一对。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimizeMaximumPairSumInArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      5,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          5,
+          2,
+          3
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          5,
+          4,
+          2,
+          4,
+          6
+        ]
+      },
+      "expected": 8,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          8,
+          9
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1,
+          9
+        ]
+      },
+      "expected": 10,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "把最大值的搭档换成最小值，余下两位的新和也不会超过原来含最大值的那一对。前一步 sum = 7，这一步 best = 7，i = 1，j = 2，sum = 6。"
+  }
+}

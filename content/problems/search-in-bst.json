@@ -1,0 +1,150 @@
+{
+  "id": "search-in-bst",
+  "number": 700,
+  "title": "二叉搜索树中的搜索",
+  "englishTitle": "Search in a Binary Search Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 1200,
+  "minutes": 25,
+  "description": "在严格BST中找到值为val的节点，返回以它为根的子树；不存在返回空树。",
+  "constraints": [
+    "root为无重复值BST，可为空。"
+  ],
+  "story": "根据书架编号范围，每次只进入可能包含目标的那一侧。",
+  "intuition": "BST将一次大小比较转成整棵子树的排除依据。",
+  "invariant": "若目标存在，它必在当前root指向的子树内。",
+  "walkthrough": [
+    {
+      "title": "比较当前值",
+      "text": "相等时返回当前节点。"
+    },
+    {
+      "title": "只走一边",
+      "text": "目标小走左，大走右。"
+    },
+    {
+      "title": "遇空结束",
+      "text": "走到nil说明目标不存在。"
+    }
+  ],
+  "hints": [
+    "相等时返回当前节点。",
+    "目标小走左，大走右。"
+  ],
+  "pitfalls": [
+    "返回节点值会丢失题目要求的子树。",
+    "这不是任意二叉树的搜索规则。"
+  ],
+  "complexity": {
+    "time": "O(h)",
+    "space": "O(1)",
+    "explanation": "迭代只沿一条路径。"
+  },
+  "functionName": "exercise700",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "val",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise700(root *TreeNode, val int) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise700(root *TreeNode, val int) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root, val)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(root *TreeNode, val int) *TreeNode {\n\tfor root != nil {\n\t\ttrace(\"根据大小排除另一侧子树\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"target\": val, \"current\": root.Val}})\n\t\tif root.Val == val {\n\t\t\treturn root\n\t\t}\n\t\tif val < root.Val {\n\t\t\troot = root.Left\n\t\t} else {\n\t\t\troot = root.Right\n\t\t}\n\t}\n\treturn nil\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      4,
+      2,
+      7,
+      1,
+      3
+    ],
+    "val": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          4,
+          2,
+          7,
+          1,
+          3
+        ],
+        "val": 2
+      },
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "name": "返回整棵命中子树"
+    },
+    {
+      "input": {
+        "root": [],
+        "val": 1
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ],
+        "val": 4
+      },
+      "expected": [],
+      "name": "不存在"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ],
+        "val": 2
+      },
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "name": "根命中"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ],
+        "val": 3
+      },
+      "expected": [
+        3
+      ],
+      "name": "叶命中"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "返回节点值会丢失题目要求的子树。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "若目标存在，它必在当前root指向的子树内。"
+    ],
+    "answer": 2,
+    "explanation": "BST将一次大小比较转成整棵子树的排除依据。 若目标存在，它必在当前root指向的子树内。"
+  }
+}

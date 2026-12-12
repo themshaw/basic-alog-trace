@@ -1,0 +1,132 @@
+{
+  "id": "find-the-highest-altitude",
+  "number": 1732,
+  "title": "找到最高海拔",
+  "englishTitle": "Find the Highest Altitude",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11732,
+  "description": "海拔从 0 开始，gain 表示各段有符号高度变化，求全程最高海拔。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 gain = [-5,1,5,0,-7] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "按路程逐段累加，更新历史最高值。",
+  "invariant": "走完前 i 段时，海拔等于前 i 项的和。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "gain = [-5,1,5,0,-7]。按路程逐段累加，更新历史最高值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "走完前 i 段时，海拔等于前 i 项的和。第 3 步结束时，best = 0，height = -4，i = 1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "gain = [-1,-2] 时，答案为 0。全部下坡时最高点仍是出发处。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "按路程逐段累加，更新历史最高值。"
+  ],
+  "pitfalls": [
+    "全部下坡时最高点仍是出发处。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "按路程逐段累加，更新历史最高值。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheHighestAltitude(gain []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findTheHighestAltitude(gain []int) int {\n\ttrace(\"开始：按路程逐段累加，更新历史最高值。\", map[string]any{\"array\": gain})\n\tanswer := func() int {\n\t\theight, best := 0, 0\n\t\tfor i := range gain {\n\t\t\tx := gain[i]\n\t\t\theight += x\n\t\t\tbest = max(best, height)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，height = %v，当前最优 = %v\", i, height, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"height\": height, \"best\": best}, \"array\": gain, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：走完前 i 段时，海拔等于前 i 项的和。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheHighestAltitude",
+  "parameters": [
+    {
+      "name": "gain",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "gain": [
+      -5,
+      1,
+      5,
+      0,
+      -7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "gain": [
+          -5,
+          1,
+          5,
+          0,
+          -7
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "gain": [
+          -1,
+          -2
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "gain": [
+          6
+        ]
+      },
+      "expected": 6,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "gain": [
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "gain": [
+          2,
+          -1,
+          4
+        ]
+      },
+      "expected": 5,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "走完前 i 段时，海拔等于前 i 项的和。前一步 best = 0，这一步 height = 1，i = 2，best = 1。"
+  }
+}

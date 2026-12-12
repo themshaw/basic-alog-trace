@@ -1,0 +1,176 @@
+{
+  "id": "search-a-2d-matrix-ii",
+  "number": 240,
+  "title": "搜索二维矩阵 II",
+  "englishTitle": "Search a 2D Matrix II",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 1240,
+  "minutes": 30,
+  "description": "矩阵每行从左到右递增、每列从上到下递增，判断target是否存在。跨行展开不一定有序。",
+  "story": "站在右上角，每向左一步数字变小，每向下一步数字变大，可以用大小决定丢掉整行或整列。",
+  "intuition": "右上角既是当前行最大值，又是当前列最小值。",
+  "invariant": "未排除的左下矩形仍包含所有可能的目标位置。",
+  "walkthrough": [
+    {
+      "title": "从右上出发",
+      "text": "选择同时有两个单调方向的角。"
+    },
+    {
+      "title": "大则左移",
+      "text": "当前列从此行向下都更大，整列排除。"
+    },
+    {
+      "title": "小则下移",
+      "text": "当前行向左都更小，整行排除。"
+    }
+  ],
+  "pitfalls": [
+    "不能直接按行展开二分，行尾可能大于下一行开头。"
+  ],
+  "hints": [
+    "选择同时有两个单调方向的角。",
+    "右上角既是当前行最大值，又是当前列最小值。"
+  ],
+  "quiz": {
+    "question": "右上角小于target时为什么下移？",
+    "options": [
+      "这一行剩下的数都不超过当前值，因此整行不可能命中",
+      "下一行一定包含目标",
+      "目标总在矩阵最后一行"
+    ],
+    "answer": 0,
+    "explanation": "这一行剩下的数都不超过当前值，因此整行不可能命中。未排除的左下矩形仍包含所有可能的目标位置。"
+  },
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "每步去掉一行或一列，最多走m+n步。"
+  },
+  "constraints": [
+    "matrix是矩形，每行及每列非递减，最多100×100，可为空。"
+  ],
+  "functionName": "searchA2DMatrixIi",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func searchA2DMatrixIi(matrix [][]int, target int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func searchA2DMatrixIi(matrix [][]int, target int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"matrix\": matrix})\n\tanswer := func() bool {\n\t\tif len(matrix) == 0 || len(matrix[0]) == 0 {\n\t\t\ttrace(\"空矩阵没有候选\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t\tr, c := 0, len(matrix[0])-1\n\t\tfor r < len(matrix) && c >= 0 {\n\t\t\tv := matrix[r][c]\n\n\t\t\ttrace(\"从右上角排除整行或整列\", map[string]any{\"matrix\": matrix, \"cell\": []int{r, c}, \"variables\": map[string]any{\"value\": v, \"target\": target}})\n\n\t\t\tif v == target {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif v > target {\n\t\t\t\tc--\n\t\t\t} else {\n\t\t\t\tr++\n\t\t\t}\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        2,
+        5,
+        8
+      ],
+      [
+        3,
+        6,
+        9
+      ]
+    ],
+    "target": 6
+  },
+  "tests": [
+    {
+      "name": "左下命中",
+      "input": {
+        "matrix": [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            8
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ],
+        "target": 6
+      },
+      "expected": true
+    },
+    {
+      "name": "比全部大",
+      "input": {
+        "matrix": [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            8
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ],
+        "target": 10
+      },
+      "expected": false
+    },
+    {
+      "name": "内部间隙",
+      "input": {
+        "matrix": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "target": 3
+      },
+      "expected": false
+    },
+    {
+      "name": "单格",
+      "input": {
+        "matrix": [
+          [
+            2
+          ]
+        ],
+        "target": 2
+      },
+      "expected": true
+    },
+    {
+      "name": "空矩阵",
+      "input": {
+        "matrix": [],
+        "target": 3
+      },
+      "expected": false
+    }
+  ]
+}

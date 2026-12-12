@@ -1,0 +1,117 @@
+{
+  "id": "regular-expression-matching",
+  "number": 10,
+  "title": "正则表达式匹配",
+  "englishTitle": "Regular Expression Matching",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1010,
+  "minutes": 40,
+  "description": "实现完整字符串匹配：点号匹配一个任意字符，星号表示它前面的元素可重复零次或多次。模式保证合法，不以星号开头且没有连续星号。",
+  "story": "星号提供两扇门：完全不用前面的元素，或者吃掉当前字符后继续保留这个重复规则。",
+  "intuition": "前缀状态遇普通字符沿左上转移；遇星号要么跳过两个模式字符，要么消费一个输入字符。",
+  "invariant": "dp[i][j]表示s前i个字符能被p前j个字符完整匹配。",
+  "walkthrough": [
+    {
+      "title": "定义空匹配",
+      "text": "dp[0][0]为真，a*之类可继续匹配空串。"
+    },
+    {
+      "title": "处理普通元素",
+      "text": "当前字符相同或点号时继承左上状态。"
+    },
+    {
+      "title": "处理星号",
+      "text": "零次看dp[i][j-2]，一次以上看dp[i-1][j]。"
+    }
+  ],
+  "hints": [
+    "dp[0][0]为真，a*之类可继续匹配空串。",
+    "前缀状态遇普通字符沿左上转移；遇星号要么跳过两个模式字符，要么消费一个输入字符。"
+  ],
+  "pitfalls": [
+    "把星号当作独立任意字符串，这是通配符题的规则。",
+    "只找到子串匹配不等于匹配整个字符串。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "枚举输入与模式的前缀组合。"
+  },
+  "constraints": [
+    "s仅含小写英文字母；p含小写字母、.、*，长度各≤100",
+    "p是合法模式；*有前置元素且不连续"
+  ],
+  "functionName": "regularExpressionMatching",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "p",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func regularExpressionMatching(s string, p string) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func regularExpressionMatching(s string, p string) bool {\n\ttrace(\"开始：dp[0][0]为真，a*之类可继续匹配空串。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s, p)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s, p string) bool {\n\tm, n := len(s), len(p)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tdp[0][0] = 1\n\tmatch := func(i, j int) bool { return i > 0 && (p[j-1] == '.' || s[i-1] == p[j-1]) }\n\tfor i := 0; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif p[j-1] == '*' {\n\t\t\t\tdp[i][j] = dp[i][j-2]\n\t\t\t\tif match(i, j-1) && dp[i-1][j] == 1 {\n\t\t\t\t\tdp[i][j] = 1\n\t\t\t\t}\n\t\t\t} else if match(i, j) {\n\t\t\t\tdp[i][j] = dp[i-1][j-1]\n\t\t\t}\n\t\t\ttrace(\"星号选择零次或继续消费一个可匹配字符\", map[string]any{\"matrix\": dp, \"cell\": []int{i, j}})\n\t\t}\n\t}\n\treturn dp[m][n] == 1\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": "aab",
+    "p": "c*a*b"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aab",
+        "p": "c*a*b"
+      },
+      "expected": true,
+      "name": "星号可取零次"
+    },
+    {
+      "input": {
+        "s": "aa",
+        "p": "a"
+      },
+      "expected": false,
+      "name": "必须完整匹配"
+    },
+    {
+      "input": {
+        "s": "ab",
+        "p": ".*"
+      },
+      "expected": true,
+      "name": "任意字符重复"
+    },
+    {
+      "input": {
+        "s": "",
+        "p": "a*"
+      },
+      "expected": true,
+      "name": "空串"
+    },
+    {
+      "input": {
+        "s": "mississippi",
+        "p": "mis*is*p*."
+      },
+      "expected": false,
+      "name": "局部匹配不足"
+    }
+  ],
+  "quiz": {
+    "question": "理解「正则表达式匹配」时，哪条性质支撑这套解法？",
+    "options": [
+      "把星号当作独立任意字符串，这是通配符题的规则。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[i][j]表示s前i个字符能被p前j个字符完整匹配。"
+    ],
+    "answer": 2,
+    "explanation": "前缀状态遇普通字符沿左上转移；遇星号要么跳过两个模式字符，要么消费一个输入字符。 dp[i][j]表示s前i个字符能被p前j个字符完整匹配。"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "merge-intervals",
+  "number": 56,
+  "title": "合并区间",
+  "englishTitle": "Merge Intervals",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 6,
+  "minutes": 35,
+  "description": "每个 [start,end] 表示闭区间。合并所有有交集的区间，返回互不重叠的区间，结果列表顺序不限；端点相等也算有交集。\n\n题号参考：https://leetcode.com/problems/merge-intervals/",
+  "constraints": [
+    "0 ≤ intervals.length ≤ 1000。",
+    "每个区间恰有两个整数，start ≤ end；端点相接视为重叠。"
+  ],
+  "story": "把地图上的油漆段按起点摆好。手里只保留最右一块湿油漆，新段接得上就延长，接不上就把旧段封存。",
+  "intuition": "按区间左端点递增排序，使后来的区间不可能伸到已封存区间的左边。 若新起点不大于结果最后一段的终点，就把终点更新为两个终点的最大值。 若新起点更大，当前段已无法再与后续合并，把新区间作为结果的新末段。",
+  "invariant": "结果中除最后一个区间外，其余区间已经最终确定；最后一段覆盖已扫描区间的最右连通块。",
+  "walkthrough": [
+    {
+      "title": "先排起点",
+      "text": "按区间左端点递增排序，使后来的区间不可能伸到已封存区间的左边。"
+    },
+    {
+      "title": "延长最后一段",
+      "text": "若新起点不大于结果最后一段的终点，就把终点更新为两个终点的最大值。"
+    },
+    {
+      "title": "遇到空隙封存",
+      "text": "若新起点更大，当前段已无法再与后续合并，把新区间作为结果的新末段。"
+    }
+  ],
+  "hints": [
+    "按区间左端点递增排序，使后来的区间不可能伸到已封存区间的左边。",
+    "若新起点不大于结果最后一段的终点，就把终点更新为两个终点的最大值。",
+    "结果中除最后一个区间外，其余区间已经最终确定；最后一段覆盖已扫描区间的最右连通块。"
+  ],
+  "pitfalls": [
+    "用新终点直接覆盖旧终点，会把包含关系中的长区间缩短。",
+    "闭区间端点相等需要合并，不能用严格小于判断。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "排序占主要时间；结果最多保存 n 个区间。"
+  },
+  "functionName": "mergeIntervals",
+  "parameters": [
+    {
+      "name": "intervals",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unordered",
+  "starterCode": "func mergeIntervals(intervals [][]int) [][]int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func mergeIntervals(intervals [][]int) [][]int {\n\ttrace(\"开始：按区间左端点递增排序，使后来的区间不可能伸到已封存区间的左边。\", map[string]any{\"matrix\": intervals})\n\tanswer := solve(intervals)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": intervals, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(intervals [][]int) [][]int {\n\tsort.Slice(intervals, func(i, j int) bool { return intervals[i][0] < intervals[j][0] })\n\tans := [][]int{}\n\tfor _, p := range intervals {\n\t\tif len(ans) == 0 || p[0] > ans[len(ans)-1][1] {\n\t\t\tans = append(ans, []int{p[0], p[1]})\n\t\t} else if p[1] > ans[len(ans)-1][1] {\n\t\t\tans[len(ans)-1][1] = p[1]\n\t\t}\n\t\ttrace(\"与最后一个已合并区间比较\", map[string]any{\"matrix\": intervals, \"result\": ans})\n\t}\n\treturn ans\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "intervals": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        12
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            12
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "name": "重叠与端点相接"
+    },
+    {
+      "input": {
+        "intervals": []
+      },
+      "expected": [],
+      "name": "没有区间"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          2,
+          3
+        ]
+      ],
+      "name": "一个区间"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          10
+        ]
+      ],
+      "name": "无序且包含"
+    }
+  ],
+  "quiz": {
+    "question": "闭区间 [1,4] 与 [4,6] 合并后是什么？",
+    "options": [
+      "[[1,4],[4,6]]",
+      "[[4,4]]",
+      "[[1,6]]"
+    ],
+    "answer": 2,
+    "explanation": "闭区间共享端点 4，因此属于同一个连续区间。"
+  }
+}

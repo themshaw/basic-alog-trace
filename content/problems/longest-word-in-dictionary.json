@@ -1,0 +1,152 @@
+{
+  "id": "longest-word-in-dictionary",
+  "number": 720,
+  "title": "词典中最长的单词",
+  "englishTitle": "Longest Word in Dictionary",
+  "topic": "trie",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10720,
+  "description": "给 若干非空小写词，要求候选词的每个非空前缀都在词典中。取最长候选，同长取字典序最小者，无解返回空串。L 是所有词的总字符数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"w\",\"wo\",\"wor\",\"worl\",\"world\"] 开始。沿字符依次向下走，何时能证明一个完整的词存在？",
+  "intuition": "把所有词插入字典树，沿字母顺序递归，只走到标有完整单词的子节点。",
+  "invariant": "若走到某一层时缺少完整词标记，则该前缀以下的任何词都不合格。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"w\",\"wo\",\"wor\",\"worl\",\"world\"]。把所有词插入字典树，沿字母顺序递归，只走到标有完整单词的子节点。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "若走到某一层时缺少完整词标记，则该前缀以下的任何词都不合格。第 3 步结束时，best = \"wo\"，child.word = \"wo\"。试着预测下一步。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 \"world\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"a\",\"banana\",\"app\",\"appl\",\"ap\",\"apply\",\"apple\"] 时，答案为 \"apple\"。子节点从 a 到 z 搜索，同长候选保留最先遇到的一个。"
+    }
+  ],
+  "hints": [
+    "沿字符依次向下走，何时能证明一个完整的词存在？",
+    "把所有词插入字典树，沿字母顺序递归，只走到标有完整单词的子节点。"
+  ],
+  "pitfalls": [
+    "子节点从 a 到 z 搜索，同长候选保留最先遇到的一个。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(L)",
+    "explanation": "把所有词插入字典树，沿字母顺序递归，只走到标有完整单词的子节点。按这一路径，时间为 O(L)，辅助空间为 O(L)。"
+  },
+  "starterCode": "func longestWord(words []string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func longestWord(words []string) string {\n\ttrace(\"开始：把所有词插入字典树，沿字母顺序递归，只走到标有完整单词的子节点。\", map[string]any{\"array\": words})\n\tanswer := func() string {\n\t\ttype node struct {\n\t\t\tnext [26]*node\n\t\t\tword string\n\t\t}\n\t\troot := &node{}\n\t\tfor _, w := range words {\n\t\t\tp := root\n\t\t\tfor _, c := range w {\n\t\t\t\ti := c - 97\n\t\t\t\tif p.next[i] == nil {\n\t\t\t\t\tp.next[i] = &node{}\n\t\t\t\t}\n\t\t\t\tp = p.next[i]\n\t\t\t}\n\t\t\tp.word = w\n\t\t}\n\t\tbest := \"\"\n\t\tvar walk func(*node)\n\t\twalk = func(p *node) {\n\t\t\tfor _, child := range p.next {\n\t\t\t\tif child == nil || child.word == \"\" {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tif len(child.word) > len(best) {\n\t\t\t\t\tbest = child.word\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"child.word = %v，当前最优 = %v\", child.word, best), map[string]any{\"variables\": map[string]any{\"child.word\": child.word, \"best\": best}, \"array\": words})\n\t\t\t\twalk(child)\n\t\t\t}\n\t\t}\n\t\twalk(root)\n\t\treturn best\n\t}()\n\ttrace(\"完成：若走到某一层时缺少完整词标记，则该前缀以下的任何词都不合格。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestWord",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "words": [
+      "w",
+      "wo",
+      "wor",
+      "worl",
+      "world"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "w",
+          "wo",
+          "wor",
+          "worl",
+          "world"
+        ]
+      },
+      "expected": "world",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "a",
+          "banana",
+          "app",
+          "appl",
+          "ap",
+          "apply",
+          "apple"
+        ]
+      },
+      "expected": "apple",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "ab",
+          "abc"
+        ]
+      },
+      "expected": "",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": "a",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "a",
+          "abc"
+        ]
+      },
+      "expected": "a",
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "words": [
+          "bcd",
+          "bc",
+          "bca",
+          "b",
+          "ab"
+        ]
+      },
+      "expected": "bca",
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "在默认词典中去掉 wor，剩下最长的可逐字构造的词是哪个？",
+    "options": [
+      "wo",
+      "worl",
+      "world"
+    ],
+    "answer": 0,
+    "explanation": "若走到某一层时缺少完整词标记，则该前缀以下的任何词都不合格。缺少 wor 后，更长的两个词都无法逐字构造。"
+  }
+}

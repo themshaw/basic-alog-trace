@@ -1,0 +1,109 @@
+{
+  "id": "check-if-number-is-a-sum-of-powers-of-three",
+  "number": 1780,
+  "title": "判断一个数字是否可以表示为三的幂的和",
+  "englishTitle": "Check if Number is a Sum of Powers of Three",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11780,
+  "description": "判断正整数 n 能否写成若干互不相同的 3 的非负整数次幂之和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 12 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "把 n 转成三进制，逐位检查余数。",
+  "invariant": "每个幂只能用一次，三进制对应位只能为 0 或 1。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 12。把 n 转成三进制，逐位检查余数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个幂只能用一次，三进制对应位只能为 0 或 1。第 2 步结束时，digit = 0，n = 12。先推算 digit，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 91 时，答案为 true。余数是 2 时立即失败。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "把 n 转成三进制，逐位检查余数。"
+  ],
+  "pitfalls": [
+    "余数是 2 时立即失败。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "把 n 转成三进制，逐位检查余数。按这一路径，时间为 O(log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfNumberIsASumOfPowersOfThree(n int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfNumberIsASumOfPowersOfThree(n int) bool {\n\ttrace(\"开始：把 n 转成三进制，逐位检查余数。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tfor n > 0 {\n\t\t\tdigit := n % 3\n\t\t\ttrace(fmt.Sprintf(\"规模 = %v，digit = %v\", n, digit), map[string]any{\"variables\": map[string]any{\"n\": n, \"digit\": digit}})\n\t\t\tif digit == 2 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tn /= 3\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：每个幂只能用一次，三进制对应位只能为 0 或 1。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfNumberIsASumOfPowersOfThree",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 12
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 12
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 91
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 21
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 digit 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "每个幂只能用一次，三进制对应位只能为 0 或 1。前一步 digit = 0，这一步 n = 4，digit = 1。"
+  }
+}

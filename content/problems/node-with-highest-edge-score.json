@@ -1,0 +1,143 @@
+{
+  "id": "node-with-highest-edge-score",
+  "number": 2374,
+  "title": "边积分最高的节点",
+  "englishTitle": "Node With Highest Edge Score",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12374,
+  "description": "节点 i 指向 edges[i]。各点得分是指向它的所有节点编号之和，返回得分最高的最小编号。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 edges = [1,0,0,0,0,7,7,5] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "沿每条边给终点累加起点编号，再从小到大选最大值。",
+  "invariant": "扫描到 i 时，已累计所有起点不超过 i 的贡献。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "edges = [1,0,0,0,0,7,7,5]。沿每条边给终点累加起点编号，再从小到大选最大值。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "扫描到 i 时，已累计所有起点不超过 i 的贡献。第 5 步结束时，i = 3，s[v] = 6，v = 0。先推算 s[v]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "edges = [2,0,0,2] 时，答案为 0。累加的是编号，不是入度。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "沿每条边给终点累加起点编号，再从小到大选最大值。"
+  ],
+  "pitfalls": [
+    "累加的是编号，不是入度。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "沿每条边给终点累加起点编号，再从小到大选最大值。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func nodeWithHighestEdgeScore(edges []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func nodeWithHighestEdgeScore(edges []int) int {\n\ttrace(\"开始：沿每条边给终点累加起点编号，再从小到大选最大值。\", map[string]any{\"array\": edges})\n\tanswer := func() int {\n\t\ts := make([]int, len(edges))\n\t\tfor i := range edges {\n\t\t\tv := edges[i]\n\t\t\ts[v] += i\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，s[v] = %v\", i, v, s[v]), map[string]any{\"variables\": map[string]any{\"i\": i, \"v\": v, \"s[v]\": s[v]}, \"array\": edges, \"active\": []int{i}})\n\t\t}\n\t\tans := 0\n\t\tfor i := range s {\n\t\t\tif s[i] > s[ans] {\n\t\t\t\tans = i\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：扫描到 i 时，已累计所有起点不超过 i 的贡献。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "nodeWithHighestEdgeScore",
+  "parameters": [
+    {
+      "name": "edges",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "edges": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      7,
+      7,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "edges": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          7,
+          7,
+          5
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "edges": [
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "edges": [
+          1,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "edges": [
+          1,
+          2,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "edges": [
+          2,
+          2,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 s[v] 的值是多少？",
+    "options": [
+      "6",
+      "11",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "扫描到 i 时，已累计所有起点不超过 i 的贡献。前一步 s[v] = 6，这一步 i = 4，v = 0，s[v] = 10。"
+  }
+}

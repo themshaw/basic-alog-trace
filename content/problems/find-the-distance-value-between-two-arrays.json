@@ -1,0 +1,171 @@
+{
+  "id": "find-the-distance-value-between-two-arrays",
+  "number": 1385,
+  "title": "两个数组间的距离值",
+  "englishTitle": "Find the Distance Value Between Two Arrays",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11385,
+  "description": "对 arr1 的每个元素，若它和 arr2 所有元素的绝对差都大于 d 就记一次。求总次数。d 非负，n 为 arr2 长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr1 = [4,5,8]，arr2 = [10,9,1,8]，d = 2 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "把第二个数组排序，在每个元素 x 的禁区左端 x−d 做二分下界查询。",
+  "invariant": "若第一个不小于左端的数已经超过右端 x+d，禁区内就没有任何数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr1 = [4,5,8]，arr2 = [10,9,1,8]，d = 2。把第二个数组排序，在每个元素 x 的禁区左端 x−d 做二分下界查询。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "若第一个不小于左端的数已经超过右端 x+d，禁区内就没有任何数。第 2 步结束时，ans = 1，i = 0，j = 1，x = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr1 = [1,4,2,3]，arr2 = [-4,-3,6,10,20,30]，d = 3 时，答案为 2。距离恰好等于 d 也要被排除。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "把第二个数组排序，在每个元素 x 的禁区左端 x−d 做二分下界查询。"
+  ],
+  "pitfalls": [
+    "距离恰好等于 d 也要被排除。"
+  ],
+  "complexity": {
+    "time": "O((m+n) log(n+1))",
+    "space": "O(log(n+1))",
+    "explanation": "把第二个数组排序，在每个元素 x 的禁区左端 x−d 做二分下界查询。按这一路径，时间为 O((m+n) log(n+1))，辅助空间为 O(log(n+1))。"
+  },
+  "starterCode": "func findTheDistanceValueBetweenTwoArrays(arr1 []int, arr2 []int, d int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findTheDistanceValueBetweenTwoArrays(arr1 []int, arr2 []int, d int) int {\n\ttrace(\"开始：把第二个数组排序，在每个元素 x 的禁区左端 x−d 做二分下界查询。\", map[string]any{\"array\": arr1})\n\tanswer := func() int {\n\t\tsort.Ints(arr2)\n\t\tans := 0\n\t\tfor i := range arr1 {\n\t\t\tx := arr1[i]\n\t\t\tj := sort.SearchInts(arr2, x-d)\n\t\t\tif j == len(arr2) || arr2[j] > x+d {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，下标 j = %v\", i, x, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"j\": j, \"ans\": ans}, \"array\": arr1, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：若第一个不小于左端的数已经超过右端 x+d，禁区内就没有任何数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheDistanceValueBetweenTwoArrays",
+  "parameters": [
+    {
+      "name": "arr1",
+      "goType": "[]int"
+    },
+    {
+      "name": "arr2",
+      "goType": "[]int"
+    },
+    {
+      "name": "d",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr1": [
+      4,
+      5,
+      8
+    ],
+    "arr2": [
+      10,
+      9,
+      1,
+      8
+    ],
+    "d": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "arr1": [
+          4,
+          5,
+          8
+        ],
+        "arr2": [
+          10,
+          9,
+          1,
+          8
+        ],
+        "d": 2
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr1": [
+          1,
+          4,
+          2,
+          3
+        ],
+        "arr2": [
+          -4,
+          -3,
+          6,
+          10,
+          20,
+          30
+        ],
+        "d": 3
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr1": [
+          1
+        ],
+        "arr2": [
+          1
+        ],
+        "d": 0
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "arr1": [
+          3
+        ],
+        "arr2": [
+          1
+        ],
+        "d": 2
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "arr1": [
+          -3
+        ],
+        "arr2": [
+          2
+        ],
+        "d": 1
+      },
+      "expected": 1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "若第一个不小于左端的数已经超过右端 x+d，禁区内就没有任何数。前一步 ans = 1，这一步 i = 1，j = 1，x = 5，ans = 2。"
+  }
+}

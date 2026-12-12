@@ -1,0 +1,164 @@
+{
+  "id": "rotate-array",
+  "number": 189,
+  "title": "轮转数组",
+  "englishTitle": "Rotate Array",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1189,
+  "minutes": 30,
+  "description": "把数组向右轮转k步并返回数组，k非负。末尾元素绕回开头，允许原地修改。",
+  "story": "把一排卡片的最后k张搬到最前面，三次翻转可以保持两段内部原来的顺序。",
+  "intuition": "先整体反转，再分别反转前k张和剩余部分。",
+  "invariant": "整体翻转让两段交换位置，局部翻转恢复每段内部顺序。",
+  "walkthrough": [
+    {
+      "title": "归一化步数",
+      "text": "k对长度取模。"
+    },
+    {
+      "title": "整体反转",
+      "text": "交换整排两端。"
+    },
+    {
+      "title": "恢复两段",
+      "text": "分别反转[0,k)与[k,n)。"
+    }
+  ],
+  "pitfalls": [
+    "空数组时不能对长度0取模。",
+    "k可能远大于数组长度。"
+  ],
+  "hints": [
+    "k对长度取模。",
+    "先整体反转，再分别反转前k张和剩余部分。"
+  ],
+  "quiz": {
+    "question": "为什么需要后两次局部反转？",
+    "options": [
+      "整体反转也颠倒了每段内部顺序",
+      "为了再次交换两段位置",
+      "因为所有元素都相同"
+    ],
+    "answer": 0,
+    "explanation": "整体反转也颠倒了每段内部顺序。整体翻转让两段交换位置，局部翻转恢复每段内部顺序。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "三次反转总共线性次交换。"
+  },
+  "constraints": [
+    "nums长度0到10000，k在0到1000000000之间。"
+  ],
+  "functionName": "rotateArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func rotateArray(nums []int, k int) []int {\n    // 先定义状态的含义，再写更新步骤。\n    return []int{}\n}",
+  "referenceCode": "func rotateArray(nums []int, k int) []int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tif len(nums) == 0 {\n\t\t\ttrace(\"空数组无需轮转\", map[string]any{\"array\": nums})\n\t\t\treturn nums\n\t\t}\n\t\tk %= len(nums)\n\t\treverse := func(l, r int) {\n\t\t\tfor l < r {\n\t\t\t\tnums[l], nums[r] = nums[r], nums[l]\n\t\t\t\tl++\n\t\t\t\tr--\n\t\t\t}\n\t\t}\n\t\treverse(0, len(nums)-1)\n\n\t\ttrace(\"整体反转，让末段移到前面\", map[string]any{\"array\": nums, \"variables\": map[string]any{\"k\": k}})\n\n\t\treverse(0, k-1)\n\t\treverse(k, len(nums)-1)\n\n\t\ttrace(\"分别恢复两段内部顺序\", map[string]any{\"array\": nums})\n\n\t\treturn nums\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "name": "正常轮转",
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "k": 3
+      },
+      "expected": [
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "负数",
+      "input": {
+        "nums": [
+          -1,
+          -100,
+          3,
+          99
+        ],
+        "k": 2
+      },
+      "expected": [
+        3,
+        99,
+        -1,
+        -100
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": [],
+        "k": 4
+      },
+      "expected": []
+    },
+    {
+      "name": "步数取模",
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "k": 5
+      },
+      "expected": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "零步",
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ],
+        "k": 0
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

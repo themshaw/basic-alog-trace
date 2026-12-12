@@ -1,0 +1,201 @@
+{
+  "id": "surrounded-regions",
+  "number": 130,
+  "title": "被围绕的区域",
+  "englishTitle": "Surrounded Regions",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 8,
+  "minutes": 35,
+  "description": "棋盘由字符串 \"X\" 和 \"O\" 组成。把无法通过上下左右的 O 路径连到边界的 O 改为 X，其他保持不变，返回棋盘。\n\n题号参考：https://leetcode.com/problems/surrounded-regions/",
+  "constraints": [
+    "board 是矩形，元素只能为字符串 \"X\"、\"O\"；行列数各 0..100。"
+  ],
+  "story": "洪水只从边界逃生口进来。能连到外界的 O 都安全；先标记这些安全格，剩下的 O 才是真正被围住的区域。",
+  "intuition": "只以边界 O 为起点，把与边界相连的 O 改为临时标记 S。 越界、X 或 S 都停止；每个 O 一旦标记就继续搜索四邻居。 全图剩余 O 改 X，S 还原 O；临时符号不出现在结果中。",
+  "invariant": "标记为 S 的格子恰好是已发现的、能通过 O 路径连到边界的格子。",
+  "walkthrough": [
+    {
+      "title": "从边界反向搜索",
+      "text": "只以边界 O 为起点，把与边界相连的 O 改为临时标记 S。"
+    },
+    {
+      "title": "先标记再扩散",
+      "text": "越界、X 或 S 都停止；每个 O 一旦标记就继续搜索四邻居。"
+    },
+    {
+      "title": "最终统一转换",
+      "text": "全图剩余 O 改 X，S 还原 O；临时符号不出现在结果中。"
+    }
+  ],
+  "hints": [
+    "只以边界 O 为起点，把与边界相连的 O 改为临时标记 S。",
+    "越界、X 或 S 都停止；每个 O 一旦标记就继续搜索四邻居。",
+    "标记为 S 的格子恰好是已发现的、能通过 O 路径连到边界的格子。"
+  ],
+  "pitfalls": [
+    "先翻转内部 O 再找边界，可能破坏原来的逃生路径。",
+    "对角线连到边界并不算安全。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每格最多被搜索一次；递归栈最坏 O(mn)。"
+  },
+  "functionName": "surroundedRegions",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[][]string"
+    }
+  ],
+  "returnType": "[][]string",
+  "judgeMode": "exact",
+  "starterCode": "func surroundedRegions(board [][]string) [][]string {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func surroundedRegions(board [][]string) [][]string {\n\ttrace(\"开始：只以边界 O 为起点，把与边界相连的 O 改为临时标记 S。\", map[string]any{\"matrix\": board})\n\tanswer := solve(board)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": board, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(board [][]string) [][]string {\n\tif len(board) == 0 || len(board[0]) == 0 {\n\t\treturn board\n\t}\n\tm, n := len(board), len(board[0])\n\tvar safe func(int, int)\n\tsafe = func(r, c int) {\n\t\tif r < 0 || r >= m || c < 0 || c >= n || board[r][c] != \"O\" {\n\t\t\treturn\n\t\t}\n\t\tboard[r][c] = \"S\"\n\t\ttrace(\"这格能连到边界，先标为安全\", map[string]any{\"matrix\": board, \"cell\": [2]int{r, c}})\n\t\tsafe(r-1, c)\n\t\tsafe(r+1, c)\n\t\tsafe(r, c-1)\n\t\tsafe(r, c+1)\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tsafe(r, 0)\n\t\tsafe(r, n-1)\n\t}\n\tfor c := 0; c < n; c++ {\n\t\tsafe(0, c)\n\t\tsafe(m-1, c)\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif board[r][c] == \"O\" {\n\t\t\t\tboard[r][c] = \"X\"\n\t\t\t} else if board[r][c] == \"S\" {\n\t\t\t\tboard[r][c] = \"O\"\n\t\t\t}\n\t\t}\n\t}\n\treturn board\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "board": [
+      [
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      [
+        "X",
+        "O",
+        "O",
+        "X"
+      ],
+      [
+        "X",
+        "X",
+        "O",
+        "X"
+      ],
+      [
+        "X",
+        "O",
+        "X",
+        "X"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "board": [
+          [
+            "X",
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "X",
+            "X"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "O",
+          "X",
+          "X"
+        ]
+      ],
+      "name": "内部区域被围住"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "O"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "O"
+        ]
+      ],
+      "name": "边界格安全"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "O",
+            "O"
+          ],
+          [
+            "O",
+            "O"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "O",
+          "O"
+        ],
+        [
+          "O",
+          "O"
+        ]
+      ],
+      "name": "全部连到边界"
+    },
+    {
+      "input": {
+        "board": []
+      },
+      "expected": [],
+      "name": "空棋盘"
+    }
+  ],
+  "quiz": {
+    "question": "一个内部 O 通过 O 路径连到边界，最终应该怎样？",
+    "options": [
+      "只保留路径的第一格",
+      "保留 O",
+      "改成 X"
+    ],
+    "answer": 1,
+    "explanation": "只要与边界连通，整个连通块都不属于被包围区域。"
+  }
+}

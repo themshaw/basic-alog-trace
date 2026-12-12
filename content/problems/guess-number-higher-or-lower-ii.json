@@ -1,0 +1,109 @@
+{
+  "id": "guess-number-higher-or-lower-ii",
+  "number": 375,
+  "title": "猜数字大小 II",
+  "englishTitle": "Guess Number Higher or Lower II",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10375,
+  "description": "在 1 到 n 间猜数，猜错支付本次数字并得知大了还是小了，猜对免费。求保证猜中的最低预算。1≤n≤200。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按区间长度填表。枚举首猜，再取左右剩余区间中更贵的后续费用。",
+  "invariant": "对手能把答案藏在较贵一侧，我们能选择使这个最坏费用最小的首猜。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5。按区间长度填表。枚举首猜，再取左右剩余区间中更贵的后续费用。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "对手能把答案藏在较贵一侧，我们能选择使这个最坏费用最小的首猜。第 6 步结束时，best = 3，l = 2，r = 4。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 12 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 0。只剩一个候选时直接猜对，无需付费。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按区间长度填表。枚举首猜，再取左右剩余区间中更贵的后续费用。"
+  ],
+  "pitfalls": [
+    "只剩一个候选时直接猜对，无需付费。"
+  ],
+  "complexity": {
+    "time": "O(n³)",
+    "space": "O(n²)",
+    "explanation": "按区间长度填表。枚举首猜，再取左右剩余区间中更贵的后续费用。按这一路径，时间为 O(n³)，辅助空间为 O(n²)。"
+  },
+  "starterCode": "func getMoneyAmount(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func getMoneyAmount(n int) int {\n\ttrace(\"开始：按区间长度填表。枚举首猜，再取左右剩余区间中更贵的后续费用。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tdp := make([][]int, n+2)\n\t\tfor i := range dp {\n\t\t\tdp[i] = make([]int, n+2)\n\t\t}\n\t\tfor l := n; l >= 1; l-- {\n\t\t\tfor r := l + 1; r <= n; r++ {\n\t\t\t\tbest := 1 << 30\n\t\t\t\tfor k := l; k <= r; k++ {\n\t\t\t\t\tbest = min(best, k+max(dp[l][k-1], dp[k+1][r]))\n\t\t\t\t}\n\t\t\t\tdp[l][r] = best\n\t\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，当前最优 = %v\", l, r, best), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"best\": best}})\n\t\t\t}\n\t\t}\n\t\treturn dp[1][n]\n\t}()\n\ttrace(\"完成：对手能把答案藏在较贵一侧，我们能选择使这个最坏费用最小的首猜。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "getMoneyAmount",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 16,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 best 的值是多少？",
+    "options": [
+      "6",
+      "3",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "对手能把答案藏在较贵一侧，我们能选择使这个最坏费用最小的首猜。前一步 best = 3，这一步 l = 2，r = 5，best = 6。"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "house-robber-ii",
+  "number": 213,
+  "title": "打家劫舍 II",
+  "englishTitle": "House Robber II",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 4,
+  "minutes": 35,
+  "description": "房屋围成一圈，首尾也相邻。不能选择相邻房屋，返回最多能取得的金额。只有一间房时可以选择它。\n\n题号参考：https://leetcode.com/problems/house-robber-ii/",
+  "constraints": [
+    "0 ≤ nums.length ≤ 1000；每间金额 0..10000。"
+  ],
+  "story": "环形街道的难点只在首尾冲突。任何合法方案至少放弃首房或尾房之一，把这两种情况分别拉直就回到直线街道问题。",
+  "intuition": "n=1 直接返回该金额；其余比较不选末房的 nums[:n-1] 与不选首房的 nums[1:]。 线性区间 dp[i] 表示前 i 间最佳值，转移为跳过当前或选当前加前两间最优。 两种情况覆盖所有合法环形方案，可有重叠但不会影响取最大值。",
+  "invariant": "每次线性求解的区间都排除了首尾冲突的一端，因此线性不相邻条件足以保证环形合法。",
+  "walkthrough": [
+    {
+      "title": "拆成两条直线",
+      "text": "n=1 直接返回该金额；其余比较不选末房的 nums[:n-1] 与不选首房的 nums[1:]。"
+    },
+    {
+      "title": "各自做线性 DP",
+      "text": "线性区间 dp[i] 表示前 i 间最佳值，转移为跳过当前或选当前加前两间最优。"
+    },
+    {
+      "title": "两种合法集合取最大",
+      "text": "两种情况覆盖所有合法环形方案，可有重叠但不会影响取最大值。"
+    }
+  ],
+  "hints": [
+    "n=1 直接返回该金额；其余比较不选末房的 nums[:n-1] 与不选首房的 nums[1:]。",
+    "线性区间 dp[i] 表示前 i 间最佳值，转移为跳过当前或选当前加前两间最优。",
+    "每次线性求解的区间都排除了首尾冲突的一端，因此线性不相邻条件足以保证环形合法。"
+  ],
+  "pitfalls": [
+    "把环当作普通直线会同时选到首尾。",
+    "n=1 时不能同时用两段空区间代替唯一房屋。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "做两次线性 DP，每次 O(n)，为教学保留表。"
+  },
+  "functionName": "houseRobberIi",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func houseRobberIi(nums []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func houseRobberIi(nums []int) int {\n\ttrace(\"开始：n=1 直接返回该金额；其余比较不选末房的 nums[:n-1] 与不选首房的 nums[1:]。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) int {\n\tif len(nums) == 0 {\n\t\treturn 0\n\t}\n\tif len(nums) == 1 {\n\t\treturn nums[0]\n\t}\n\tline := func(a []int) int {\n\t\tdp := make([]int, len(a)+1)\n\t\tfor i := 1; i <= len(a); i++ {\n\t\t\ttake := a[i-1]\n\t\t\tif i >= 2 {\n\t\t\t\ttake += dp[i-2]\n\t\t\t}\n\t\t\tdp[i] = dp[i-1]\n\t\t\tif take > dp[i] {\n\t\t\t\tdp[i] = take\n\t\t\t}\n\t\t\ttrace(\"在排除首尾冲突后的直线区间求最优值\", map[string]any{\"array\": dp, \"auxiliary\": a, \"active\": []int{i}})\n\t\t}\n\t\treturn dp[len(a)]\n\t}\n\ta, b := line(nums[:len(nums)-1]), line(nums[1:])\n\tif b > a {\n\t\treturn b\n\t}\n\treturn a\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      2,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "首尾相邻"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          1
+        ]
+      },
+      "expected": 4,
+      "name": "选择一和三"
+    },
+    {
+      "input": {
+        "nums": [
+          5
+        ]
+      },
+      "expected": 5,
+      "name": "唯一房屋可选"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "零金额"
+    }
+  ],
+  "quiz": {
+    "question": "环形房屋 [2,3,2] 能同时选择首尾两个 2 吗？",
+    "options": [
+      "不能",
+      "可以",
+      "只要中间不选就可以"
+    ],
+    "answer": 0,
+    "explanation": "首尾在环中相邻；最优为只选中间的 3。"
+  }
+}

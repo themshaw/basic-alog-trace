@@ -1,0 +1,119 @@
+{
+  "id": "baseball-score",
+  "number": 682,
+  "title": "棒球比赛计分",
+  "englishTitle": "Baseball Game",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 120,
+  "minutes": 15,
+  "description": "维护有效得分记录。整数追加该分数；C撤销最后一项；D追加最后一项的两倍；+追加最后两项之和。返回最终有效记录的总分。",
+  "constraints": [
+    "操作序列有效；C/D前至少一项，+前至少两项；可为空",
+    "整数可为负，最终结果及中间值在32位范围",
+    "operations 的元素/节点数不超过 1000"
+  ],
+  "story": "裁判的记分板可以撤销最近一次记录，也可以参考最近两次记录生成新分数。",
+  "intuition": "栈顶正好是最近仍有效的得分，撤销与依赖最近项都不必扫描历史。",
+  "invariant": "栈只包含当前有效得分，已经撤销的分数不会参与后续D或+。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 识别指令",
+      "text": "整数压栈，C弹栈。"
+    },
+    {
+      "title": "第2步 · 生成新分",
+      "text": "D读栈顶，+读末两项，再追加结果。"
+    },
+    {
+      "title": "第3步 · 汇总有效项",
+      "text": "所有操作完成后求栈内总和。"
+    }
+  ],
+  "hints": [
+    "整数压栈，C弹栈。",
+    "栈顶正好是最近仍有效的得分，撤销与依赖最近项都不必扫描历史。"
+  ],
+  "pitfalls": [
+    "D与+是追加新记录，不是修改原记录。",
+    "C撤销的项不应被后续操作引用。"
+  ],
+  "quiz": {
+    "question": "操作5、2、C、D后有效记录是什么？",
+    "options": [
+      "[10]",
+      "[5,2,10]",
+      "[5,10]"
+    ],
+    "answer": 2,
+    "explanation": "C删除2，D基于剩下的5追加10，原5仍保留。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每次指令常数更新记录栈，最后线性求和。"
+  },
+  "functionName": "baseballScore",
+  "parameters": [
+    {
+      "name": "operations",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func baseballScore(operations []string) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func baseballScore(operations []string) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": operations})\n\tstack := []int{}\n\tfor i := range operations {\n\t\top := operations[i]\n\n\t\tswitch op {\n\t\tcase \"C\":\n\t\t\tstack = stack[:len(stack)-1]\n\t\tcase \"D\":\n\t\t\tstack = append(stack, 2*stack[len(stack)-1])\n\t\tcase \"+\":\n\t\t\tstack = append(stack, stack[len(stack)-1]+stack[len(stack)-2])\n\t\tdefault:\n\t\t\tv, _ := strconv.Atoi(op)\n\t\t\tstack = append(stack, v)\n\t\t}\n\t\ttrace(\"更新仍有效的得分记录\", map[string]any{\"array\": operations, \"stack\": stack, \"pointers\": map[string]int{\"operation\": i}, \"variables\": map[string]any{\"command\": op}})\n\t}\n\tsum := 0\n\tfor _, x := range stack {\n\t\tsum += x\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": sum})\n\treturn sum\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "operations": [
+      "5",
+      "2",
+      "C",
+      "D",
+      "+"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "operations": [
+          "5",
+          "2",
+          "C",
+          "D",
+          "+"
+        ]
+      },
+      "expected": 30,
+      "name": "撤销与加倍"
+    },
+    {
+      "input": {
+        "operations": []
+      },
+      "expected": 0,
+      "name": "空记录"
+    },
+    {
+      "input": {
+        "operations": [
+          "-3",
+          "D"
+        ]
+      },
+      "expected": -9,
+      "name": "负分"
+    },
+    {
+      "input": {
+        "operations": [
+          "7",
+          "C"
+        ]
+      },
+      "expected": 0,
+      "name": "全部撤销"
+    }
+  ]
+}

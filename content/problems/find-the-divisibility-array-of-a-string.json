@@ -1,0 +1,138 @@
+{
+  "id": "find-the-divisibility-array-of-a-string",
+  "number": 2575,
+  "title": "找出字符串的可整除数组",
+  "englishTitle": "Find the Divisibility Array of a String",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12575,
+  "description": "给定十进制数字串与正数 m≤十亿，依次返回每个非空前缀能否被 m 整除。能记 1，不能记 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word = \"1010\"，m = 10 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "只保留余数，每追加一位就乘十再加该位取模。",
+  "invariant": "旧前缀中被舍去的整倍数乘十后仍是整倍数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word = \"1010\"，m = 10。只保留余数，每追加一位就乘十再加该位取模。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "旧前缀中被舍去的整倍数乘十后仍是整倍数。第 3 步结束时，ans[i] = 1，i = 1，r = 0。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [0,1,0,1]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word = \"0\"，m = 7 时，答案为 [1]。前导零形成的零也能整除。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "只保留余数，每追加一位就乘十再加该位取模。"
+  ],
+  "pitfalls": [
+    "前导零形成的零也能整除。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只保留余数，每追加一位就乘十再加该位取模。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheDivisibilityArrayOfAString(word string, m int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findTheDivisibilityArrayOfAString(word string, m int) []int {\n\ttrace(\"开始：只保留余数，每追加一位就乘十再加该位取模。\", map[string]any{\"array\": strings.Split(word, \"\")})\n\tanswer := func() []int {\n\t\tr := 0\n\t\tans := make([]int, len(word))\n\t\tfor i := range word {\n\t\t\tr = (r*10 + int(word[i]-48)) % m\n\t\t\tif r == 0 {\n\t\t\t\tans[i] = 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，右界 = %v，ans[i] = %v\", i, r, ans[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"r\": r, \"ans[i]\": ans[i]}, \"array\": strings.Split(word, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：旧前缀中被舍去的整倍数乘十后仍是整倍数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheDivisibilityArrayOfAString",
+  "parameters": [
+    {
+      "name": "word",
+      "goType": "string"
+    },
+    {
+      "name": "m",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word": "1010",
+    "m": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "word": "1010",
+        "m": 10
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word": "0",
+        "m": 7
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word": "123",
+        "m": 3
+      },
+      "expected": [
+        0,
+        1,
+        1
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "word": "999",
+        "m": 1
+      },
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "word": "03",
+        "m": 2
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 r 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "旧前缀中被舍去的整倍数乘十后仍是整倍数。前一步 r = 0，这一步 ans[i] = 0，i = 2，r = 1。"
+  }
+}

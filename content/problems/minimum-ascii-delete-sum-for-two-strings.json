@@ -1,0 +1,120 @@
+{
+  "id": "minimum-ascii-delete-sum-for-two-strings",
+  "number": 712,
+  "title": "两个字符串的最小 ASCII 删除和",
+  "englishTitle": "Minimum ASCII Delete Sum for Two Strings",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10712,
+  "description": "从长度分别为 m 和 n 的两个小写英文串中删除若干字符，使两串相同。求被删字符 ASCII 值的最小总和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s1 = \"sea\"，s2 = \"eat\" 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "用一维表保存两个前缀变为相同串的最低费用。末尾相同就一起保留，否则选删其中一边的较小代价。",
+  "invariant": "末字符不同无法同时留下，删掉其中一个就能转成已经求过的较短前缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s1 = \"sea\"，s2 = \"eat\"。用一维表保存两个前缀变为相同串的最低费用。末尾相同就一起保留，否则选删其中一边的较小代价。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "末字符不同无法同时留下，删掉其中一个就能转成已经求过的较短前缀。第 5 步结束时，dp[j+1] = 115，i = 1，j = 0。先推算 dp[j+1]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 231。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s1 = \"delete\"，s2 = \"leet\" 时，答案为 403。空串对应的初始费用是另一串字符值的累加，不能全部初始化为零。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "用一维表保存两个前缀变为相同串的最低费用。末尾相同就一起保留，否则选删其中一边的较小代价。"
+  ],
+  "pitfalls": [
+    "空串对应的初始费用是另一串字符值的累加，不能全部初始化为零。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(n)",
+    "explanation": "用一维表保存两个前缀变为相同串的最低费用。末尾相同就一起保留，否则选删其中一边的较小代价。按这一路径，时间为 O(mn)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func minimumDeleteSum(s1 string, s2 string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumDeleteSum(s1 string, s2 string) int {\n\ttrace(\"开始：用一维表保存两个前缀变为相同串的最低费用。末尾相同就一起保留，否则选删其中一边的较小代价。\", map[string]any{\"array\": strings.Split(s1, \"\")})\n\tanswer := func() int {\n\t\tdp := make([]int, len(s2)+1)\n\t\tfor j := range s2 {\n\t\t\tdp[j+1] = dp[j] + int(s2[j])\n\t\t}\n\t\tfor i := range s1 {\n\t\t\tdiag := dp[0]\n\t\t\tdp[0] += int(s1[i])\n\t\t\tfor j := range s2 {\n\t\t\t\told := dp[j+1]\n\t\t\t\tif s1[i] == s2[j] {\n\t\t\t\t\tdp[j+1] = diag\n\t\t\t\t} else {\n\t\t\t\t\tdp[j+1] = min(old+int(s1[i]), dp[j]+int(s2[j]))\n\t\t\t\t}\n\t\t\t\tdiag = old\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，dp[j+1] = %v\", i, j, dp[j+1]), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"dp[j+1]\": dp[j+1]}, \"array\": strings.Split(s1, \"\"), \"active\": []int{i}})\n\t\t\t}\n\t\t}\n\t\treturn dp[len(s2)]\n\t}()\n\ttrace(\"完成：末字符不同无法同时留下，删掉其中一个就能转成已经求过的较短前缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumDeleteSum",
+  "parameters": [
+    {
+      "name": "s1",
+      "goType": "string"
+    },
+    {
+      "name": "s2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s1": "sea",
+    "s2": "eat"
+  },
+  "tests": [
+    {
+      "input": {
+        "s1": "sea",
+        "s2": "eat"
+      },
+      "expected": 231,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s1": "delete",
+        "s2": "leet"
+      },
+      "expected": 403,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s1": "abc",
+        "s2": "abc"
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "s1": "a",
+        "s2": "b"
+      },
+      "expected": 195,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s1": "aaa",
+        "s2": "aa"
+      },
+      "expected": 97,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 dp[j+1] 的值是多少？",
+    "options": [
+      "115",
+      "213",
+      "212"
+    ],
+    "answer": 2,
+    "explanation": "末字符不同无法同时留下，删掉其中一个就能转成已经求过的较短前缀。前一步 dp[j+1] = 115，这一步 i = 1，j = 1，dp[j+1] = 212。"
+  }
+}

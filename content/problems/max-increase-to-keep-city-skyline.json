@@ -1,0 +1,158 @@
+{
+  "id": "max-increase-to-keep-city-skyline",
+  "number": 807,
+  "title": "保持城市天际线",
+  "englishTitle": "Max Increase to Keep City Skyline",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10807,
+  "description": "非负整数网格表示楼高，允许任意加高但每行每列的最大值都不能改变。求最多能增加多少高度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[3,0],[0,2]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先收集每行每列的最高楼，再给每栋楼取两道限制中的较小值。",
+  "invariant": "任何位置都不能越过行或列上限；只增加高度，所以原有最高值不会降低。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[3,0],[0,2]]。先收集每行每列的最高楼，再给每栋楼取两道限制中的较小值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "任何位置都不能越过行或列上限；只增加高度，所以原有最高值不会降低。第 3 步结束时，ans = 2，i = 0，j = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[1]] 时，答案为 0。求各格新增的差值，不要累加最终高度。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先收集每行每列的最高楼，再给每栋楼取两道限制中的较小值。"
+  ],
+  "pitfalls": [
+    "求各格新增的差值，不要累加最终高度。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(m+n)",
+    "explanation": "先收集每行每列的最高楼，再给每栋楼取两道限制中的较小值。按这一路径，时间为 O(mn)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func maxIncreaseToKeepCitySkyline(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maxIncreaseToKeepCitySkyline(grid [][]int) int {\n\ttrace(\"开始：先收集每行每列的最高楼，再给每栋楼取两道限制中的较小值。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\trows := make([]int, len(grid))\n\t\tcols := make([]int, len(grid[0]))\n\t\tfor i := range grid {\n\t\t\trow := grid[i]\n\t\t\tfor j, x := range row {\n\t\t\t\trows[i] = max(rows[i], x)\n\t\t\t\tcols[j] = max(cols[j], x)\n\t\t\t}\n\t\t}\n\t\tans := 0\n\t\tfor i := range grid {\n\t\t\trow := grid[i]\n\t\t\tfor j, x := range row {\n\t\t\t\tans += min(rows[i], cols[j]) - x\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，答案 = %v\", i, j, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"ans\": ans}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：任何位置都不能越过行或列上限；只增加高度，所以原有最高值不会降低。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maxIncreaseToKeepCitySkyline",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            9,
+            1
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      "expected": 15,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "任何位置都不能越过行或列上限；只增加高度，所以原有最高值不会降低。前一步 ans = 2，这一步 i = 1，j = 0，ans = 4。"
+  }
+}

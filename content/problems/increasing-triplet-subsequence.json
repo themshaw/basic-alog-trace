@@ -1,0 +1,140 @@
+{
+  "id": "increasing-triplet-subsequence",
+  "number": 334,
+  "title": "递增的三元子序列",
+  "englishTitle": "Increasing Triplet Subsequence",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10334,
+  "description": "在 32 位整数数组中判断是否有三个下标和值都严格递增的元素，三者无需连续。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,1,5,0,4,6] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "分别维护长度一和长度二的递增子序列能达到的最小末尾。",
+  "invariant": "第二个候选曾有一个更小的前驱。即使后来更新第一候选，旧的二元组仍有效。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,1,5,0,4,6]。分别维护长度一和长度二的递增子序列能达到的最小末尾。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "第二个候选曾有一个更小的前驱。即使后来更新第一候选，旧的二元组仍有效。第 3 步结束时，a = 1，b = 1152921504606846976，x = 1。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [3,2,1] 时，答案为 false。遇到相等值必须更新已有候选，不能扩展严格递增序列。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "分别维护长度一和长度二的递增子序列能达到的最小末尾。"
+  ],
+  "pitfalls": [
+    "遇到相等值必须更新已有候选，不能扩展严格递增序列。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "分别维护长度一和长度二的递增子序列能达到的最小末尾。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func increasingTriplet(nums []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func increasingTriplet(nums []int) bool {\n\ttrace(\"开始：分别维护长度一和长度二的递增子序列能达到的最小末尾。\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\ta, b := 1<<60, 1<<60\n\t\tfor _, x := range nums {\n\t\t\tif x <= a {\n\t\t\t\ta = x\n\t\t\t} else if x <= b {\n\t\t\t\tb = x\n\t\t\t} else {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，a = %v，b = %v\", x, a, b), map[string]any{\"variables\": map[string]any{\"x\": x, \"a\": a, \"b\": b}, \"array\": nums})\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：第二个候选曾有一个更小的前驱。即使后来更新第一候选，旧的二元组仍有效。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "increasingTriplet",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      1,
+      5,
+      0,
+      4,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          5,
+          0,
+          4,
+          6
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          4,
+          1,
+          5
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 b 的值是多少？",
+    "options": [
+      "6",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "第二个候选曾有一个更小的前驱。即使后来更新第一候选，旧的二元组仍有效。前一步 b = 1152921504606846976，这一步 a = 1，x = 5，b = 5。"
+  }
+}

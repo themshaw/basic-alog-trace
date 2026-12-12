@@ -1,0 +1,220 @@
+{
+  "id": "word-search-ii",
+  "number": 212,
+  "title": "单词搜索 II",
+  "englishTitle": "Word Search II",
+  "topic": "trie",
+  "difficulty": "hard",
+  "order": 712,
+  "minutes": 55,
+  "description": "在小写字母网格中查找words内可由上下左右相邻格组成的单词，同一路径不能重复使用格子。输出不重复，顺序任意。",
+  "constraints": [
+    "board矩形，每格一个小写英文字母；words为非空小写单词，可重复。"
+  ],
+  "story": "沿地图走路时随身带一本按前缀组织的索引，走到没有任何候选词的前缀就立即回头。",
+  "intuition": "字典树把多个单词的搜索合并，共享前缀只走一次；路径标记保证同格不重用。",
+  "invariant": "递归节点对应当前网格路径的字母前缀，访问表仅标记当前路径。",
+  "walkthrough": [
+    {
+      "title": "准备索引",
+      "text": "把候选词放进字典树。"
+    },
+    {
+      "title": "从每格出发",
+      "text": "只有字典树存在该字符分支才继续。"
+    },
+    {
+      "title": "记录并回退",
+      "text": "到词尾保存单词，清除该词尾防重复；离开格子恢复访问标记。"
+    }
+  ],
+  "hints": [
+    "把候选词放进字典树。",
+    "只有字典树存在该字符分支才继续。"
+  ],
+  "pitfalls": [
+    "全局永久visited会漏掉从其他起点来的合法路径。",
+    "发现一个单词后不能立刻停止，可能还有更长词。"
+  ],
+  "complexity": {
+    "time": "最坏 O(rows×cols×4^L+总词长)",
+    "space": "O(总词长+rows×cols+L)",
+    "explanation": "Trie提前剪掉无候选前缀；L为最长候选词长度。"
+  },
+  "functionName": "exercise212",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[][]string"
+    },
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "starterCode": "func exercise212(board [][]string, words []string) []string {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise212(board [][]string, words []string) []string {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"matrix\": board})\n\tanswer := solve(board, words)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(board [][]string, words []string) []string {\n\troot := &TrieNode{}\n\tfor _, w := range words {\n\t\ttrieInsert(root, w)\n\t}\n\tans := []string{}\n\tif len(board) == 0 || len(board[0]) == 0 {\n\t\treturn ans\n\t}\n\tm, n := len(board), len(board[0])\n\tused := make([][]bool, m)\n\tfor i := range used {\n\t\tused[i] = make([]bool, n)\n\t}\n\tpath := []string{}\n\tvar dfs func(int, int, *TrieNode)\n\tdfs = func(r, c int, node *TrieNode) {\n\t\tif r < 0 || r >= m || c < 0 || c >= n || used[r][c] {\n\t\t\treturn\n\t\t}\n\t\tchild := node.Next[board[r][c][0]-'a']\n\t\tif child == nil {\n\t\t\treturn\n\t\t}\n\t\tused[r][c] = true\n\t\tpath = append(path, board[r][c])\n\t\tif child.End {\n\t\t\tans = append(ans, child.Word)\n\t\t\tchild.End = false\n\t\t}\n\t\ttrace(\"沿网格路径匹配字典树前缀\", map[string]any{\"matrix\": board, \"cell\": [2]int{r, c}, \"path\": path, \"result\": ans})\n\t\tdfs(r-1, c, child)\n\t\tdfs(r+1, c, child)\n\t\tdfs(r, c-1, child)\n\t\tdfs(r, c+1, child)\n\t\tused[r][c] = false\n\t\tpath = path[:len(path)-1]\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tdfs(r, c, root)\n\t\t}\n\t}\n\treturn ans\n}\n\ntype TrieNode struct {\n\tNext [26]*TrieNode\n\tEnd  bool\n\tWord string\n\tSum  int\n}\n\nfunc trieInsert(root *TrieNode, word string) {\n\tnode := root\n\tfor i := range word {\n\t\tk := word[i] - 'a'\n\t\tif node.Next[k] == nil {\n\t\t\tnode.Next[k] = &TrieNode{}\n\t\t}\n\t\tnode = node.Next[k]\n\t}\n\tnode.End = true\n\tnode.Word = word\n}\nfunc trieFind(root *TrieNode, word string) *TrieNode {\n\tnode := root\n\tfor i := range word {\n\t\tnode = node.Next[word[i]-'a']\n\t\tif node == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn node\n}\nfunc trieState(root *TrieNode, word string) map[string]any {\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tvar visit func(*TrieNode, string)\n\tvisit = func(n *TrieNode, p string) {\n\t\tlabel := \"起点\"\n\t\tif p != \"\" {\n\t\t\tlabel = p[len(p)-1:]\n\t\t}\n\t\tif n.End {\n\t\t\tlabel += \"✓\"\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": \"root\" + p, \"label\": label})\n\t\tfor i, c := range n.Next {\n\t\t\tif c != nil {\n\t\t\t\tnext := p + string(rune('a'+i))\n\t\t\t\tedges = append(edges, map[string]any{\"from\": \"root\" + p, \"to\": \"root\" + next})\n\t\t\t\tvisit(c, next)\n\t\t\t}\n\t\t}\n\t}\n\tvisit(root, \"\")\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"word\": word}}\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "board": [
+      [
+        "o",
+        "a",
+        "a",
+        "n"
+      ],
+      [
+        "e",
+        "t",
+        "a",
+        "e"
+      ],
+      [
+        "i",
+        "h",
+        "k",
+        "r"
+      ],
+      [
+        "i",
+        "f",
+        "l",
+        "v"
+      ]
+    ],
+    "words": [
+      "oath",
+      "pea",
+      "eat",
+      "rain"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "board": [
+          [
+            "o",
+            "a",
+            "a",
+            "n"
+          ],
+          [
+            "e",
+            "t",
+            "a",
+            "e"
+          ],
+          [
+            "i",
+            "h",
+            "k",
+            "r"
+          ],
+          [
+            "i",
+            "f",
+            "l",
+            "v"
+          ]
+        ],
+        "words": [
+          "oath",
+          "pea",
+          "eat",
+          "rain"
+        ]
+      },
+      "expected": [
+        "eat",
+        "oath"
+      ],
+      "name": "共享前缀剪枝"
+    },
+    {
+      "input": {
+        "board": [],
+        "words": [
+          "a"
+        ]
+      },
+      "expected": [],
+      "name": "空网格"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "a"
+          ]
+        ],
+        "words": [
+          "a",
+          "aa"
+        ]
+      },
+      "expected": [
+        "a"
+      ],
+      "name": "同格不可重复"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "words": [
+          "ab",
+          "ac",
+          "bd",
+          "abcd"
+        ]
+      },
+      "expected": [
+        "ab",
+        "ac",
+        "bd"
+      ],
+      "name": "只能四邻"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "a",
+            "a"
+          ]
+        ],
+        "words": [
+          "a",
+          "aa",
+          "a"
+        ]
+      },
+      "expected": [
+        "a",
+        "aa"
+      ],
+      "name": "去重输出"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "递归节点对应当前网格路径的字母前缀，访问表仅标记当前路径。",
+      "全局永久visited会漏掉从其他起点来的合法路径。"
+    ],
+    "answer": 1,
+    "explanation": "字典树把多个单词的搜索合并，共享前缀只走一次；路径标记保证同格不重用。 递归节点对应当前网格路径的字母前缀，访问表仅标记当前路径。"
+  }
+}

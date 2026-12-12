@@ -1,0 +1,110 @@
+{
+  "id": "minimum-add-to-make-parentheses-valid",
+  "number": 921,
+  "title": "使括号有效的最少添加",
+  "englishTitle": "Minimum Add to Make Parentheses Valid",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10921,
+  "description": "字符串只含左右小括号。允许在任意位置插入括号，至少加多少个能使所有括号正确配对？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"())\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "用一个数量代替左括号栈，右括号没有搭档时立即补左括号。",
+  "invariant": "每个没有搭档的右括号都必须在其前方补齐，后来的左括号帮不上忙。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"())\"。用一个数量代替左括号栈，右括号没有搭档时立即补左括号。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个没有搭档的右括号都必须在其前方补齐，后来的左括号帮不上忙。第 2 步结束时，add = 0，i = 0，open = 1。先推算 open，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"(((\" 时，答案为 3。扫描完仍未配对的左括号也要逐个补齐。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "用一个数量代替左括号栈，右括号没有搭档时立即补左括号。"
+  ],
+  "pitfalls": [
+    "扫描完仍未配对的左括号也要逐个补齐。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "用一个数量代替左括号栈，右括号没有搭档时立即补左括号。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumAddToMakeParenthesesValid(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumAddToMakeParenthesesValid(s string) int {\n\ttrace(\"开始：用一个数量代替左括号栈，右括号没有搭档时立即补左括号。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\topen, add := 0, 0\n\t\tfor i := range s {\n\t\t\tif s[i] == '(' {\n\t\t\t\topen++\n\t\t\t} else if open > 0 {\n\t\t\t\topen--\n\t\t\t} else {\n\t\t\t\tadd++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，open = %v，add = %v\", i, open, add), map[string]any{\"variables\": map[string]any{\"i\": i, \"open\": open, \"add\": add}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn open + add\n\t}()\n\ttrace(\"完成：每个没有搭档的右括号都必须在其前方补齐，后来的左括号帮不上忙。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumAddToMakeParenthesesValid",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "())"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "())"
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "((("
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "()"
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "s": "()))(("
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": ")("
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 open 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "每个没有搭档的右括号都必须在其前方补齐，后来的左括号帮不上忙。前一步 open = 1，这一步 add = 0，i = 1，open = 0。"
+  }
+}

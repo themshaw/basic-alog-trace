@@ -1,0 +1,173 @@
+{
+  "id": "lowest-common-ancestor-binary-tree",
+  "number": 236,
+  "title": "二叉树的最近公共祖先",
+  "englishTitle": "Lowest Common Ancestor of a Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 736,
+  "minutes": 40,
+  "description": "节点值互异，p和q按值标识且都存在，返回最近公共祖先的值。输入不要求是BST。",
+  "constraints": [
+    "节点值互异；p、q都存在，允许p=q。"
+  ],
+  "story": "两个人从家谱向上追溯，第一次汇合的那一代就是最近共同祖先。",
+  "intuition": "子树向上报告找到的目标；左右都报告找到时，当前节点就是汇合点。",
+  "invariant": "dfs返回本子树找到的目标或已确认的最近公共祖先。",
+  "walkthrough": [
+    {
+      "title": "定位目标",
+      "text": "用互异节点值表示p与q。"
+    },
+    {
+      "title": "缩小范围",
+      "text": "后序收集左右子树的返回值。"
+    },
+    {
+      "title": "识别汇合",
+      "text": "左右都非空返回当前，否则上传非空一侧。"
+    }
+  ],
+  "hints": [
+    "用互异节点值表示p与q。",
+    "后序收集左右子树的返回值。"
+  ],
+  "pitfalls": [
+    "节点自己也可以是祖先。",
+    "任意二叉树不能利用BST大小关系。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "最坏遍历整树，递归栈高度h。"
+  },
+  "functionName": "exercise236",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "p",
+      "goType": "int"
+    },
+    {
+      "name": "q",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise236(root *TreeNode, p int, q int) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise236(root *TreeNode, p int, q int) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root, p, q)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode, p int, q int) int {\n\tvar dfs func(*TreeNode) *TreeNode\n\tdfs = func(n *TreeNode) *TreeNode {\n\t\tif n == nil || n.Val == p || n.Val == q {\n\t\t\treturn n\n\t\t}\n\t\ta, b := dfs(n.Left), dfs(n.Right)\n\t\ttrace(\"汇总左右是否找到了目标\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"node\": n.Val, \"leftFound\": a != nil, \"rightFound\": b != nil}})\n\t\tif a != nil && b != nil {\n\t\t\treturn n\n\t\t}\n\t\tif a != nil {\n\t\t\treturn a\n\t\t}\n\t\treturn b\n\t}\n\tn := dfs(root)\n\tif n == nil {\n\t\treturn -1\n\t}\n\treturn n.Val\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      6,
+      2,
+      8,
+      0,
+      4,
+      7,
+      9,
+      null,
+      null,
+      3,
+      5
+    ],
+    "p": 2,
+    "q": 8
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
+        "p": 2,
+        "q": 8
+      },
+      "expected": 6,
+      "name": "根处分岔"
+    },
+    {
+      "input": {
+        "root": [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
+        "p": 2,
+        "q": 4
+      },
+      "expected": 2,
+      "name": "祖先是目标"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ],
+        "p": 1,
+        "q": 3
+      },
+      "expected": 2,
+      "name": "两侧孩子"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "p": 1,
+        "q": 1
+      },
+      "expected": 1,
+      "name": "同一节点"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          2,
+          null,
+          1
+        ],
+        "p": 1,
+        "q": 2
+      },
+      "expected": 2,
+      "name": "单链祖先"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "dfs返回本子树找到的目标或已确认的最近公共祖先。",
+      "节点自己也可以是祖先。"
+    ],
+    "answer": 1,
+    "explanation": "子树向上报告找到的目标；左右都报告找到时，当前节点就是汇合点。 dfs返回本子树找到的目标或已确认的最近公共祖先。"
+  }
+}

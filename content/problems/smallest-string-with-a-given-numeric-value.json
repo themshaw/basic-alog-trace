@@ -1,0 +1,119 @@
+{
+  "id": "smallest-string-with-a-given-numeric-value",
+  "number": 1663,
+  "title": "具有给定数值的最小字符串",
+  "englishTitle": "Smallest String With A Given Numeric Value",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11663,
+  "description": "小写字母 a 到 z 分值为 1 到 26。构造长度 n、总分 k 的字典序最小串。n≤k≤26n。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 3，k = 27 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "每格先预留 1 分，剩余分数从右侧开始填。",
+  "invariant": "越早的字母越影响字典序，能放到后面的分值都应推到后面。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 3，k = 27。每格先预留 1 分，剩余分数从右侧开始填。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "越早的字母越影响字典序，能放到后面的分值都应推到后面。第 2 步结束时，add = 24，i = 2，left = 0。先推算 add，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"aay\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，k = 1 时，答案为 \"a\"。每个位置最多只能再加 25 分。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "每格先预留 1 分，剩余分数从右侧开始填。"
+  ],
+  "pitfalls": [
+    "每个位置最多只能再加 25 分。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每格先预留 1 分，剩余分数从右侧开始填。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func smallestStringWithAGivenNumericValue(n int, k int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func smallestStringWithAGivenNumericValue(n int, k int) string {\n\ttrace(\"开始：每格先预留 1 分，剩余分数从右侧开始填。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k}})\n\tanswer := func() string {\n\t\tout := make([]byte, n)\n\t\tleft := k - n\n\t\tfor i := n - 1; i >= 0; i-- {\n\t\t\tadd := min(25, left)\n\t\t\tout[i] = byte(97 + add)\n\t\t\tleft -= add\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，add = %v，左界 = %v\", i, add, left), map[string]any{\"variables\": map[string]any{\"i\": i, \"add\": add, \"left\": left}})\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：越早的字母越影响字典序，能放到后面的分值都应推到后面。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "smallestStringWithAGivenNumericValue",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 3,
+    "k": 27
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3,
+        "k": 27
+      },
+      "expected": "aay",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 1
+      },
+      "expected": "a",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 26
+      },
+      "expected": "z",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 2,
+        "k": 28
+      },
+      "expected": "bz",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "k": 78
+      },
+      "expected": "zzz",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 add 的值是多少？",
+    "options": [
+      "24",
+      "1",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "越早的字母越影响字典序，能放到后面的分值都应推到后面。前一步 add = 24，这一步 i = 1，left = 0，add = 0。"
+  }
+}

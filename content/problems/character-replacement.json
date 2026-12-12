@@ -1,0 +1,109 @@
+{
+  "id": "character-replacement",
+  "number": 424,
+  "title": "替换后的最长重复字符",
+  "englishTitle": "Longest Repeating Character Replacement",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 77,
+  "minutes": 25,
+  "description": "最多替换 k 个字符后，求能变成同一种字母的最长连续子串长度。",
+  "constraints": [
+    "s 仅含ASCII大写A-Z，可为空；0<=k<=len(s)",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "给一段旗帜统一颜色，保留数量最多的颜色，其他旗帜才需要重染。",
+  "intuition": "窗口长度减最高频字母数量，就是最少替换次数。超过预算就收缩左端。",
+  "invariant": "每次记录 best 前，窗口长度减当前真实最高频数不超过 k。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 统计窗口",
+      "text": "右端字符计数加一。"
+    },
+    {
+      "title": "第2步 · 核算预算",
+      "text": "每次重新取26项中的最大计数。"
+    },
+    {
+      "title": "第3步 · 缩到可行",
+      "text": "替换数超 k 就扣掉左端，随后记录窗口长度。"
+    }
+  ],
+  "hints": [
+    "右端字符计数加一。",
+    "窗口长度减最高频字母数量，就是最少替换次数。超过预算就收缩左端。"
+  ],
+  "pitfalls": [
+    "这里每次重算真实最大值，不能误把历史最大当作当前状态展示。",
+    "目标不是整个字符串统一，而是选最长连续段。"
+  ],
+  "quiz": {
+    "question": "窗口 AABA、k=1 时为何可行？",
+    "options": [
+      "需要替换全部4个字符",
+      "只要有A就永远可行",
+      "保留3个A，只替换1个B"
+    ],
+    "answer": 2,
+    "explanation": "最少替换数等于窗口长度4减最多字母数3。"
+  },
+  "complexity": {
+    "time": "O(26n)",
+    "space": "O(1)",
+    "explanation": "每次重算26字母最大频数，左右指针各最多走n步。"
+  },
+  "functionName": "characterReplacement",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func characterReplacement(s string, k int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func characterReplacement(s string, k int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tvar count [26]int\n\tmaxCount := func() int {\n\t\tm := 0\n\t\tfor _, v := range count {\n\t\t\tif v > m {\n\t\t\t\tm = v\n\t\t\t}\n\t\t}\n\t\treturn m\n\t}\n\tleft, best := 0, 0\n\tfor right := 0; right < len(s); right++ {\n\t\tcount[s[right]-'A']++\n\t\tfor right-left+1-maxCount() > k {\n\t\t\tcount[s[left]-'A']--\n\t\t\tleft++\n\t\t\ttrace(\"替换预算不足，收缩左端\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"maxFrequency\": maxCount(), \"budget\": k}})\n\t\t}\n\t\tif right-left+1 > best {\n\t\t\tbest = right - left + 1\n\t\t}\n\t\ttrace(\"当前窗口可在预算内统一颜色\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"replacements\": right - left + 1 - maxCount(), \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "AABABBA",
+    "k": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "AABABBA",
+        "k": 1
+      },
+      "expected": 4,
+      "name": "预算收缩"
+    },
+    {
+      "input": {
+        "s": "ABAB",
+        "k": 2
+      },
+      "expected": 4,
+      "name": "全段可行"
+    },
+    {
+      "input": {
+        "s": "",
+        "k": 0
+      },
+      "expected": 0,
+      "name": "空"
+    },
+    {
+      "input": {
+        "s": "BAAA",
+        "k": 0
+      },
+      "expected": 3,
+      "name": "不能替换"
+    }
+  ]
+}

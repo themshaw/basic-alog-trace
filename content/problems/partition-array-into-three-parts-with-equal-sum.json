@@ -1,0 +1,149 @@
+{
+  "id": "partition-array-into-three-parts-with-equal-sum",
+  "number": 1013,
+  "title": "将数组分成和相等的三个部分",
+  "englishTitle": "Partition Array Into Three Parts With Equal Sum",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11013,
+  "description": "能否把整数数组切成三个非空连续部分，使三部分之和都相等？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [0,2,1,-6,6,-7,9,1,2,0,1] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "先求总和，若可被三整除就扫描前缀，尽早找到第一段和第二段的结束位置。",
+  "invariant": "若存在合法切法，最早到达目标前缀和的切点不会晚于原切点，给下一段的可选空间只会更大。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [0,2,1,-6,6,-7,9,1,2,0,1]。先求总和，若可被三整除就扫描前缀，尽早找到第一段和第二段的结束位置。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "若存在合法切法，最早到达目标前缀和的切点不会晚于原切点，给下一段的可选空间只会更大。第 3 步结束时，i = 1，parts = 0，v = 2。先推算 parts，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1,2,3] 时，答案为 false。第二段必须在末尾之前结束，即使目标和是 0 也不能留下空段。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "先求总和，若可被三整除就扫描前缀，尽早找到第一段和第二段的结束位置。"
+  ],
+  "pitfalls": [
+    "第二段必须在末尾之前结束，即使目标和是 0 也不能留下空段。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先求总和，若可被三整除就扫描前缀，尽早找到第一段和第二段的结束位置。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func partitionArrayIntoThreePartsWithEqualSum(arr []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func partitionArrayIntoThreePartsWithEqualSum(arr []int) bool {\n\ttrace(\"开始：先求总和，若可被三整除就扫描前缀，尽早找到第一段和第二段的结束位置。\", map[string]any{\"array\": arr})\n\tanswer := func() bool {\n\t\tsum := 0\n\t\tfor _, x := range arr {\n\t\t\tsum += x\n\t\t}\n\t\tif sum%3 != 0 {\n\t\t\treturn false\n\t\t}\n\t\tparts, v := 0, 0\n\t\tfor i := 0; i < len(arr)-1; i++ {\n\t\t\tv += arr[i]\n\t\t\tif v == sum/3 {\n\t\t\t\tparts++\n\t\t\t\tv = 0\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，parts = %v\", i, v, parts), map[string]any{\"variables\": map[string]any{\"i\": i, \"v\": v, \"parts\": parts}, \"array\": arr, \"active\": []int{i}})\n\t\t\tif parts == 2 {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：若存在合法切法，最早到达目标前缀和的切点不会晚于原切点，给下一段的可选空间只会更大。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "partitionArrayIntoThreePartsWithEqualSum",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      0,
+      2,
+      1,
+      -6,
+      6,
+      -7,
+      9,
+      1,
+      2,
+      0,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          0,
+          2,
+          1,
+          -6,
+          6,
+          -7,
+          9,
+          1,
+          2,
+          0,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 parts 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "若存在合法切法，最早到达目标前缀和的切点不会晚于原切点，给下一段的可选空间只会更大。前一步 parts = 0，这一步 i = 2，v = 0，parts = 1。"
+  }
+}

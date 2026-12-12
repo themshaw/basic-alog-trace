@@ -1,0 +1,159 @@
+{
+  "id": "leaf-similar-trees",
+  "number": 872,
+  "title": "叶子相似的树",
+  "englishTitle": "Leaf-Similar Trees",
+  "topic": "tree",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10872,
+  "description": "比较两棵二叉树从左到右的叶节点值序列是否完全相同，内部节点可以不同。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root1 = [1,2,3]，root2 = [5,2,3] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "用左子树优先的深度遍历提取叶节点，再逐项比对。",
+  "invariant": "只有左右孩子都为空的节点才会被写入序列，递归顺序保证左边的叶子先出现。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root1 = [1,2,3]，root2 = [5,2,3]。用左子树优先的深度遍历提取叶节点，再逐项比对。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "只有左右孩子都为空的节点才会被写入序列，递归顺序保证左边的叶子先出现。第 3 步结束时，len(a) = 2，p.Val = 3。先推算 p.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root1 = [1,2,3]，root2 = [1,3,2] 时，答案为 false。先检查两个序列的长度，不能只比较共同前缀。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "用左子树优先的深度遍历提取叶节点，再逐项比对。"
+  ],
+  "pitfalls": [
+    "先检查两个序列的长度，不能只比较共同前缀。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "用左子树优先的深度遍历提取叶节点，再逐项比对。按这一路径，时间为 O(m+n)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func leafSimilarTrees(root1 *TreeNode, root2 *TreeNode) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func leafSimilarTrees(root1 *TreeNode, root2 *TreeNode) bool {\n\ttrace(\"开始：用左子树优先的深度遍历提取叶节点，再逐项比对。\", map[string]any{\"array\": encodeTree(root1)})\n\tanswer := func() bool {\n\t\tleaves := func(root *TreeNode) []int {\n\t\t\ta := []int{}\n\t\t\tvar dfs func(*TreeNode)\n\t\t\tdfs = func(p *TreeNode) {\n\t\t\t\tif p == nil {\n\t\t\t\t\treturn\n\t\t\t\t}\n\t\t\t\tif p.Left == nil && p.Right == nil {\n\t\t\t\t\ta = append(a, p.Val)\n\t\t\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，len(a) = %v\", p.Val, len(a)), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"len(a)\": len(a)}, \"array\": encodeTree(root1)})\n\t\t\t\t}\n\t\t\t\tdfs(p.Left)\n\t\t\t\tdfs(p.Right)\n\t\t\t}\n\t\t\tdfs(root)\n\t\t\treturn a\n\t\t}\n\t\ta, b := leaves(root1), leaves(root2)\n\t\tif len(a) != len(b) {\n\t\t\treturn false\n\t\t}\n\t\tfor i, v := range a {\n\t\t\tif b[i] != v {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：只有左右孩子都为空的节点才会被写入序列，递归顺序保证左边的叶子先出现。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "leafSimilarTrees",
+  "parameters": [
+    {
+      "name": "root1",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "root2",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root1": [
+      1,
+      2,
+      3
+    ],
+    "root2": [
+      5,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root1": [
+          1,
+          2,
+          3
+        ],
+        "root2": [
+          5,
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root1": [
+          1,
+          2,
+          3
+        ],
+        "root2": [
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root1": [
+          1
+        ],
+        "root2": [
+          1
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root1": [
+          1
+        ],
+        "root2": [
+          2
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "root1": [
+          3,
+          1
+        ],
+        "root2": [
+          3,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 p.Val 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "只有左右孩子都为空的节点才会被写入序列，递归顺序保证左边的叶子先出现。前一步 p.Val = 3，这一步 len(a) = 1，p.Val = 2。"
+  }
+}

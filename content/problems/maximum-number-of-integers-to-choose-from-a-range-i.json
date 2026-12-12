@@ -1,0 +1,148 @@
+{
+  "id": "maximum-number-of-integers-to-choose-from-a-range-i",
+  "number": 2554,
+  "title": "从一个范围内选择最多整数 I",
+  "englishTitle": "Maximum Number of Integers to Choose From a Range I",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12554,
+  "description": "从 1 到 n 选互不相同的数，避开长度 m 的禁用表，总和不超过 maxSum。最多选几个？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 banned = [1,6,5]，n = 5，maxSum = 6 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "把禁用表放入集合，从最小可用数开始选。",
+  "invariant": "对固定数量的选择，最小的那些数总和最小。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "banned = [1,6,5]，n = 5，maxSum = 6。把禁用表放入集合，从最小可用数开始选。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "对固定数量的选择，最小的那些数总和最小。第 2 步结束时，ans = 1，maxSum = 4，x = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "banned = [1,2,3]，n = 3，maxSum = 10 时，答案为 0。重复禁用同一个值不产生额外影响。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "把禁用表放入集合，从最小可用数开始选。"
+  ],
+  "pitfalls": [
+    "重复禁用同一个值不产生额外影响。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(m)",
+    "explanation": "把禁用表放入集合，从最小可用数开始选。按这一路径，时间为 O(n+m)，辅助空间为 O(m)。"
+  },
+  "starterCode": "func maximumNumberOfIntegersToChooseFromARangeI(banned []int, n int, maxSum int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumNumberOfIntegersToChooseFromARangeI(banned []int, n int, maxSum int) int {\n\ttrace(\"开始：把禁用表放入集合，从最小可用数开始选。\", map[string]any{\"array\": banned})\n\tanswer := func() int {\n\t\tbad := map[int]bool{}\n\t\tfor _, x := range banned {\n\t\t\tbad[x] = true\n\t\t}\n\t\tans := 0\n\t\tfor x := 1; x <= n && x <= maxSum; x++ {\n\t\t\tif bad[x] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tmaxSum -= x\n\t\t\tans++\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，maxSum = %v，答案 = %v\", x, maxSum, ans), map[string]any{\"variables\": map[string]any{\"x\": x, \"maxSum\": maxSum, \"ans\": ans}, \"array\": banned})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：对固定数量的选择，最小的那些数总和最小。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumNumberOfIntegersToChooseFromARangeI",
+  "parameters": [
+    {
+      "name": "banned",
+      "goType": "[]int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "maxSum",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "banned": [
+      1,
+      6,
+      5
+    ],
+    "n": 5,
+    "maxSum": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "banned": [
+          1,
+          6,
+          5
+        ],
+        "n": 5,
+        "maxSum": 6
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "banned": [
+          1,
+          2,
+          3
+        ],
+        "n": 3,
+        "maxSum": 10
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "banned": [
+          11
+        ],
+        "n": 7,
+        "maxSum": 50
+      },
+      "expected": 7,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "banned": [
+          2,
+          2
+        ],
+        "n": 4,
+        "maxSum": 4
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "banned": [
+          1
+        ],
+        "n": 3,
+        "maxSum": 1
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "对固定数量的选择，最小的那些数总和最小。前一步 ans = 1，这一步 maxSum = 1，x = 3，ans = 2。"
+  }
+}

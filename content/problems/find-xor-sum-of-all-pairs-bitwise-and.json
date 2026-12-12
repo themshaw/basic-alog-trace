@@ -1,0 +1,152 @@
+{
+  "id": "find-xor-sum-of-all-pairs-bitwise-and",
+  "number": 1835,
+  "title": "所有数对按位与结果的异或和",
+  "englishTitle": "Find XOR Sum of All Pairs Bitwise AND",
+  "topic": "bit",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11835,
+  "description": "从两个非负整数数组各选一项做按位与，对所有下标组合的结果求异或和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr1 = [1,2,3]，arr2 = [6,5] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "先分别算出两数组内部的异或，再对两结果做按位与。",
+  "invariant": "逐位看，贡献为 1 的配对数量等于两边该位为 1 的个数之积。积为奇数当且仅当两者均为奇数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr1 = [1,2,3]，arr2 = [6,5]。先分别算出两数组内部的异或，再对两结果做按位与。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "逐位看，贡献为 1 的配对数量等于两边该位为 1 的个数之积。积为奇数当且仅当两者均为奇数。第 2 步结束时，a = 0，b = 6，x = 6。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 0。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr1 = [12]，arr2 = [4] 时，答案为 4。两边内部要用异或而非按位或。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "先分别算出两数组内部的异或，再对两结果做按位与。"
+  ],
+  "pitfalls": [
+    "两边内部要用异或而非按位或。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "先分别算出两数组内部的异或，再对两结果做按位与。按这一路径，时间为 O(m+n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findXorSumOfAllPairsBitwiseAnd(arr1 []int, arr2 []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findXorSumOfAllPairsBitwiseAnd(arr1 []int, arr2 []int) int {\n\ttrace(\"开始：先分别算出两数组内部的异或，再对两结果做按位与。\", map[string]any{\"array\": arr1})\n\tanswer := func() int {\n\t\ta, b := 0, 0\n\t\tfor _, x := range arr1 {\n\t\t\ta ^= x\n\t\t}\n\t\tfor _, x := range arr2 {\n\t\t\tb ^= x\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，a = %v，b = %v\", x, a, b), map[string]any{\"variables\": map[string]any{\"x\": x, \"a\": a, \"b\": b}, \"array\": arr1})\n\t\t}\n\t\treturn a & b\n\t}()\n\ttrace(\"完成：逐位看，贡献为 1 的配对数量等于两边该位为 1 的个数之积。积为奇数当且仅当两者均为奇数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findXorSumOfAllPairsBitwiseAnd",
+  "parameters": [
+    {
+      "name": "arr1",
+      "goType": "[]int"
+    },
+    {
+      "name": "arr2",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr1": [
+      1,
+      2,
+      3
+    ],
+    "arr2": [
+      6,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr1": [
+          1,
+          2,
+          3
+        ],
+        "arr2": [
+          6,
+          5
+        ]
+      },
+      "expected": 0,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr1": [
+          12
+        ],
+        "arr2": [
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr1": [
+          1,
+          2
+        ],
+        "arr2": [
+          2,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "arr1": [
+          0
+        ],
+        "arr2": [
+          7
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "arr1": [
+          1,
+          1
+        ],
+        "arr2": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 b 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "逐位看，贡献为 1 的配对数量等于两边该位为 1 的个数之积。积为奇数当且仅当两者均为奇数。前一步 b = 6，这一步 a = 0，x = 5，b = 3。"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "gas-station",
+  "number": 134,
+  "title": "加油站",
+  "englishTitle": "Gas Station",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 9,
+  "minutes": 35,
+  "description": "环形路上第 i 站可加 gas[i] 油，前往下一站消耗 cost[i]。油箱无限大，出发时为空，返回能走完整圈的起点；无解返回 -1。保证有解时起点唯一。\n\n题号参考：https://leetcode.com/problems/gas-station/",
+  "constraints": [
+    "gas、cost 长度相同且为 1..10000；元素非负。",
+    "有解时保证唯一合法起点。"
+  ],
+  "story": "候选起点走到某站油箱变负，说明从这段中任何更晚的位置出发也救不了这段缺口。整段可以一起跳过，从下一站重新试。",
+  "intuition": "total 累计全部站净油量，tank 累计从当前候选起点到当前位置的净油量。 若 tank<0，将起点移到 i+1，tank 清零；前面候选全都不可能成功。 total<0 时全局无解；否则剩余候选可以绕完整圈。",
+  "invariant": "当前候选起点之前的所有站点都已被某个负余额区间证明无法作为起点。",
+  "walkthrough": [
+    {
+      "title": "区分总账与当前账",
+      "text": "total 累计全部站净油量，tank 累计从当前候选起点到当前位置的净油量。"
+    },
+    {
+      "title": "负油箱淘汰一整段",
+      "text": "若 tank<0，将起点移到 i+1，tank 清零；前面候选全都不可能成功。"
+    },
+    {
+      "title": "最后检查总量",
+      "text": "total<0 时全局无解；否则剩余候选可以绕完整圈。"
+    }
+  ],
+  "hints": [
+    "total 累计全部站净油量，tank 累计从当前候选起点到当前位置的净油量。",
+    "若 tank<0，将起点移到 i+1，tank 清零；前面候选全都不可能成功。",
+    "当前候选起点之前的所有站点都已被某个负余额区间证明无法作为起点。"
+  ],
+  "pitfalls": [
+    "只看总油量足够无法直接确定起点，还要排除局部缺口。",
+    "重选起点时清 tank，但不能清 total。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "单次扫描维护起点和两种余额。"
+  },
+  "functionName": "gasStation",
+  "parameters": [
+    {
+      "name": "gas",
+      "goType": "[]int"
+    },
+    {
+      "name": "cost",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func gasStation(gas []int, cost []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func gasStation(gas []int, cost []int) int {\n\ttrace(\"开始：total 累计全部站净油量，tank 累计从当前候选起点到当前位置的净油量。\", map[string]any{\"array\": gas})\n\tanswer := solve(gas, cost)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": gas, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(gas, cost []int) int {\n\ttotal, tank, start := 0, 0, 0\n\tfor i := range gas {\n\t\tdelta := gas[i] - cost[i]\n\t\ttotal += delta\n\t\ttank += delta\n\t\tif tank < 0 {\n\t\t\tstart = i + 1\n\t\t\ttank = 0\n\t\t}\n\t\ttrace(\"更新净油量，负余额时淘汰当前候选区间\", map[string]any{\"array\": gas, \"auxiliary\": cost, \"active\": []int{i}, \"variables\": map[string]any{\"tank\": tank, \"total\": total, \"start\": start}})\n\t}\n\tif total < 0 {\n\t\treturn -1\n\t}\n\treturn start\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "gas": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cost": [
+      3,
+      4,
+      5,
+      1,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "gas": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cost": [
+          3,
+          4,
+          5,
+          1,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "前半段失败后重选起点"
+    },
+    {
+      "input": {
+        "gas": [
+          2,
+          3,
+          4
+        ],
+        "cost": [
+          3,
+          4,
+          3
+        ]
+      },
+      "expected": -1,
+      "name": "总油量不足"
+    },
+    {
+      "input": {
+        "gas": [
+          5
+        ],
+        "cost": [
+          4
+        ]
+      },
+      "expected": 0,
+      "name": "单站一圈"
+    },
+    {
+      "input": {
+        "gas": [
+          0,
+          2,
+          1
+        ],
+        "cost": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "唯一合法起点"
+    }
+  ],
+  "quiz": {
+    "question": "某候选起点走到 i 后 tank<0，下一候选应是哪里？",
+    "options": [
+      "原起点+1",
+      "i",
+      "i+1"
+    ],
+    "answer": 2,
+    "explanation": "整段起点到 i 都可一起淘汰，不需要逐个重试。"
+  }
+}

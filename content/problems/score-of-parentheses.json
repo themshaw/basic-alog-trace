@@ -1,0 +1,110 @@
+{
+  "id": "score-of-parentheses",
+  "number": 856,
+  "title": "括号的分数",
+  "englishTitle": "Score of Parentheses",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10856,
+  "description": "合法括号串 s 长度至多 50，() 记 1 分，拼接分数相加，外包一对括号分数翻倍。求总分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"(()(()))\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "只在遇到原子对 () 时计分，根据外层深度一次性翻倍。",
+  "invariant": "每个原子对被 d 层括号包围，对应贡献恰好为 2 的 d 次方。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"(()(()))\"。只在遇到原子对 () 时计分，根据外层深度一次性翻倍。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "每个原子对被 d 层括号包围，对应贡献恰好为 2 的 d 次方。第 6 步结束时，ans = 2，depth = 3，i = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"()\" 时，答案为 1。读取右括号先减少深度，原子本身这一层不翻倍。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "只在遇到原子对 () 时计分，根据外层深度一次性翻倍。"
+  ],
+  "pitfalls": [
+    "读取右括号先减少深度，原子本身这一层不翻倍。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只在遇到原子对 () 时计分，根据外层深度一次性翻倍。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func scoreOfParentheses(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func scoreOfParentheses(s string) int {\n\ttrace(\"开始：只在遇到原子对 () 时计分，根据外层深度一次性翻倍。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tdepth, ans := 0, 0\n\t\tfor i := range s {\n\t\t\tif s[i] == '(' {\n\t\t\t\tdepth++\n\t\t\t} else {\n\t\t\t\tdepth--\n\t\t\t\tif s[i-1] == '(' {\n\t\t\t\t\tans += 1 << depth\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，depth = %v，答案 = %v\", i, depth, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"depth\": depth, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每个原子对被 d 层括号包围，对应贡献恰好为 2 的 d 次方。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "scoreOfParentheses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "(()(()))"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "(()(()))"
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "()"
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "()()"
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "(())"
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "((()))"
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "每个原子对被 d 层括号包围，对应贡献恰好为 2 的 d 次方。前一步 ans = 2，这一步 depth = 2，i = 5，ans = 6。"
+  }
+}

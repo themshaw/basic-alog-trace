@@ -1,0 +1,124 @@
+{
+  "id": "pow-x-n",
+  "number": 50,
+  "title": "快速幂",
+  "englishTitle": "Pow(x, n)",
+  "topic": "math",
+  "difficulty": "medium",
+  "order": 1050,
+  "minutes": 30,
+  "description": "计算x的整数次幂。n可以为负数；负指数表示倒数，x为0时要求n非负，0的0次幂按1处理。",
+  "story": "要把一个数乘很多次，先把相邻两份合并成平方，再继续合并。",
+  "intuition": "指数二进制中的每个1决定取一个对应平方，指数每次减半。",
+  "invariant": "answer * base^power 始终等于目标幂值。",
+  "walkthrough": [
+    {
+      "title": "处理负指数",
+      "text": "把底数取倒数，指数转成非负int64。"
+    },
+    {
+      "title": "检查最低位",
+      "text": "奇数指数把当前base乘入答案。"
+    },
+    {
+      "title": "平方并减半",
+      "text": "base平方，power右移一位。"
+    }
+  ],
+  "pitfalls": [
+    "最小负指数取反可能溢出32位，使用int64。"
+  ],
+  "hints": [
+    "把底数取倒数，指数转成非负int64。",
+    "指数二进制中的每个1决定取一个对应平方，指数每次减半。"
+  ],
+  "quiz": {
+    "question": "指数是偶数时为什么能平方底数并减半？",
+    "options": [
+      "这样只是近似计算",
+      "x^(2k)等于(x*x)^k",
+      "任何x的偶数次幂都等于1"
+    ],
+    "answer": 1,
+    "explanation": "x^(2k)等于(x*x)^k。answer * base^power 始终等于目标幂值。"
+  },
+  "complexity": {
+    "time": "O(log |n|)",
+    "space": "O(1)",
+    "explanation": "每次右移一位指数，乘法次数随指数位数增长。"
+  },
+  "constraints": [
+    "n为32位有符号整数。",
+    "x在[-100,100]，非零结果要求有限且可用float64表示；n负时x不为0。"
+  ],
+  "functionName": "powXN",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "float64"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "float64",
+  "judgeMode": "float",
+  "starterCode": "func powXN(x float64, n int) float64 {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func powXN(x float64, n int) float64 {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"x\": x, \"n\": n}})\n\tanswer := func() float64 {\n\t\tpower := int64(n)\n\t\tif power < 0 {\n\t\t\tx = 1 / x\n\t\t\tpower = -power\n\t\t}\n\t\tanswer := 1.0\n\t\tfor power > 0 {\n\t\t\tif power&1 == 1 {\n\t\t\t\tanswer *= x\n\t\t\t}\n\t\t\tpower >>= 1\n\t\t\tx *= x\n\n\t\t\ttrace(\"处理一个二进制指数位\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%b\", power), \"\"), \"variables\": map[string]any{\"remainingExponent\": power, \"base\": x, \"product\": answer}})\n\n\t\t}\n\t\treturn answer\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "x": 2.0,
+    "n": 10
+  },
+  "tests": [
+    {
+      "name": "正指数",
+      "input": {
+        "x": 2.0,
+        "n": 10
+      },
+      "expected": 1024.0
+    },
+    {
+      "name": "负指数",
+      "input": {
+        "x": 2.0,
+        "n": -2
+      },
+      "expected": 0.25
+    },
+    {
+      "name": "零次幂",
+      "input": {
+        "x": 3.0,
+        "n": 0
+      },
+      "expected": 1.0
+    },
+    {
+      "name": "负底奇次",
+      "input": {
+        "x": -2.0,
+        "n": 3
+      },
+      "expected": -8.0
+    },
+    {
+      "name": "零底数",
+      "input": {
+        "x": 0.0,
+        "n": 5
+      },
+      "expected": 0.0
+    },
+    {
+      "name": "最小指数",
+      "input": {
+        "x": 1.0,
+        "n": -2147483648
+      },
+      "expected": 1.0
+    }
+  ]
+}

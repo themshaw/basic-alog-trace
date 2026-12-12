@@ -1,0 +1,199 @@
+{
+  "id": "maximum-number-of-moves-in-a-grid",
+  "number": 2684,
+  "title": "矩阵中移动的最大次数",
+  "englishTitle": "Maximum Number of Moves in a Grid",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12684,
+  "description": "非空矩阵可从第一列任一格出发，每次向右上、正右或右下走到严格更大的值。求最多能移动几次。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[2,4,3,5],[5,4,9,3],[3,4,2,11],[10,9,13,15]] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按列记录每一行是否可达，转移到下一列。",
+  "invariant": "走到第 j 列就恰好移动 j 次，因此只需记录可达性。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[2,4,3,5],[5,4,9,3],[3,4,2,11],[10,9,13,15]]。按列记录每一行是否可达，转移到下一列。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "走到第 j 列就恰好移动 j 次，因此只需记录可达性。第 6 步结束时，ans = 1，i = 0，j = 2，next[i] = false。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 14 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[3,2],[2,1]] 时，答案为 0。相等不能移动，最后答案是边数。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按列记录每一行是否可达，转移到下一列。"
+  ],
+  "pitfalls": [
+    "相等不能移动，最后答案是边数。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(m)",
+    "explanation": "按列记录每一行是否可达，转移到下一列。按这一路径，时间为 O(mn)，辅助空间为 O(m)。"
+  },
+  "starterCode": "func maximumNumberOfMovesInAGrid(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumNumberOfMovesInAGrid(grid [][]int) int {\n\ttrace(\"开始：按列记录每一行是否可达，转移到下一列。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\tm, n := len(grid), len(grid[0])\n\t\tok := make([]bool, m)\n\t\tfor i := range ok {\n\t\t\tok[i] = true\n\t\t}\n\t\tans := 0\n\t\tfor j := 1; j < n; j++ {\n\t\t\tnext := make([]bool, m)\n\t\t\tfor i := 0; i < m; i++ {\n\t\t\t\tfor r := max(0, i-1); r <= min(m-1, i+1); r++ {\n\t\t\t\t\tif ok[r] && grid[i][j] > grid[r][j-1] {\n\t\t\t\t\t\tnext[i] = true\n\t\t\t\t\t\tans = j\n\t\t\t\t\t\tbreak\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，next[i] = %v\", i, j, next[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"next[i]\": next[i], \"ans\": ans}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t\tok = next\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：走到第 j 列就恰好移动 j 次，因此只需记录可达性。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumNumberOfMovesInAGrid",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        2,
+        4,
+        3,
+        5
+      ],
+      [
+        5,
+        4,
+        9,
+        3
+      ],
+      [
+        3,
+        4,
+        2,
+        11
+      ],
+      [
+        10,
+        9,
+        13,
+        15
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            4,
+            3,
+            5
+          ],
+          [
+            5,
+            4,
+            9,
+            3
+          ],
+          [
+            3,
+            4,
+            2,
+            11
+          ],
+          [
+            10,
+            9,
+            13,
+            15
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            7,
+            8,
+            9
+          ],
+          [
+            9,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "走到第 j 列就恰好移动 j 次，因此只需记录可达性。前一步 ans = 1，这一步 i = 1，j = 2，next[i] = true，ans = 2。"
+  }
+}

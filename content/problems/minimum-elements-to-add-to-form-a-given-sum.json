@@ -1,0 +1,146 @@
+{
+  "id": "minimum-elements-to-add-to-form-a-given-sum",
+  "number": 1785,
+  "title": "构成特定和需要添加的最少元素",
+  "englishTitle": "Minimum Elements to Add to Form a Given Sum",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11785,
+  "description": "向数组末尾添加任意整数，每个新增值的绝对值不超过正整数 limit。求使总和等于 goal 的最少新增个数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,-1,1]，limit = 3，goal = -4 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "求总和距目标的绝对差，再按每次最大贡献向上整除。",
+  "invariant": "每个新数最多抵掉 limit 的差距，最后一个可以取精确剩余值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,-1,1]，limit = 3，goal = -4。求总和距目标的绝对差，再按每次最大贡献向上整除。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个新数最多抵掉 limit 的差距，最后一个可以取精确剩余值。第 2 步结束时，diff = -5，i = 0，x = 1。先推算 diff，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1]，limit = 2，goal = 1 时，答案为 0。目标低于现有总和时也允许补负数。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "求总和距目标的绝对差，再按每次最大贡献向上整除。"
+  ],
+  "pitfalls": [
+    "目标低于现有总和时也允许补负数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "求总和距目标的绝对差，再按每次最大贡献向上整除。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumElementsToAddToFormAGivenSum(nums []int, limit int, goal int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumElementsToAddToFormAGivenSum(nums []int, limit int, goal int) int {\n\ttrace(\"开始：求总和距目标的绝对差，再按每次最大贡献向上整除。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tdiff := goal\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tdiff -= x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，diff = %v\", i, x, diff), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"diff\": diff}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn (max(diff, -diff) + limit - 1) / limit\n\t}()\n\ttrace(\"完成：每个新数最多抵掉 limit 的差距，最后一个可以取精确剩余值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumElementsToAddToFormAGivenSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "limit",
+      "goType": "int"
+    },
+    {
+      "name": "goal",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      -1,
+      1
+    ],
+    "limit": 3,
+    "goal": -4
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          -1,
+          1
+        ],
+        "limit": 3,
+        "goal": -4
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "limit": 2,
+        "goal": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          5
+        ],
+        "limit": 3,
+        "goal": 11
+      },
+      "expected": 2,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          -2
+        ],
+        "limit": 1,
+        "goal": 1
+      },
+      "expected": 3,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4
+        ],
+        "limit": 10,
+        "goal": 0
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 diff 的值是多少？",
+    "options": [
+      "-4",
+      "-5",
+      "-3"
+    ],
+    "answer": 0,
+    "explanation": "每个新数最多抵掉 limit 的差距，最后一个可以取精确剩余值。前一步 diff = -5，这一步 i = 1，x = -1，diff = -4。"
+  }
+}

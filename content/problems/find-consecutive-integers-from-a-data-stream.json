@@ -1,0 +1,170 @@
+{
+  "id": "find-consecutive-integers-from-a-data-stream",
+  "number": 2526,
+  "title": "找到数据流中的连续整数",
+  "englishTitle": "Find Consecutive Integers from a Data Stream",
+  "topic": "design",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12526,
+  "description": "依次读入整数。每次读完，若最近 k 个都等于 value 记 1，否则记 0，返回全部记录。k 为正数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 stream = [4,4,4,3]，value = 4，k = 3 开始。逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+  "intuition": "维护末尾连续命中的长度。",
+  "invariant": "最近 k 个都命中等价于命中后缀至少长 k。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "stream = [4,4,4,3]，value = 4，k = 3。维护末尾连续命中的长度。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "最近 k 个都命中等价于命中后缀至少长 k。第 3 步结束时，i = 1，out = [0,0,0,0]，run = 2。先推算 run，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [0,0,1,0]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "stream = [1]，value = 1，k = 2 时，答案为 [0]。不匹配时从零重计。"
+    }
+  ],
+  "hints": [
+    "逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+    "维护末尾连续命中的长度。"
+  ],
+  "pitfalls": [
+    "不匹配时从零重计。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "维护末尾连续命中的长度。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findConsecutiveIntegersFromADataStream(stream []int, value int, k int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findConsecutiveIntegersFromADataStream(stream []int, value int, k int) []int {\n\ttrace(\"开始：维护末尾连续命中的长度。\", map[string]any{\"array\": stream})\n\tanswer := func() []int {\n\t\tout := make([]int, len(stream))\n\t\trun := 0\n\t\tfor i := range stream {\n\t\t\tx := stream[i]\n\t\t\tif x == value {\n\t\t\t\trun++\n\t\t\t} else {\n\t\t\t\trun = 0\n\t\t\t}\n\t\t\tif run >= k {\n\t\t\t\tout[i] = 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，run = %v，out = %v\", i, run, out), map[string]any{\"variables\": map[string]any{\"i\": i, \"run\": run, \"out\": out}, \"array\": stream, \"active\": []int{i}})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：最近 k 个都命中等价于命中后缀至少长 k。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findConsecutiveIntegersFromADataStream",
+  "parameters": [
+    {
+      "name": "stream",
+      "goType": "[]int"
+    },
+    {
+      "name": "value",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "stream": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "value": 4,
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "stream": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "value": 4,
+        "k": 3
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "stream": [
+          1
+        ],
+        "value": 1,
+        "k": 2
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "stream": [
+          1,
+          2
+        ],
+        "value": 1,
+        "k": 1
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "stream": [
+          2,
+          2,
+          2
+        ],
+        "value": 2,
+        "k": 2
+      },
+      "expected": [
+        0,
+        1,
+        1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "stream": [
+          2,
+          3,
+          2
+        ],
+        "value": 2,
+        "k": 2
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 run 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "最近 k 个都命中等价于命中后缀至少长 k。前一步 run = 2，这一步 i = 2，out = [0,0,1,0]，run = 3。"
+  }
+}

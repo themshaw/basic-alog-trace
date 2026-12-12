@@ -1,0 +1,157 @@
+{
+  "id": "deepest-leaves-sum",
+  "number": 1302,
+  "title": "层数最深叶子节点的和",
+  "englishTitle": "Deepest Leaves Sum",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11302,
+  "description": "求非空二叉树中处在最大深度的所有叶节点的值之和，根深度为零。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,2,3,4,5,null,6,7,null,null,null,null,8] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "深度优先搜索只在叶子处结算。遇到新深度纪录就清空旧和，遇到同深度就追加。",
+  "invariant": "已经读到的所有叶子中，仅最深一层的值保留在累计量中。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,2,3,4,5,null,6,7,null,null,null,null,8]。深度优先搜索只在叶子处结算。遇到新深度纪录就清空旧和，遇到同深度就追加。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "已经读到的所有叶子中，仅最深一层的值保留在累计量中。第 3 步结束时，ans = 7，d = 2，deep = 3，p.Val = 5。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 15。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1] 时，答案为 1。发现更深的叶子时必须替换之前的统计，不能把浅层叶子也算进去。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "深度优先搜索只在叶子处结算。遇到新深度纪录就清空旧和，遇到同深度就追加。"
+  ],
+  "pitfalls": [
+    "发现更深的叶子时必须替换之前的统计，不能把浅层叶子也算进去。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "深度优先搜索只在叶子处结算。遇到新深度纪录就清空旧和，遇到同深度就追加。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func deepestLeavesSum(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func deepestLeavesSum(root *TreeNode) int {\n\ttrace(\"开始：深度优先搜索只在叶子处结算。遇到新深度纪录就清空旧和，遇到同深度就追加。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tdeep, ans := -1, 0\n\t\tvar visit func(*TreeNode, int)\n\t\tvisit = func(p *TreeNode, d int) {\n\t\t\tif p == nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tif p.Left == nil && p.Right == nil {\n\t\t\t\tif d > deep {\n\t\t\t\t\tdeep = d\n\t\t\t\t\tans = 0\n\t\t\t\t}\n\t\t\t\tif d == deep {\n\t\t\t\t\tans += p.Val\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，d = %v，deep = %v\", p.Val, d, deep), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"d\": d, \"deep\": deep, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\t\treturn\n\t\t\t}\n\t\t\tvisit(p.Left, d+1)\n\t\t\tvisit(p.Right, d+1)\n\t\t}\n\t\tvisit(root, 0)\n\t\treturn ans\n\t}()\n\ttrace(\"完成：已经读到的所有叶子中，仅最深一层的值保留在累计量中。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "deepestLeavesSum",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null,
+      6,
+      7,
+      null,
+      null,
+      null,
+      null,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          null,
+          6,
+          7,
+          null,
+          null,
+          null,
+          null,
+          8
+        ]
+      },
+      "expected": 15,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 5,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          9,
+          1,
+          null,
+          null,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          null,
+          4,
+          null,
+          5
+        ]
+      },
+      "expected": 5,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "15",
+      "7",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "已经读到的所有叶子中，仅最深一层的值保留在累计量中。前一步 ans = 7，这一步 d = 3，deep = 3，p.Val = 8，ans = 15。"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "check-if-n-and-its-double-exist",
+  "number": 1346,
+  "title": "检查整数及其两倍数是否存在",
+  "englishTitle": "Check If N and Its Double Exist",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11346,
+  "description": "判断整数数组中是否有两个不同下标，一个值恰好是另一个值的两倍。数值绝对值不超过 1000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [10,2,5,3] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "访问新值时，在已见集合中查它的两倍，以及它为偶数时的二分之一。",
+  "invariant": "一对数字无论谁先出现，访问较晚的一方时都能用两个方向之一匹配到另一方。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [10,2,5,3]。访问新值时，在已见集合中查它的两倍，以及它为偶数时的二分之一。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "一对数字无论谁先出现，访问较晚的一方时都能用两个方向之一匹配到另一方。第 2 步结束时，i = 0，ok = false，x = 10。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [3,1,7,11] 时，答案为 false。查询必须放在登记之前，单个 0 不能和自己配成一对。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "访问新值时，在已见集合中查它的两倍，以及它为偶数时的二分之一。"
+  ],
+  "pitfalls": [
+    "查询必须放在登记之前，单个 0 不能和自己配成一对。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "访问新值时，在已见集合中查它的两倍，以及它为偶数时的二分之一。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func checkIfNAndItsDoubleExist(arr []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfNAndItsDoubleExist(arr []int) bool {\n\ttrace(\"开始：访问新值时，在已见集合中查它的两倍，以及它为偶数时的二分之一。\", map[string]any{\"array\": arr})\n\tanswer := func() bool {\n\t\tseen := map[int]bool{}\n\t\tfor i := range arr {\n\t\t\tx := arr[i]\n\t\t\tok := seen[x*2] || (x%2 == 0 && seen[x/2])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，条件成立 = %v\", i, x, ok), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"ok\": ok}, \"array\": arr, \"active\": []int{i}})\n\t\t\tif ok {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tseen[x] = true\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：一对数字无论谁先出现，访问较晚的一方时都能用两个方向之一匹配到另一方。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfNAndItsDoubleExist",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      10,
+      2,
+      5,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          10,
+          2,
+          5,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          3,
+          1,
+          7,
+          11
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          0,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          0,
+          -5
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          -3,
+          -6
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 x 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "一对数字无论谁先出现，访问较晚的一方时都能用两个方向之一匹配到另一方。前一步 x = 10，这一步 i = 1，ok = false，x = 2。"
+  }
+}

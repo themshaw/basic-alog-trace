@@ -1,0 +1,117 @@
+{
+  "id": "shortest-palindrome",
+  "number": 214,
+  "title": "最短回文串",
+  "englishTitle": "Shortest Palindrome",
+  "topic": "array",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10214,
+  "description": "只能在小写串前面补字符，使结果成为回文串且长度尽量短。返回补完的字符串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"aacecaaa\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "对原串、分隔符和反串的拼接做 KMP 前缀匹配，求原串最长回文前缀。",
+  "invariant": "拼接串的等长前后缀相等，等价于原串的这段前缀等于它自己的逆序。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"aacecaaa\"。对原串、分隔符和反串的拼接做 KMP 前缀匹配，求原串最长回文前缀。"
+    },
+    {
+      "title": "停在第 9 步",
+      "text": "拼接串的等长前后缀相等，等价于原串的这段前缀等于它自己的逆序。第 9 步结束时，i = 8，j = 0。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 18 步，函数返回 \"aaacecaaa\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abcd\" 时，答案为 \"dcbabcd\"。分隔符要在输入字母表之外，否则匹配会跨过原串末端。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "对原串、分隔符和反串的拼接做 KMP 前缀匹配，求原串最长回文前缀。"
+  ],
+  "pitfalls": [
+    "分隔符要在输入字母表之外，否则匹配会跨过原串末端。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "对原串、分隔符和反串的拼接做 KMP 前缀匹配，求原串最长回文前缀。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func shortestPalindrome(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func shortestPalindrome(s string) string {\n\ttrace(\"开始：对原串、分隔符和反串的拼接做 KMP 前缀匹配，求原串最长回文前缀。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tr := []byte(s)\n\t\tfor i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {\n\t\t\tr[i], r[j] = r[j], r[i]\n\t\t}\n\t\ta := s + \"#\" + string(r)\n\t\tpi := make([]int, len(a))\n\t\tfor i := 1; i < len(a); i++ {\n\t\t\tj := pi[i-1]\n\t\t\tfor j > 0 && a[i] != a[j] {\n\t\t\t\tj = pi[j-1]\n\t\t\t}\n\t\t\tif a[i] == a[j] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tpi[i] = j\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v\", i, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j}, \"array\": strings.Split(a, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn string(r[:len(s)-pi[len(a)-1]]) + s\n\t}()\n\ttrace(\"完成：拼接串的等长前后缀相等，等价于原串的这段前缀等于它自己的逆序。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shortestPalindrome",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "aacecaaa"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aacecaaa"
+      },
+      "expected": "aaacecaaa",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abcd"
+      },
+      "expected": "dcbabcd",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": "",
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": "a",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "aba"
+      },
+      "expected": "aba",
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "s": "abb"
+      },
+      "expected": "bbabb",
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 10 步。此时 j 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "拼接串的等长前后缀相等，等价于原串的这段前缀等于它自己的逆序。前一步 j = 0，这一步 i = 9，j = 1。"
+  }
+}

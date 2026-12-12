@@ -1,0 +1,131 @@
+{
+  "id": "largest-rectangle-histogram",
+  "number": 84,
+  "title": "柱状图中最大的矩形",
+  "englishTitle": "Largest Rectangle in Histogram",
+  "topic": "stack",
+  "difficulty": "hard",
+  "order": 584,
+  "minutes": 55,
+  "description": "每根柱宽为1，返回柱状图内部最大矩形面积，柱高非负。",
+  "constraints": [
+    "每根柱宽为1，返回柱状图内部最大矩形面积，柱高非负。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "给每根柱寻找左右两侧第一个更矮的挡板，二者之间就是它能撑起的最宽矩形。",
+  "intuition": "递增栈中的柱还没遇见右侧短板；矮柱到来时，弹出的柱就同时知道左右边界。",
+  "invariant": "栈内下标递增且对应高度不下降，已弹出柱的最大矩形已经结算。",
+  "walkthrough": [
+    {
+      "title": "保持递增",
+      "text": "新柱不低于栈顶时入栈。"
+    },
+    {
+      "title": "遇矮结算",
+      "text": "反复弹出更高柱，宽度为当前下标减新栈顶再减1。"
+    },
+    {
+      "title": "补零收尾",
+      "text": "末尾假想零柱，强制结算剩余柱。"
+    }
+  ],
+  "hints": [
+    "新柱不低于栈顶时入栈。",
+    "反复弹出更高柱，宽度为当前下标减新栈顶再减1。"
+  ],
+  "pitfalls": [
+    "弹栈后再取左边界，不能使用弹出柱自身下标。",
+    "最后未清栈会漏掉递增输入。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每根柱最多入栈出栈一次。"
+  },
+  "functionName": "exercise84",
+  "parameters": [
+    {
+      "name": "heights",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise84(heights []int) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise84(heights []int) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": heights})\n\tanswer := solve(heights)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(heights []int) int { return histogram(heights) }\n\nfunc histogram(h []int) int {\n\tstack := []int{}\n\tbest := 0\n\tfor i := 0; i <= len(h); i++ {\n\t\tcur := 0\n\t\tif i < len(h) {\n\t\t\tcur = h[i]\n\t\t}\n\t\tfor len(stack) > 0 && h[stack[len(stack)-1]] > cur {\n\t\t\tj := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tleft := -1\n\t\t\tif len(stack) > 0 {\n\t\t\t\tleft = stack[len(stack)-1]\n\t\t\t}\n\t\t\tarea := h[j] * (i - left - 1)\n\t\t\tif area > best {\n\t\t\t\tbest = area\n\t\t\t}\n\t\t\ttrace(\"较矮柱出现，确定弹出柱的最大宽度\", map[string]any{\"array\": h, \"stack\": stack, \"variables\": map[string]any{\"height\": h[j], \"width\": i - left - 1, \"best\": best}})\n\t\t}\n\t\tstack = append(stack, i)\n\t}\n\treturn best\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "heights": [
+      2,
+      1,
+      5,
+      6,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "heights": [
+          2,
+          1,
+          5,
+          6,
+          2,
+          3
+        ]
+      },
+      "expected": 10,
+      "name": "中间高柱联合"
+    },
+    {
+      "input": {
+        "heights": []
+      },
+      "expected": 0,
+      "name": "空图"
+    },
+    {
+      "input": {
+        "heights": [
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "单柱"
+    },
+    {
+      "input": {
+        "heights": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 6,
+      "name": "等高"
+    },
+    {
+      "input": {
+        "heights": [
+          0,
+          1,
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "零高度"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "栈内下标递增且对应高度不下降，已弹出柱的最大矩形已经结算。",
+      "弹栈后再取左边界，不能使用弹出柱自身下标。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "递增栈中的柱还没遇见右侧短板；矮柱到来时，弹出的柱就同时知道左右边界。 栈内下标递增且对应高度不下降，已弹出柱的最大矩形已经结算。"
+  }
+}

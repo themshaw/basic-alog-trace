@@ -1,0 +1,149 @@
+{
+  "id": "rotting-oranges",
+  "number": 994,
+  "title": "腐烂的橘子",
+  "englishTitle": "Rotting Oranges",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 7,
+  "minutes": 35,
+  "description": "矩形网格中 0 是空格、1 是新鲜橘子、2 是腐烂橘子。每分钟所有腐烂橘子同时感染上下左右的新鲜橘子。返回全部腐烂所需最少分钟，无法完成则 -1。\n\n题号参考：https://leetcode.com/problems/rotting-oranges/",
+  "constraints": [
+    "矩形 grid 的元素只能是 0、1、2；允许空网格。",
+    "行列数各 0..100。"
+  ],
+  "story": "多个墨水点同时向四周扩散。队列的一层表示同一分钟开始扩散的所有来源，而不是每出队一个橘子就过去一分钟。",
+  "intuition": "把初始腐烂橘子一起入队，并统计新鲜数量。 固定当前队列长度，处理这些源点；遇到新鲜邻格立即改为腐烂并入队。 处理一整层后分钟加一；没有新鲜则完成，队列空但仍有新鲜则不可达。",
+  "invariant": "第 t 层队列包含恰好在第 t 分钟腐烂且尚未向外传播的橘子。",
+  "walkthrough": [
+    {
+      "title": "收集所有源点",
+      "text": "把初始腐烂橘子一起入队，并统计新鲜数量。"
+    },
+    {
+      "title": "每层代表一分钟",
+      "text": "固定当前队列长度，处理这些源点；遇到新鲜邻格立即改为腐烂并入队。"
+    },
+    {
+      "title": "检查剩余新鲜",
+      "text": "处理一整层后分钟加一；没有新鲜则完成，队列空但仍有新鲜则不可达。"
+    }
+  ],
+  "hints": [
+    "把初始腐烂橘子一起入队，并统计新鲜数量。",
+    "固定当前队列长度，处理这些源点；遇到新鲜邻格立即改为腐烂并入队。",
+    "第 t 层队列包含恰好在第 t 分钟腐烂且尚未向外传播的橘子。"
+  ],
+  "pitfalls": [
+    "只放入第一个腐烂橘子会算慢或误判不可达。",
+    "同一个新鲜橘子入队前必须立即标记，防止被多个邻居重复统计。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每格最多入队一次，队列最坏覆盖全部网格。"
+  },
+  "functionName": "rottingOranges",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func rottingOranges(grid [][]int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func rottingOranges(grid [][]int) int {\n\ttrace(\"开始：把初始腐烂橘子一起入队，并统计新鲜数量。\", map[string]any{\"matrix\": grid})\n\tanswer := solve(grid)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": grid, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(grid [][]int) int {\n\tif len(grid) == 0 || len(grid[0]) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(grid), len(grid[0])\n\tq := [][2]int{}\n\tfresh := 0\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif grid[r][c] == 2 {\n\t\t\t\tq = append(q, [2]int{r, c})\n\t\t\t}\n\t\t\tif grid[r][c] == 1 {\n\t\t\t\tfresh++\n\t\t\t}\n\t\t}\n\t}\n\tminutes := 0\n\tdirs := [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}\n\tfor len(q) > 0 && fresh > 0 {\n\t\tsize := len(q)\n\t\tfor i := 0; i < size; i++ {\n\t\t\tp := q[0]\n\t\t\tq = q[1:]\n\t\t\tfor _, d := range dirs {\n\t\t\t\tr, c := p[0]+d[0], p[1]+d[1]\n\t\t\t\tif r >= 0 && r < m && c >= 0 && c < n && grid[r][c] == 1 {\n\t\t\t\t\tgrid[r][c] = 2\n\t\t\t\t\tfresh--\n\t\t\t\t\tq = append(q, [2]int{r, c})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tminutes++\n\t\ttrace(\"这一分钟的传播完成，新腐烂点下分钟再传播\", map[string]any{\"matrix\": grid, \"visited\": q, \"variables\": map[string]any{\"minutes\": minutes, \"fresh\": fresh}})\n\t}\n\tif fresh > 0 {\n\t\treturn -1\n\t}\n\treturn minutes\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "grid": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "四分钟传播"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": -1,
+      "name": "新鲜橘子被隔离"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "没有新鲜橘子"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": -1,
+      "name": "没有传播源"
+    }
+  ],
+  "quiz": {
+    "question": "初始没有新鲜橘子，需要多少分钟？",
+    "options": [
+      "-1",
+      "0",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "目标已经满足，不需传播；-1 只用于仍有新鲜橘子但无法感染。"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "set-mismatch",
+  "number": 645,
+  "title": "错误的集合",
+  "englishTitle": "Set Mismatch",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10645,
+  "description": "数组本应恰含 1 到 n 各一次，但某个数被另一个值覆盖。返回 [重复值,缺失值]。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,2,4] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "按值在布尔表登记，第二次遇到一个数时记下它，最后扫描没有被标记的下标。",
+  "invariant": "合法数据只有一个值出现两次，也只有一个值始终没有被标记。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,2,4]。按值在布尔表登记，第二次遇到一个数时记下它，最后扫描没有被标记的下标。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "合法数据只有一个值出现两次，也只有一个值始终没有被标记。第 3 步结束时，dup = 0，x = 2。先推算 dup，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [2,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,1] 时，答案为 [1,2]。数字从一开始，布尔表多分配一个位置并跳过下标零。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "按值在布尔表登记，第二次遇到一个数时记下它，最后扫描没有被标记的下标。"
+  ],
+  "pitfalls": [
+    "数字从一开始，布尔表多分配一个位置并跳过下标零。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按值在布尔表登记，第二次遇到一个数时记下它，最后扫描没有被标记的下标。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findErrorNums(nums []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findErrorNums(nums []int) []int {\n\ttrace(\"开始：按值在布尔表登记，第二次遇到一个数时记下它，最后扫描没有被标记的下标。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tseen := make([]bool, len(nums)+1)\n\t\tdup := 0\n\t\tfor _, x := range nums {\n\t\t\tif seen[x] {\n\t\t\t\tdup = x\n\t\t\t}\n\t\t\tseen[x] = true\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，dup = %v\", x, dup), map[string]any{\"variables\": map[string]any{\"x\": x, \"dup\": dup}, \"array\": nums})\n\t\t}\n\t\tfor i := 1; i < len(seen); i++ {\n\t\t\tif !seen[i] {\n\t\t\t\treturn []int{dup, i}\n\t\t\t}\n\t\t}\n\t\treturn nil\n\t}()\n\ttrace(\"完成：合法数据只有一个值出现两次，也只有一个值始终没有被标记。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findErrorNums",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      2,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          2,
+          4
+        ]
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        1
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        3,
+        1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          3,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        1
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 dup 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "合法数据只有一个值出现两次，也只有一个值始终没有被标记。前一步 dup = 0，这一步 x = 2，dup = 2。"
+  }
+}

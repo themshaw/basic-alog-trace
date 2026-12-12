@@ -1,0 +1,135 @@
+{
+  "id": "maximum-xor-of-two-numbers-in-an-array",
+  "number": 421,
+  "title": "数组中两个数的最大异或值",
+  "englishTitle": "Maximum XOR of Two Numbers in an Array",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10421,
+  "description": "给定非负且小于 2 的 31 次方的整数数组，返回任意两个数按位异或的最大值。单个数返回零。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,10,5,25,2,8] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "从最高位往下试着把答案这一位设成一，用已读前缀集合检验是否能实现。",
+  "invariant": "若某个前缀和目标值异或后仍在集合中，就存在能实现此候选的另一前缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,10,5,25,2,8]。从最高位往下试着把答案这一位设成一，用已读前缀集合检验是否能实现。"
+    },
+    {
+      "title": "停在第 27 步",
+      "text": "若某个前缀和目标值异或后仍在集合中，就存在能实现此候选的另一前缀。第 27 步结束时，ans = 0，bit = 5，cand = 32。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 33 步，函数返回 28。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [0] 时，答案为 0。先确定高位再考虑低位，低位全为一也弥补不了一位更高的损失。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "从最高位往下试着把答案这一位设成一，用已读前缀集合检验是否能实现。"
+  ],
+  "pitfalls": [
+    "先确定高位再考虑低位，低位全为一也弥补不了一位更高的损失。"
+  ],
+  "complexity": {
+    "time": "O(31n)",
+    "space": "O(n)",
+    "explanation": "从最高位往下试着把答案这一位设成一，用已读前缀集合检验是否能实现。按这一路径，时间为 O(31n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findMaximumXOR(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findMaximumXOR(nums []int) int {\n\ttrace(\"开始：从最高位往下试着把答案这一位设成一，用已读前缀集合检验是否能实现。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tans, mask := 0, 0\n\t\tfor bit := 30; bit >= 0; bit-- {\n\t\t\tmask |= 1 << bit\n\t\t\tseen := map[int]bool{}\n\t\t\tcand := ans | 1<<bit\n\t\t\tfor _, x := range nums {\n\t\t\t\tv := x & mask\n\t\t\t\tif seen[v^cand] {\n\t\t\t\t\tans = cand\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tseen[v] = true\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"bit = %v，cand = %v，答案 = %v\", bit, cand, ans), map[string]any{\"variables\": map[string]any{\"bit\": bit, \"cand\": cand, \"ans\": ans}, \"array\": nums})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：若某个前缀和目标值异或后仍在集合中，就存在能实现此候选的另一前缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findMaximumXOR",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      10,
+      5,
+      25,
+      2,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          10,
+          5,
+          25,
+          2,
+          8
+        ]
+      },
+      "expected": 28,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          7
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 28 步。此时 ans 的值是多少？",
+    "options": [
+      "0",
+      "17",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "若某个前缀和目标值异或后仍在集合中，就存在能实现此候选的另一前缀。前一步 ans = 0，这一步 bit = 4，cand = 16，ans = 16。"
+  }
+}

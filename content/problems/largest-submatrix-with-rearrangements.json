@@ -1,0 +1,166 @@
+{
+  "id": "largest-submatrix-with-rearrangements",
+  "number": 1727,
+  "title": "重新排列后的最大子矩阵",
+  "englishTitle": "Largest Submatrix With Rearrangements",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11727,
+  "description": "允许对非空二进制矩阵整体重排列，求最大连续全 1 矩形面积。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 matrix = [[0,0,1],[1,1,1],[1,0,1]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "把每行当底部，累计各列向上连续 1 的高度，复制后降序排列。",
+  "invariant": "用前 k 高的列组成宽度 k 的矩形，高度取第 k 高，一种全局列排列就能实现该候选。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "matrix = [[0,0,1],[1,1,1],[1,0,1]]。把每行当底部，累计各列向上连续 1 的高度，复制后降序排列。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "用前 k 高的列组成宽度 k 的矩形，高度取第 k 高，一种全局列排列就能实现该候选。第 2 步结束时，best = 1，i = 0，sorted = [1,0,0]。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "matrix = [[0]] 时，答案为 0。排序副本，不能打乱继续累加用的原列顺序。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "把每行当底部，累计各列向上连续 1 的高度，复制后降序排列。"
+  ],
+  "pitfalls": [
+    "排序副本，不能打乱继续累加用的原列顺序。"
+  ],
+  "complexity": {
+    "time": "O(mn log n)",
+    "space": "O(n)",
+    "explanation": "把每行当底部，累计各列向上连续 1 的高度，复制后降序排列。按这一路径，时间为 O(mn log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func largestSubmatrixWithRearrangements(matrix [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func largestSubmatrixWithRearrangements(matrix [][]int) int {\n\ttrace(\"开始：把每行当底部，累计各列向上连续 1 的高度，复制后降序排列。\", map[string]any{\"matrix\": matrix})\n\tanswer := func() int {\n\t\th := make([]int, len(matrix[0]))\n\t\tbest := 0\n\t\tfor i := range matrix {\n\t\t\trow := matrix[i]\n\t\t\tfor j, v := range row {\n\t\t\t\th[j] = (h[j] + 1) * v\n\t\t\t}\n\t\t\tsorted := append([]int{}, h...)\n\t\t\tsort.Sort(sort.Reverse(sort.IntSlice(sorted)))\n\t\t\tfor j, v := range sorted {\n\t\t\t\tbest = max(best, (j+1)*v)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，sorted = %v，当前最优 = %v\", i, sorted, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"sorted\": sorted, \"best\": best}, \"matrix\": matrix})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：用前 k 高的列组成宽度 k 的矩形，高度取第 k 高，一种全局列排列就能实现该候选。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "largestSubmatrixWithRearrangements",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "用前 k 高的列组成宽度 k 的矩形，高度取第 k 高，一种全局列排列就能实现该候选。前一步 best = 1，这一步 i = 1，sorted = [2,1,1]，best = 3。"
+  }
+}

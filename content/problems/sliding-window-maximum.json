@@ -1,0 +1,165 @@
+{
+  "id": "sliding-window-maximum",
+  "number": 239,
+  "title": "滑动窗口最大值",
+  "englishTitle": "Sliding Window Maximum",
+  "topic": "stack",
+  "difficulty": "hard",
+  "order": 739,
+  "minutes": 55,
+  "description": "返回每个长度为k的连续窗口中的最大值。1≤k≤数组长度。",
+  "constraints": [
+    "1≤k≤len(nums)≤10000。"
+  ],
+  "story": "候选名单只保留有机会当最大值的人；更晚到且更大的人会淘汰前面的弱候选。",
+  "intuition": "单调队列的头是最大值，尾部被新值支配的元素永远不会再获胜。",
+  "invariant": "队列下标递增、对应值递减，且所有下标仍在当前窗口内。",
+  "walkthrough": [
+    {
+      "title": "清理过期",
+      "text": "队首下标小于窗口左界则删除。"
+    },
+    {
+      "title": "淘汰弱者",
+      "text": "队尾值不大于新值则删除，新值更大且更晚过期。"
+    },
+    {
+      "title": "读取队首",
+      "text": "窗口形成后记录队首对应的值。"
+    }
+  ],
+  "hints": [
+    "队首下标小于窗口左界则删除。",
+    "队尾值不大于新值则删除，新值更大且更晚过期。"
+  ],
+  "pitfalls": [
+    "只存值难以判断哪次出现已经过期。",
+    "要先删除过期下标再输出最大值。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k)",
+    "explanation": "每个下标最多入队出队一次。"
+  },
+  "functionName": "exercise239",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise239(nums []int, k int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise239(nums []int, k int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": nums})\n\tanswer := solve(nums, k)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int, k int) []int {\n\tq := []int{}\n\tans := []int{}\n\tfor i, v := range nums {\n\t\tif len(q) > 0 && q[0] <= i-k {\n\t\t\tq = q[1:]\n\t\t}\n\t\tfor len(q) > 0 && nums[q[len(q)-1]] <= v {\n\t\t\tq = q[:len(q)-1]\n\t\t}\n\t\tq = append(q, i)\n\t\tif i >= k-1 {\n\t\t\tans = append(ans, nums[q[0]])\n\t\t}\n\t\ttrace(\"队首是窗口最大值的下标\", map[string]any{\"array\": nums, \"queue\": q, \"pointers\": map[string]int{\"right\": i, \"left\": max(0, i-k+1)}, \"result\": ans})\n\t}\n\treturn ans\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "nums": [
+      1,
+      3,
+      -1,
+      -3,
+      5,
+      3,
+      6,
+      7
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          -1,
+          -3,
+          5,
+          3,
+          6,
+          7
+        ],
+        "k": 3
+      },
+      "expected": [
+        3,
+        3,
+        5,
+        5,
+        6,
+        7
+      ],
+      "name": "多个窗口"
+    },
+    {
+      "input": {
+        "nums": [
+          4
+        ],
+        "k": 1
+      },
+      "expected": [
+        4
+      ],
+      "name": "单个"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ],
+        "k": 2
+      },
+      "expected": [
+        2,
+        2
+      ],
+      "name": "重复最大"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          4,
+          3
+        ],
+        "k": 2
+      },
+      "expected": [
+        5,
+        4
+      ],
+      "name": "递减"
+    },
+    {
+      "input": {
+        "nums": [
+          -3,
+          -1,
+          -2
+        ],
+        "k": 3
+      },
+      "expected": [
+        -1
+      ],
+      "name": "完整窗口"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "队列下标递增、对应值递减，且所有下标仍在当前窗口内。",
+      "只存值难以判断哪次出现已经过期。"
+    ],
+    "answer": 1,
+    "explanation": "单调队列的头是最大值，尾部被新值支配的元素永远不会再获胜。 队列下标递增、对应值递减，且所有下标仍在当前窗口内。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "student-attendance-record-i",
+  "number": 551,
+  "title": "学生出勤记录 I",
+  "englishTitle": "Student Attendance Record I",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10551,
+  "description": "出勤串用 A 表示缺勤、L 表示迟到、P 表示到场。总缺勤少于两次且绝不连续迟到三次才合格，判断是否合格。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"PPALLP\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "分别记录累计缺勤次数和截至当前的连续迟到次数。",
+  "invariant": "缺勤影响整段记录，迟到的连续性则在遇到任何其他字符时中断。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"PPALLP\"。分别记录累计缺勤次数和截至当前的连续迟到次数。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "缺勤影响整段记录，迟到的连续性则在遇到任何其他字符时中断。第 4 步结束时，absent = 1，i = 2，late = 0。先推算 late，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"PPALLL\" 时，答案为 false。遇到缺勤也要把连续迟到计数清零。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "分别记录累计缺勤次数和截至当前的连续迟到次数。"
+  ],
+  "pitfalls": [
+    "遇到缺勤也要把连续迟到计数清零。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "分别记录累计缺勤次数和截至当前的连续迟到次数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkRecord(s string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkRecord(s string) bool {\n\ttrace(\"开始：分别记录累计缺勤次数和截至当前的连续迟到次数。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() bool {\n\t\tabsent, late := 0, 0\n\t\tfor i := range s {\n\t\t\tif s[i] == 65 {\n\t\t\t\tabsent++\n\t\t\t}\n\t\t\tif s[i] == 76 {\n\t\t\t\tlate++\n\t\t\t} else {\n\t\t\t\tlate = 0\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，absent = %v，late = %v\", i, absent, late), map[string]any{\"variables\": map[string]any{\"i\": i, \"absent\": absent, \"late\": late}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t\tif absent >= 2 || late >= 3 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：缺勤影响整段记录，迟到的连续性则在遇到任何其他字符时中断。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkRecord",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "PPALLP"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "PPALLP"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "PPALLL"
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "AA"
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "s": "LLALL"
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "P"
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 late 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "缺勤影响整段记录，迟到的连续性则在遇到任何其他字符时中断。前一步 late = 0，这一步 absent = 1，i = 3，late = 1。"
+  }
+}

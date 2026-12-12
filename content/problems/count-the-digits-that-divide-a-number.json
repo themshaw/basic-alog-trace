@@ -1,0 +1,109 @@
+{
+  "id": "count-the-digits-that-divide-a-number",
+  "number": 2520,
+  "title": "统计能整除数字的位数",
+  "englishTitle": "Count the Digits That Divide a Number",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12520,
+  "description": "给定各位均非零的正整数，统计有多少个数位能整除原数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = 1248 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "逐位取模得到数字，始终对原数判断整除。",
+  "invariant": "取走末位只会改变待检查的数位，不改变被除数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = 1248。逐位取模得到数字，始终对原数判断整除。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "取走末位只会改变待检查的数位，不改变被除数。第 3 步结束时，ans = 2，n = 124，v = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = 7 时，答案为 1。同一数字出现两次要分别统计。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "逐位取模得到数字，始终对原数判断整除。"
+  ],
+  "pitfalls": [
+    "同一数字出现两次要分别统计。"
+  ],
+  "complexity": {
+    "time": "O(log num)",
+    "space": "O(1)",
+    "explanation": "逐位取模得到数字，始终对原数判断整除。按这一路径，时间为 O(log num)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countTheDigitsThatDivideANumber(num int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countTheDigitsThatDivideANumber(num int) int {\n\ttrace(\"开始：逐位取模得到数字，始终对原数判断整除。\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor n := num; n > 0; n /= 10 {\n\t\t\tv := n % 10\n\t\t\tif num%v == 0 {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"规模 = %v，当前值 = %v，答案 = %v\", n, v, ans), map[string]any{\"variables\": map[string]any{\"n\": n, \"v\": v, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：取走末位只会改变待检查的数位，不改变被除数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countTheDigitsThatDivideANumber",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": 1248
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 1248
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": 7
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": 121
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "num": 23
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "num": 111
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "取走末位只会改变待检查的数位，不改变被除数。前一步 ans = 2，这一步 n = 12，v = 2，ans = 3。"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "merge-in-between-linked-lists",
+  "number": 1669,
+  "title": "合并两个链表",
+  "englishTitle": "Merge In Between Linked Lists",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11669,
+  "description": "将第一条链表从下标 a 到 b 的闭区间替换为非空第二条链表，返回新头。下标从 0 起，1≤a≤b 且 b 不是最后一项。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 list1 = [0,1,2,3,4]，a = 1，b = 2，list2 = [8,9] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "保留切口前驱和后继，再用第二条链表接通这两个端点。",
+  "invariant": "最终顺序由第一条链的前缀、整条新链、原后缀组成。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "list1 = [0,1,2,3,4]，a = 1，b = 2，list2 = [8,9]。保留切口前驱和后继，再用第二条链表接通这两个端点。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "最终顺序由第一条链的前缀、整条新链、原后缀组成。第 2 步结束时，after.Val = 2，i = 1，pre.Val = 0。先推算 after.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [0,8,9,3,4]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "list1 = [1,2,3]，a = 1，b = 1，list2 = [4] 时，答案为 [1,4,3]。断开原连接前先找到 b 的下一项。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "保留切口前驱和后继，再用第二条链表接通这两个端点。"
+  ],
+  "pitfalls": [
+    "断开原连接前先找到 b 的下一项。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "保留切口前驱和后继，再用第二条链表接通这两个端点。按这一路径，时间为 O(n+m)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func mergeInBetweenLinkedLists(list1 *ListNode, a int, b int, list2 *ListNode) *ListNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func mergeInBetweenLinkedLists(list1 *ListNode, a int, b int, list2 *ListNode) *ListNode {\n\ttrace(\"开始：保留切口前驱和后继，再用第二条链表接通这两个端点。\", map[string]any{\"array\": encodeList(list1)})\n\tanswer := func() *ListNode {\n\t\tpre := list1\n\t\tfor i := 1; i < a; i++ {\n\t\t\tpre = pre.Next\n\t\t}\n\t\tafter := pre.Next\n\t\tfor i := a; i <= b; i++ {\n\t\t\tafter = after.Next\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，pre.Val = %v，after.Val = %v\", i, pre.Val, after.Val), map[string]any{\"variables\": map[string]any{\"i\": i, \"pre.Val\": pre.Val, \"after.Val\": after.Val}, \"array\": encodeList(list1)})\n\t\t}\n\t\tpre.Next = list2\n\t\ttail := list2\n\t\tfor tail.Next != nil {\n\t\t\ttail = tail.Next\n\t\t}\n\t\ttail.Next = after\n\t\treturn list1\n\t}()\n\ttrace(\"完成：最终顺序由第一条链的前缀、整条新链、原后缀组成。\", map[string]any{\"result\": encodeList(answer), \"array\": encodeList(answer)})\n\treturn answer\n}",
+  "functionName": "mergeInBetweenLinkedLists",
+  "parameters": [
+    {
+      "name": "list1",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "a",
+      "goType": "int"
+    },
+    {
+      "name": "b",
+      "goType": "int"
+    },
+    {
+      "name": "list2",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "list1": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "a": 1,
+    "b": 2,
+    "list2": [
+      8,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "list1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "a": 1,
+        "b": 2,
+        "list2": [
+          8,
+          9
+        ]
+      },
+      "expected": [
+        0,
+        8,
+        9,
+        3,
+        4
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "list1": [
+          1,
+          2,
+          3
+        ],
+        "a": 1,
+        "b": 1,
+        "list2": [
+          4
+        ]
+      },
+      "expected": [
+        1,
+        4,
+        3
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "list1": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "a": 2,
+        "b": 2,
+        "list2": [
+          6
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        6,
+        3
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "list1": [
+          1,
+          1,
+          1
+        ],
+        "a": 1,
+        "b": 1,
+        "list2": [
+          2,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "list1": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "a": 1,
+        "b": 3,
+        "list2": [
+          9
+        ]
+      },
+      "expected": [
+        1,
+        9,
+        5
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 after.Val 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "最终顺序由第一条链的前缀、整条新链、原后缀组成。前一步 after.Val = 2，这一步 i = 2，pre.Val = 0，after.Val = 3。"
+  }
+}

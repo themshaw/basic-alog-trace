@@ -1,0 +1,152 @@
+{
+  "id": "binary-tree-level-order-traversal",
+  "number": 102,
+  "title": "二叉树的层序遍历",
+  "englishTitle": "Binary Tree Level Order Traversal",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 5,
+  "minutes": 20,
+  "description": "把二叉树按深度分组，返回每一层从左到右的节点值。输入数组使用层序编码，null 表示缺少孩子。\n\n题号参考：https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。"
+  ],
+  "story": "想象在剧场逐排点名：必须点完当前这一排，才能开始下一排。队列里的孩子属于下一排。",
+  "intuition": "用队列装根节点；每轮开始记录当前队列长度。 恰好弹出记录数量的节点，按左孩子、右孩子顺序把下一层排到队尾。 把这一轮的值单独保存；队列空时全部楼层都已处理。",
+  "invariant": "每轮开始时队列恰好包含下一待处理层的全部节点。",
+  "walkthrough": [
+    {
+      "title": "冻结本层人数",
+      "text": "用队列装根节点；每轮开始记录当前队列长度。"
+    },
+    {
+      "title": "只取本层节点",
+      "text": "恰好弹出记录数量的节点，按左孩子、右孩子顺序把下一层排到队尾。"
+    },
+    {
+      "title": "交付一层",
+      "text": "把这一轮的值单独保存；队列空时全部楼层都已处理。"
+    }
+  ],
+  "hints": [
+    "用队列装根节点；每轮开始记录当前队列长度。",
+    "恰好弹出记录数量的节点，按左孩子、右孩子顺序把下一层排到队尾。",
+    "每轮开始时队列恰好包含下一待处理层的全部节点。"
+  ],
+  "pitfalls": [
+    "遍历中不断读取变化的队列长度，会把后续层混进本层。",
+    "先放右孩子会颠倒同层顺序。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(w)",
+    "explanation": "每个节点入队出队各一次；w 是最大层宽，输出另占 O(n)。"
+  },
+  "functionName": "binaryTreeLevelOrderTraversal",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func binaryTreeLevelOrderTraversal(root *TreeNode) [][]int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func binaryTreeLevelOrderTraversal(root *TreeNode) [][]int {\n\ttrace(\"开始：用队列装根节点；每轮开始记录当前队列长度。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": answer})\n\treturn answer\n}\n\nfunc solve(root *TreeNode) [][]int {\n\tans := [][]int{}\n\tif root == nil {\n\t\treturn ans\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tsize := len(q)\n\t\tlevel := []int{}\n\t\tfor i := 0; i < size; i++ {\n\t\t\tn := q[0]\n\t\t\tq = q[1:]\n\t\t\tlevel = append(level, n.Val)\n\t\t\tif n.Left != nil {\n\t\t\t\tq = append(q, n.Left)\n\t\t\t}\n\t\t\tif n.Right != nil {\n\t\t\t\tq = append(q, n.Right)\n\t\t\t}\n\t\t\tqueueValues := []int{}\n\t\t\tfor _, waiting := range q {\n\t\t\t\tqueueValues = append(queueValues, waiting.Val)\n\t\t\t}\n\t\t\ttrace(\"当前节点出队，把左右孩子排入队尾\", map[string]any{\"array\": treeValues(root), \"queue\": queueValues, \"active\": []int{treePosition(root, n)}, \"variables\": map[string]any{\"current\": n.Val, \"positionInLevel\": i, \"levelSize\": size}, \"result\": level})\n\t\t}\n\t\tans = append(ans, level)\n\t\tqueued := []int{}\n\t\tfor _, n := range q {\n\t\t\tqueued = append(queued, n.Val)\n\t\t}\n\t\ttrace(\"这一层已完成，队列里只剩下一层\", map[string]any{\"array\": treeValues(root), \"queue\": queued, \"variables\": map[string]any{\"level\": len(ans) - 1}, \"result\": ans})\n\t}\n\treturn ans\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n\nfunc treePosition(root, target *TreeNode) int {\n\tq := []*TreeNode{root}\n\tposition := 0\n\tfor len(q) > 0 {\n\t\tnode := q[0]\n\t\tq = q[1:]\n\t\tif node == target {\n\t\t\treturn position\n\t\t}\n\t\tif node != nil {\n\t\t\tq = append(q, node.Left, node.Right)\n\t\t}\n\t\tposition++\n\t}\n\treturn -1\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      5,
+      2,
+      8,
+      null,
+      3,
+      7,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          2,
+          8,
+          null,
+          3,
+          7,
+          9
+        ]
+      },
+      "expected": [
+        [
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          7,
+          9
+        ]
+      ],
+      "name": "分层保留从左到右顺序"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          4
+        ]
+      },
+      "expected": [
+        [
+          4
+        ]
+      ],
+      "name": "只有根"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "name": "单侧树"
+    }
+  ],
+  "quiz": {
+    "question": "队列开始是 [2,8]，处理 2 后又加入孩子 3。本轮还需处理谁？",
+    "options": [
+      "只处理 8",
+      "处理 8 和 3",
+      "直接结束本层"
+    ],
+    "answer": 0,
+    "explanation": "本轮开始时人数固定为 2；3 属于下一层，不能因队列增长混入本层。"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "russian-doll-envelopes",
+  "number": 354,
+  "title": "俄罗斯套娃信封问题",
+  "englishTitle": "Russian Doll Envelopes",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1354,
+  "minutes": 40,
+  "description": "每个信封用[宽,高]表示，只有宽高都严格更小才可以放入另一信封，不可旋转，求最多嵌套层数。",
+  "story": "先按宽度排好队，但同宽信封要让高的排前面，防止高度递增序列把它们误选在一起。",
+  "intuition": "宽升序、同宽高降序后，在高度上找严格递增子序列即可。",
+  "invariant": "tails[len-1]保存长度为len的可行序列中最小结尾高度，为未来留下更多选择。",
+  "walkthrough": [
+    {
+      "title": "正确排序",
+      "text": "宽升序，同宽高降序。"
+    },
+    {
+      "title": "维护最小结尾",
+      "text": "二分找到首个不小于当前高度的位置。"
+    },
+    {
+      "title": "替换或增长",
+      "text": "更新tails，最终长度就是嵌套层数。"
+    }
+  ],
+  "hints": [
+    "宽升序，同宽高降序。",
+    "宽升序、同宽高降序后，在高度上找严格递增子序列即可。"
+  ],
+  "pitfalls": [
+    "同宽也按高升序会错误地套入同宽信封。",
+    "使用首个大于而非不小于的位置，会把相等高度串起来。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "排序与每个高度一次二分，tails最多n个元素。"
+  },
+  "constraints": [
+    "0≤信封数≤10000；每项恰含宽高两个正整数，均≤100000"
+  ],
+  "functionName": "russianDollEnvelopes",
+  "parameters": [
+    {
+      "name": "envelopes",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func russianDollEnvelopes(envelopes [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func russianDollEnvelopes(envelopes [][]int) int {\n\ttrace(\"开始：宽升序，同宽高降序。\", map[string]any{\"matrix\": envelopes})\n\tanswer := solve(envelopes)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(envelopes [][]int) int {\n\tsort.Slice(envelopes, func(i, j int) bool {\n\t\tif envelopes[i][0] == envelopes[j][0] {\n\t\t\treturn envelopes[i][1] > envelopes[j][1]\n\t\t}\n\t\treturn envelopes[i][0] < envelopes[j][0]\n\t})\n\ttails := []int{}\n\tfor _, e := range envelopes {\n\t\th := e[1]\n\t\tp := sort.SearchInts(tails, h)\n\t\tif p == len(tails) {\n\t\t\ttails = append(tails, h)\n\t\t} else {\n\t\t\ttails[p] = h\n\t\t}\n\t\ttrace(\"用较小结尾高度保留同长度序列的扩展机会\", map[string]any{\"array\": tails, \"active\": []int{p}, \"variables\": map[string]any{\"宽\": e[0], \"高\": h, \"嵌套层数\": len(tails)}})\n\t}\n\treturn len(tails)\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "envelopes": [
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "envelopes": [
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "宽高都严格增加"
+    },
+    {
+      "input": {
+        "envelopes": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "完全相同"
+    },
+    {
+      "input": {
+        "envelopes": []
+      },
+      "expected": 0,
+      "name": "没有信封"
+    },
+    {
+      "input": {
+        "envelopes": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "相同宽不能套"
+    },
+    {
+      "input": {
+        "envelopes": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "高反向变化"
+    }
+  ],
+  "quiz": {
+    "question": "理解「俄罗斯套娃信封问题」时，哪条性质支撑这套解法？",
+    "options": [
+      "tails[len-1]保存长度为len的可行序列中最小结尾高度，为未来留下更多选择。",
+      "同宽也按高升序会错误地套入同宽信封。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "宽升序、同宽高降序后，在高度上找严格递增子序列即可。 tails[len-1]保存长度为len的可行序列中最小结尾高度，为未来留下更多选择。"
+  }
+}

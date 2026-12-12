@@ -1,0 +1,161 @@
+{
+  "id": "closest-dessert-cost",
+  "number": 1774,
+  "title": "最接近目标价格的甜点成本",
+  "englishTitle": "Closest Dessert Cost",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11774,
+  "description": "从 n 种基底选一种，m 种配料每种可选 0 到 2 份。价格都为正，求最接近 target 的总价，等距选便宜的。m≤10。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 baseCosts = [1,7]，toppingCosts = [3,4]，target = 10 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "枚举基底，递归为每种配料分配份数。",
+  "invariant": "每个递归节点都可选择不再加料，超过目标后继续加只会更远。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "baseCosts = [1,7]，toppingCosts = [3,4]，target = 10。枚举基底，递归为每种配料分配份数。"
+    },
+    {
+      "title": "停在第 12 步",
+      "text": "每个递归节点都可选择不再加料，超过目标后继续加只会更远。第 12 步结束时，best = 9，cost = 7，j = 2。先推算 cost，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 22 步，函数返回 10。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "baseCosts = [3]，toppingCosts = [2]，target = 4 时，答案为 3。与目标距离相同还需比较实际价格。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "枚举基底，递归为每种配料分配份数。"
+  ],
+  "pitfalls": [
+    "与目标距离相同还需比较实际价格。"
+  ],
+  "complexity": {
+    "time": "O(n·3^m)",
+    "space": "O(m)",
+    "explanation": "枚举基底，递归为每种配料分配份数。按这一路径，时间为 O(n·3^m)，辅助空间为 O(m)。"
+  },
+  "starterCode": "func closestDessertCost(baseCosts []int, toppingCosts []int, target int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func closestDessertCost(baseCosts []int, toppingCosts []int, target int) int {\n\ttrace(\"开始：枚举基底，递归为每种配料分配份数。\", map[string]any{\"array\": baseCosts})\n\tanswer := func() int {\n\t\tbest := baseCosts[0]\n\t\tdist := func(x int) int { return max(x-target, target-x) }\n\t\tvar visit func(int, int)\n\t\tvisit = func(j, cost int) {\n\t\t\tif dist(cost) < dist(best) || dist(cost) == dist(best) && cost < best {\n\t\t\t\tbest = cost\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，代价 = %v，当前最优 = %v\", j, cost, best), map[string]any{\"variables\": map[string]any{\"j\": j, \"cost\": cost, \"best\": best}, \"array\": baseCosts})\n\t\t\tif j == len(toppingCosts) || cost >= target {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tfor k := 0; k <= 2; k++ {\n\t\t\t\tvisit(j+1, cost+k*toppingCosts[j])\n\t\t\t}\n\t\t}\n\t\tfor _, base := range baseCosts {\n\t\t\tvisit(0, base)\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：每个递归节点都可选择不再加料，超过目标后继续加只会更远。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "closestDessertCost",
+  "parameters": [
+    {
+      "name": "baseCosts",
+      "goType": "[]int"
+    },
+    {
+      "name": "toppingCosts",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "baseCosts": [
+      1,
+      7
+    ],
+    "toppingCosts": [
+      3,
+      4
+    ],
+    "target": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "baseCosts": [
+          1,
+          7
+        ],
+        "toppingCosts": [
+          3,
+          4
+        ],
+        "target": 10
+      },
+      "expected": 10,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "baseCosts": [
+          3
+        ],
+        "toppingCosts": [
+          2
+        ],
+        "target": 4
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "baseCosts": [
+          10,
+          8
+        ],
+        "toppingCosts": [
+          1
+        ],
+        "target": 3
+      },
+      "expected": 8,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "baseCosts": [
+          1
+        ],
+        "toppingCosts": [
+          3
+        ],
+        "target": 9
+      },
+      "expected": 7,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "baseCosts": [
+          2,
+          3
+        ],
+        "toppingCosts": [
+          4,
+          5,
+          100
+        ],
+        "target": 18
+      },
+      "expected": 17,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 13 步。此时 cost 的值是多少？",
+    "options": [
+      "7",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "每个递归节点都可选择不再加料，超过目标后继续加只会更远。前一步 cost = 7，这一步 best = 9，j = 2，cost = 11。"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "combination-sum-iv",
+  "number": 377,
+  "title": "组合总和 IV",
+  "englishTitle": "Combination Sum IV",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1377,
+  "minutes": 30,
+  "description": "给定互不相同的正整数，可以重复使用，求和为target的有序序列数量。顺序不同算不同方案。",
+  "story": "把最后一步拿的数字拆出来，之前所有序列就归入更小目标的答案。",
+  "intuition": "枚举目标和在外层，最后一个数字在内层，会计算不同排列；这与无序组合的循环顺序不同。",
+  "invariant": "dp[s]统计总和恰为s的全部有序序列，dp[0]=1代表空序列。",
+  "walkthrough": [
+    {
+      "title": "空和起步",
+      "text": "给dp[0]一个空方案。"
+    },
+    {
+      "title": "按和递增",
+      "text": "每个数字x贡献dp[s-x]种接续。"
+    },
+    {
+      "title": "汇总目标",
+      "text": "dp[target]就是所有顺序的方案数。"
+    }
+  ],
+  "hints": [
+    "给dp[0]一个空方案。",
+    "枚举目标和在外层，最后一个数字在内层，会计算不同排列；这与无序组合的循环顺序不同。"
+  ],
+  "pitfalls": [
+    "把数字放外层循环会变成不区分顺序的组合计数。",
+    "允许0或负数会使序列数量无限或破坏递推顺序。"
+  ],
+  "complexity": {
+    "time": "O(target·n)",
+    "space": "O(target)",
+    "explanation": "每个目标值枚举可作为末尾的数字。"
+  },
+  "constraints": [
+    "nums含1到1000间互异正整数",
+    "0≤target≤1000；结果保证在32位整数范围"
+  ],
+  "functionName": "combinationSumIv",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func combinationSumIv(nums []int, target int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func combinationSumIv(nums []int, target int) int {\n\ttrace(\"开始：给dp[0]一个空方案。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums, target)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int, target int) int {\n\tdp := make([]int, target+1)\n\tdp[0] = 1\n\tfor s := 1; s <= target; s++ {\n\t\tfor _, x := range nums {\n\t\t\tif x <= s {\n\t\t\t\tdp[s] += dp[s-x]\n\t\t\t}\n\t\t}\n\t\ttrace(\"固定总和，把每个可能的最后数字接到更小和的序列后\", map[string]any{\"array\": dp, \"active\": []int{s}, \"variables\": map[string]any{\"当前目标\": s, \"方案数\": dp[s]}})\n\t}\n\treturn dp[target]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3
+    ],
+    "target": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ],
+        "target": 4
+      },
+      "expected": 7,
+      "name": "顺序不同算不同"
+    },
+    {
+      "input": {
+        "nums": [
+          2
+        ],
+        "target": 3
+      },
+      "expected": 0,
+      "name": "无法组成"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "target": 0
+      },
+      "expected": 1,
+      "name": "空序列"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "target": 3
+      },
+      "expected": 3,
+      "name": "三个排列"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4
+        ],
+        "target": 6
+      },
+      "expected": 3,
+      "name": "两种元素"
+    }
+  ],
+  "quiz": {
+    "question": "理解「组合总和 IV」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[s]统计总和恰为s的全部有序序列，dp[0]=1代表空序列。",
+      "把数字放外层循环会变成不区分顺序的组合计数。"
+    ],
+    "answer": 1,
+    "explanation": "枚举目标和在外层，最后一个数字在内层，会计算不同排列；这与无序组合的循环顺序不同。 dp[s]统计总和恰为s的全部有序序列，dp[0]=1代表空序列。"
+  }
+}

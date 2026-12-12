@@ -1,0 +1,140 @@
+{
+  "id": "maximize-greatness-of-an-array",
+  "number": 2592,
+  "title": "最大化数组的伟大值",
+  "englishTitle": "Maximize Greatness of an Array",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12592,
+  "description": "重排数组，让新值严格大于同位置原值的位置尽可能多，返回最大数量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,3,5,2,1,3,1] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "把原值当需求，重排值当供给，在排序数组上用两个指针做严格匹配。",
+  "invariant": "当前值连最小未满足需求都无法超过时，它也无法满足其他需求。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,3,5,2,1,3,1]。把原值当需求，重排值当供给，在排序数组上用两个指针做严格匹配。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "当前值连最小未满足需求都无法超过时，它也无法满足其他需求。第 4 步结束时，i = 0，j = 2，v = 1。先推算 v，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3,4] 时，答案为 3。相等不贡献分数。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "把原值当需求，重排值当供给，在排序数组上用两个指针做严格匹配。"
+  ],
+  "pitfalls": [
+    "相等不贡献分数。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "把原值当需求，重排值当供给，在排序数组上用两个指针做严格匹配。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func maximizeGreatnessOfAnArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximizeGreatnessOfAnArray(nums []int) int {\n\ttrace(\"开始：把原值当需求，重排值当供给，在排序数组上用两个指针做严格匹配。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\ti := 0\n\t\tfor j := range nums {\n\t\t\tv := nums[j]\n\t\t\tif v > nums[i] {\n\t\t\t\ti++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前值 = %v\", i, j, v), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"v\": v}, \"array\": nums})\n\t\t}\n\t\treturn i\n\t}()\n\ttrace(\"完成：当前值连最小未满足需求都无法超过时，它也无法满足其他需求。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximizeGreatnessOfAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      3,
+      5,
+      2,
+      1,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          5,
+          2,
+          1,
+          3,
+          1
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          4
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 v 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "当前值连最小未满足需求都无法超过时，它也无法满足其他需求。前一步 v = 1，这一步 i = 1，j = 3，v = 2。"
+  }
+}

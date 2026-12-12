@@ -1,0 +1,167 @@
+{
+  "id": "linked-list-components",
+  "number": 817,
+  "title": "链表组件",
+  "englishTitle": "Linked List Components",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10817,
+  "description": "链表值互不相同。nums 选出其中一些值，链表里连续被选中的节点构成一段，求段数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 head = [0,1,2,3]，nums = [0,1,3] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "用集合检测是否选中，从未选状态变为选中时计数。",
+  "invariant": "每个连通段恰好有一个开头，因此只在进入时加一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "head = [0,1,2,3]，nums = [0,1,3]。用集合检测是否选中，从未选状态变为选中时计数。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "每个连通段恰好有一个开头，因此只在进入时加一。第 4 步结束时，ans = 1，inside = false，p.Val = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "head = [0]，nums = [0] 时，答案为 1。相邻关系以链表为准，不能按 nums 的顺序连接。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "用集合检测是否选中，从未选状态变为选中时计数。"
+  ],
+  "pitfalls": [
+    "相邻关系以链表为准，不能按 nums 的顺序连接。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(m)",
+    "explanation": "用集合检测是否选中，从未选状态变为选中时计数。按这一路径，时间为 O(n+m)，辅助空间为 O(m)。"
+  },
+  "starterCode": "func linkedListComponents(head *ListNode, nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func linkedListComponents(head *ListNode, nums []int) int {\n\ttrace(\"开始：用集合检测是否选中，从未选状态变为选中时计数。\", map[string]any{\"array\": encodeList(head)})\n\tanswer := func() int {\n\t\tseen := map[int]bool{}\n\t\tfor _, x := range nums {\n\t\t\tseen[x] = true\n\t\t}\n\t\tinside := false\n\t\tans := 0\n\t\tfor p := head; p != nil; p = p.Next {\n\t\t\tif seen[p.Val] && !inside {\n\t\t\t\tans++\n\t\t\t}\n\t\t\tinside = seen[p.Val]\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，inside = %v，答案 = %v\", p.Val, inside, ans), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"inside\": inside, \"ans\": ans}, \"array\": encodeList(head)})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每个连通段恰好有一个开头，因此只在进入时加一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "linkedListComponents",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "head": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "nums": [
+      0,
+      1,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nums": [
+          0,
+          1,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "head": [
+          0
+        ],
+        "nums": [
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "head": [
+          0,
+          1,
+          2
+        ],
+        "nums": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "head": [
+          2,
+          1,
+          0
+        ],
+        "nums": [
+          0,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "head": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "nums": [
+          4,
+          2,
+          0
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "每个连通段恰好有一个开头，因此只在进入时加一。前一步 ans = 1，这一步 inside = true，p.Val = 3，ans = 2。"
+  }
+}

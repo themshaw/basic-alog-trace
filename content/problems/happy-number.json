@@ -1,0 +1,105 @@
+{
+  "id": "happy-number",
+  "number": 202,
+  "title": "快乐数",
+  "englishTitle": "Happy Number",
+  "topic": "math",
+  "difficulty": "easy",
+  "order": 1202,
+  "minutes": 18,
+  "description": "反复把正整数替换为各十进制位平方的和，最终到1则为快乐数，进入不含1的循环则为false。",
+  "story": "沿着数字跳板前进，每个数字只通向唯一下一站；重复到同一站意味着以后会重复原路。",
+  "intuition": "用集合记住出现过的数字，遇到1成功，遇到重复失败。",
+  "invariant": "seen包含所有已经展开过的状态，没有遗漏循环入口。",
+  "walkthrough": [
+    {
+      "title": "拆分数位",
+      "text": "求各位数字平方和。"
+    },
+    {
+      "title": "记录当前状态",
+      "text": "下一步前把当前数加入seen。"
+    },
+    {
+      "title": "停止条件",
+      "text": "达到1或遇到已见数字。"
+    }
+  ],
+  "pitfalls": [
+    "不会到1不代表数字持续增大，可能陷入循环。"
+  ],
+  "hints": [
+    "求各位数字平方和。",
+    "用集合记住出现过的数字，遇到1成功，遇到重复失败。"
+  ],
+  "quiz": {
+    "question": "为什么重复数字后可以判失败？",
+    "options": [
+      "重复说明数字是偶数",
+      "每个数字最多只能出现一次",
+      "后继由数字唯一决定，之后会无限重复同一路径"
+    ],
+    "answer": 2,
+    "explanation": "后继由数字唯一决定，之后会无限重复同一路径。seen包含所有已经展开过的状态，没有遗漏循环入口。"
+  },
+  "complexity": {
+    "time": "O(log n + C)",
+    "space": "O(C)",
+    "explanation": "首轮处理输入数位；随后落入固定32位整数对应的有限状态范围，C为这些状态数。"
+  },
+  "constraints": [
+    "1 <= n <= 2147483647。"
+  ],
+  "functionName": "happyNumber",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func happyNumber(n int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func happyNumber(n int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tseen := map[int]bool{}\n\t\tfor n != 1 && !seen[n] {\n\t\t\tseen[n] = true\n\t\t\tsum := 0\n\t\t\tfor x := n; x > 0; x /= 10 {\n\t\t\t\td := x % 10\n\t\t\t\tsum += d * d\n\t\t\t}\n\n\t\t\ttrace(\"求数位平方和并前进到下一个状态\", map[string]any{\"variables\": map[string]any{\"current\": n, \"next\": sum, \"visited\": len(seen)}})\n\n\t\t\tn = sum\n\t\t}\n\t\treturn n == 1\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 19
+  },
+  "tests": [
+    {
+      "name": "最终到1",
+      "input": {
+        "n": 19
+      },
+      "expected": true
+    },
+    {
+      "name": "进入循环",
+      "input": {
+        "n": 2
+      },
+      "expected": false
+    },
+    {
+      "name": "已是1",
+      "input": {
+        "n": 1
+      },
+      "expected": true
+    },
+    {
+      "name": "多轮到1",
+      "input": {
+        "n": 7
+      },
+      "expected": true
+    },
+    {
+      "name": "含零的循环",
+      "input": {
+        "n": 20
+      },
+      "expected": false
+    }
+  ]
+}

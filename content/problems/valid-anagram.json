@@ -1,0 +1,110 @@
+{
+  "id": "valid-anagram",
+  "number": 242,
+  "title": "有效的字母异位词",
+  "englishTitle": "Valid Anagram",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 23,
+  "minutes": 15,
+  "description": "判断 s 与 t 能否只通过重排字母变成同一个字符串。此练习输入只含小写英文字母。",
+  "constraints": [
+    "s、t 只含 ASCII a 到 z，可为空",
+    "按字节处理；不接受中文或组合字符",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定；t 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "两盒字母积木的排列可能不同，但各字母的块数必须完全相同。",
+  "intuition": "先给 s 的字母计数，再用 t 逐个扣除；最终所有余额为零就匹配。",
+  "invariant": "count[c] 等于已计入 s 的 c 数量减去已扣除 t 的 c 数量。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 核对长度",
+      "text": "不同长度不可能重排相等。"
+    },
+    {
+      "title": "第2步 · 计算余额",
+      "text": "同一位置分别给 s 加一、给 t 减一。"
+    },
+    {
+      "title": "第3步 · 检查清零",
+      "text": "26 个余额必须全为零。"
+    }
+  ],
+  "hints": [
+    "不同长度不可能重排相等。",
+    "先给 s 的字母计数，再用 t 逐个扣除；最终所有余额为零就匹配。"
+  ],
+  "pitfalls": [
+    "只比较字母集合会漏掉重复次数。",
+    "s[i] 是字节，这里依赖 ASCII 合同。"
+  ],
+  "quiz": {
+    "question": "ab 与 aa 的字母集合有交集，能算异位词吗？",
+    "options": [
+      "能，只要共享一个字母",
+      "不能，字母计数不同",
+      "能，只要长度相等"
+    ],
+    "answer": 1,
+    "explanation": "每一种字母的出现次数都要完全相等。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只使用固定 26 个计数。"
+  },
+  "functionName": "validAnagram",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func validAnagram(s string, t string) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func validAnagram(s string, t string) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tif len(s) != len(t) {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\t\treturn false\n\t}\n\tcount := make([]int, 26)\n\tfor i := 0; i < len(s); i++ {\n\t\tcount[s[i]-'a']++\n\t\tcount[t[i]-'a']--\n\t\ttrace(\"一边入账一边扣账\", map[string]any{\"array\": count, \"variables\": map[string]any{\"position\": i, \"add\": string(s[i]), \"subtract\": string(t[i])}})\n\t}\n\tfor _, n := range count {\n\t\tif n != 0 {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\treturn true\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "listen",
+    "t": "silent"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "listen",
+        "t": "silent"
+      },
+      "expected": true,
+      "name": "重排"
+    },
+    {
+      "input": {
+        "s": "",
+        "t": ""
+      },
+      "expected": true,
+      "name": "空串"
+    },
+    {
+      "input": {
+        "s": "aab",
+        "t": "abb"
+      },
+      "expected": false,
+      "name": "计数不同"
+    },
+    {
+      "input": {
+        "s": "ab",
+        "t": "a"
+      },
+      "expected": false,
+      "name": "长度不同"
+    }
+  ]
+}

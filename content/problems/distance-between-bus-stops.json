@@ -1,0 +1,153 @@
+{
+  "id": "distance-between-bus-stops",
+  "number": 1184,
+  "title": "公交站间的距离",
+  "englishTitle": "Distance Between Bus Stops",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11184,
+  "description": "站点从 0 起围成环，distance[i] 是从 i 顺时针到下一站的路程。给定起终站编号，可双向乘车，求最短距离。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 distance = [1,2,3,4]，start = 0，destination = 2 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "把较小编号作为起点，累计整个环的路程和两站之间连续部分的路程。",
+  "invariant": "这段路与环上余下部分正好是两条简单路径，正权路段上绕圈不会更短。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "distance = [1,2,3,4]，start = 0，destination = 2。把较小编号作为起点，累计整个环的路程和两站之间连续部分的路程。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "这段路与环上余下部分正好是两条简单路径，正权路段上绕圈不会更短。第 3 步结束时，i = 1，part = 3，total = 3。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "distance = [1,2,3,4]，start = 0，destination = 3 时，答案为 4。终点站出发的那一段不属于这条连续部分。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "把较小编号作为起点，累计整个环的路程和两站之间连续部分的路程。"
+  ],
+  "pitfalls": [
+    "终点站出发的那一段不属于这条连续部分。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "把较小编号作为起点，累计整个环的路程和两站之间连续部分的路程。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func distanceBetweenBusStops(distance []int, start int, destination int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func distanceBetweenBusStops(distance []int, start int, destination int) int {\n\ttrace(\"开始：把较小编号作为起点，累计整个环的路程和两站之间连续部分的路程。\", map[string]any{\"array\": distance})\n\tanswer := func() int {\n\t\tif start > destination {\n\t\t\tstart, destination = destination, start\n\t\t}\n\t\ttotal, part := 0, 0\n\t\tfor i := range distance {\n\t\t\tx := distance[i]\n\t\t\ttotal += x\n\t\t\tif i >= start && i < destination {\n\t\t\t\tpart += x\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，累计值 = %v，part = %v\", i, total, part), map[string]any{\"variables\": map[string]any{\"i\": i, \"total\": total, \"part\": part}, \"array\": distance, \"active\": []int{i}})\n\t\t}\n\t\treturn min(part, total-part)\n\t}()\n\ttrace(\"完成：这段路与环上余下部分正好是两条简单路径，正权路段上绕圈不会更短。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "distanceBetweenBusStops",
+  "parameters": [
+    {
+      "name": "distance",
+      "goType": "[]int"
+    },
+    {
+      "name": "start",
+      "goType": "int"
+    },
+    {
+      "name": "destination",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "distance": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "start": 0,
+    "destination": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "distance": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "start": 0,
+        "destination": 2
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "distance": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "start": 0,
+        "destination": 3
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "distance": [
+          3,
+          2
+        ],
+        "start": 1,
+        "destination": 0
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "distance": [
+          1
+        ],
+        "start": 0,
+        "destination": 0
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "distance": [
+          10,
+          1,
+          1
+        ],
+        "start": 0,
+        "destination": 1
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 total 的值是多少？",
+    "options": [
+      "7",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "这段路与环上余下部分正好是两条简单路径，正权路段上绕圈不会更短。前一步 total = 3，这一步 i = 2，part = 3，total = 6。"
+  }
+}

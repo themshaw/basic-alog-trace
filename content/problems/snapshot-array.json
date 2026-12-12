@@ -1,0 +1,253 @@
+{
+  "id": "snapshot-array",
+  "number": 1146,
+  "title": "快照数组",
+  "englishTitle": "Snapshot Array",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 1646,
+  "minutes": 40,
+  "description": "创建length个0组成的数组。set(index,value)输出0；snap()输出从0递增的快照编号；get(index,snapID)读取已完成快照的值。args按操作提供参数。",
+  "constraints": [
+    "length≥1；索引合法；get只查询已经snap完成的编号；ops与args等长。"
+  ],
+  "story": "每个位置保留自己的变更日志，拍照时只记一个版本号，不复制整张表。",
+  "intuition": "每索引保存有序的(快照号,值)历史，同一未完成快照内覆盖最后一条。",
+  "invariant": "每位置的日志记录各已改变版本，查询取不大于snapID的最后一条。",
+  "walkthrough": [
+    {
+      "title": "局部记录",
+      "text": "set只修改该索引当前版本条目。"
+    },
+    {
+      "title": "递增编号",
+      "text": "snap返回当前编号再加1。"
+    },
+    {
+      "title": "二分历史",
+      "text": "get找第一个版本号更大的条目再退一位。"
+    }
+  ],
+  "hints": [
+    "set只修改该索引当前版本条目。",
+    "snap返回当前编号再加1。"
+  ],
+  "pitfalls": [
+    "每次snap复制全数组不符合本解法复杂度。",
+    "同一版本多次set应保留最后值。"
+  ],
+  "complexity": {
+    "time": "set/snap均摊 O(1)，get O(log m)",
+    "space": "O(length+set次数)",
+    "explanation": "m为被查询索引的变更记录数。"
+  },
+  "functionName": "exercise1146",
+  "parameters": [
+    {
+      "name": "length",
+      "goType": "int"
+    },
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "args",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise1146(length int, ops []string, args [][]int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise1146(length int, ops []string, args [][]int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"variables\": map[string]any{\"length\": length, \"ops\": ops, \"args\": args}})\n\tanswer := solve(length, ops, args)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(length int, ops []string, args [][]int) []int {\n\ttype change struct{ id, value int }\n\thistory := make([][]change, length)\n\tfor i := range history {\n\t\thistory[i] = []change{{0, 0}}\n\t}\n\tsnap := 0\n\tout := []int{}\n\tfor i, op := range ops {\n\t\ta := args[i]\n\t\tanswer := 0\n\t\tswitch op {\n\t\tcase \"set\":\n\t\t\th := history[a[0]]\n\t\t\tif h[len(h)-1].id == snap {\n\t\t\t\th[len(h)-1].value = a[1]\n\t\t\t} else {\n\t\t\t\th = append(h, change{snap, a[1]})\n\t\t\t}\n\t\t\thistory[a[0]] = h\n\t\tcase \"snap\":\n\t\t\tanswer = snap\n\t\t\tsnap++\n\t\tcase \"get\":\n\t\t\th := history[a[0]]\n\t\t\tj := sort.Search(len(h), func(j int) bool { return h[j].id > a[1] })\n\t\t\tanswer = h[j-1].value\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"快照只推进版本，修改按位置记录\", map[string]any{\"array\": out, \"variables\": map[string]any{\"nextSnapshot\": snap, \"operation\": op}})\n\t}\n\treturn out\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "length": 3,
+    "ops": [
+      "set",
+      "snap",
+      "set",
+      "get"
+    ],
+    "args": [
+      [
+        0,
+        5
+      ],
+      [],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "length": 3,
+        "ops": [
+          "set",
+          "snap",
+          "set",
+          "get"
+        ],
+        "args": [
+          [
+            0,
+            5
+          ],
+          [],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "name": "旧快照不可被覆盖"
+    },
+    {
+      "input": {
+        "length": 1,
+        "ops": [
+          "snap",
+          "get"
+        ],
+        "args": [
+          [],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        0
+      ],
+      "name": "初始零"
+    },
+    {
+      "input": {
+        "length": 1,
+        "ops": [
+          "set",
+          "set",
+          "snap",
+          "get"
+        ],
+        "args": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            7
+          ],
+          [],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        7
+      ],
+      "name": "同快照多次覆盖"
+    },
+    {
+      "input": {
+        "length": 2,
+        "ops": [
+          "set",
+          "snap",
+          "set",
+          "snap",
+          "get",
+          "get"
+        ],
+        "args": [
+          [
+            1,
+            4
+          ],
+          [],
+          [
+            1,
+            9
+          ],
+          [],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        9
+      ],
+      "name": "多个版本"
+    },
+    {
+      "input": {
+        "length": 2,
+        "ops": [
+          "snap",
+          "snap",
+          "get"
+        ],
+        "args": [
+          [],
+          [],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "name": "无修改快照"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "每位置的日志记录各已改变版本，查询取不大于snapID的最后一条。",
+      "每次snap复制全数组不符合本解法复杂度。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "每索引保存有序的(快照号,值)历史，同一未完成快照内覆盖最后一条。 每位置的日志记录各已改变版本，查询取不大于snapID的最后一条。"
+  }
+}

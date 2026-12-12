@@ -1,0 +1,127 @@
+{
+  "id": "battleships-in-a-board",
+  "number": 419,
+  "title": "甲板上的战舰",
+  "englishTitle": "Battleships in a Board",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10419,
+  "description": "等长字符串组成的甲板上，X 表示战舰，点表示海面。每艘战舰为连续横线或竖线，两艘船不会上下或左右相邻。求船数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 board = [\"X..X\",\"...X\",\"...X\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "只在上方和左方都没有战舰格时计数。",
+  "invariant": "每艘船只有最左或最上的起点满足条件，其余格都有一个来自同船的前驱。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "board = [\"X..X\",\"...X\",\"...X\"]。只在上方和左方都没有战舰格时计数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每艘船只有最左或最上的起点满足条件，其余格都有一个来自同船的前驱。第 2 步结束时，ans = 1，i = 0，j = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "board = [\".\"] 时，答案为 0。第一行或第一列越界的一侧按海面处理。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "只在上方和左方都没有战舰格时计数。"
+  ],
+  "pitfalls": [
+    "第一行或第一列越界的一侧按海面处理。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "只在上方和左方都没有战舰格时计数。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countBattleships(board []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countBattleships(board []string) int {\n\ttrace(\"开始：只在上方和左方都没有战舰格时计数。\", map[string]any{\"array\": board})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range board {\n\t\t\trow := board[i]\n\t\t\tfor j := range row {\n\t\t\t\tif row[j] == 88 && (i == 0 || board[i-1][j] != 88) && (j == 0 || row[j-1] != 88) {\n\t\t\t\t\tans++\n\t\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，答案 = %v\", i, j, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"ans\": ans}, \"array\": board, \"active\": []int{i}})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每艘船只有最左或最上的起点满足条件，其余格都有一个来自同船的前驱。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countBattleships",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "board": [
+      "X..X",
+      "...X",
+      "...X"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "board": [
+          "X..X",
+          "...X",
+          "...X"
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "board": [
+          "."
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "board": [
+          "X"
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "board": [
+          "XXX"
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "board": [
+          "X.",
+          ".X"
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "每艘船只有最左或最上的起点满足条件，其余格都有一个来自同船的前驱。前一步 ans = 1，这一步 i = 0，j = 3，ans = 2。"
+  }
+}

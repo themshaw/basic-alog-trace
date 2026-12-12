@@ -1,0 +1,156 @@
+{
+  "id": "remove-duplicates-ii",
+  "number": 80,
+  "title": "删除有序数组中的重复项 II",
+  "englishTitle": "Remove Duplicates from Sorted Array II",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1080,
+  "minutes": 30,
+  "description": "非递减数组中每个不同数字最多保留两次，原地压缩并返回有效前缀。站内直接返回前缀数组，与原题返回长度的合同等价。",
+  "story": "每种票最多留两张，已经留下的倒数第二张能告诉你当前票是否超额。",
+  "intuition": "写入前与已保留的倒数第二个值比较，不相等才可加入。",
+  "invariant": "nums[:write]有序，并且每个值最多出现两次。",
+  "walkthrough": [
+    {
+      "title": "前两项直接保留",
+      "text": "不足两项时不会超额。"
+    },
+    {
+      "title": "比较倒数第二项",
+      "text": "当前值不同才写入。"
+    },
+    {
+      "title": "返回有效前缀",
+      "text": "后面遗留值不属于答案。"
+    }
+  ],
+  "pitfalls": [
+    "比较nums[i-2]会看原始位置，正确应比较nums[write-2]。"
+  ],
+  "hints": [
+    "不足两项时不会超额。",
+    "写入前与已保留的倒数第二个值比较，不相等才可加入。"
+  ],
+  "quiz": {
+    "question": "为什么比较已保留的倒数第二个值？",
+    "options": [
+      "它记录原始数组长度",
+      "若与当前值相同，已经保留了至少两个该值",
+      "它总是最小值"
+    ],
+    "answer": 1,
+    "explanation": "若与当前值相同，已经保留了至少两个该值。nums[:write]有序，并且每个值最多出现两次。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个元素读一次，写指针永不超过读指针。"
+  },
+  "constraints": [
+    "nums非递减，长度0到10000。",
+    "返回保留前缀数组，不返回长度整数。"
+  ],
+  "functionName": "removeDuplicatesIi",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func removeDuplicatesIi(nums []int) []int {\n    // 先定义状态的含义，再写更新步骤。\n    return []int{}\n}",
+  "referenceCode": "func removeDuplicatesIi(nums []int) []int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\twrite := 0\n\t\tfor read := 0; read < len(nums); read++ {\n\t\t\tif write < 2 || nums[read] != nums[write-2] {\n\t\t\t\tnums[write] = nums[read]\n\t\t\t\twrite++\n\t\t\t}\n\n\t\t\ttrace(\"只保留每个值的前两次出现\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"read\": read, \"write\": write - 1}, \"variables\": map[string]any{\"length\": write}})\n\n\t\t}\n\t\treturn nums[:write]\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "name": "重复三次",
+      "input": {
+        "nums": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "多个重复段",
+      "input": {
+        "nums": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": []
+      },
+      "expected": []
+    },
+    {
+      "name": "单元素",
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ]
+    },
+    {
+      "name": "全相同",
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        2
+      ]
+    }
+  ]
+}

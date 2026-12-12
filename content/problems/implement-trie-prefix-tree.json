@@ -1,0 +1,184 @@
+{
+  "id": "implement-trie-prefix-tree",
+  "number": 208,
+  "title": "实现 Trie 前缀树",
+  "englishTitle": "Implement Trie Prefix Tree",
+  "topic": "trie",
+  "difficulty": "medium",
+  "order": 708,
+  "minutes": 40,
+  "description": "ops与words等长，执行insert/search/startsWith。insert输出0，查询真为1假为0。单词和前缀均非空小写英文；图中✓表示完整单词结尾。",
+  "constraints": [
+    "操作仅insert/search/startsWith；words与ops等长；字符串为非空小写英文。"
+  ],
+  "story": "共享开头的单词像城市道路，共用一段街道，在不同出口分岔。",
+  "intuition": "每条边存一个字母，完整路径表示前缀；终止标记区分完整单词与仅有前缀。",
+  "invariant": "从根沿单词逐字母走到的节点，恰好对应这个前缀。",
+  "walkthrough": [
+    {
+      "title": "逐字插入",
+      "text": "缺少字母分支时才创建节点。"
+    },
+    {
+      "title": "标记词尾",
+      "text": "插入末端设置End，而非沿途全部标记。"
+    },
+    {
+      "title": "区分查询",
+      "text": "search要求路径存在且End，startsWith只要求路径存在。"
+    }
+  ],
+  "hints": [
+    "缺少字母分支时才创建节点。",
+    "插入末端设置End，而非沿途全部标记。"
+  ],
+  "pitfalls": [
+    "把前缀节点都标为词尾会把未插入的短词误判存在。",
+    "重复词不能产生重复路径。"
+  ],
+  "complexity": {
+    "time": "每次 O(L)",
+    "space": "O(总插入字符数)",
+    "explanation": "L为该次单词长度，共享前缀共用节点。"
+  },
+  "functionName": "exercise208",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise208(ops []string, words []string) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise208(ops []string, words []string) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, words)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, words []string) []int {\n\troot := &TrieNode{}\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tword := words[i]\n\t\tv := 0\n\t\tswitch op {\n\t\tcase \"insert\":\n\t\t\ttrieInsert(root, word)\n\t\tcase \"search\":\n\t\t\tn := trieFind(root, word)\n\t\t\tif n != nil && n.End {\n\t\t\t\tv = 1\n\t\t\t}\n\t\tcase \"startsWith\":\n\t\t\tif trieFind(root, word) != nil {\n\t\t\t\tv = 1\n\t\t\t}\n\t\t}\n\t\tout = append(out, v)\n\t\ttrace(\"字符路径与完整单词标记分开维护\", trieState(root, word))\n\t}\n\treturn out\n}\n\ntype TrieNode struct {\n\tNext [26]*TrieNode\n\tEnd  bool\n\tWord string\n\tSum  int\n}\n\nfunc trieInsert(root *TrieNode, word string) {\n\tnode := root\n\tfor i := range word {\n\t\tk := word[i] - 'a'\n\t\tif node.Next[k] == nil {\n\t\t\tnode.Next[k] = &TrieNode{}\n\t\t}\n\t\tnode = node.Next[k]\n\t}\n\tnode.End = true\n\tnode.Word = word\n}\nfunc trieFind(root *TrieNode, word string) *TrieNode {\n\tnode := root\n\tfor i := range word {\n\t\tnode = node.Next[word[i]-'a']\n\t\tif node == nil {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn node\n}\nfunc trieState(root *TrieNode, word string) map[string]any {\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tvar visit func(*TrieNode, string)\n\tvisit = func(n *TrieNode, p string) {\n\t\tlabel := \"起点\"\n\t\tif p != \"\" {\n\t\t\tlabel = p[len(p)-1:]\n\t\t}\n\t\tif n.End {\n\t\t\tlabel += \"✓\"\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": \"root\" + p, \"label\": label})\n\t\tfor i, c := range n.Next {\n\t\t\tif c != nil {\n\t\t\t\tnext := p + string(rune('a'+i))\n\t\t\t\tedges = append(edges, map[string]any{\"from\": \"root\" + p, \"to\": \"root\" + next})\n\t\t\t\tvisit(c, next)\n\t\t\t}\n\t\t}\n\t}\n\tvisit(root, \"\")\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"word\": word}}\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "ops": [
+      "insert",
+      "search",
+      "search",
+      "startsWith",
+      "insert",
+      "search"
+    ],
+    "words": [
+      "apple",
+      "apple",
+      "app",
+      "app",
+      "app",
+      "app"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "search",
+          "search",
+          "startsWith",
+          "insert",
+          "search"
+        ],
+        "words": [
+          "apple",
+          "apple",
+          "app",
+          "app",
+          "app",
+          "app"
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "name": "完整词和前缀不同"
+    },
+    {
+      "input": {
+        "ops": [],
+        "words": []
+      },
+      "expected": [],
+      "name": "无操作"
+    },
+    {
+      "input": {
+        "ops": [
+          "search",
+          "startsWith"
+        ],
+        "words": [
+          "a",
+          "a"
+        ]
+      },
+      "expected": [
+        0,
+        0
+      ],
+      "name": "空字典"
+    },
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "insert",
+          "search"
+        ],
+        "words": [
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "name": "重复插入"
+    },
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "startsWith",
+          "search"
+        ],
+        "words": [
+          "cat",
+          "ca",
+          "car"
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "name": "分支缺失"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "把前缀节点都标为词尾会把未插入的短词误判存在。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "从根沿单词逐字母走到的节点，恰好对应这个前缀。"
+    ],
+    "answer": 2,
+    "explanation": "每条边存一个字母，完整路径表示前缀；终止标记区分完整单词与仅有前缀。 从根沿单词逐字母走到的节点，恰好对应这个前缀。"
+  }
+}

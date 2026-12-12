@@ -1,0 +1,121 @@
+{
+  "id": "minimum-rotated",
+  "number": 153,
+  "title": "寻找旋转数组的最小值",
+  "englishTitle": "Find Minimum in Rotated Sorted Array",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 9,
+  "minutes": 25,
+  "description": "非空、元素互异的升序数组经过旋转，求最小元素的值。",
+  "constraints": [
+    "1 <= len(nums) <= 10000；元素互异",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "在绕回起点的编号环上找最小号码，右端号码告诉你断点在哪一边。",
+  "intuition": "中点大于右端，说明下降断点在右侧；否则中点到右端有序，最小值在中点或更左。",
+  "invariant": "最小值的位置总留在闭区间 [left,right] 内。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 保留一个候选",
+      "text": "循环条件用 left<right。"
+    },
+    {
+      "title": "第2步 · 比较右端",
+      "text": "nums[mid]>nums[right] 时最小值在 mid 右边。"
+    },
+    {
+      "title": "第3步 · 保留中点",
+      "text": "否则 right=mid，因为 mid 本身可能就是最小值。"
+    }
+  ],
+  "hints": [
+    "循环条件用 left<right。",
+    "中点大于右端，说明下降断点在右侧；否则中点到右端有序，最小值在中点或更左。"
+  ],
+  "pitfalls": [
+    "right=mid-1 可能把最小值丢掉。",
+    "返回的是 nums[left] 的值，不是下标。"
+  ],
+  "quiz": {
+    "question": "nums[mid]<nums[right] 时为何保留 mid？",
+    "options": [
+      "mid 可能就是最小元素",
+      "mid 一定不是最小元素",
+      "右端一定最小"
+    ],
+    "answer": 0,
+    "explanation": "右半段有序只能说明更右不会比 mid 小，不能排除 mid。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "候选区间减半，最后剩一个位置。"
+  },
+  "functionName": "minimumRotated",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func minimumRotated(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func minimumRotated(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tleft, right := 0, len(nums)-1\n\tfor left < right {\n\t\tmid := left + (right-left)/2\n\t\tif nums[mid] > nums[right] {\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid\n\t\t}\n\t\ttrace(\"保留可能含最小值的区间\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"mid\": mid, \"right\": right}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": nums[left]})\n\treturn nums[left]\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      5,
+      7,
+      1,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          5,
+          7,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "中间断点"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          4
+        ]
+      },
+      "expected": 1,
+      "name": "未旋转"
+    },
+    {
+      "input": {
+        "nums": [
+          9
+        ]
+      },
+      "expected": 9,
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "两个元素"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "string-to-integer-atoi",
+  "number": 8,
+  "title": "字符串转整数",
+  "englishTitle": "String to Integer (atoi)",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1008,
+  "minutes": 30,
+  "description": "跳过开头空格，读取可选正负号及其后连续十进制数字。遇到非数字停止，无数字返回0，结果夹在32位有符号整数范围内。",
+  "story": "读一张带有空格和备注的金额纸条，只认开头合法的数字部分。",
+  "intuition": "把过程分成空格、符号、数字三个阶段，溢出时直接夹到边界。",
+  "invariant": "累加值只包含已经读过的合法数字。",
+  "walkthrough": [
+    {
+      "title": "跳过空格",
+      "text": "只跳过前导空格。"
+    },
+    {
+      "title": "识别符号",
+      "text": "最多读取一个正号或负号。"
+    },
+    {
+      "title": "累加数字",
+      "text": "每步乘10加当前数字，检查32位界限。"
+    }
+  ],
+  "pitfalls": [
+    "中间出现符号后不能继续读数字。",
+    "必须在过大数字溢出前判断。"
+  ],
+  "hints": [
+    "只跳过前导空格。",
+    "把过程分成空格、符号、数字三个阶段，溢出时直接夹到边界。"
+  ],
+  "quiz": {
+    "question": "读到 42words 后应怎么办？",
+    "options": [
+      "返回0，因为含字母",
+      "返回42，数字段在第一个非数字处结束",
+      "继续找后面的数字拼接"
+    ],
+    "answer": 1,
+    "explanation": "返回42，数字段在第一个非数字处结束。累加值只包含已经读过的合法数字。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个读取字符至多处理一次，只保存游标、符号和数值。"
+  },
+  "constraints": [
+    "字符串只含ASCII字符，长度不超过200。",
+    "返回范围为[-2147483648,2147483647]。"
+  ],
+  "functionName": "stringToIntegerAtoi",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func stringToIntegerAtoi(s string) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func stringToIntegerAtoi(s string) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\ti := 0\n\t\tfor i < len(s) && s[i] == ' ' {\n\t\t\ti++\n\t\t}\n\t\tsign := 1\n\t\tif i < len(s) && (s[i] == '+' || s[i] == '-') {\n\t\t\tif s[i] == '-' {\n\t\t\t\tsign = -1\n\t\t\t}\n\t\t\ti++\n\t\t}\n\t\tvalue := int64(0)\n\t\tfor i < len(s) && s[i] >= '0' && s[i] <= '9' {\n\t\t\tvalue = value*10 + int64(s[i]-'0')\n\n\t\t\ttrace(\"读入一位数字并检查边界\", map[string]any{\"array\": strings.Split(s, \"\"), \"active\": []int{i}, \"variables\": map[string]any{\"value\": value, \"sign\": sign}})\n\n\t\t\tif sign == 1 && value > 2147483647 {\n\t\t\t\treturn 2147483647\n\t\t\t}\n\t\t\tif sign == -1 && value > 2147483648 {\n\t\t\t\treturn -2147483648\n\t\t\t}\n\t\t\ti++\n\t\t}\n\t\treturn sign * int(value)\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "  -42tail"
+  },
+  "tests": [
+    {
+      "name": "前导空格负号",
+      "input": {
+        "s": "  -42tail"
+      },
+      "expected": -42
+    },
+    {
+      "name": "遇字母停止",
+      "input": {
+        "s": "4193 with words"
+      },
+      "expected": 4193
+    },
+    {
+      "name": "开头非法",
+      "input": {
+        "s": "words 987"
+      },
+      "expected": 0
+    },
+    {
+      "name": "上溢",
+      "input": {
+        "s": "91283472332"
+      },
+      "expected": 2147483647
+    },
+    {
+      "name": "下溢",
+      "input": {
+        "s": "-91283472332"
+      },
+      "expected": -2147483648
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": ""
+      },
+      "expected": 0
+    },
+    {
+      "name": "只有符号",
+      "input": {
+        "s": "+"
+      },
+      "expected": 0
+    }
+  ]
+}

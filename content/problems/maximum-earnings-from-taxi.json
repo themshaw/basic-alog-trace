@@ -1,0 +1,185 @@
+{
+  "id": "maximum-earnings-from-taxi",
+  "number": 2008,
+  "title": "出租车的最大盈利",
+  "englishTitle": "Maximum Earnings From Taxi",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12008,
+  "description": "从 1 号点沿直线到 n 号点，m 个订单 [起点,终点,小费] 的收入为路程加小费。同一时间只能接一单，可在终点立即换客。求最大收入。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5，rides = [[2,5,4],[1,5,1]] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按终点分组，再从小到大计算每个位置的最大收入。",
+  "invariant": "到达某地要么空驶最后一段，要么接一单恰在这里结束，之前收入取自该单起点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5，rides = [[2,5,4],[1,5,1]]。按终点分组，再从小到大计算每个位置的最大收入。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "到达某地要么空驶最后一段，要么接一单恰在这里结束，之前收入取自该单起点。第 3 步结束时，dp[pos] = 0，pos = 3。先推算 pos，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 3，rides = [[1,2,1],[2,3,1]] 时，答案为 4。订单以地点编号而非数组下标衔接。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按终点分组，再从小到大计算每个位置的最大收入。"
+  ],
+  "pitfalls": [
+    "订单以地点编号而非数组下标衔接。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "按终点分组，再从小到大计算每个位置的最大收入。按这一路径，时间为 O(n+m)，辅助空间为 O(n+m)。"
+  },
+  "starterCode": "func maximumEarningsFromTaxi(n int, rides [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumEarningsFromTaxi(n int, rides [][]int) int {\n\ttrace(\"开始：按终点分组，再从小到大计算每个位置的最大收入。\", map[string]any{\"matrix\": rides})\n\tanswer := func() int {\n\t\tby := make([][][]int, n+1)\n\t\tfor _, r := range rides {\n\t\t\tby[r[1]] = append(by[r[1]], r)\n\t\t}\n\t\tdp := make([]int, n+1)\n\t\tfor pos := 2; pos <= n; pos++ {\n\t\t\tdp[pos] = dp[pos-1]\n\t\t\tfor _, r := range by[pos] {\n\t\t\t\tdp[pos] = max(dp[pos], dp[r[0]]+pos-r[0]+r[2])\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"pos = %v，dp[pos] = %v\", pos, dp[pos]), map[string]any{\"variables\": map[string]any{\"pos\": pos, \"dp[pos]\": dp[pos]}, \"matrix\": rides})\n\t\t}\n\t\treturn dp[n]\n\t}()\n\ttrace(\"完成：到达某地要么空驶最后一段，要么接一单恰在这里结束，之前收入取自该单起点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumEarningsFromTaxi",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "rides",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5,
+    "rides": [
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        1,
+        5,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5,
+        "rides": [
+          [
+            2,
+            5,
+            4
+          ],
+          [
+            1,
+            5,
+            1
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 3,
+        "rides": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "rides": [
+          [
+            1,
+            2,
+            7
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "n": 6,
+        "rides": [
+          [
+            1,
+            6,
+            1
+          ],
+          [
+            2,
+            4,
+            8
+          ]
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 5,
+        "rides": [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            3
+          ],
+          [
+            3,
+            5,
+            1
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 pos 的值是多少？",
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "到达某地要么空驶最后一段，要么接一单恰在这里结束，之前收入取自该单起点。前一步 pos = 3，这一步 dp[pos] = 0，pos = 4。"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "divide-players-into-teams-of-equal-skill",
+  "number": 2491,
+  "title": "划分技能点相等的队伍",
+  "englishTitle": "Divide Players Into Teams of Equal Skill",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12491,
+  "description": "偶数个正技能值两两配组，要求每组和相同。求各组乘积之和，无解返回 -1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 skill = [3,2,5,1,3,4] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "排序后把最小与最大配成一组，逐步向内。",
+  "invariant": "若最小不配最大，两者各自的组和必有差距，除非交换同值元素。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "skill = [3,2,5,1,3,4]。排序后把最小与最大配成一组，逐步向内。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "若最小不配最大，两者各自的组和必有差距，除非交换同值元素。第 2 步结束时，goal = 6，i = 0，j = 5。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 22。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "skill = [3,4] 时，答案为 12。每一对都必须满足同一目标和。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "排序后把最小与最大配成一组，逐步向内。"
+  ],
+  "pitfalls": [
+    "每一对都必须满足同一目标和。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后把最小与最大配成一组，逐步向内。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func dividePlayersIntoTeamsOfEqualSkill(skill []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func dividePlayersIntoTeamsOfEqualSkill(skill []int) int {\n\ttrace(\"开始：排序后把最小与最大配成一组，逐步向内。\", map[string]any{\"array\": skill})\n\tanswer := func() int {\n\t\tsort.Ints(skill)\n\t\tn := len(skill)\n\t\tgoal := skill[0] + skill[n-1]\n\t\tans := 0\n\t\tfor i := 0; i < n/2; i++ {\n\t\t\tj := n - 1 - i\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，goal = %v\", i, j, goal), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"goal\": goal}, \"array\": skill, \"active\": []int{i}})\n\t\t\tif skill[i]+skill[j] != goal {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tans += skill[i] * skill[j]\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：若最小不配最大，两者各自的组和必有差距，除非交换同值元素。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "dividePlayersIntoTeamsOfEqualSkill",
+  "parameters": [
+    {
+      "name": "skill",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "skill": [
+      3,
+      2,
+      5,
+      1,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "skill": [
+          3,
+          2,
+          5,
+          1,
+          3,
+          4
+        ]
+      },
+      "expected": 22,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "skill": [
+          3,
+          4
+        ]
+      },
+      "expected": 12,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "skill": [
+          1,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": -1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "skill": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 8,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "skill": [
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 j 的值是多少？",
+    "options": [
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "若最小不配最大，两者各自的组和必有差距，除非交换同值元素。前一步 j = 5，这一步 goal = 6，i = 1，j = 4。"
+  }
+}

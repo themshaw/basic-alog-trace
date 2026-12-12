@@ -1,0 +1,143 @@
+{
+  "id": "distribute-candies",
+  "number": 575,
+  "title": "分糖果",
+  "englishTitle": "Distribute Candies",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10575,
+  "description": "有偶数颗糖果，数字代表种类。只能拿恰好一半，求能拿到的最多不同种类数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 candyType = [1,1,2,2,3,3] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "用集合计算种类总数，再和可拿糖果的数量比较。",
+  "invariant": "每种先拿一颗，拿满或种类耗尽时就达到了两个上界中更小的那个。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "candyType = [1,1,2,2,3,3]。用集合计算种类总数，再和可拿糖果的数量比较。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "每种先拿一颗，拿满或种类耗尽时就达到了两个上界中更小的那个。第 5 步结束时，len(seen) = 2，x = 2。先推算 len(seen)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "candyType = [1,1,2,3] 时，答案为 2。相同数字重复出现不能增加种类数。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "用集合计算种类总数，再和可拿糖果的数量比较。"
+  ],
+  "pitfalls": [
+    "相同数字重复出现不能增加种类数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "用集合计算种类总数，再和可拿糖果的数量比较。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func distributeCandies(candyType []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func distributeCandies(candyType []int) int {\n\ttrace(\"开始：用集合计算种类总数，再和可拿糖果的数量比较。\", map[string]any{\"array\": candyType})\n\tanswer := func() int {\n\t\tseen := map[int]bool{}\n\t\tfor _, x := range candyType {\n\t\t\tseen[x] = true\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，len(seen) = %v\", x, len(seen)), map[string]any{\"variables\": map[string]any{\"x\": x, \"len(seen)\": len(seen)}, \"array\": candyType})\n\t\t}\n\t\treturn min(len(seen), len(candyType)/2)\n\t}()\n\ttrace(\"完成：每种先拿一颗，拿满或种类耗尽时就达到了两个上界中更小的那个。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "distributeCandies",
+  "parameters": [
+    {
+      "name": "candyType",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "candyType": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "candyType": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "candyType": [
+          1,
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "candyType": [
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "candyType": [
+          1,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "candyType": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 len(seen) 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "每种先拿一颗，拿满或种类耗尽时就达到了两个上界中更小的那个。前一步 len(seen) = 2，这一步 x = 3，len(seen) = 3。"
+  }
+}

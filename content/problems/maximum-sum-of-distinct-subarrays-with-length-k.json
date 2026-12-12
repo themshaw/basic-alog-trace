@@ -1,0 +1,150 @@
+{
+  "id": "maximum-sum-of-distinct-subarrays-with-length-k",
+  "number": 2461,
+  "title": "长度为 K 且元素互异的最大子数组和",
+  "englishTitle": "Maximum Sum of Distinct Subarrays With Length K",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12461,
+  "description": "正整数数组中求长度恰为 k 且所有元素不同的连续段最大和，不存在返回 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,5,4,2,9,9,9]，k = 3 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "维持定长窗口以及值的频率和总和。",
+  "invariant": "窗口中恰有 k 个不同键时，各值只出现一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,5,4,2,9,9,9]，k = 3。维持定长窗口以及值的频率和总和。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "窗口中恰有 k 个不同键时，各值只出现一次。第 4 步结束时，ans = 10，i = 2，len(f) = 3，s = 10。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 15。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [4,4,4]，k = 3 时，答案为 0。频率归零要删除键。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "维持定长窗口以及值的频率和总和。"
+  ],
+  "pitfalls": [
+    "频率归零要删除键。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k)",
+    "explanation": "维持定长窗口以及值的频率和总和。按这一路径，时间为 O(n)，辅助空间为 O(k)。"
+  },
+  "starterCode": "func maximumSumOfDistinctSubarraysWithLengthK(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumSumOfDistinctSubarraysWithLengthK(nums []int, k int) int {\n\ttrace(\"开始：维持定长窗口以及值的频率和总和。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tf := map[int]int{}\n\t\ts, ans := 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\ts += x\n\t\t\tf[x]++\n\t\t\tif i >= k {\n\t\t\t\tv := nums[i-k]\n\t\t\t\ts -= v\n\t\t\t\tf[v]--\n\t\t\t\tif f[v] == 0 {\n\t\t\t\t\tdelete(f, v)\n\t\t\t\t}\n\t\t\t}\n\t\t\tif len(f) == k {\n\t\t\t\tans = max(ans, s)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，s = %v，len(f) = %v\", i, s, len(f)), map[string]any{\"variables\": map[string]any{\"i\": i, \"s\": s, \"len(f)\": len(f), \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：窗口中恰有 k 个不同键时，各值只出现一次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumSumOfDistinctSubarraysWithLengthK",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      5,
+      4,
+      2,
+      9,
+      9,
+      9
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          5,
+          4,
+          2,
+          9,
+          9,
+          9
+        ],
+        "k": 3
+      },
+      "expected": 15,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          4
+        ],
+        "k": 3
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "k": 3
+      },
+      "expected": 6,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "10",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "窗口中恰有 k 个不同键时，各值只出现一次。前一步 ans = 10，这一步 i = 3，len(f) = 3，s = 11，ans = 11。"
+  }
+}

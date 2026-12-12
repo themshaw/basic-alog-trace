@@ -1,0 +1,120 @@
+{
+  "id": "third-maximum",
+  "number": 414,
+  "title": "第三大的数",
+  "englishTitle": "Third Maximum Number",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 36,
+  "minutes": 15,
+  "description": "求第三大的不同值；若不同值不足三个，则返回最大值。",
+  "constraints": [
+    "nums 非空，重复值只计一次",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "领奖台按不同成绩排三名，同分多人仍只占一个成绩档位。",
+  "intuition": "先去重再排序，第三大是从末尾数第三个；不足三个档位则取最高。",
+  "invariant": "values 中每个成绩仅出现一次，排序后下标与大小次序一致。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 去重成绩",
+      "text": "集合阻止相同数重复进入。"
+    },
+    {
+      "title": "第2步 · 排序档位",
+      "text": "将不同值升序排列。"
+    },
+    {
+      "title": "第3步 · 选择名次",
+      "text": "至少三档取倒数第三，否则取最后。"
+    }
+  ],
+  "hints": [
+    "集合阻止相同数重复进入。",
+    "先去重再排序，第三大是从末尾数第三个；不足三个档位则取最高。"
+  ],
+  "pitfalls": [
+    "第三大不同值与排序后第三个元素不同。",
+    "此入门解法使用排序，空间不是 O(1)。"
+  ],
+  "quiz": {
+    "question": "[2,2,3,1] 的第三大不同值是？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "不同值排序为1,2,3，所以第三大是1。"
+  },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "先去重再排序，以清晰性优先；可进阶为三个候选变量。"
+  },
+  "functionName": "thirdMaximum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func thirdMaximum(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func thirdMaximum(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tseen := map[int]bool{}\n\tvalues := []int{}\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tif !seen[x] {\n\t\t\tseen[x] = true\n\t\t\tvalues = append(values, x)\n\t\t}\n\t\ttrace(\"每个成绩档位只登记一次\", map[string]any{\"array\": nums, \"active\": []int{i}, \"auxiliary\": values})\n\t}\n\tsort.Ints(values)\n\tif len(values) < 3 {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": values[len(values)-1]})\n\t\treturn values[len(values)-1]\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": values[len(values)-3]})\n\treturn values[len(values)-3]\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      2,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          3,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复不占名次"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "不足三档"
+    },
+    {
+      "input": {
+        "nums": [
+          -5,
+          -2,
+          -9
+        ]
+      },
+      "expected": -9,
+      "name": "全负数"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          7
+        ]
+      },
+      "expected": 7,
+      "name": "只有一档"
+    }
+  ]
+}

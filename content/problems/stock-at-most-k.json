@@ -1,0 +1,143 @@
+{
+  "id": "stock-at-most-k",
+  "number": 188,
+  "title": "买卖股票的最佳时机 IV",
+  "englishTitle": "Best Time to Buy and Sell Stock IV",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1188,
+  "minutes": 40,
+  "description": "最多完成k次买卖，每次买入后才能卖出，任意时刻最多持有一股，返回最大利润。",
+  "story": "交易结束时手里有股票和没有股票，是两种不同的财务状态；今天的选择由昨天的状态转移而来。",
+  "intuition": "把两次交易推广成k层：第t次持有可从第t-1次卖出扣去今日价得到。",
+  "invariant": "buy[t]和sell[t]分别记录至多t次交易阶段中的持股与空仓最佳现金。",
+  "walkthrough": [
+    {
+      "title": "限制有效次数",
+      "text": "n天最多完成n/2笔完整交易。"
+    },
+    {
+      "title": "从高次数往低更新",
+      "text": "卖出依赖旧买入，买入依赖前一次卖出。"
+    },
+    {
+      "title": "读卖出状态",
+      "text": "返回sell[k]，不强制把额度用完。"
+    }
+  ],
+  "hints": [
+    "n天最多完成n/2笔完整交易。",
+    "把两次交易推广成k层：第t次持有可从第t-1次卖出扣去今日价得到。"
+  ],
+  "pitfalls": [
+    "把k笔解释为必须恰好交易，会在下跌市场强迫亏损。",
+    "先覆盖前一层再读取容易混用当天状态。"
+  ],
+  "complexity": {
+    "time": "O(n·min(k,n))",
+    "space": "O(min(k,n))",
+    "explanation": "每一天更新有效交易次数范围内的买卖状态。"
+  },
+  "constraints": [
+    "0≤k≤100；0≤天数≤1000；价格非负且≤100000"
+  ],
+  "functionName": "stockAtMostK",
+  "parameters": [
+    {
+      "name": "k",
+      "goType": "int"
+    },
+    {
+      "name": "prices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func stockAtMostK(k int, prices []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func stockAtMostK(k int, prices []int) int {\n\ttrace(\"开始：n天最多完成n/2笔完整交易。\", map[string]any{\"array\": prices})\n\tanswer := solve(k, prices)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(k int, prices []int) int {\n\tk = min(k, len(prices)/2)\n\tif k == 0 {\n\t\treturn 0\n\t}\n\tbuy, sell := make([]int, k+1), make([]int, k+1)\n\tfor t := 1; t <= k; t++ {\n\t\tbuy[t] = -int(1e15)\n\t}\n\tfor i := range prices {\n\t\tp := prices[i]\n\t\tfor t := k; t >= 1; t-- {\n\t\t\tsell[t] = max(sell[t], buy[t]+p)\n\t\t\tbuy[t] = max(buy[t], sell[t-1]-p)\n\t\t}\n\t\ttrace(\"逐个交易额度更新买入与卖出状态\", map[string]any{\"array\": prices, \"active\": []int{i}, \"auxiliary\": sell, \"variables\": map[string]any{\"交易上限\": k}})\n\t}\n\treturn sell[k]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "k": 2,
+    "prices": [
+      3,
+      2,
+      6,
+      5,
+      0,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "k": 2,
+        "prices": [
+          3,
+          2,
+          6,
+          5,
+          0,
+          3
+        ]
+      },
+      "expected": 7,
+      "name": "两段利润"
+    },
+    {
+      "input": {
+        "k": 0,
+        "prices": [
+          1,
+          5
+        ]
+      },
+      "expected": 0,
+      "name": "零次额度"
+    },
+    {
+      "input": {
+        "k": 1,
+        "prices": [
+          1,
+          2,
+          4,
+          2,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "一次额度"
+    },
+    {
+      "input": {
+        "k": 10,
+        "prices": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "额度充足"
+    },
+    {
+      "input": {
+        "k": 2,
+        "prices": []
+      },
+      "expected": 0,
+      "name": "空价格"
+    }
+  ],
+  "quiz": {
+    "question": "理解「买卖股票的最佳时机 IV」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "buy[t]和sell[t]分别记录至多t次交易阶段中的持股与空仓最佳现金。",
+      "把k笔解释为必须恰好交易，会在下跌市场强迫亏损。"
+    ],
+    "answer": 1,
+    "explanation": "把两次交易推广成k层：第t次持有可从第t-1次卖出扣去今日价得到。 buy[t]和sell[t]分别记录至多t次交易阶段中的持股与空仓最佳现金。"
+  }
+}

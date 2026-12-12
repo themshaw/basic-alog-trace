@@ -1,0 +1,109 @@
+{
+  "id": "ugly-number-ii",
+  "number": 264,
+  "title": "丑数 II",
+  "englishTitle": "Ugly Number II",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10264,
+  "description": "把质因数只含 2、3、5 的正整数递增排列，1 是第一项。求第 n 项，1≤n≤1690。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 10 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "把已经生成的序列分别乘二、三、五，用三根指针归并这三条有序流。",
+  "invariant": "每根指针指向该流第一个还未输出的候选，三者最小值就是下一项。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 10。把已经生成的序列分别乘二、三、五，用三根指针归并这三条有序流。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "每根指针指向该流第一个还未输出的候选，三者最小值就是下一项。第 5 步结束时，a[p] = 5，i = 2，j = 1，k = 1，p = 4。先推算 p，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 12。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。相同候选可能同时来自多个流，所有命中指针都要推进。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "把已经生成的序列分别乘二、三、五，用三根指针归并这三条有序流。"
+  ],
+  "pitfalls": [
+    "相同候选可能同时来自多个流，所有命中指针都要推进。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "把已经生成的序列分别乘二、三、五，用三根指针归并这三条有序流。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func nthUglyNumber(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func nthUglyNumber(n int) int {\n\ttrace(\"开始：把已经生成的序列分别乘二、三、五，用三根指针归并这三条有序流。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\ta := make([]int, n)\n\t\ta[0] = 1\n\t\ti, j, k := 0, 0, 0\n\t\tfor p := 1; p < n; p++ {\n\t\t\tx, y, z := a[i]*2, a[j]*3, a[k]*5\n\t\t\ta[p] = min(x, y, z)\n\t\t\tif x == a[p] {\n\t\t\t\ti++\n\t\t\t}\n\t\t\tif y == a[p] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tif z == a[p] {\n\t\t\t\tk++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"p = %v，下标 i = %v，下标 j = %v\", p, i, j), map[string]any{\"variables\": map[string]any{\"p\": p, \"i\": i, \"j\": j, \"k\": k, \"a[p]\": a[p]}})\n\t\t}\n\t\treturn a[n-1]\n\t}()\n\ttrace(\"完成：每根指针指向该流第一个还未输出的候选，三者最小值就是下一项。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "nthUglyNumber",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 12,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 6
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 15
+      },
+      "expected": 24,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 p 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "每根指针指向该流第一个还未输出的候选，三者最小值就是下一项。前一步 p = 4，这一步 a[p] = 6，i = 3，j = 2，k = 1，p = 5。"
+  }
+}

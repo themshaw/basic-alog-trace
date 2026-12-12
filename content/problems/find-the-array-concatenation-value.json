@@ -1,0 +1,134 @@
+{
+  "id": "find-the-array-concatenation-value",
+  "number": 2562,
+  "title": "找出数组的串联值",
+  "englishTitle": "Find the Array Concatenation Value",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12562,
+  "description": "反复将首尾正整数按十进制拼接后累加并删除两端，落单则直接加上。每项最多 10000，U 为最大项。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [7,52,2,4] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "双指针从两头配对，给左数补上右数的位数。",
+  "invariant": "右数每多一位，左数就多乘十。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [7,52,2,4]。双指针从两头配对，给左数补上右数的位数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "右数每多一位，左数就多乘十。第 2 步结束时，ans = 74，l = 0，r = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 596。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [5,14,13,8,12] 时，答案为 673。正中间的数只能算一次。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "双指针从两头配对，给左数补上右数的位数。"
+  ],
+  "pitfalls": [
+    "正中间的数只能算一次。"
+  ],
+  "complexity": {
+    "time": "O(n log U)",
+    "space": "O(1)",
+    "explanation": "双指针从两头配对，给左数补上右数的位数。按这一路径，时间为 O(n log U)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheArrayConcatenationValue(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findTheArrayConcatenationValue(nums []int) int {\n\ttrace(\"开始：双指针从两头配对，给左数补上右数的位数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tl, r, ans := 0, len(nums)-1, 0\n\t\tfor l < r {\n\t\t\tx := nums[l]\n\t\t\tfor y := nums[r]; y > 0; y /= 10 {\n\t\t\t\tx *= 10\n\t\t\t}\n\t\t\tans += x + nums[r]\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，答案 = %v\", l, r, ans), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"ans\": ans}, \"array\": nums})\n\t\t\tl++\n\t\t\tr--\n\t\t}\n\t\tif l == r {\n\t\t\tans += nums[l]\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：右数每多一位，左数就多乘十。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheArrayConcatenationValue",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      7,
+      52,
+      2,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          7,
+          52,
+          2,
+          4
+        ]
+      },
+      "expected": 596,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          14,
+          13,
+          8,
+          12
+        ]
+      },
+      "expected": 673,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          10
+        ]
+      },
+      "expected": 110,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 27,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "596",
+      "74",
+      "597"
+    ],
+    "answer": 0,
+    "explanation": "右数每多一位，左数就多乘十。前一步 ans = 74，这一步 l = 1，r = 2，ans = 596。"
+  }
+}

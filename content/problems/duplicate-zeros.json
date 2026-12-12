@@ -1,0 +1,166 @@
+{
+  "id": "duplicate-zeros",
+  "number": 1089,
+  "title": "复写零",
+  "englishTitle": "Duplicate Zeros",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11089,
+  "description": "原地把数组中每个 0 复制成两个连续的 0，多余的尾部元素丢弃。练习返回修改后的定长数组。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [1,0,2,3,0,4,5,0] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "数出所有零以计算展开后的虚拟长度，然后从末尾向前回填。",
+  "invariant": "虚拟写入位置不会早于读取位置，倒着处理就不会破坏尚未读取的元素。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [1,0,2,3,0,4,5,0]。数出所有零以计算展开后的虚拟长度，然后从末尾向前回填。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "虚拟写入位置不会早于读取位置，倒着处理就不会破坏尚未读取的元素。第 5 步结束时，end = 5，i = 4，x = 0。先推算 end，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 [1,0,0,2,3,0,0,4]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1,2,3] 时，答案为 [1,2,3]。两次写入要分别判断是否越界，第二个零可能恰好放不下。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "数出所有零以计算展开后的虚拟长度，然后从末尾向前回填。"
+  ],
+  "pitfalls": [
+    "两次写入要分别判断是否越界，第二个零可能恰好放不下。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "数出所有零以计算展开后的虚拟长度，然后从末尾向前回填。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func duplicateZeros(arr []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func duplicateZeros(arr []int) []int {\n\ttrace(\"开始：数出所有零以计算展开后的虚拟长度，然后从末尾向前回填。\", map[string]any{\"array\": arr})\n\tanswer := func() []int {\n\t\tend := len(arr)\n\t\tfor _, x := range arr {\n\t\t\tif x == 0 {\n\t\t\t\tend++\n\t\t\t}\n\t\t}\n\t\tfor i := len(arr) - 1; i >= 0; i-- {\n\t\t\tx := arr[i]\n\t\t\tend--\n\t\t\tif end < len(arr) {\n\t\t\t\tarr[end] = x\n\t\t\t}\n\t\t\tif x == 0 {\n\t\t\t\tend--\n\t\t\t\tif end < len(arr) {\n\t\t\t\t\tarr[end] = 0\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，end = %v，当前值 = %v\", i, end, x), map[string]any{\"variables\": map[string]any{\"i\": i, \"end\": end, \"x\": x}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn arr\n\t}()\n\ttrace(\"完成：虚拟写入位置不会早于读取位置，倒着处理就不会破坏尚未读取的元素。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "duplicateZeros",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      1,
+      0,
+      2,
+      3,
+      0,
+      4,
+      5,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          1,
+          0,
+          2,
+          3,
+          0,
+          4,
+          5,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        4
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          0,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 end 的值是多少？",
+    "options": [
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "虚拟写入位置不会早于读取位置，倒着处理就不会破坏尚未读取的元素。前一步 end = 5，这一步 i = 3，x = 3，end = 4。"
+  }
+}

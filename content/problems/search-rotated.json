@@ -1,0 +1,128 @@
+{
+  "id": "search-rotated",
+  "number": 33,
+  "title": "搜索旋转排序数组",
+  "englishTitle": "Search in Rotated Sorted Array",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 8,
+  "minutes": 25,
+  "description": "互异的升序数组在某处分成两段并交换位置。返回目标下标，若不存在返回 -1。",
+  "constraints": [
+    "nums 元素互异，来自升序数组的一次旋转，允许空数组",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "号码牌原本有序，队伍前半段转到了队尾；虽然整体有断点，但总有半段仍有序。",
+  "intuition": "先识别有序的半边，再看目标是否落在这半边的值域里；只有有序半边能可靠排除。",
+  "invariant": "目标若存在，总在 [left,right]，且该区间至多包含一个断点。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 检查中点",
+      "text": "相等立即找到。"
+    },
+    {
+      "title": "第2步 · 识别有序半边",
+      "text": "nums[left]<=nums[mid] 说明左半段有序，否则右半段有序。"
+    },
+    {
+      "title": "第3步 · 按值域决定",
+      "text": "目标落在有序段里就保留该段，否则保留另一段。"
+    }
+  ],
+  "hints": [
+    "相等立即找到。",
+    "先识别有序的半边，再看目标是否落在这半边的值域里；只有有序半边能可靠排除。"
+  ],
+  "pitfalls": [
+    "不能仅凭 nums[mid]<target 就往右，跨断点时不成立。",
+    "此解法依赖元素互异，重复值会破坏半边判断。"
+  ],
+  "quiz": {
+    "question": "为什么每轮至少有一半有序？",
+    "options": [
+      "区间至多有一个旋转断点",
+      "数组所有相邻值都递增",
+      "中点一定是最小值"
+    ],
+    "answer": 0,
+    "explanation": "唯一断点不可能同时破坏中点左右两个半区。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "每轮排除一半候选；没有复制子数组。"
+  },
+  "functionName": "searchRotated",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func searchRotated(nums []int, target int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func searchRotated(nums []int, target int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tleft, right := 0, len(nums)-1\n\tfor left <= right {\n\t\tmid := left + (right-left)/2\n\t\ttrace(\"识别中点哪一侧仍有序\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"mid\": mid, \"right\": right}, \"variables\": map[string]any{\"target\": target}})\n\t\tif nums[mid] == target {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": mid})\n\t\t\treturn mid\n\t\t}\n\t\tif nums[left] <= nums[mid] {\n\t\t\tif nums[left] <= target && target < nums[mid] {\n\t\t\t\tright = mid - 1\n\t\t\t} else {\n\t\t\t\tleft = mid + 1\n\t\t\t}\n\t\t} else {\n\t\t\tif nums[mid] < target && target <= nums[right] {\n\t\t\t\tleft = mid + 1\n\t\t\t} else {\n\t\t\t\tright = mid - 1\n\t\t\t}\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": -1})\n\treturn -1\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      6,
+      8,
+      10,
+      1,
+      3
+    ],
+    "target": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          6,
+          8,
+          10,
+          1,
+          3
+        ],
+        "target": 1
+      },
+      "expected": 3,
+      "name": "跨断点"
+    },
+    {
+      "input": {
+        "nums": [],
+        "target": 1
+      },
+      "expected": -1,
+      "name": "空数组"
+    },
+    {
+      "input": {
+        "nums": [
+          4
+        ],
+        "target": 4
+      },
+      "expected": 0,
+      "name": "单个"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          5,
+          1,
+          2
+        ],
+        "target": 3
+      },
+      "expected": -1,
+      "name": "目标缺失"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "non-decreasing-array",
+  "number": 665,
+  "title": "非递减数列",
+  "englishTitle": "Non-decreasing Array",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1665,
+  "minutes": 30,
+  "description": "最多修改数组中的一个元素，判断是否能使整个数组非递减，即nums[i]≤nums[i+1]。空数组视为满足。",
+  "story": "发现一次下坡时，优先把前面的台阶降低；若降低会碰坏更前面的顺序，就只能抬高当前台阶。",
+  "intuition": "下降发生在i-1和i之间，修改必须照顾i-2：能降低前项就降低，否则抬高当前项。",
+  "invariant": "每次扫描后，处理过的前缀已非递减，修改次数不超过已记录的次数。",
+  "walkthrough": [
+    {
+      "title": "寻找下降点",
+      "text": "相邻值逆序才需要修改。"
+    },
+    {
+      "title": "决定改哪边",
+      "text": "前前项不大于当前时降低前项，否则提高当前。"
+    },
+    {
+      "title": "限制一次",
+      "text": "出现第二次必须修改就失败。"
+    }
+  ],
+  "hints": [
+    "相邻值逆序才需要修改。",
+    "下降发生在i-1和i之间，修改必须照顾i-2：能降低前项就降低，否则抬高当前项。"
+  ],
+  "pitfalls": [
+    "每次都降低前项，可能破坏与前前项的关系。",
+    "只数下降点为1仍不能保证一次修改可修好。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "单次扫描，参考实现原地修正测试副本。"
+  },
+  "constraints": [
+    "0≤长度≤10000；元素绝对值≤100000"
+  ],
+  "functionName": "nonDecreasingArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func nonDecreasingArray(nums []int) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func nonDecreasingArray(nums []int) bool {\n\ttrace(\"开始：相邻值逆序才需要修改。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) bool {\n\tchanges := 0\n\tfor i := 1; i < len(nums); i++ {\n\t\tif nums[i] < nums[i-1] {\n\t\t\tchanges++\n\t\t\tif changes > 1 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif i < 2 || nums[i-2] <= nums[i] {\n\t\t\t\tnums[i-1] = nums[i]\n\t\t\t} else {\n\t\t\t\tnums[i] = nums[i-1]\n\t\t\t}\n\t\t}\n\t\ttrace(\"修复下降时兼顾前前项，优先降低前值\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"已修改次数\": changes}})\n\t}\n\treturn true\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      4,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "降低前值"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          2,
+          1
+        ]
+      },
+      "expected": false,
+      "name": "两次下降"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          4,
+          2,
+          3
+        ]
+      },
+      "expected": false,
+      "name": "局部修改仍冲突"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          7,
+          1,
+          8
+        ]
+      },
+      "expected": true,
+      "name": "提高当前值"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": true,
+      "name": "空数组"
+    }
+  ],
+  "quiz": {
+    "question": "理解「非递减数列」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "每次扫描后，处理过的前缀已非递减，修改次数不超过已记录的次数。",
+      "每次都降低前项，可能破坏与前前项的关系。"
+    ],
+    "answer": 1,
+    "explanation": "下降发生在i-1和i之间，修改必须照顾i-2：能降低前项就降低，否则抬高当前项。 每次扫描后，处理过的前缀已非递减，修改次数不超过已记录的次数。"
+  }
+}

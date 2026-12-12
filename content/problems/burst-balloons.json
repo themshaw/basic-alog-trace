@@ -1,0 +1,125 @@
+{
+  "id": "burst-balloons",
+  "number": 312,
+  "title": "戳气球",
+  "englishTitle": "Burst Balloons",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1312,
+  "minutes": 40,
+  "description": "戳破气球获得左右尚存气球数值与自身数值的乘积，边界外视为1。选择戳破顺序使总金币最多。",
+  "story": "先决定第一个戳谁会让相邻关系一直变化；改成决定某一段最后戳谁，左右边界就固定了。",
+  "intuition": "最后戳k时，左右两段已清空，收益必为边界值乘nums[k]；两侧子问题可以独立解决。",
+  "invariant": "dp[l][r]是开区间(l,r)内气球全部戳破的最大收益，l与r暂时保留。",
+  "walkthrough": [
+    {
+      "title": "补虚拟边界",
+      "text": "两端加1，让所有区间统一处理。"
+    },
+    {
+      "title": "枚举最后一个",
+      "text": "选择k为区间内最后戳破的气球。"
+    },
+    {
+      "title": "合并左右子段",
+      "text": "两侧最佳收益加最后一次收益，取最大。"
+    }
+  ],
+  "hints": [
+    "两端加1，让所有区间统一处理。",
+    "最后戳k时，左右两段已清空，收益必为边界值乘nums[k]；两侧子问题可以独立解决。"
+  ],
+  "pitfalls": [
+    "把k当第一个戳破，左右边界不再固定。",
+    "按数值从小到大贪心戳破不保证最优。"
+  ],
+  "complexity": {
+    "time": "O(n³)",
+    "space": "O(n²)",
+    "explanation": "O(n²)开区间，每个枚举O(n)最后位置。"
+  },
+  "constraints": [
+    "0≤气球数≤100",
+    "气球数值在0到100之间"
+  ],
+  "functionName": "burstBalloons",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func burstBalloons(nums []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func burstBalloons(nums []int) int {\n\ttrace(\"开始：两端加1，让所有区间统一处理。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) int {\n\ta := append([]int{1}, nums...)\n\ta = append(a, 1)\n\tn := len(a)\n\tdp := make([][]int, n)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n)\n\t}\n\tfor gap := 2; gap < n; gap++ {\n\t\tfor l := 0; l+gap < n; l++ {\n\t\t\tr := l + gap\n\t\t\tfor k := l + 1; k < r; k++ {\n\t\t\t\tdp[l][r] = max(dp[l][r], dp[l][k]+dp[k][r]+a[l]*a[k]*a[r])\n\t\t\t}\n\t\t\ttrace(\"固定两端，枚举区间最后戳破的位置\", map[string]any{\"matrix\": dp, \"cell\": []int{l, r}, \"variables\": map[string]any{\"开区间左\": l, \"开区间右\": r}})\n\t\t}\n\t}\n\treturn dp[0][n-1]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      3,
+      1,
+      5,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          1,
+          5,
+          8
+        ]
+      },
+      "expected": 167,
+      "name": "逆向确定最后气球"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          5
+        ]
+      },
+      "expected": 10,
+      "name": "两个气球"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "没有气球"
+    },
+    {
+      "input": {
+        "nums": [
+          7
+        ]
+      },
+      "expected": 7,
+      "name": "单个气球"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2
+        ]
+      },
+      "expected": 6,
+      "name": "重复值"
+    }
+  ],
+  "quiz": {
+    "question": "理解「戳气球」时，哪条性质支撑这套解法？",
+    "options": [
+      "dp[l][r]是开区间(l,r)内气球全部戳破的最大收益，l与r暂时保留。",
+      "把k当第一个戳破，左右边界不再固定。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "最后戳k时，左右两段已清空，收益必为边界值乘nums[k]；两侧子问题可以独立解决。 dp[l][r]是开区间(l,r)内气球全部戳破的最大收益，l与r暂时保留。"
+  }
+}

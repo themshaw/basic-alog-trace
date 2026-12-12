@@ -1,0 +1,109 @@
+{
+  "id": "subtract-the-product-and-sum-of-digits-of-an-integer",
+  "number": 1281,
+  "title": "整数的各位积和之差",
+  "englishTitle": "Subtract the Product and Sum of Digits of an Integer",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11281,
+  "description": "给定 1 到 100000 的十进制正整数，返回各位数字乘积减去各位数字之和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 234 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "循环取出个位，同时累加与累乘，再删去刚刚处理的低位。",
+  "invariant": "积与和只包含已经取出的数字，整数除以十后剩下的部分正好是尚未处理的高位。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 234。循环取出个位，同时累加与累乘，再删去刚刚处理的低位。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "积与和只包含已经取出的数字，整数除以十后剩下的部分正好是尚未处理的高位。第 2 步结束时，d = 4，prod = 4，sum = 4。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 15。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 4421 时，答案为 21。乘积初值是 1；遇到 0 仍需继续把剩下的数字计入和。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "循环取出个位，同时累加与累乘，再删去刚刚处理的低位。"
+  ],
+  "pitfalls": [
+    "乘积初值是 1；遇到 0 仍需继续把剩下的数字计入和。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "循环取出个位，同时累加与累乘，再删去刚刚处理的低位。按这一路径，时间为 O(log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func subtractTheProductAndSumOfDigitsOfAnInteger(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func subtractTheProductAndSumOfDigitsOfAnInteger(n int) int {\n\ttrace(\"开始：循环取出个位，同时累加与累乘，再删去刚刚处理的低位。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tprod, sum := 1, 0\n\t\tfor n > 0 {\n\t\t\td := n % 10\n\t\t\tprod *= d\n\t\t\tsum += d\n\t\t\tn /= 10\n\t\t\ttrace(fmt.Sprintf(\"d = %v，prod = %v，和 = %v\", d, prod, sum), map[string]any{\"variables\": map[string]any{\"d\": d, \"prod\": prod, \"sum\": sum}})\n\t\t}\n\t\treturn prod - sum\n\t}()\n\ttrace(\"完成：积与和只包含已经取出的数字，整数除以十后剩下的部分正好是尚未处理的高位。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "subtractTheProductAndSumOfDigitsOfAnInteger",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 234
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 234
+      },
+      "expected": 15,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 4421
+      },
+      "expected": 21,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "n": 8
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "n": 101
+      },
+      "expected": -2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "7",
+      "4",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "积与和只包含已经取出的数字，整数除以十后剩下的部分正好是尚未处理的高位。前一步 sum = 4，这一步 d = 3，prod = 12，sum = 7。"
+  }
+}

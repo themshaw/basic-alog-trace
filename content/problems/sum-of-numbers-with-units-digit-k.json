@@ -1,0 +1,127 @@
+{
+  "id": "sum-of-numbers-with-units-digit-k",
+  "number": 2310,
+  "title": "个位数字为 K 的整数之和",
+  "englishTitle": "Sum of Numbers With Units Digit K",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12310,
+  "description": "把非负整数 num 表成若干个个位为 k 的正整数之和。可重复，求最少项数，不可行返回 -1。k 为 0 至 9。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = 58，k = 9 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先检查空和，再枚举 1 到 10 项。",
+  "invariant": "个位每十项循环；只要最小和不超目标，差额可按整十补入。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = 58，k = 9。先检查空和，再枚举 1 到 10 项。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "个位每十项循环；只要最小和不超目标，差额可按整十补入。第 2 步结束时，i = 1，rest = 49。先推算 rest，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = 37，k = 2 时，答案为 -1。num 为正且 k 为零时必须使用正的整十数。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先检查空和，再枚举 1 到 10 项。"
+  ],
+  "pitfalls": [
+    "num 为正且 k 为零时必须使用正的整十数。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "先检查空和，再枚举 1 到 10 项。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func sumOfNumbersWithUnitsDigitK(num int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func sumOfNumbersWithUnitsDigitK(num int, k int) int {\n\ttrace(\"开始：先检查空和，再枚举 1 到 10 项。\", map[string]any{\"variables\": map[string]any{\"num\": num, \"k\": k}})\n\tanswer := func() int {\n\t\tif num == 0 {\n\t\t\treturn 0\n\t\t}\n\t\tfor i := 1; i <= 10; i++ {\n\t\t\trest := num - i*k\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，rest = %v\", i, rest), map[string]any{\"variables\": map[string]any{\"i\": i, \"rest\": rest}})\n\t\t\tif rest >= 0 && rest%10 == 0 {\n\t\t\t\treturn i\n\t\t\t}\n\t\t}\n\t\treturn -1\n\t}()\n\ttrace(\"完成：个位每十项循环；只要最小和不超目标，差额可按整十补入。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumOfNumbersWithUnitsDigitK",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": 58,
+    "k": 9
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 58,
+        "k": 9
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": 37,
+        "k": 2
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": 0,
+        "k": 7
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "num": 20,
+        "k": 0
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "num": 1,
+        "k": 6
+      },
+      "expected": -1,
+      "name": "否定分支 · 5"
+    },
+    {
+      "input": {
+        "num": 10,
+        "k": 1
+      },
+      "expected": 10,
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 rest 的值是多少？",
+    "options": [
+      "40",
+      "49",
+      "41"
+    ],
+    "answer": 0,
+    "explanation": "个位每十项循环；只要最小和不超目标，差额可按整十补入。前一步 rest = 49，这一步 i = 2，rest = 40。"
+  }
+}

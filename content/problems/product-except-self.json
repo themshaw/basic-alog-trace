@@ -1,0 +1,144 @@
+{
+  "id": "product-except-self",
+  "number": 238,
+  "title": "除自身以外数组的乘积",
+  "englishTitle": "Product of Array Except Self",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "order": 1238,
+  "minutes": 30,
+  "description": "返回每个位置以外所有元素的乘积，不使用除法。输入可能含零和负数，要求线性时间。空数组返回空，单元素返回[1]。",
+  "story": "每个人的礼物总数来自左边所有人的贡献乘右边所有人的贡献，自己不参与。",
+  "intuition": "先把左侧前缀乘积写入答案，再用一个右侧累积值补上后缀乘积。",
+  "invariant": "第一轮out[i]不含nums[i]且只含左侧，第二轮再乘上不含自身的右侧。",
+  "walkthrough": [
+    {
+      "title": "存左积",
+      "text": "从左向右记录当前位置之前的乘积。"
+    },
+    {
+      "title": "补右积",
+      "text": "从右向左乘上当前位置之后的乘积。"
+    },
+    {
+      "title": "直接输出",
+      "text": "零无需特殊除法分支。"
+    }
+  ],
+  "pitfalls": [
+    "不能先乘上nums[i]再写答案，会包含自身。"
+  ],
+  "hints": [
+    "从左向右记录当前位置之前的乘积。",
+    "先把左侧前缀乘积写入答案，再用一个右侧累积值补上后缀乘积。"
+  ],
+  "quiz": {
+    "question": "为什么该方法能处理两个零？",
+    "options": [
+      "忽略所有零即可",
+      "零必须替换成1",
+      "前缀或后缀自然包含其他零，答案因此归零"
+    ],
+    "answer": 2,
+    "explanation": "前缀或后缀自然包含其他零，答案因此归零。第一轮out[i]不含nums[i]且只含左侧，第二轮再乘上不含自身的右侧。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)，不计输出",
+    "explanation": "两轮扫描，只有左右累积值；输出数组不算额外辅助空间。"
+  },
+  "constraints": [
+    "nums长度0到10000，所有前缀、后缀及答案乘积可用32位有符号整数表示。"
+  ],
+  "functionName": "productExceptSelf",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func productExceptSelf(nums []int) []int {\n    // 先定义状态的含义，再写更新步骤。\n    return []int{}\n}",
+  "referenceCode": "func productExceptSelf(nums []int) []int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tout := make([]int, len(nums))\n\t\tleft := 1\n\t\tfor i := 0; i < len(nums); i++ {\n\t\t\tout[i] = left\n\t\t\tleft *= nums[i]\n\n\t\t\ttrace(\"先保存当前位置左边的乘积\", map[string]any{\"array\": nums, \"auxiliary\": out, \"active\": []int{i}, \"variables\": map[string]any{\"prefix\": left}})\n\n\t\t}\n\t\tright := 1\n\t\tfor i := len(nums) - 1; i >= 0; i-- {\n\t\t\tout[i] *= right\n\t\t\tright *= nums[i]\n\n\t\t\ttrace(\"再乘上当前位置右边的乘积\", map[string]any{\"array\": nums, \"auxiliary\": out, \"active\": []int{i}, \"variables\": map[string]any{\"suffix\": right}})\n\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "name": "普通乘积",
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        24,
+        12,
+        8,
+        6
+      ]
+    },
+    {
+      "name": "单零",
+      "input": {
+        "nums": [
+          -1,
+          1,
+          0,
+          -3,
+          3
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        9,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "两个零",
+      "input": {
+        "nums": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": []
+      },
+      "expected": []
+    },
+    {
+      "name": "单元素空积",
+      "input": {
+        "nums": [
+          5
+        ]
+      },
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

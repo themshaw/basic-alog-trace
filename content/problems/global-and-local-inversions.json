@@ -1,0 +1,134 @@
+{
+  "id": "global-and-local-inversions",
+  "number": 775,
+  "title": "全局倒置与局部倒置",
+  "englishTitle": "Global and Local Inversions",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10775,
+  "description": "给出 0 至 n−1 的排列。所有逆序对的数量是否等于相邻逆序对的数量？逆序指左值大于右值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,0,2,4,3] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "排除距离至少为二的逆序对，问题就变成前缀最大值比较。",
+  "invariant": "检查位置 i 时只纳入下标不超过 i−2 的数；其中最大值比当前数大就存在多余的全局逆序。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,0,2,4,3]。排除距离至少为二的逆序对，问题就变成前缀最大值比较。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "检查位置 i 时只纳入下标不超过 i−2 的数；其中最大值比当前数大就存在多余的全局逆序。第 2 步结束时，hi = 1，i = 2，nums[i] = 2。先推算 nums[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,0] 时，答案为 false。不要把相邻元素也加入最大值，否则合法的局部逆序也会被拒绝。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "排除距离至少为二的逆序对，问题就变成前缀最大值比较。"
+  ],
+  "pitfalls": [
+    "不要把相邻元素也加入最大值，否则合法的局部逆序也会被拒绝。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "排除距离至少为二的逆序对，问题就变成前缀最大值比较。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func globalAndLocalInversions(nums []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func globalAndLocalInversions(nums []int) bool {\n\ttrace(\"开始：排除距离至少为二的逆序对，问题就变成前缀最大值比较。\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\thi := -1\n\t\tfor i := 2; i < len(nums); i++ {\n\t\t\thi = max(hi, nums[i-2])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，hi = %v，nums[i] = %v\", i, hi, nums[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"hi\": hi, \"nums[i]\": nums[i]}, \"array\": nums, \"active\": []int{i}})\n\t\t\tif hi > nums[i] {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：检查位置 i 时只纳入下标不超过 i−2 的数；其中最大值比当前数大就存在多余的全局逆序。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "globalAndLocalInversions",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      0,
+      2,
+      4,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          0,
+          2,
+          4,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          0
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          0,
+          1
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 nums[i] 的值是多少？",
+    "options": [
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "检查位置 i 时只纳入下标不超过 i−2 的数；其中最大值比当前数大就存在多余的全局逆序。前一步 nums[i] = 2，这一步 hi = 1，i = 3，nums[i] = 4。"
+  }
+}

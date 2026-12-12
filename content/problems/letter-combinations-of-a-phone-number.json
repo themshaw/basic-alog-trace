@@ -1,0 +1,125 @@
+{
+  "id": "letter-combinations-of-a-phone-number",
+  "number": 17,
+  "title": "电话号码的字母组合",
+  "englishTitle": "Letter Combinations of a Phone Number",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 8,
+  "minutes": 35,
+  "description": "数字 2..9 对应传统电话键盘字母：2=abc、3=def、4=ghi、5=jkl、6=mno、7=pqrs、8=tuv、9=wxyz。每位选一个字母，返回全部组合；空输入返回空列表。\n\n题号参考：https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+  "constraints": [
+    "digits 只含 ASCII 数字 2..9，长度 0..6。"
+  ],
+  "story": "每位数字是一排可选字母，从第一排到最后一排各拿一张卡。所有拿法形成不同的单词草稿。",
+  "intuition": "用数组按数字查对应字母，每个位置的候选独立。 递归下标 i 代表当前待填写的位置，把每个候选追加到 path 后递归 i+1。 i 等于数字串长度时保存完整字符串；字符串按值传入，返回后自然恢复父前缀。",
+  "invariant": "递归深度 i 时，path 恰好包含前 i 位数字各选出的一个字母。",
+  "walkthrough": [
+    {
+      "title": "固定键盘映射",
+      "text": "用数组按数字查对应字母，每个位置的候选独立。"
+    },
+    {
+      "title": "逐位选择字母",
+      "text": "递归下标 i 代表当前待填写的位置，把每个候选追加到 path 后递归 i+1。"
+    },
+    {
+      "title": "填满就记录",
+      "text": "i 等于数字串长度时保存完整字符串；字符串按值传入，返回后自然恢复父前缀。"
+    }
+  ],
+  "hints": [
+    "用数组按数字查对应字母，每个位置的候选独立。",
+    "递归下标 i 代表当前待填写的位置，把每个候选追加到 path 后递归 i+1。",
+    "递归深度 i 时，path 恰好包含前 i 位数字各选出的一个字母。"
+  ],
+  "pitfalls": [
+    "7 和 9 有四个候选，不能统一假设每键三个字母。",
+    "空输入按本合同返回 []，不是包含空字符串的列表。"
+  ],
+  "complexity": {
+    "time": "O(d·4^d)",
+    "space": "O(d²)",
+    "explanation": "d 为位数，最多 4^d 个结果；递归和构造前缀随位数增长，输出另计。 当前实现使用不可变字符串前缀，递归中各层前缀总长度最坏为深度平方；改用可撤销字符缓冲区可降至线性辅助空间。"
+  },
+  "functionName": "letterCombinationsOfAPhoneNumber",
+  "parameters": [
+    {
+      "name": "digits",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "starterCode": "func letterCombinationsOfAPhoneNumber(digits string) []string {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func letterCombinationsOfAPhoneNumber(digits string) []string {\n\ttrace(\"开始：用数组按数字查对应字母，每个位置的候选独立。\", map[string]any{\"variables\": map[string]any{\"digits\": digits}})\n\tanswer := solve(digits)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"digits\": digits}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(digits string) []string {\n\tans := []string{}\n\tif digits == \"\" {\n\t\treturn ans\n\t}\n\tkeys := []string{\"\", \"\", \"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"}\n\tvar dfs func(int, string)\n\tdfs = func(i int, path string) {\n\t\tif i == len(digits) {\n\t\t\tans = append(ans, path)\n\t\t\treturn\n\t\t}\n\t\tletters := keys[int(digits[i]-'0')]\n\t\tfor j := 0; j < len(letters); j++ {\n\t\t\tnext := path + string(letters[j])\n\t\t\ttrace(\"为当前数字选择一个字母\", map[string]any{\"path\": strings.Split(next, \"\"), \"variables\": map[string]any{\"digit\": string(digits[i]), \"position\": i, \"choices\": letters}})\n\t\t\tdfs(i+1, next)\n\t\t}\n\t}\n\tdfs(0, \"\")\n\treturn ans\n}",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "digits": "23"
+  },
+  "tests": [
+    {
+      "input": {
+        "digits": "23"
+      },
+      "expected": [
+        "ad",
+        "ae",
+        "af",
+        "bd",
+        "be",
+        "bf",
+        "cd",
+        "ce",
+        "cf"
+      ],
+      "name": "两位数字的笛卡尔积"
+    },
+    {
+      "input": {
+        "digits": ""
+      },
+      "expected": [],
+      "name": "空输入返回空列表"
+    },
+    {
+      "input": {
+        "digits": "7"
+      },
+      "expected": [
+        "p",
+        "q",
+        "r",
+        "s"
+      ],
+      "name": "四个字母按键"
+    },
+    {
+      "input": {
+        "digits": "22"
+      },
+      "expected": [
+        "aa",
+        "ab",
+        "ac",
+        "ba",
+        "bb",
+        "bc",
+        "ca",
+        "cb",
+        "cc"
+      ],
+      "name": "相同按键仍是独立位置"
+    }
+  ],
+  "quiz": {
+    "question": "数字 \"7\" 一共对应几个候选字母？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "7 对应 pqrs，共四个候选；9 也有四个。"
+  }
+}

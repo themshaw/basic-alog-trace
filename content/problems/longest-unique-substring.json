@@ -1,0 +1,107 @@
+{
+  "id": "longest-unique-substring",
+  "number": 3,
+  "title": "无重复字符的最长子串",
+  "englishTitle": "Longest Substring Without Repeating Characters",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 71,
+  "minutes": 25,
+  "description": "返回不含重复字符的最长连续子串长度。本练习将 Unicode 码点（Go rune）作为字符，长度也按码点计算。",
+  "constraints": [
+    "最多1000个Unicode码点，可为空；组合字符不合并为视觉字形",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "一排座位只能让每种编号的人出现一次，新来的人与旧人撞号，就从左边请人离开直到不撞号。",
+  "intuition": "窗口始终无重复。知道重复字符上次的位置，可以一次把左端跳到旧位置的下一格。",
+  "invariant": "处理 right 后，[left,right] 中所有码点互不重复，left 从不向后退。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 转成码点",
+      "text": "让下标与显示的字符一致。"
+    },
+    {
+      "title": "第2步 · 移走重复",
+      "text": "上次位置还在窗口内时，left=previous+1。"
+    },
+    {
+      "title": "第3步 · 登记和更新",
+      "text": "记下当前位置，用 right-left+1 更新最长长度。"
+    }
+  ],
+  "hints": [
+    "让下标与显示的字符一致。",
+    "窗口始终无重复。知道重复字符上次的位置，可以一次把左端跳到旧位置的下一格。"
+  ],
+  "pitfalls": [
+    "子串必须连续，不是任意挑选的子序列。",
+    "旧位置在窗口外时不能回退 left；中文不能用字节长度。"
+  ],
+  "quiz": {
+    "question": "扫描 abba 的最后一个 a，left 应如何变化？",
+    "options": [
+      "保持在第二个 b 的位置，不回退",
+      "回到第一个 b 的位置",
+      "回到0"
+    ],
+    "answer": 0,
+    "explanation": "旧 a 已在窗口外；回退会重新把两个 b 包进窗口。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "n 为码点数，U 为不同码点数；rune 转换另需 O(n) 空间。"
+  },
+  "functionName": "longestUniqueSubstring",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func longestUniqueSubstring(s string) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func longestUniqueSubstring(s string) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tchars := []rune(s)\n\tlast := map[rune]int{}\n\tleft, best := 0, 0\n\tfor right := range chars {\n\t\tc := chars[right]\n\n\t\tprevious, exists := last[c]\n\t\tif exists && previous >= left {\n\t\t\tleft = previous + 1\n\t\t\ttrace(fmt.Sprintf(\"字符%s上次在%d，仍在窗口内：left越过它到%d，排除重复\", string(c), previous, left), map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"previous\": previous}})\n\t\t} else {\n\t\t\ttrace(\"当前字符未在窗口中重复：left不动，旧记录在窗口外也不能令left回退\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"previous\": previous, \"seenBefore\": exists}})\n\t\t}\n\t\tlast[c] = right\n\t\tif right-left+1 > best {\n\t\t\tbest = right - left + 1\n\t\t}\n\t\ttrace(fmt.Sprintf(\"登记字符%s的最新位置%d；当前无重复窗口长度%d，历史最长%d\", string(c), right, right-left+1, best), map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"character\": string(c), \"previous\": previous, \"seen\": exists, \"length\": right - left + 1, \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "abcabcbb"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abcabcbb"
+      },
+      "expected": 3,
+      "name": "窗口多次收缩"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": 0,
+      "name": "空"
+    },
+    {
+      "input": {
+        "s": "abba"
+      },
+      "expected": 2,
+      "name": "左端不能回退"
+    },
+    {
+      "input": {
+        "s": "你好吗你"
+      },
+      "expected": 3,
+      "name": "Unicode码点"
+    },
+    {
+      "input": {
+        "s": "aaaa"
+      },
+      "expected": 1,
+      "name": "全相同"
+    }
+  ]
+}

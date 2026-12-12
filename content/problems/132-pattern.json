@@ -1,0 +1,131 @@
+{
+  "id": "132-pattern",
+  "number": 456,
+  "title": "132 模式",
+  "englishTitle": "132 Pattern",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 956,
+  "minutes": 40,
+  "description": "判断是否存在i<j<k且nums[i]<nums[k]<nums[j]。三个值不要求相邻。",
+  "constraints": [
+    "判断是否存在i<j<k且nums[i]<nums[k]<nums[j]。三个值不要求相邻。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "先从右侧寻找一对高低台阶3和2，再向左寻找比2还小的1。",
+  "intuition": "从右往左维护递减栈；被较大值弹出的最大值是合法的2候选。",
+  "invariant": "third保存右侧某个3后面的最大合法2，栈保持待配对的递减3候选。",
+  "walkthrough": [
+    {
+      "title": "逆向扫描",
+      "text": "先处理未来的k和j。"
+    },
+    {
+      "title": "更新中值",
+      "text": "当前值大于栈顶，弹出的值可担当2。"
+    },
+    {
+      "title": "找到小值",
+      "text": "若当前值小于已存在的2，三元关系成立。"
+    }
+  ],
+  "hints": [
+    "先处理未来的k和j。",
+    "当前值大于栈顶，弹出的值可担当2。"
+  ],
+  "pitfalls": [
+    "三个下标有顺序，不能直接排序。",
+    "相等值不满足严格132关系。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个值进出栈各一次。"
+  },
+  "functionName": "exercise456",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func exercise456(nums []int) bool {\n // 先明确结构的不变量，再实现更新步骤。\n return false\n}",
+  "referenceCode": "func exercise456(nums []int) bool {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) bool {\n\ts := []int{}\n\tthird := 0\n\thave := false\n\tfor i := len(nums) - 1; i >= 0; i-- {\n\t\tx := nums[i]\n\t\tif have && x < third {\n\t\t\treturn true\n\t\t}\n\t\tfor len(s) > 0 && x > s[len(s)-1] {\n\t\t\tthird = s[len(s)-1]\n\t\t\thave = true\n\t\t\ts = s[:len(s)-1]\n\t\t}\n\t\ts = append(s, x)\n\t\ttrace(\"右侧已形成可用的3和2候选\", map[string]any{\"array\": nums, \"stack\": s, \"pointers\": map[string]int{\"i\": i}, \"variables\": map[string]any{\"hasMiddle\": have, \"middle\": third}})\n\t}\n\treturn false\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "nums": [
+      3,
+      1,
+      4,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      "expected": true,
+      "name": "1小于2小于4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": false,
+      "name": "单调递增"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "包含负数"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": false,
+      "name": "严格不等"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": false,
+      "name": "空"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "third保存右侧某个3后面的最大合法2，栈保持待配对的递减3候选。",
+      "三个下标有顺序，不能直接排序。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "从右往左维护递减栈；被较大值弹出的最大值是合法的2候选。 third保存右侧某个3后面的最大合法2，栈保持待配对的递减3候选。"
+  }
+}

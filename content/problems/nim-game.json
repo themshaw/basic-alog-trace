@@ -1,0 +1,109 @@
+{
+  "id": "nim-game",
+  "number": 292,
+  "title": "Nim 游戏",
+  "englishTitle": "Nim Game",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10292,
+  "description": "一堆 n 块石子，n 为正数。两人轮流拿一到三块，拿到最后一块者获胜。都最优时先手能否获胜？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 6 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "将石子每四块分为一组，先拿掉不足一组的余数。",
+  "invariant": "剩下整组时，对方拿几块就补足四块，这样每轮能回到整组。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 6。将石子每四块分为一组，先拿掉不足一组的余数。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "剩下整组时，对方拿几块就补足四块，这样每轮能回到整组。第 1 步结束时，n = 6。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 true。若开局就是四的倍数，补足四块的主动权在对方。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "将石子每四块分为一组，先拿掉不足一组的余数。"
+  ],
+  "pitfalls": [
+    "若开局就是四的倍数，补足四块的主动权在对方。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "将石子每四块分为一组，先拿掉不足一组的余数。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func canWinNim(n int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func canWinNim(n int) bool {\n\ttrace(\"开始：将石子每四块分为一组，先拿掉不足一组的余数。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tr := n % 4\n\t\ttrace(fmt.Sprintf(\"规模 = %v，右界 = %v\", n, r), map[string]any{\"variables\": map[string]any{\"n\": n, \"r\": r}})\n\t\treturn r != 0\n\t}()\n\ttrace(\"完成：剩下整组时，对方拿几块就补足四块，这样每轮能回到整组。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "canWinNim",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 6
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "n": 12
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 r 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "剩下整组时，对方拿几块就补足四块，这样每轮能回到整组。这一步 n = 6，r = 2。"
+  }
+}

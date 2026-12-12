@@ -1,0 +1,128 @@
+{
+  "id": "middle-node",
+  "number": 876,
+  "title": "链表的中间结点",
+  "englishTitle": "Middle of the Linked List",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "order": 95,
+  "minutes": 15,
+  "description": "返回链表的中间节点，并以从该节点开始的后缀数组展示。长度为偶数时选择靠后的那个中间节点；空链表返回空。",
+  "constraints": [
+    "无环链表，允许空；偶数长度返回第二个中点",
+    "head 的元素/节点数不超过 1000"
+  ],
+  "story": "两人同时沿路出发，一人每次走一步，一人每次走两步；快者到终点时慢者走了一半。",
+  "intuition": "用快慢速度关系找中点，不需要预先知道链表长度。",
+  "invariant": "每轮后 slow 前进 t 步，fast 前进2t步，快指针决定何时停止。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 同头起步",
+      "text": "slow与fast都从head开始。"
+    },
+    {
+      "title": "第2步 · 双速推进",
+      "text": "fast及其Next存在时，慢走一步快走两步。"
+    },
+    {
+      "title": "第3步 · 读取慢者",
+      "text": "快者不能再走两步时，slow就是约定中点。"
+    }
+  ],
+  "hints": [
+    "slow与fast都从head开始。",
+    "用快慢速度关系找中点，不需要预先知道链表长度。"
+  ],
+  "pitfalls": [
+    "只检查 fast 不检查 fast.Next 会访问空指针。",
+    "偶数长度不同初始化会影响选前中点还是后中点。"
+  ],
+  "quiz": {
+    "question": "长度4时慢指针最终在第几个节点？",
+    "options": [
+      "第3个",
+      "第2个",
+      "第4个"
+    ],
+    "answer": 0,
+    "explanation": "两轮后慢者从第1个到第3个，正是后一个中点。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "快指针遍历全链，慢指针走约一半。"
+  },
+  "functionName": "middleNode",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func middleNode(head *ListNode) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func middleNode(head *ListNode) *ListNode {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(head)})\n\tslow, fast := head, head\n\tstep := 0\n\tfor fast != nil && fast.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next.Next\n\t\tstep++\n\t\ttrace(\"慢走一步，快走两步\", map[string]any{\"array\": listValues(head), \"pointers\": map[string]int{\"slow\": step, \"fast\": 2 * step}, \"variables\": map[string]any{\"slowSteps\": step}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(slow), \"result\": listValues(slow)})\n\treturn slow\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": [
+        3,
+        4,
+        5
+      ],
+      "name": "奇数中点"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        3,
+        4
+      ],
+      "name": "偶数后中点"
+    },
+    {
+      "input": {
+        "head": [
+          9
+        ]
+      },
+      "expected": [
+        9
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": [],
+      "name": "空"
+    }
+  ]
+}

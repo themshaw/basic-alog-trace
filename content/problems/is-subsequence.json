@@ -1,0 +1,116 @@
+{
+  "id": "is-subsequence",
+  "number": 392,
+  "title": "判断子序列",
+  "englishTitle": "Is Subsequence",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 1392,
+  "minutes": 18,
+  "description": "判断能否从t中删除部分字符而不改变剩余字符顺序，得到s。子序列不要求连续。",
+  "story": "在一串路标中按顺序寻找行程要求，可以跳过无关路标，但不能回头。",
+  "intuition": "匹配到当前需要字符就推进s指针，否则只推进t。",
+  "invariant": "s[:i]已经按顺序匹配到t扫描过的部分。",
+  "walkthrough": [
+    {
+      "title": "指向需求",
+      "text": "i指向s里下一个需要的字符。"
+    },
+    {
+      "title": "扫描候选",
+      "text": "遍历t，遇到匹配就推进i。"
+    },
+    {
+      "title": "核对完成",
+      "text": "i到达s结尾即匹配全部需求。"
+    }
+  ],
+  "pitfalls": [
+    "子序列允许跳过字符，但不允许改变顺序。"
+  ],
+  "hints": [
+    "i指向s里下一个需要的字符。",
+    "匹配到当前需要字符就推进s指针，否则只推进t。"
+  ],
+  "quiz": {
+    "question": "为什么第一次匹配到字符就可以使用？",
+    "options": [
+      "子序列必须连续",
+      "更早匹配给后面的字符留下最多空间",
+      "每个字符只出现一次"
+    ],
+    "answer": 1,
+    "explanation": "更早匹配给后面的字符留下最多空间。s[:i]已经按顺序匹配到t扫描过的部分。"
+  },
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "扫描t一次，s指针只向前；只用两个位置。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。",
+    "t为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "isSubsequence",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func isSubsequence(s string, t string) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func isSubsequence(s string, t string) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() bool {\n\t\ti := 0\n\t\tfor j := 0; j < len(t); j++ {\n\t\t\tif i < len(s) && s[i] == t[j] {\n\t\t\t\ti++\n\t\t\t}\n\n\t\t\ttrace(\"扫描文本并尽早满足下一个字符\", map[string]any{\"array\": strings.Split(t, \"\"), \"active\": []int{j}, \"variables\": map[string]any{\"matched\": i, \"needed\": len(s)}})\n\n\t\t}\n\t\treturn i == len(s)\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "abc",
+    "t": "ahbgdc"
+  },
+  "tests": [
+    {
+      "name": "可跳跃匹配",
+      "input": {
+        "s": "abc",
+        "t": "ahbgdc"
+      },
+      "expected": true
+    },
+    {
+      "name": "缺字符",
+      "input": {
+        "s": "axc",
+        "t": "ahbgdc"
+      },
+      "expected": false
+    },
+    {
+      "name": "空需求",
+      "input": {
+        "s": "",
+        "t": "abc"
+      },
+      "expected": true
+    },
+    {
+      "name": "空候选",
+      "input": {
+        "s": "abc",
+        "t": ""
+      },
+      "expected": false
+    },
+    {
+      "name": "顺序不允许倒置",
+      "input": {
+        "s": "ba",
+        "t": "ab"
+      },
+      "expected": false
+    }
+  ]
+}

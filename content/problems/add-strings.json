@@ -1,0 +1,120 @@
+{
+  "id": "add-strings",
+  "number": 415,
+  "title": "字符串相加",
+  "englishTitle": "Add Strings",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10415,
+  "description": "把两个没有多余前导零的非负十进制整数字符串相加，不将整个字符串转为数字。返回十进制和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 num1 = \"456\"，num2 = \"77\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "从个位向左模拟竖式，逐位算出余数和进位。",
+  "invariant": "已经生成的低位不会再改变，未处理部分只需接收上一轮的进位。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num1 = \"456\"，num2 = \"77\"。从个位向左模拟竖式，逐位算出余数和进位。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "已经生成的低位不会再改变，未处理部分只需接收上一轮的进位。第 3 步结束时，c = 1，string(out) = \"33\"，sum = 13。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"533\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num1 = \"0\"，num2 = \"0\" 时，答案为 \"0\"。两个字符串都耗尽时，最后的进位仍可能贡献一个最高位。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "从个位向左模拟竖式，逐位算出余数和进位。"
+  ],
+  "pitfalls": [
+    "两个字符串都耗尽时，最后的进位仍可能贡献一个最高位。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "从个位向左模拟竖式，逐位算出余数和进位。按这一路径，时间为 O(m+n)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func addStrings(num1 string, num2 string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func addStrings(num1 string, num2 string) string {\n\ttrace(\"开始：从个位向左模拟竖式，逐位算出余数和进位。\", map[string]any{\"array\": strings.Split(num1, \"\")})\n\tanswer := func() string {\n\t\ti, j, c := len(num1)-1, len(num2)-1, 0\n\t\tout := []byte{}\n\t\tfor i >= 0 || j >= 0 || c > 0 {\n\t\t\tsum := c\n\t\t\tif i >= 0 {\n\t\t\t\tsum += int(num1[i] - 48)\n\t\t\t\ti--\n\t\t\t}\n\t\t\tif j >= 0 {\n\t\t\t\tsum += int(num2[j] - 48)\n\t\t\t\tj--\n\t\t\t}\n\t\t\tout = append(out, byte(sum%10)+48)\n\t\t\tc = sum / 10\n\t\t\ttrace(fmt.Sprintf(\"和 = %v，c = %v，string(out) = %v\", sum, c, string(out)), map[string]any{\"variables\": map[string]any{\"sum\": sum, \"c\": c, \"string(out)\": string(out)}, \"array\": strings.Split(num1, \"\")})\n\t\t}\n\t\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\t\tout[l], out[r] = out[r], out[l]\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：已经生成的低位不会再改变，未处理部分只需接收上一轮的进位。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "addStrings",
+  "parameters": [
+    {
+      "name": "num1",
+      "goType": "string"
+    },
+    {
+      "name": "num2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num1": "456",
+    "num2": "77"
+  },
+  "tests": [
+    {
+      "input": {
+        "num1": "456",
+        "num2": "77"
+      },
+      "expected": "533",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num1": "0",
+        "num2": "0"
+      },
+      "expected": "0",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num1": "9",
+        "num2": "1"
+      },
+      "expected": "10",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "num1": "100",
+        "num2": "1"
+      },
+      "expected": "101",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "num1": "8",
+        "num2": "999"
+      },
+      "expected": "1007",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sum 的值是多少？",
+    "options": [
+      "13",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "已经生成的低位不会再改变，未处理部分只需接收上一轮的进位。前一步 sum = 13，这一步 c = 0，string(out) = \"335\"，sum = 5。"
+  }
+}

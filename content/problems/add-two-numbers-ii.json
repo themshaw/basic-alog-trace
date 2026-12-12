@@ -1,0 +1,174 @@
+{
+  "id": "add-two-numbers-ii",
+  "number": 445,
+  "title": "两数相加 II",
+  "englishTitle": "Add Two Numbers II",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10445,
+  "description": "两条非空链表从最高位到最低位记录十进制非负整数，除零外没有前导零。保持原链不变，返回同样格式的和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 l1 = [7,2,4,3]，l2 = [5,6,4] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "把两条链的位值分别入栈，每次从栈尾取低位相加，新算出的位插到结果链首。",
+  "invariant": "结果链始终按从高到低排列已经算好的各位，进位留给下一轮。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "l1 = [7,2,4,3]，l2 = [5,6,4]。把两条链的位值分别入栈，每次从栈尾取低位相加，新算出的位插到结果链首。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "结果链始终按从高到低排列已经算好的各位，进位留给下一轮。第 3 步结束时，carry = 1，encodeList(head) = [0,7]，s = 10。先推算 s，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [7,8,0,7]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "l1 = [0]，l2 = [0] 时，答案为 [0]。两个栈都空时仍要处理最后一位进位。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "把两条链的位值分别入栈，每次从栈尾取低位相加，新算出的位插到结果链首。"
+  ],
+  "pitfalls": [
+    "两个栈都空时仍要处理最后一位进位。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "把两条链的位值分别入栈，每次从栈尾取低位相加，新算出的位插到结果链首。按这一路径，时间为 O(m+n)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func addTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func addTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode {\n\ttrace(\"开始：把两条链的位值分别入栈，每次从栈尾取低位相加，新算出的位插到结果链首。\", map[string]any{\"array\": encodeList(l1)})\n\tanswer := func() *ListNode {\n\t\ta, b := []int{}, []int{}\n\t\tfor p := l1; p != nil; p = p.Next {\n\t\t\ta = append(a, p.Val)\n\t\t}\n\t\tfor p := l2; p != nil; p = p.Next {\n\t\t\tb = append(b, p.Val)\n\t\t}\n\t\tcarry := 0\n\t\tvar head *ListNode\n\t\tfor len(a)+len(b) > 0 || carry != 0 {\n\t\t\ts := carry\n\t\t\tif n := len(a); n > 0 {\n\t\t\t\ts += a[n-1]\n\t\t\t\ta = a[:n-1]\n\t\t\t}\n\t\t\tif n := len(b); n > 0 {\n\t\t\t\ts += b[n-1]\n\t\t\t\tb = b[:n-1]\n\t\t\t}\n\t\t\thead = &ListNode{Val: s % 10, Next: head}\n\t\t\tcarry = s / 10\n\t\t\ttrace(fmt.Sprintf(\"s = %v，carry = %v，encodeList(head) = %v\", s, carry, encodeList(head)), map[string]any{\"variables\": map[string]any{\"s\": s, \"carry\": carry, \"encodeList(head)\": encodeList(head)}, \"array\": encodeList(l1)})\n\t\t}\n\t\treturn head\n\t}()\n\ttrace(\"完成：结果链始终按从高到低排列已经算好的各位，进位留给下一轮。\", map[string]any{\"result\": encodeList(answer), \"array\": encodeList(answer)})\n\treturn answer\n}",
+  "functionName": "addTwoNumbers",
+  "parameters": [
+    {
+      "name": "l1",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "l2",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "l1": [
+      7,
+      2,
+      4,
+      3
+    ],
+    "l2": [
+      5,
+      6,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "l1": [
+          7,
+          2,
+          4,
+          3
+        ],
+        "l2": [
+          5,
+          6,
+          4
+        ]
+      },
+      "expected": [
+        7,
+        8,
+        0,
+        7
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "l1": [
+          0
+        ],
+        "l2": [
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "l1": [
+          9
+        ],
+        "l2": [
+          1
+        ]
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "l1": [
+          1,
+          0
+        ],
+        "l2": [
+          9,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "l1": [
+          2,
+          3
+        ],
+        "l2": [
+          5
+        ]
+      },
+      "expected": [
+        2,
+        8
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 s 的值是多少？",
+    "options": [
+      "10",
+      "9",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "结果链始终按从高到低排列已经算好的各位，进位留给下一轮。前一步 s = 10，这一步 carry = 0，encodeList(head) = [8,0,7]，s = 8。"
+  }
+}

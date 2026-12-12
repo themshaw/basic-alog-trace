@@ -1,0 +1,101 @@
+{
+  "id": "decode-string",
+  "number": 394,
+  "title": "字符串解码",
+  "englishTitle": "Decode String",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 116,
+  "minutes": 25,
+  "description": "把 k[内容] 展开为内容重复 k 次，内容可以嵌套编码。例如2[a3[b]]表示两份abbb。",
+  "constraints": [
+    "编码有效；普通字符仅ASCII小写字母，次数为正整数",
+    "展开结果长度不超过10000；数字只表示重复次数",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "遇到一个套盒先暂停外层包装，记住外层已完成内容和重复次数，内层做完再取回来继续。",
+  "intuition": "栈保存被暂停的外层上下文；右括号意味着内层完成，可以重复后接回外层。",
+  "invariant": "current 是当前最内层已经解码的内容，栈保存每层尚未恢复的外层前缀与次数。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 读完整数字",
+      "text": "number=number*10+digit，支持多位次数。"
+    },
+    {
+      "title": "第2步 · 左括号入栈",
+      "text": "保存current和number，然后清空处理内层。"
+    },
+    {
+      "title": "第3步 · 右括号恢复",
+      "text": "弹出外层前缀，拼接重复后的current。"
+    }
+  ],
+  "hints": [
+    "number=number*10+digit，支持多位次数。",
+    "栈保存被暂停的外层上下文；右括号意味着内层完成，可以重复后接回外层。"
+  ],
+  "pitfalls": [
+    "多位次数不能只保留最后一位。",
+    "每次进入新层要重置number和current。"
+  ],
+  "quiz": {
+    "question": "进入3[之前为什么保存已有current？",
+    "options": [
+      "因为已有内容应该丢弃",
+      "因为所有层重复次数相同",
+      "内层结束后要把结果接回外层前缀"
+    ],
+    "answer": 2,
+    "explanation": "嵌套会暂停外层处理，栈承担保存与恢复上下文的职责。"
+  },
+  "complexity": {
+    "time": "O(nL)",
+    "space": "O(n+L)",
+    "explanation": "L为输出长度；此入门实现用不可变字符串拼接，最坏反复复制，保守上界O(nL)。"
+  },
+  "functionName": "decodeString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func decodeString(s string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func decodeString(s string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tcounts := []int{}\n\tprefixes := []string{}\n\tcurrent := \"\"\n\tnumber := 0\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c >= '0' && c <= '9' {\n\t\t\tnumber = number*10 + int(c-'0')\n\t\t} else if c == '[' {\n\t\t\tcounts = append(counts, number)\n\t\t\tprefixes = append(prefixes, current)\n\t\t\tnumber = 0\n\t\t\tcurrent = \"\"\n\t\t} else if c == ']' {\n\t\t\tlast := len(counts) - 1\n\t\t\tcurrent = prefixes[last] + strings.Repeat(current, counts[last])\n\t\t\tcounts = counts[:last]\n\t\t\tprefixes = prefixes[:last]\n\t\t} else {\n\t\t\tcurrent += string(c)\n\t\t}\n\t\ttrace(\"按括号层次保存或恢复解码上下文\", map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": counts, \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"decoded\": current, \"pendingNumber\": number, \"outerPrefixes\": prefixes}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": current})\n\treturn current\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "2[a3[b]]"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "2[a3[b]]"
+      },
+      "expected": "abbbabbb",
+      "name": "嵌套"
+    },
+    {
+      "input": {
+        "s": "10[x]"
+      },
+      "expected": "xxxxxxxxxx",
+      "name": "多位次数"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": "abc",
+      "name": "普通文本"
+    },
+    {
+      "input": {
+        "s": "2[ab]c"
+      },
+      "expected": "ababc",
+      "name": "尾部文字"
+    }
+  ]
+}

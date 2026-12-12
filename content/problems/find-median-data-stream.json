@@ -1,0 +1,141 @@
+{
+  "id": "find-median-data-stream",
+  "number": 295,
+  "title": "数据流的中位数",
+  "englishTitle": "Find Median from Data Stream",
+  "topic": "heap",
+  "difficulty": "hard",
+  "order": 795,
+  "minutes": 55,
+  "description": "依次插入nums中的值，每次插入后返回当前全部值的中位数，偶数个取中间两值平均。",
+  "constraints": [
+    "nums可为空；值绝对值≤1000000，返回每个非空前缀的中位数。"
+  ],
+  "story": "两堆货物分成较小半和较大半，只需看两堆交界的顶层。",
+  "intuition": "小半用最大堆，大半用最小堆；保持大小差最多1且小半不少于大半。",
+  "invariant": "小半所有值≤大半所有值，小半大小等于大半或多1。",
+  "walkthrough": [
+    {
+      "title": "分配新值",
+      "text": "与小半最大值比较决定进入哪堆。"
+    },
+    {
+      "title": "平衡数量",
+      "text": "把多的一堆顶元素移到另一堆。"
+    },
+    {
+      "title": "读取边界",
+      "text": "奇数读小半堆顶，偶数取两顶平均。"
+    }
+  ],
+  "hints": [
+    "与小半最大值比较决定进入哪堆。",
+    "把多的一堆顶元素移到另一堆。"
+  ],
+  "pitfalls": [
+    "两个堆不能都用最小堆。",
+    "先转float64再求平均避免整数除法截断。"
+  ],
+  "complexity": {
+    "time": "每次 O(log n)",
+    "space": "O(n)",
+    "explanation": "插入和重平衡执行常数次堆操作。"
+  },
+  "functionName": "exercise295",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]float64",
+  "judgeMode": "float",
+  "starterCode": "func exercise295(nums []int) []float64 {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise295(nums []int) []float64 {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) []float64 {\n\tlo, hi := &NumHeap{Max: true}, &NumHeap{}\n\tout := []float64{}\n\tfor _, v := range nums {\n\t\tif lo.Len() == 0 || v <= lo.A[0] {\n\t\t\theap.Push(lo, v)\n\t\t} else {\n\t\t\theap.Push(hi, v)\n\t\t}\n\t\tif lo.Len() < hi.Len() {\n\t\t\theap.Push(lo, heap.Pop(hi))\n\t\t}\n\t\tif lo.Len() > hi.Len()+1 {\n\t\t\theap.Push(hi, heap.Pop(lo))\n\t\t}\n\t\tmedian := float64(lo.A[0])\n\t\tif lo.Len() == hi.Len() {\n\t\t\tmedian = (float64(lo.A[0]) + float64(hi.A[0])) / 2\n\t\t}\n\t\tout = append(out, median)\n\t\ttrace(\"两堆数量平衡，边界决定中位数\", map[string]any{\"array\": lo.A, \"auxiliary\": hi.A, \"variables\": map[string]any{\"median\": median}, \"result\": out})\n\t}\n\treturn out\n}\n\ntype NumHeap struct {\n\tA   []int\n\tMax bool\n}\n\nfunc (h NumHeap) Len() int { return len(h.A) }\nfunc (h NumHeap) Less(i, j int) bool {\n\tif h.Max {\n\t\treturn h.A[i] > h.A[j]\n\t}\n\treturn h.A[i] < h.A[j]\n}\nfunc (h NumHeap) Swap(i, j int) { h.A[i], h.A[j] = h.A[j], h.A[i] }\nfunc (h *NumHeap) Push(x any)   { h.A = append(h.A, x.(int)) }\nfunc (h *NumHeap) Pop() any     { n := len(h.A); v := h.A[n-1]; h.A = h.A[:n-1]; return v }\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        1,
+        1.5,
+        2,
+        2.5
+      ],
+      "name": "每次插入后查询"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空流"
+    },
+    {
+      "input": {
+        "nums": [
+          5
+        ]
+      },
+      "expected": [
+        5
+      ],
+      "name": "单值"
+    },
+    {
+      "input": {
+        "nums": [
+          -3,
+          -1,
+          -2
+        ]
+      },
+      "expected": [
+        -3,
+        -2,
+        -2
+      ],
+      "name": "负数"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        2,
+        2
+      ],
+      "name": "重复"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "两个堆不能都用最小堆。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "小半所有值≤大半所有值，小半大小等于大半或多1。"
+    ],
+    "answer": 2,
+    "explanation": "小半用最大堆，大半用最小堆；保持大小差最多1且小半不少于大半。 小半所有值≤大半所有值，小半大小等于大半或多1。"
+  }
+}

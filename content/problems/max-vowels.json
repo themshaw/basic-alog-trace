@@ -1,0 +1,109 @@
+{
+  "id": "max-vowels",
+  "number": 1456,
+  "title": "定长子串中元音的最大数目",
+  "englishTitle": "Maximum Number of Vowels in a Substring of Given Length",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 74,
+  "minutes": 25,
+  "description": "在长度恰好为 k 的连续子串中，返回最多元音字母数量。元音为 a、e、i、o、u。",
+  "constraints": [
+    "s 只含ASCII小写英文字母；1<=k<=len(s)",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "拿一个固定宽度的取景框沿字母排移动，数框里有几颗元音星星。",
+  "intuition": "只需追踪进窗和出窗字符是否是元音，不必重数整个窗口。",
+  "invariant": "count 是当前窗口元音数；窗口形成后 best 保存已见最大值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 右端进入",
+      "text": "是元音则 count 加一。"
+    },
+    {
+      "title": "第2步 · 左端离开",
+      "text": "窗口超过k时，扣掉离开的元音。"
+    },
+    {
+      "title": "第3步 · 记录满窗",
+      "text": "已有k个字符时才更新 best。"
+    }
+  ],
+  "hints": [
+    "是元音则 count 加一。",
+    "只需追踪进窗和出窗字符是否是元音，不必重数整个窗口。"
+  ],
+  "pitfalls": [
+    "辅音不改变计数，不能无条件加减。",
+    "这里只处理小写ASCII字节，不能直接套到所有语言元音。"
+  ],
+  "quiz": {
+    "question": "出窗字符是 b 时 count 应怎样变？",
+    "options": [
+      "减1",
+      "清零",
+      "不变"
+    ],
+    "answer": 2,
+    "explanation": "计数只描述元音，辅音进出都不影响它。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个字节最多检查两次。"
+  },
+  "functionName": "maxVowels",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maxVowels(s string, k int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func maxVowels(s string, k int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tvowel := func(c byte) bool { return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' }\n\tcount, best := 0, 0\n\tfor right := 0; right < len(s); right++ {\n\t\tif vowel(s[right]) {\n\t\t\tcount++\n\t\t}\n\t\tif right >= k && vowel(s[right-k]) {\n\t\t\tcount--\n\t\t}\n\t\tif right >= k-1 && count > best {\n\t\t\tbest = count\n\t\t}\n\t\tleft := right - k + 1\n\t\tif left < 0 {\n\t\t\tleft = 0\n\t\t}\n\t\ttrace(\"仅更新进出窗口的元音贡献\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"vowels\": count, \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "abciiidef",
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abciiidef",
+        "k": 3
+      },
+      "expected": 3,
+      "name": "连续元音"
+    },
+    {
+      "input": {
+        "s": "rhythm",
+        "k": 2
+      },
+      "expected": 0,
+      "name": "无元音"
+    },
+    {
+      "input": {
+        "s": "aeiou",
+        "k": 2
+      },
+      "expected": 2,
+      "name": "全元音"
+    },
+    {
+      "input": {
+        "s": "a",
+        "k": 1
+      },
+      "expected": 1,
+      "name": "单字母"
+    }
+  ]
+}

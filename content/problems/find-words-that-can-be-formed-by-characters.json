@@ -1,0 +1,142 @@
+{
+  "id": "find-words-that-can-be-formed-by-characters",
+  "number": 1160,
+  "title": "拼写单词",
+  "englishTitle": "Find Words That Can Be Formed by Characters",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11160,
+  "description": "words 和 chars 都只含小写字母。每个词单独使用一份 chars，每个位置最多使用一次。返回可拼出的全部单词长度之和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"cat\",\"bt\",\"hat\",\"tree\"]，chars = \"atach\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先统计字符库存。检查每个单词时复制库存，逐个字符扣减。",
+  "invariant": "只要某种字母库存变负，这个单词就无法拼成；其他词仍从完整库存开始。L 为总字符数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"cat\",\"bt\",\"hat\",\"tree\"]，chars = \"atach\"。先统计字符库存。检查每个单词时复制库存，逐个字符扣减。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "只要某种字母库存变负，这个单词就无法拼成；其他词仍从完整库存开始。L 为总字符数。第 3 步结束时，ans = 3，ok = false，w = \"bt\"。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"hello\",\"world\",\"leetcode\"]，chars = \"welldonehoneyr\" 时，答案为 10。可拼的重复单词也要分别贡献长度。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先统计字符库存。检查每个单词时复制库存，逐个字符扣减。"
+  ],
+  "pitfalls": [
+    "可拼的重复单词也要分别贡献长度。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(1)",
+    "explanation": "先统计字符库存。检查每个单词时复制库存，逐个字符扣减。按这一路径，时间为 O(L)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findWordsThatCanBeFormedByCharacters(words []string, chars string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findWordsThatCanBeFormedByCharacters(words []string, chars string) int {\n\ttrace(\"开始：先统计字符库存。检查每个单词时复制库存，逐个字符扣减。\", map[string]any{\"array\": words})\n\tanswer := func() int {\n\t\tvar stock [26]int\n\t\tfor _, c := range chars {\n\t\t\tstock[c-'a']++\n\t\t}\n\t\tans := 0\n\t\tfor _, w := range words {\n\t\t\ta := stock\n\t\t\tok := true\n\t\t\tfor _, c := range w {\n\t\t\t\ta[c-'a']--\n\t\t\t\tif a[c-'a'] < 0 {\n\t\t\t\t\tok = false\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t\tif ok {\n\t\t\t\tans += len(w)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"w = %v，条件成立 = %v，答案 = %v\", w, ok, ans), map[string]any{\"variables\": map[string]any{\"w\": w, \"ok\": ok, \"ans\": ans}, \"array\": words})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：只要某种字母库存变负，这个单词就无法拼成；其他词仍从完整库存开始。L 为总字符数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findWordsThatCanBeFormedByCharacters",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    },
+    {
+      "name": "chars",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "words": [
+      "cat",
+      "bt",
+      "hat",
+      "tree"
+    ],
+    "chars": "atach"
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "cat",
+          "bt",
+          "hat",
+          "tree"
+        ],
+        "chars": "atach"
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "hello",
+          "world",
+          "leetcode"
+        ],
+        "chars": "welldonehoneyr"
+      },
+      "expected": 10,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "a",
+          "a"
+        ],
+        "chars": "a"
+      },
+      "expected": 2,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "abc"
+        ],
+        "chars": "ab"
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "aa",
+          "a"
+        ],
+        "chars": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "7",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "只要某种字母库存变负，这个单词就无法拼成；其他词仍从完整库存开始。L 为总字符数。前一步 ans = 3，这一步 ok = true，w = \"hat\"，ans = 6。"
+  }
+}

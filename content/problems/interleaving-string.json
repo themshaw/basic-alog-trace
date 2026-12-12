@@ -1,0 +1,126 @@
+{
+  "id": "interleaving-string",
+  "number": 97,
+  "title": "交错字符串",
+  "englishTitle": "Interleaving String",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1097,
+  "minutes": 30,
+  "description": "判断s3能否由s1和s2的所有字符交错组成，且分别保持s1、s2内部的先后顺序。",
+  "story": "两队人合并排队，可以从任意队头选人，但不能让队内后面的人越过前面的人。",
+  "intuition": "走到状态(i,j)说明已从第一串取i个、第二串取j个；接下来要匹配s3[i+j]。",
+  "invariant": "dp[i][j]仅表示两个前缀能否恰好组成第三串的前i+j个字符。",
+  "walkthrough": [
+    {
+      "title": "先检查总长度",
+      "text": "长度不相等直接失败。"
+    },
+    {
+      "title": "设置空前缀",
+      "text": "dp[0][0]为真。"
+    },
+    {
+      "title": "分别尝试两个来源",
+      "text": "上方状态接s1字符或左方状态接s2字符。"
+    }
+  ],
+  "hints": [
+    "长度不相等直接失败。",
+    "走到状态(i,j)说明已从第一串取i个、第二串取j个；接下来要匹配s3[i+j]。"
+  ],
+  "pitfalls": [
+    "只比较字符计数无法保留各自顺序。",
+    "用贪心固定优先取某串，遇重复字符可能走入死路。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "二维前缀可达性覆盖每种已消费长度。"
+  },
+  "constraints": [
+    "s1和s2为ASCII，各长度≤100；s3长度≤200"
+  ],
+  "functionName": "interleavingString",
+  "parameters": [
+    {
+      "name": "s1",
+      "goType": "string"
+    },
+    {
+      "name": "s2",
+      "goType": "string"
+    },
+    {
+      "name": "s3",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func interleavingString(s1 string, s2 string, s3 string) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func interleavingString(s1 string, s2 string, s3 string) bool {\n\ttrace(\"开始：长度不相等直接失败。\", map[string]any{\"array\": strings.Split(s1, \"\")})\n\tanswer := solve(s1, s2, s3)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s1, s2, s3 string) bool {\n\tm, n := len(s1), len(s2)\n\tif m+n != len(s3) {\n\t\treturn false\n\t}\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tdp[0][0] = 1\n\tfor i := 0; i <= m; i++ {\n\t\tfor j := 0; j <= n; j++ {\n\t\t\tif i > 0 && dp[i-1][j] == 1 && s1[i-1] == s3[i+j-1] {\n\t\t\t\tdp[i][j] = 1\n\t\t\t}\n\t\t\tif j > 0 && dp[i][j-1] == 1 && s2[j-1] == s3[i+j-1] {\n\t\t\t\tdp[i][j] = 1\n\t\t\t}\n\t\t\ttrace(\"从两个来源检查能否拼出当前前缀\", map[string]any{\"matrix\": dp, \"cell\": []int{i, j}})\n\t\t}\n\t}\n\treturn dp[m][n] == 1\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "s1": "ab",
+    "s2": "cd",
+    "s3": "acbd"
+  },
+  "tests": [
+    {
+      "input": {
+        "s1": "ab",
+        "s2": "cd",
+        "s3": "acbd"
+      },
+      "expected": true,
+      "name": "交错取字"
+    },
+    {
+      "input": {
+        "s1": "ab",
+        "s2": "cd",
+        "s3": "adbc"
+      },
+      "expected": false,
+      "name": "破坏内部顺序"
+    },
+    {
+      "input": {
+        "s1": "",
+        "s2": "",
+        "s3": ""
+      },
+      "expected": true,
+      "name": "全部为空"
+    },
+    {
+      "input": {
+        "s1": "a",
+        "s2": "",
+        "s3": "a"
+      },
+      "expected": true,
+      "name": "一串为空"
+    },
+    {
+      "input": {
+        "s1": "a",
+        "s2": "b",
+        "s3": "abc"
+      },
+      "expected": false,
+      "name": "长度不符"
+    }
+  ],
+  "quiz": {
+    "question": "理解「交错字符串」时，哪条性质支撑这套解法？",
+    "options": [
+      "只比较字符计数无法保留各自顺序。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[i][j]仅表示两个前缀能否恰好组成第三串的前i+j个字符。"
+    ],
+    "answer": 2,
+    "explanation": "走到状态(i,j)说明已从第一串取i个、第二串取j个；接下来要匹配s3[i+j]。 dp[i][j]仅表示两个前缀能否恰好组成第三串的前i+j个字符。"
+  }
+}

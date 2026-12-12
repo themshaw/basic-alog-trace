@@ -1,0 +1,151 @@
+{
+  "id": "online-stock-span",
+  "number": 901,
+  "title": "股票价格跨度",
+  "englishTitle": "Online Stock Span",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 1401,
+  "minutes": 40,
+  "description": "按时间依次接收价格，返回每一天向前连续价格不超过今天的天数，包含今天。",
+  "constraints": [
+    "按时间依次接收价格，返回每一天向前连续价格不超过今天的天数，包含今天。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "把矮于今天的历史价格牌连同它们覆盖的天数一起收起来。",
+  "intuition": "栈中每个价格带一个跨度，弹出时整段合并，不用逐天回看。",
+  "invariant": "栈底到栈顶价格严格下降，每个节点的跨度覆盖一段已合并的连续历史。",
+  "walkthrough": [
+    {
+      "title": "新日初始化",
+      "text": "今天至少覆盖自己一天。"
+    },
+    {
+      "title": "合并历史段",
+      "text": "栈顶价格≤今天，弹出并累加其跨度。"
+    },
+    {
+      "title": "保存压缩段",
+      "text": "将今天价格与累积跨度入栈。"
+    }
+  ],
+  "hints": [
+    "今天至少覆盖自己一天。",
+    "栈顶价格≤今天，弹出并累加其跨度。"
+  ],
+  "pitfalls": [
+    "相等价格也属于跨度，要使用≤。",
+    "只加1会漏掉栈顶代表的整段历史。"
+  ],
+  "complexity": {
+    "time": "总 O(n)，单次均摊 O(1)",
+    "space": "O(n)",
+    "explanation": "每个报价块只压栈与弹栈各一次。"
+  },
+  "functionName": "exercise901",
+  "parameters": [
+    {
+      "name": "prices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise901(prices []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise901(prices []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": prices})\n\tanswer := solve(prices)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(prices []int) []int {\n\ts := [][2]int{}\n\tans := []int{}\n\tfor _, p := range prices {\n\t\tspan := 1\n\t\tfor len(s) > 0 && s[len(s)-1][0] <= p {\n\t\t\tspan += s[len(s)-1][1]\n\t\t\ts = s[:len(s)-1]\n\t\t}\n\t\ts = append(s, [2]int{p, span})\n\t\tans = append(ans, span)\n\t\ttrace(\"合并所有不高于今日的连续价格块\", map[string]any{\"array\": prices, \"result\": ans, \"variables\": map[string]any{\"price\": p, \"span\": span}})\n\t}\n\treturn ans\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "prices": [
+      100,
+      80,
+      60,
+      70,
+      60,
+      75,
+      85
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "prices": [
+          100,
+          80,
+          60,
+          70,
+          60,
+          75,
+          85
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        4,
+        6
+      ],
+      "name": "合并被覆盖的历史跨度"
+    },
+    {
+      "input": {
+        "prices": []
+      },
+      "expected": [],
+      "name": "无报价"
+    },
+    {
+      "input": {
+        "prices": [
+          5
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "首日"
+    },
+    {
+      "input": {
+        "prices": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "等价连续"
+    },
+    {
+      "input": {
+        "prices": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "递增"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "相等价格也属于跨度，要使用≤。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "栈底到栈顶价格严格下降，每个节点的跨度覆盖一段已合并的连续历史。"
+    ],
+    "answer": 2,
+    "explanation": "栈中每个价格带一个跨度，弹出时整段合并，不用逐天回看。 栈底到栈顶价格严格下降，每个节点的跨度覆盖一段已合并的连续历史。"
+  }
+}

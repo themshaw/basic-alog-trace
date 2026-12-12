@@ -1,0 +1,109 @@
+{
+  "id": "distinct-subsequences",
+  "number": 115,
+  "title": "不同的子序列",
+  "englishTitle": "Distinct Subsequences",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 18,
+  "minutes": 35,
+  "description": "从 s 删除任意位置字符并保持剩余顺序，求有多少种按位置选择的方法能得到 t。相同文本但选择的原始下标不同算不同方法。字符串只含 ASCII 字母。\n\n题号参考：https://leetcode.com/problems/distinct-subsequences/",
+  "constraints": [
+    "s、t 仅含 ASCII 英文字母，长度各 0..30。"
+  ],
+  "story": "在来源纸条上挑出目标纸条。面对一个来源字符，可以把它丢掉；只有它等于目标最后一字时，才多一种把它选上的可能。",
+  "intuition": "dp[i][j] 表示 s 前 i 字符形成 t 前 j 字符的方案数。任意 dp[i][0]=1，空来源形成非空目标为 0。 不使用 s[i-1]，贡献 dp[i-1][j]。 若 s[i-1]==t[j-1]，还可选它配对，增加 dp[i-1][j-1]。",
+  "invariant": "dp[i][j] 把所有位置选择按是否使用来源末字符分为互不重叠的两类。",
+  "walkthrough": [
+    {
+      "title": "定义两个前缀",
+      "text": "dp[i][j] 表示 s 前 i 字符形成 t 前 j 字符的方案数。任意 dp[i][0]=1，空来源形成非空目标为 0。"
+    },
+    {
+      "title": "先考虑丢掉来源末字",
+      "text": "不使用 s[i-1]，贡献 dp[i-1][j]。"
+    },
+    {
+      "title": "匹配时增加使用方案",
+      "text": "若 s[i-1]==t[j-1]，还可选它配对，增加 dp[i-1][j-1]。"
+    }
+  ],
+  "hints": [
+    "dp[i][j] 表示 s 前 i 字符形成 t 前 j 字符的方案数。任意 dp[i][0]=1，空来源形成非空目标为 0。",
+    "不使用 s[i-1]，贡献 dp[i-1][j]。",
+    "dp[i][j] 把所有位置选择按是否使用来源末字符分为互不重叠的两类。"
+  ],
+  "pitfalls": [
+    "相同字符不能只取一个来源，两个分支的计数需要相加。",
+    "空目标有一种空选择，不是零种。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "对来源和目标的每对前缀计算一次。"
+  },
+  "functionName": "distinctSubsequences",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func distinctSubsequences(s string, t string) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func distinctSubsequences(s string, t string) int {\n\ttrace(\"开始：dp[i][j] 表示 s 前 i 字符形成 t 前 j 字符的方案数。任意 dp[i][0]=1，空来源形成非空目标为 0。\", map[string]any{\"variables\": map[string]any{\"s\": s, \"t\": t}})\n\tanswer := solve(s, t)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"s\": s, \"t\": t}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(s, t string) int {\n\tm, n := len(s), len(t)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t\tdp[i][0] = 1\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tdp[i][j] = dp[i-1][j]\n\t\t\tif s[i-1] == t[j-1] {\n\t\t\t\tdp[i][j] += dp[i-1][j-1]\n\t\t\t}\n\t\t\ttrace(\"不使用来源末字；相等时再加上使用它的方案\", map[string]any{\"matrix\": dp, \"cell\": [2]int{i, j}, \"variables\": map[string]any{\"source\": s[:i], \"target\": t[:j]}})\n\t\t}\n\t}\n\treturn dp[m][n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": "babgbag",
+    "t": "bag"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "babgbag",
+        "t": "bag"
+      },
+      "expected": 5,
+      "name": "同字符位置可产生不同选法"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "t": ""
+      },
+      "expected": 1,
+      "name": "空目标只有空选择"
+    },
+    {
+      "input": {
+        "s": "",
+        "t": "a"
+      },
+      "expected": 0,
+      "name": "空来源不够"
+    },
+    {
+      "input": {
+        "s": "aaa",
+        "t": "aa"
+      },
+      "expected": 3,
+      "name": "三个位置选两个"
+    }
+  ],
+  "quiz": {
+    "question": "来源 \"aaa\" 选出目标 \"aa\"，按下标算有几种？",
+    "options": [
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "可以选择下标 (0,1)、(0,2)、(1,2)，文本相同但位置选择不同。"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "count-numbers-with-unique-digits",
+  "number": 357,
+  "title": "统计各位数字都不同的数字个数",
+  "englishTitle": "Count Numbers with Unique Digits",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10357,
+  "description": "给定 0 到 8 的整数 n，统计从零到 10 的 n 次方之前，各位互不相同的非负整数个数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 2 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "按实际位数分组，单独算零，正数首位有九种选择，以后逐位减少可选数量。",
+  "invariant": "前一位确定后，该数字不能再选，而零可以在非首位出现。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 2。按实际位数分组，单独算零，正数首位有九种选择，以后逐位减少可选数量。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "前一位确定后，该数字不能再选，而零可以在非首位出现。第 2 步结束时，ans = 10，count = 9，i = 1。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 91。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 0 时，答案为 1。n 等于零时范围只包括零，不能把十个一位数都算进去。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "按实际位数分组，单独算零，正数首位有九种选择，以后逐位减少可选数量。"
+  ],
+  "pitfalls": [
+    "n 等于零时范围只包括零，不能把十个一位数都算进去。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "按实际位数分组，单独算零，正数首位有九种选择，以后逐位减少可选数量。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countNumbersWithUniqueDigits(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNumbersWithUniqueDigits(n int) int {\n\ttrace(\"开始：按实际位数分组，单独算零，正数首位有九种选择，以后逐位减少可选数量。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tans, count := 1, 9\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tif i > 1 {\n\t\t\t\tcount *= 11 - i\n\t\t\t}\n\t\t\tans += count\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，计数 = %v，答案 = %v\", i, count, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"count\": count, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：前一位确定后，该数字不能再选，而零可以在非首位出现。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNumbersWithUniqueDigits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 91,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 10,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 739,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 5275,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 count 的值是多少？",
+    "options": [
+      "81",
+      "9",
+      "82"
+    ],
+    "answer": 0,
+    "explanation": "前一位确定后，该数字不能再选，而零可以在非首位出现。前一步 count = 9，这一步 ans = 91，i = 2，count = 81。"
+  }
+}

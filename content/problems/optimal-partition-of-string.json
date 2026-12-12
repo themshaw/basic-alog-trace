@@ -1,0 +1,110 @@
+{
+  "id": "optimal-partition-of-string",
+  "number": 2405,
+  "title": "子字符串的最优划分",
+  "englishTitle": "Optimal Partition of String",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12405,
+  "description": "将非空小写串切成尽可能少的连续段，每段字符不能重复，求段数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abacaba\" 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "尽量延长当前段，直到出现重复字符才另开一段。",
+  "invariant": "任意合法第一段都不能跨过首次重复处，取最长前缀不会增加剩余负担。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abacaba\"。尽量延长当前段，直到出现重复字符才另开一段。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "任意合法第一段都不能跨过首次重复处，取最长前缀不会增加剩余负担。第 5 步结束时，ans = 2，i = 3，mask = 5。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"ssss\" 时，答案为 4。新段必须把触发切分的字符算进去。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "尽量延长当前段，直到出现重复字符才另开一段。"
+  ],
+  "pitfalls": [
+    "新段必须把触发切分的字符算进去。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "尽量延长当前段，直到出现重复字符才另开一段。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func optimalPartitionOfString(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func optimalPartitionOfString(s string) int {\n\ttrace(\"开始：尽量延长当前段，直到出现重复字符才另开一段。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tmask, ans := 0, 1\n\t\tfor i := range s {\n\t\t\tbit := 1 << (s[i] - 97)\n\t\t\tif mask&bit != 0 {\n\t\t\t\tans++\n\t\t\t\tmask = 0\n\t\t\t}\n\t\t\tmask |= bit\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，位掩码 = %v，答案 = %v\", i, mask, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"mask\": mask, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：任意合法第一段都不能跨过首次重复处，取最长前缀不会增加剩余负担。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "optimalPartitionOfString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abacaba"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abacaba"
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "ssss"
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "ab"
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "abba"
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "任意合法第一段都不能跨过首次重复处，取最长前缀不会增加剩余负担。前一步 ans = 2，这一步 i = 4，mask = 1，ans = 3。"
+  }
+}

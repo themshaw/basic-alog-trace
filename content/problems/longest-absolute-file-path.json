@@ -1,0 +1,110 @@
+{
+  "id": "longest-absolute-file-path",
+  "number": 388,
+  "title": "文件的最长绝对路径",
+  "englishTitle": "Longest Absolute File Path",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10388,
+  "description": "目录树用换行分隔条目，每个前导制表符表示下一级。含点的条目为文件。求带斜杠分隔的最长文件绝对路径长度，无文件返回零。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 input = \"dir\\n\\tsubdir1\\n\\tsubdir2\\n\\t\\tfile.ext\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "按深度存当前父目录路径长度，读到新名字时直接从上一层接上。",
+  "invariant": "深度 d 的前缀长度对应最近的合法父目录，并且已经包括分隔斜杠。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "input = \"dir\\n\\tsubdir1\\n\\tsubdir2\\n\\t\\tfile.ext\"。按深度存当前父目录路径长度，读到新名字时直接从上一层接上。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "深度 d 的前缀长度对应最近的合法父目录，并且已经包括分隔斜杠。第 4 步结束时，best = 0，depth = 1，name = \"subdir2\"，size = 11。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 20。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "input = \"a\" 时，答案为 0。目录再长也不能单独参与最大值，绝对路径开头不加斜杠。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "按深度存当前父目录路径长度，读到新名字时直接从上一层接上。"
+  ],
+  "pitfalls": [
+    "目录再长也不能单独参与最大值，绝对路径开头不加斜杠。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按深度存当前父目录路径长度，读到新名字时直接从上一层接上。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func lengthLongestPath(input string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func lengthLongestPath(input string) int {\n\ttrace(\"开始：按深度存当前父目录路径长度，读到新名字时直接从上一层接上。\", map[string]any{\"array\": strings.Split(input, \"\")})\n\tanswer := func() int {\n\t\tprefix := map[int]int{}\n\t\tbest := 0\n\t\tfor _, line := range strings.Split(input, \"\\n\") {\n\t\t\tname := strings.TrimLeft(line, \"\\t\")\n\t\t\tdepth := len(line) - len(name)\n\t\t\tsize := prefix[depth] + len(name)\n\t\t\tif strings.Contains(name, \".\") {\n\t\t\t\tbest = max(best, size)\n\t\t\t} else {\n\t\t\t\tprefix[depth+1] = size + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"depth = %v，name = %v，大小 = %v\", depth, name, size), map[string]any{\"variables\": map[string]any{\"depth\": depth, \"name\": name, \"size\": size, \"best\": best}, \"array\": strings.Split(input, \"\")})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：深度 d 的前缀长度对应最近的合法父目录，并且已经包括分隔斜杠。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "lengthLongestPath",
+  "parameters": [
+    {
+      "name": "input",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "input": "dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext"
+  },
+  "tests": [
+    {
+      "input": {
+        "input": "dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext"
+      },
+      "expected": 20,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "input": "a"
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "input": "a.txt"
+      },
+      "expected": 5,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "input": "a\n\tb.c\nlong.md"
+      },
+      "expected": 7,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "input": "a\n\tb\n\t\tc.d"
+      },
+      "expected": 7,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 best 的值是多少？",
+    "options": [
+      "0",
+      "21",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "深度 d 的前缀长度对应最近的合法父目录，并且已经包括分隔斜杠。前一步 best = 0，这一步 depth = 2，name = \"file.ext\"，size = 20，best = 20。"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "sum-of-square-numbers",
+  "number": 633,
+  "title": "平方数之和",
+  "englishTitle": "Sum of Square Numbers",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10633,
+  "description": "判断非负 32 位整数 c 能否写成两个整数平方之和，允许使用零，也允许两个整数相同。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 c = 5 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "两个指针分别从零和平方根的整数部分开始，比较平方和与目标。",
+  "invariant": "平方和太小就要增大左边，太大就要减小右边，因为两者在非负范围内单调。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "c = 5。两个指针分别从零和平方根的整数部分开始，比较平方和与目标。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "平方和太小就要增大左边，太大就要减小右边，因为两者在非负范围内单调。第 2 步结束时，l = 0，r = 2，s = 4。先推算 s，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "c = 3 时，答案为 false。允许两个平方数相同，指针相等时也要检查。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "两个指针分别从零和平方根的整数部分开始，比较平方和与目标。"
+  ],
+  "pitfalls": [
+    "允许两个平方数相同，指针相等时也要检查。"
+  ],
+  "complexity": {
+    "time": "O(√c)",
+    "space": "O(1)",
+    "explanation": "两个指针分别从零和平方根的整数部分开始，比较平方和与目标。按这一路径，时间为 O(√c)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func judgeSquareSum(c int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func judgeSquareSum(c int) bool {\n\ttrace(\"开始：两个指针分别从零和平方根的整数部分开始，比较平方和与目标。\", map[string]any{\"variables\": map[string]any{\"c\": c}})\n\tanswer := func() bool {\n\t\tfor l, r := 0, int(math.Sqrt(float64(c))); l <= r; {\n\t\t\ts := l*l + r*r\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，s = %v\", l, r, s), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"s\": s}})\n\t\t\tif s == c {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tif s < c {\n\t\t\t\tl++\n\t\t\t} else {\n\t\t\t\tr--\n\t\t\t}\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：平方和太小就要增大左边，太大就要减小右边，因为两者在非负范围内单调。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "judgeSquareSum",
+  "parameters": [
+    {
+      "name": "c",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "c": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "c": 5
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "c": 3
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "c": 0
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "c": 2
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "c": 25
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "c": 6
+      },
+      "expected": false,
+      "name": "否定分支 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 s 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "平方和太小就要增大左边，太大就要减小右边，因为两者在非负范围内单调。前一步 s = 4，这一步 l = 1，r = 2，s = 5。"
+  }
+}

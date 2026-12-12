@@ -1,0 +1,116 @@
+{
+  "id": "perfect-number",
+  "number": 507,
+  "title": "完美数",
+  "englishTitle": "Perfect Number",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10507,
+  "description": "判断正整数 num 是否等于所有比它自身小的正因数的和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 num = 28 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先计入因数一，再从二开始枚举到平方根，遇到因数时同时计入配对因数。",
+  "invariant": "所有非平凡因数对中至少有一个因数不超过平方根。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "num = 28。先计入因数一，再从二开始枚举到平方根，遇到因数时同时计入配对因数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "所有非平凡因数对中至少有一个因数不超过平方根。第 2 步结束时，i = 2，sum = 17。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "num = 6 时，答案为 true。平方根只能加一次。数字一没有更小的正因数。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先计入因数一，再从二开始枚举到平方根，遇到因数时同时计入配对因数。"
+  ],
+  "pitfalls": [
+    "平方根只能加一次。数字一没有更小的正因数。"
+  ],
+  "complexity": {
+    "time": "O(√n)",
+    "space": "O(1)",
+    "explanation": "先计入因数一，再从二开始枚举到平方根，遇到因数时同时计入配对因数。按这一路径，时间为 O(√n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkPerfectNumber(num int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkPerfectNumber(num int) bool {\n\ttrace(\"开始：先计入因数一，再从二开始枚举到平方根，遇到因数时同时计入配对因数。\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tanswer := func() bool {\n\t\tif num < 2 {\n\t\t\treturn false\n\t\t}\n\t\tsum := 1\n\t\tfor i := 2; i <= num/i; i++ {\n\t\t\tif num%i == 0 {\n\t\t\t\tsum += i\n\t\t\t\tif i != num/i {\n\t\t\t\t\tsum += num / i\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，和 = %v\", i, sum), map[string]any{\"variables\": map[string]any{\"i\": i, \"sum\": sum}})\n\t\t\t}\n\t\t}\n\t\treturn sum == num\n\t}()\n\ttrace(\"完成：所有非平凡因数对中至少有一个因数不超过平方根。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkPerfectNumber",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "num": 28
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 28
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "num": 6
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "num": 1
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "num": 16
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "num": 7
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    },
+    {
+      "input": {
+        "num": 496
+      },
+      "expected": true,
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "28",
+      "17",
+      "29"
+    ],
+    "answer": 0,
+    "explanation": "所有非平凡因数对中至少有一个因数不超过平方根。前一步 sum = 17，这一步 i = 4，sum = 28。"
+  }
+}

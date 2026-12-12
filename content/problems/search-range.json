@@ -1,0 +1,140 @@
+{
+  "id": "search-range",
+  "number": 34,
+  "title": "查找元素的起止位置",
+  "englishTitle": "Find First and Last Position of Element in Sorted Array",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 7,
+  "minutes": 25,
+  "description": "数组非递减，可有重复。返回 target 首次和最后出现的下标；不存在时返回 [-1,-1]。",
+  "constraints": [
+    "nums 非递减，允许空数组",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "同一个姓氏的人在通讯录中连成一段，找到一个还不够，还要圈出整段。",
+  "intuition": "先找第一个 >=target 的位置，再找第一个 >target 的位置；后者减一就是右端。",
+  "invariant": "每次边界搜索都把不满足条件的前缀与满足条件的后缀分开。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 定位左端",
+      "text": "按 >=target 的单调条件搜索。"
+    },
+    {
+      "title": "第2步 · 检查存在",
+      "text": "左端越界或值不等说明没有目标。"
+    },
+    {
+      "title": "第3步 · 定位右端",
+      "text": "按 >target 搜索，第一个更大位置的前一位是最后出现位置。"
+    }
+  ],
+  "hints": [
+    "按 >=target 的单调条件搜索。",
+    "先找第一个 >=target 的位置，再找第一个 >target 的位置；后者减一就是右端。"
+  ],
+  "pitfalls": [
+    "普通二分命中后返回只能得到某一个位置。",
+    "目标不存在时不能把插入点当成左端。"
+  ],
+  "quiz": {
+    "question": "右端为何用第一个 >target 的位置减一？",
+    "options": [
+      "因为下标从1开始",
+      "因为数组一定有重复",
+      "它前面紧邻的元素才是最后一个 target"
+    ],
+    "answer": 2,
+    "explanation": "等于目标的整段在第一个更大元素之前结束。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "执行两次边界二分，常数倍不改变复杂度。"
+  },
+  "functionName": "searchRange",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func searchRange(nums []int, target int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func searchRange(nums []int, target int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tbound := func(strict bool) int {\n\t\tleft, right := 0, len(nums)\n\t\tfor left < right {\n\t\t\tmid := left + (right-left)/2\n\t\t\tif nums[mid] < target || (strict && nums[mid] == target) {\n\t\t\t\tleft = mid + 1\n\t\t\t} else {\n\t\t\t\tright = mid\n\t\t\t}\n\t\t\ttrace(\"按当前边界条件分割数组\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"strictGreater\": strict}})\n\t\t}\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": left})\n\t\treturn left\n\t}\n\tfirst := bound(false)\n\tif first == len(nums) || nums[first] != target {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": []int{-1, -1}})\n\t\treturn []int{-1, -1}\n\t}\n\tlast := bound(true) - 1\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": []int{first, last}})\n\treturn []int{first, last}\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      3,
+      3,
+      3,
+      8
+    ],
+    "target": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          3,
+          3,
+          8
+        ],
+        "target": 3
+      },
+      "expected": [
+        1,
+        3
+      ],
+      "name": "重复段"
+    },
+    {
+      "input": {
+        "nums": [],
+        "target": 2
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "空数组"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2
+        ],
+        "target": 2
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "全相同"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          4,
+          7
+        ],
+        "target": 3
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "不存在"
+    }
+  ]
+}

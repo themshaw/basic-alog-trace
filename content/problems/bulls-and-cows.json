@@ -1,0 +1,120 @@
+{
+  "id": "bulls-and-cows",
+  "number": 299,
+  "title": "猜数字游戏",
+  "englishTitle": "Bulls and Cows",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10299,
+  "description": "给两个等长数字串。位置和值都相同计 A，剩下的字符按相同数字一对一匹配计 B。返回如 1A3B 的计数串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 secret = \"1807\"，guess = \"7810\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先去掉完全命中的位置，再按每个数字在两侧剩余的较小次数配对。",
+  "invariant": "每个字符只进入一次统计，某数字能匹配的对数不会超过任意一侧的剩余数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "secret = \"1807\"，guess = \"7810\"。先去掉完全命中的位置，再按每个数字在两侧剩余的较小次数配对。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个字符只进入一次统计，某数字能匹配的对数不会超过任意一侧的剩余数。第 2 步结束时，a = 0，i = 0。先推算 a，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 \"1A3B\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "secret = \"1123\"，guess = \"0111\" 时，答案为 \"1A1B\"。重复数字不能拿同一个位置匹配两次。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先去掉完全命中的位置，再按每个数字在两侧剩余的较小次数配对。"
+  ],
+  "pitfalls": [
+    "重复数字不能拿同一个位置匹配两次。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先去掉完全命中的位置，再按每个数字在两侧剩余的较小次数配对。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func getHint(secret string, guess string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func getHint(secret string, guess string) string {\n\ttrace(\"开始：先去掉完全命中的位置，再按每个数字在两侧剩余的较小次数配对。\", map[string]any{\"array\": strings.Split(secret, \"\")})\n\tanswer := func() string {\n\t\tvar x, y [10]int\n\t\ta, b := 0, 0\n\t\tfor i := range secret {\n\t\t\tif secret[i] == guess[i] {\n\t\t\t\ta++\n\t\t\t} else {\n\t\t\t\tx[secret[i]-48]++\n\t\t\t\ty[guess[i]-48]++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，a = %v\", i, a), map[string]any{\"variables\": map[string]any{\"i\": i, \"a\": a}, \"array\": strings.Split(secret, \"\"), \"active\": []int{i}})\n\t\t}\n\t\tfor i := range x {\n\t\t\tb += min(x[i], y[i])\n\t\t}\n\t\treturn fmt.Sprintf(\"%dA%dB\", a, b)\n\t}()\n\ttrace(\"完成：每个字符只进入一次统计，某数字能匹配的对数不会超过任意一侧的剩余数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "getHint",
+  "parameters": [
+    {
+      "name": "secret",
+      "goType": "string"
+    },
+    {
+      "name": "guess",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "secret": "1807",
+    "guess": "7810"
+  },
+  "tests": [
+    {
+      "input": {
+        "secret": "1807",
+        "guess": "7810"
+      },
+      "expected": "1A3B",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "secret": "1123",
+        "guess": "0111"
+      },
+      "expected": "1A1B",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "secret": "0",
+        "guess": "0"
+      },
+      "expected": "1A0B",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "secret": "01",
+        "guess": "10"
+      },
+      "expected": "0A2B",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "secret": "111",
+        "guess": "222"
+      },
+      "expected": "0A0B",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 a 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "每个字符只进入一次统计，某数字能匹配的对数不会超过任意一侧的剩余数。前一步 a = 0，这一步 i = 1，a = 1。"
+  }
+}

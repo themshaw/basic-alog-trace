@@ -1,0 +1,147 @@
+{
+  "id": "median-of-two-sorted-arrays",
+  "number": 4,
+  "title": "寻找两个正序数组的中位数",
+  "englishTitle": "Median of Two Sorted Arrays",
+  "topic": "binary-search",
+  "difficulty": "hard",
+  "order": 1004,
+  "minutes": 40,
+  "description": "两个非递减数组合起来至少有一个元素，返回合并序列的中位数。偶数长度取中间两数平均值，要求对数时间。",
+  "story": "把两排已经排好的人同时切成左右两队，左队人数合适且所有人都不高于右队，分界就是中位数。",
+  "intuition": "只二分较短数组切口，另一个切口由左半总人数决定；检查交叉边界即可。",
+  "invariant": "每次切分左侧人数固定为总人数的一半向上取整。",
+  "walkthrough": [
+    {
+      "title": "选择短数组",
+      "text": "让二分范围尽可能小。"
+    },
+    {
+      "title": "检查交叉边界",
+      "text": "左1<=右2且左2<=右1时分割正确。"
+    },
+    {
+      "title": "移动切口",
+      "text": "左1太大向左移，否则向右移；从分界取中位数。"
+    }
+  ],
+  "pitfalls": [
+    "空侧边界必须当成正负无穷。",
+    "偶数总长要先转浮点再除2。"
+  ],
+  "hints": [
+    "让二分范围尽可能小。",
+    "只二分较短数组切口，另一个切口由左半总人数决定；检查交叉边界即可。"
+  ],
+  "quiz": {
+    "question": "为什么另一个数组的切口不必独立搜索？",
+    "options": [
+      "两个数组长度总相等",
+      "中位数一定来自短数组",
+      "左半总人数固定，一个切口决定另一个"
+    ],
+    "answer": 2,
+    "explanation": "左半总人数固定，一个切口决定另一个。每次切分左侧人数固定为总人数的一半向上取整。"
+  },
+  "complexity": {
+    "time": "O(log min(m,n))",
+    "space": "O(1)",
+    "explanation": "只二分较短数组的切口，每轮常数次边界比较。"
+  },
+  "constraints": [
+    "nums1、nums2均非递减，合计长度1到10000。",
+    "元素绝对值不超过1000000。"
+  ],
+  "functionName": "medianOfTwoSortedArrays",
+  "parameters": [
+    {
+      "name": "nums1",
+      "goType": "[]int"
+    },
+    {
+      "name": "nums2",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "float64",
+  "judgeMode": "float",
+  "starterCode": "func medianOfTwoSortedArrays(nums1 []int, nums2 []int) float64 {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func medianOfTwoSortedArrays(nums1 []int, nums2 []int) float64 {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums1})\n\tanswer := func() float64 {\n\t\ta, b := nums1, nums2\n\t\tif len(a) > len(b) {\n\t\t\ta, b = b, a\n\t\t}\n\t\tleft, right := 0, len(a)\n\t\thalf := (len(a) + len(b) + 1) / 2\n\t\tfor left <= right {\n\t\t\ti := (left + right) / 2\n\t\t\tj := half - i\n\t\t\tl1, r1, l2, r2 := math.Inf(-1), math.Inf(1), math.Inf(-1), math.Inf(1)\n\t\t\tif i > 0 {\n\t\t\t\tl1 = float64(a[i-1])\n\t\t\t}\n\t\t\tif i < len(a) {\n\t\t\t\tr1 = float64(a[i])\n\t\t\t}\n\t\t\tif j > 0 {\n\t\t\t\tl2 = float64(b[j-1])\n\t\t\t}\n\t\t\tif j < len(b) {\n\t\t\t\tr2 = float64(b[j])\n\t\t\t}\n\n\t\t\ttrace(\"固定左半人数，比较两个切口的交叉边界\", map[string]any{\"array\": a, \"auxiliary\": b, \"variables\": map[string]any{\"cutA\": i, \"cutB\": j, \"leftSize\": half}})\n\n\t\t\tif l1 <= r2 && l2 <= r1 {\n\t\t\t\tif (len(a)+len(b))%2 == 1 {\n\t\t\t\t\treturn math.Max(l1, l2)\n\t\t\t\t}\n\t\t\t\treturn (math.Max(l1, l2) + math.Min(r1, r2)) / 2\n\t\t\t}\n\t\t\tif l1 > r2 {\n\t\t\t\tright = i - 1\n\t\t\t} else {\n\t\t\t\tleft = i + 1\n\t\t\t}\n\t\t}\n\t\treturn 0\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums1": [
+      1,
+      3
+    ],
+    "nums2": [
+      2
+    ]
+  },
+  "tests": [
+    {
+      "name": "奇数总长",
+      "input": {
+        "nums1": [
+          1,
+          3
+        ],
+        "nums2": [
+          2
+        ]
+      },
+      "expected": 2.0
+    },
+    {
+      "name": "偶数总长",
+      "input": {
+        "nums1": [
+          1,
+          2
+        ],
+        "nums2": [
+          3,
+          4
+        ]
+      },
+      "expected": 2.5
+    },
+    {
+      "name": "一侧空",
+      "input": {
+        "nums1": [],
+        "nums2": [
+          7
+        ]
+      },
+      "expected": 7.0
+    },
+    {
+      "name": "重复零",
+      "input": {
+        "nums1": [
+          0,
+          0
+        ],
+        "nums2": [
+          0,
+          0
+        ]
+      },
+      "expected": 0.0
+    },
+    {
+      "name": "负数",
+      "input": {
+        "nums1": [
+          -5,
+          -3
+        ],
+        "nums2": [
+          -2,
+          -1
+        ]
+      },
+      "expected": -2.5
+    }
+  ]
+}

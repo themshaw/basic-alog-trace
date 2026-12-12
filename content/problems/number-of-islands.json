@@ -1,0 +1,147 @@
+{
+  "id": "number-of-islands",
+  "number": 200,
+  "title": "岛屿数量",
+  "englishTitle": "Number of Islands",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 2,
+  "minutes": 35,
+  "description": "网格中字符串 \"1\" 是陆地，\"0\" 是水。陆地只通过上下左右相连，返回岛屿数。允许空网格；各行长度相同。\n\n题号参考：https://leetcode.com/problems/number-of-islands/",
+  "constraints": [
+    "grid 是矩形，元素仅为字符串 \"0\" 或 \"1\"。",
+    "0 ≤ 行数、列数 ≤ 100；动画建议不超过 6×6。"
+  ],
+  "story": "在地图上给岛插旗。第一次登上一块未标记的陆地，就把整座岛走遍；之后看见这座岛上的其他格子不再重复插旗。",
+  "intuition": "逐格扫描，只有尚未访问的陆地才启动一次搜索并让岛数加一。 递归先检查越界、水和已访问；合法陆地立即标记，再探索四邻居。 标记必须发生在深入邻居之前；一次搜索完成就覆盖一个连通分量。",
+  "invariant": "每次外层增加计数时，恰好发现一个此前未访问的陆地连通分量。",
+  "walkthrough": [
+    {
+      "title": "扫描入口",
+      "text": "逐格扫描，只有尚未访问的陆地才启动一次搜索并让岛数加一。"
+    },
+    {
+      "title": "标记整座岛",
+      "text": "递归先检查越界、水和已访问；合法陆地立即标记，再探索四邻居。"
+    },
+    {
+      "title": "避免重复",
+      "text": "标记必须发生在深入邻居之前；一次搜索完成就覆盖一个连通分量。"
+    }
+  ],
+  "hints": [
+    "逐格扫描，只有尚未访问的陆地才启动一次搜索并让岛数加一。",
+    "递归先检查越界、水和已访问；合法陆地立即标记，再探索四邻居。",
+    "每次外层增加计数时，恰好发现一个此前未访问的陆地连通分量。"
+  ],
+  "pitfalls": [
+    "把对角线当成邻居会合并本应分开的岛。",
+    "递归后才标记，邻格会互相递归。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每格最多标记一次，访问表和最深递归栈与网格大小同阶。"
+  },
+  "functionName": "numberOfIslands",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func numberOfIslands(grid [][]string) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func numberOfIslands(grid [][]string) int {\n\ttrace(\"开始：逐格扫描，只有尚未访问的陆地才启动一次搜索并让岛数加一。\", map[string]any{\"matrix\": grid})\n\tanswer := solve(grid)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": grid, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(grid [][]string) int {\n\tif len(grid) == 0 || len(grid[0]) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(grid), len(grid[0])\n\tseen := make([][]bool, m)\n\tfor i := range seen {\n\t\tseen[i] = make([]bool, n)\n\t}\n\tvisited := [][2]int{}\n\tcount := 0\n\tvar dfs func(int, int)\n\tdfs = func(r, c int) {\n\t\tif r < 0 || r >= m || c < 0 || c >= n || grid[r][c] != \"1\" || seen[r][c] {\n\t\t\treturn\n\t\t}\n\t\tseen[r][c] = true\n\t\tvisited = append(visited, [2]int{r, c})\n\t\ttrace(\"访问这块陆地，再向四邻居扩展\", map[string]any{\"matrix\": grid, \"cell\": [2]int{r, c}, \"visited\": visited, \"variables\": map[string]any{\"islands\": count}})\n\t\tdfs(r-1, c)\n\t\tdfs(r+1, c)\n\t\tdfs(r, c-1)\n\t\tdfs(r, c+1)\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif grid[r][c] == \"1\" && !seen[r][c] {\n\t\t\t\tcount++\n\t\t\t\tdfs(r, c)\n\t\t\t}\n\t\t}\n\t}\n\treturn count\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "grid": [
+      [
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "三个连通块"
+    },
+    {
+      "input": {
+        "grid": []
+      },
+      "expected": 0,
+      "name": "空网格"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "全是海水"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "对角不相连"
+    }
+  ],
+  "quiz": {
+    "question": "网格 [[1,0],[0,1]] 中有几座岛？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "两块陆地只在对角线上接触，四方向规则下互不连通。"
+  }
+}

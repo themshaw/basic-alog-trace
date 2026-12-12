@@ -1,0 +1,195 @@
+{
+  "id": "diagonal-traverse",
+  "number": 498,
+  "title": "对角线遍历",
+  "englishTitle": "Diagonal Traverse",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10498,
+  "description": "非空 m 行 n 列矩阵从左上角开始，依次访问行列和相同的对角线。偶数和沿右上，奇数和沿左下。返回访问顺序。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 mat = [[1,2,3],[4,5,6],[7,8,9]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "依次枚举行列和，求出每条对角线可行的最小和最大行号，再按奇偶决定方向。",
+  "invariant": "对固定的行列和 d，行号 i 决定列号 d−i，因此每个格子被访问且仅访问一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "mat = [[1,2,3],[4,5,6],[7,8,9]]。依次枚举行列和，求出每条对角线可行的最小和最大行号，再按奇偶决定方向。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "对固定的行列和 d，行号 i 决定列号 d−i，因此每个格子被访问且仅访问一次。第 5 步结束时，d = 2，i = 2，j = 0，mat[i][j] = 7。先推算 mat[i][j]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 [1,2,4,7,5,3,6,8,9]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "mat = [[1]] 时，答案为 [1]。非正方形矩阵同时受行数和列数限制，不能只看一个上界。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "依次枚举行列和，求出每条对角线可行的最小和最大行号，再按奇偶决定方向。"
+  ],
+  "pitfalls": [
+    "非正方形矩阵同时受行数和列数限制，不能只看一个上界。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "依次枚举行列和，求出每条对角线可行的最小和最大行号，再按奇偶决定方向。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findDiagonalOrder(mat [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findDiagonalOrder(mat [][]int) []int {\n\ttrace(\"开始：依次枚举行列和，求出每条对角线可行的最小和最大行号，再按奇偶决定方向。\", map[string]any{\"matrix\": mat})\n\tanswer := func() []int {\n\t\tm, n := len(mat), len(mat[0])\n\t\tout := []int{}\n\t\tfor d := 0; d < m+n-1; d++ {\n\t\t\tlo, hi := max(0, d-n+1), min(m-1, d)\n\t\t\tfor k := lo; k <= hi; k++ {\n\t\t\t\ti := k\n\t\t\t\tif d%2 == 0 {\n\t\t\t\t\ti = lo + hi - k\n\t\t\t\t}\n\t\t\t\tj := d - i\n\t\t\t\tout = append(out, mat[i][j])\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，d = %v\", i, j, d), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"d\": d, \"mat[i][j]\": mat[i][j]}, \"matrix\": mat, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：对固定的行列和 d，行号 i 决定列号 d−i，因此每个格子被访问且仅访问一次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findDiagonalOrder",
+  "parameters": [
+    {
+      "name": "mat",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "mat": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        4,
+        7,
+        5,
+        3,
+        6,
+        8,
+        9
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        6
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 mat[i][j] 的值是多少？",
+    "options": [
+      "5",
+      "7",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "对固定的行列和 d，行号 i 决定列号 d−i，因此每个格子被访问且仅访问一次。前一步 mat[i][j] = 7，这一步 d = 2，i = 1，j = 1，mat[i][j] = 5。"
+  }
+}

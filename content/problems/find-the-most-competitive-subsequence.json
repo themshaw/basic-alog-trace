@@ -1,0 +1,164 @@
+{
+  "id": "find-the-most-competitive-subsequence",
+  "number": 1673,
+  "title": "找出最具竞争力的子序列",
+  "englishTitle": "Find the Most Competitive Subsequence",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11673,
+  "description": "从数组保持相对顺序选出 k 项，使所得序列字典序最小，1≤k≤n。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,5,2,6]，k = 2 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "更小的值来到时，尝试弹出已选末尾的更大值。",
+  "invariant": "只要剩余元素足够补齐，提前换入更小的值一定更优。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,5,2,6]，k = 2。更小的值来到时，尝试弹出已选末尾的更大值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "只要剩余元素足够补齐，提前换入更小的值一定更优。第 3 步结束时，i = 1，st = [3,5]，x = 5。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [2,6]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,4,3,3,5,4,9,6]，k = 4 时，答案为 [2,3,3,4]。值相等不用弹，靠前的下标给后面留更多选择。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "更小的值来到时，尝试弹出已选末尾的更大值。"
+  ],
+  "pitfalls": [
+    "值相等不用弹，靠前的下标给后面留更多选择。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k)",
+    "explanation": "更小的值来到时，尝试弹出已选末尾的更大值。按这一路径，时间为 O(n)，辅助空间为 O(k)。"
+  },
+  "starterCode": "func findTheMostCompetitiveSubsequence(nums []int, k int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findTheMostCompetitiveSubsequence(nums []int, k int) []int {\n\ttrace(\"开始：更小的值来到时，尝试弹出已选末尾的更大值。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tst := []int{}\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tfor len(st) > 0 && st[len(st)-1] > x && len(st)+len(nums)-i > k {\n\t\t\t\tst = st[:len(st)-1]\n\t\t\t}\n\t\t\tif len(st) < k {\n\t\t\t\tst = append(st, x)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，st = %v\", i, x, st), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"st\": st}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn st\n\t}()\n\ttrace(\"完成：只要剩余元素足够补齐，提前换入更小的值一定更优。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheMostCompetitiveSubsequence",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      5,
+      2,
+      6
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          5,
+          2,
+          6
+        ],
+        "k": 2
+      },
+      "expected": [
+        2,
+        6
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4,
+          3,
+          3,
+          5,
+          4,
+          9,
+          6
+        ],
+        "k": 4
+      },
+      "expected": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ],
+        "k": 3
+      },
+      "expected": [
+        3,
+        2,
+        1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          1,
+          4
+        ],
+        "k": 1
+      },
+      "expected": [
+        1
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 x 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "只要剩余元素足够补齐，提前换入更小的值一定更优。前一步 x = 5，这一步 i = 2，st = [2]，x = 2。"
+  }
+}

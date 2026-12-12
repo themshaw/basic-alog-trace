@@ -1,0 +1,136 @@
+{
+  "id": "groups-of-special-equivalent-strings",
+  "number": 893,
+  "title": "特殊等价字符串组",
+  "englishTitle": "Groups of Special-Equivalent Strings",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10893,
+  "description": "一组等长小写字符串，每次可交换任意两个下标奇偶性相同的字符。可互相变换的词分成一组，返回组数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"abcd\",\"cdab\",\"cbad\",\"xyzz\",\"zzxy\",\"zzyx\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "分开统计奇数位与偶数位的字母次数，用两张频次表共同作为键。",
+  "invariant": "交换不改变各自的频次，同一奇偶组又能任意排列，因此键相同恰好表示可互换。L 为总字符数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"abcd\",\"cdab\",\"cbad\",\"xyzz\",\"zzxy\",\"zzyx\"]。分开统计奇数位与偶数位的字母次数，用两张频次表共同作为键。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "交换不改变各自的频次，同一奇偶组又能任意排列，因此键相同恰好表示可互换。L 为总字符数。第 4 步结束时，len(seen) = 1，w = \"cbad\"。先推算 len(seen)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"a\",\"a\",\"b\"] 时，答案为 2。仅看整个词的字母是否相同会混淆不同的奇偶分布。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "分开统计奇数位与偶数位的字母次数，用两张频次表共同作为键。"
+  ],
+  "pitfalls": [
+    "仅看整个词的字母是否相同会混淆不同的奇偶分布。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(n)",
+    "explanation": "分开统计奇数位与偶数位的字母次数，用两张频次表共同作为键。按这一路径，时间为 O(L)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func groupsOfSpecialEquivalentStrings(words []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func groupsOfSpecialEquivalentStrings(words []string) int {\n\ttrace(\"开始：分开统计奇数位与偶数位的字母次数，用两张频次表共同作为键。\", map[string]any{\"array\": words})\n\tanswer := func() int {\n\t\tseen := map[[52]int]bool{}\n\t\tfor _, w := range words {\n\t\t\tvar key [52]int\n\t\t\tfor i := range w {\n\t\t\t\tkey[i%2*26+int(w[i]-'a')]++\n\t\t\t}\n\t\t\tseen[key] = true\n\t\t\ttrace(fmt.Sprintf(\"w = %v，len(seen) = %v\", w, len(seen)), map[string]any{\"variables\": map[string]any{\"w\": w, \"len(seen)\": len(seen)}, \"array\": words})\n\t\t}\n\t\treturn len(seen)\n\t}()\n\ttrace(\"完成：交换不改变各自的频次，同一奇偶组又能任意排列，因此键相同恰好表示可互换。L 为总字符数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "groupsOfSpecialEquivalentStrings",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "words": [
+      "abcd",
+      "cdab",
+      "cbad",
+      "xyzz",
+      "zzxy",
+      "zzyx"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "abcd",
+          "cdab",
+          "cbad",
+          "xyzz",
+          "zzxy",
+          "zzyx"
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "a",
+          "a",
+          "b"
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "ab",
+          "ba"
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "abc",
+          "cba"
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "aaa"
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 len(seen) 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "交换不改变各自的频次，同一奇偶组又能任意排列，因此键相同恰好表示可互换。L 为总字符数。前一步 len(seen) = 1，这一步 w = \"xyzz\"，len(seen) = 2。"
+  }
+}

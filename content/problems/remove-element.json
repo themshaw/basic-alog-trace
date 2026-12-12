@@ -1,0 +1,131 @@
+{
+  "id": "remove-element",
+  "number": 27,
+  "title": "移除元素",
+  "englishTitle": "Remove Element",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 43,
+  "minutes": 15,
+  "description": "删除 nums 中等于 val 的所有项。本练习返回有效前缀数组；其余元素的次数必须保留，输出顺序不限。",
+  "constraints": [
+    "允许空数组；返回保留元素数组，而非原题长度",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "从名单划掉取消报名的人，其余人按原次序补齐空位。",
+  "intuition": "读指针看所有人，写指针只为保留者前进。",
+  "invariant": "[0,write) 恰好包含已扫描部分中所有不等于 val 的元素。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 判断保留",
+      "text": "逐个读取值。"
+    },
+    {
+      "title": "第2步 · 写入前缀",
+      "text": "不等于 val 才写入并推进 write。"
+    },
+    {
+      "title": "第3步 · 截取有效段",
+      "text": "返回 nums[:write]，忽略尾部旧数据。"
+    }
+  ],
+  "hints": [
+    "逐个读取值。",
+    "读指针看所有人，写指针只为保留者前进。"
+  ],
+  "pitfalls": [
+    "遇到被删除值时 write 不能前进。",
+    "把删除理解为每次移动整个尾部会造成二次时间。"
+  ],
+  "quiz": {
+    "question": "连续两个 val 是否需要特殊处理？",
+    "options": [
+      "不需要，read 会逐个读取而 write 不动",
+      "需要跳过后一个 read",
+      "需要把整个数组反转"
+    ],
+    "answer": 0,
+    "explanation": "读写职责分开后连续删除自然成立。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每项至多读写一次。"
+  },
+  "functionName": "removeElement",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "val",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "starterCode": "func removeElement(nums []int, val int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func removeElement(nums []int, val int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\twrite := 0\n\tfor read := range nums {\n\t\tx := nums[read]\n\n\t\tif x != val {\n\t\t\tnums[write] = x\n\t\t\twrite++\n\t\t}\n\t\ttrace(\"只为保留值移动写指针\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"read\": read, \"write\": write}, \"auxiliary\": nums[:write], \"variables\": map[string]any{\"remove\": val}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": nums[:write]})\n\treturn nums[:write]\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      1,
+      2,
+      3
+    ],
+    "val": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          2,
+          3
+        ],
+        "val": 2
+      },
+      "expected": [
+        1,
+        3
+      ],
+      "name": "删除穿插值"
+    },
+    {
+      "input": {
+        "nums": [],
+        "val": 1
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          5
+        ],
+        "val": 5
+      },
+      "expected": [],
+      "name": "全部删除"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "val": 9
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "无匹配"
+    }
+  ]
+}

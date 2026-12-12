@@ -1,0 +1,156 @@
+{
+  "id": "serialize-deserialize-binary-tree",
+  "number": 297,
+  "title": "二叉树的序列化与反序列化",
+  "englishTitle": "Serialize and Deserialize Binary Tree",
+  "topic": "tree",
+  "difficulty": "hard",
+  "order": 797,
+  "minutes": 55,
+  "description": "编码采用先序遍历、英文逗号分隔，空节点记#。本地接口接收root与独立data，返回[encode(root),encode(decode(data))]。data必须是这种规范有效编码；参考代码包含两个独立操作。",
+  "constraints": [
+    "data为规范前序编码，空节点#，整数之间用英文逗号；没有空白。"
+  ],
+  "story": "把树装进快递箱时，空座位也要放占位牌，否则拆箱无法知道孩子在左还是右。",
+  "intuition": "先序每个节点后紧跟两棵子树，#明确终止空分支，读指针可以唯一还原结构。",
+  "invariant": "decode读取一棵子树所需的完整前缀，结束时游标恰好指向下一棵子树。",
+  "walkthrough": [
+    {
+      "title": "写出结构",
+      "text": "当前值后依次写左、右，nil写#。"
+    },
+    {
+      "title": "按令牌读取",
+      "text": "#返回nil，否则建节点。"
+    },
+    {
+      "title": "递归还原",
+      "text": "按同样顺序读左、右子树。"
+    }
+  ],
+  "hints": [
+    "当前值后依次写左、右，nil写#。",
+    "#返回nil，否则建节点。"
+  ],
+  "pitfalls": [
+    "不写空标记会把不同结构编码成相同序列。",
+    "负数与多位数要用分隔符，不能逐字符读数字。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "n为原树规模，m为data解码树规模；编码与还原均线性。"
+  },
+  "functionName": "exercise297",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "data",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "starterCode": "func exercise297(root *TreeNode, data string) []string {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise297(root *TreeNode, data string) []string {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root, data)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode, data string) []string {\n\tfirst := serializePreorder(root)\n\ttokens := strings.Split(data, \",\")\n\ti := 0\n\tvar rebuilt *TreeNode\n\ttrace(\"先序编码已写出，接着从独立data还原另一棵树\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"encoded\": first, \"data\": data}})\n\tvar decode func(**TreeNode)\n\tdecode = func(slot **TreeNode) {\n\t\ttoken := tokens[i]\n\t\ti++\n\t\tif token == \"#\" {\n\t\t\t*slot = nil\n\t\t\ttrace(\"#表示当前孩子为空，不创建值为#的节点\", map[string]any{\"array\": treeView(rebuilt), \"queue\": tokens[i:], \"variables\": map[string]any{\"cursor\": i, \"consumed\": token}})\n\t\t\treturn\n\t\t}\n\t\tv, _ := strconv.Atoi(token)\n\t\t*slot = &TreeNode{Val: v}\n\t\ttrace(\"把新节点接到当前空位，再递归处理左右孩子\", map[string]any{\"array\": treeView(rebuilt), \"queue\": tokens[i:], \"variables\": map[string]any{\"cursor\": i, \"consumed\": token}})\n\t\tdecode(&(*slot).Left)\n\t\tdecode(&(*slot).Right)\n\t}\n\tdecode(&rebuilt)\n\treturn []string{first, serializePreorder(rebuilt)}\n}\n\nfunc serializePreorder(root *TreeNode) string {\n\tout := []string{}\n\tvar visit func(*TreeNode)\n\tvisit = func(n *TreeNode) {\n\t\tif n == nil {\n\t\t\tout = append(out, \"#\")\n\t\t\treturn\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tvisit(n.Left)\n\t\tvisit(n.Right)\n\t}\n\tvisit(root)\n\treturn strings.Join(out, \",\")\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      null,
+      null,
+      4,
+      5
+    ],
+    "data": "8,#,9,#,#"
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          null,
+          null,
+          4,
+          5
+        ],
+        "data": "8,#,9,#,#"
+      },
+      "expected": [
+        "1,2,#,#,3,4,#,#,5,#,#",
+        "8,#,9,#,#"
+      ],
+      "name": "两个方向独立输入"
+    },
+    {
+      "input": {
+        "root": [],
+        "data": "#"
+      },
+      "expected": [
+        "#",
+        "#"
+      ],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          7
+        ],
+        "data": "7,#,#"
+      },
+      "expected": [
+        "7,#,#",
+        "7,#,#"
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          -2,
+          null,
+          3
+        ],
+        "data": "-2,#,3,#,#"
+      },
+      "expected": [
+        "-2,#,3,#,#",
+        "-2,#,3,#,#"
+      ],
+      "name": "负值和右链"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2
+        ],
+        "data": "4,2,#,#,#"
+      },
+      "expected": [
+        "1,2,#,#,#",
+        "4,2,#,#,#"
+      ],
+      "name": "不同原树与编码"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "decode读取一棵子树所需的完整前缀，结束时游标恰好指向下一棵子树。",
+      "不写空标记会把不同结构编码成相同序列。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "先序每个节点后紧跟两棵子树，#明确终止空分支，读指针可以唯一还原结构。 decode读取一棵子树所需的完整前缀，结束时游标恰好指向下一棵子树。"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "bitwise-and-range",
+  "number": 201,
+  "title": "数字范围按位与",
+  "englishTitle": "Bitwise AND of Numbers Range",
+  "topic": "bit",
+  "difficulty": "medium",
+  "order": 1201,
+  "minutes": 30,
+  "description": "计算闭区间[left,right]所有整数的按位AND，0<=left<=right<=2147483647。不能逐个枚举很大的区间。",
+  "story": "一组连续变化的二进制编号，只有从左边开始一直没变的前缀能全部保留。",
+  "intuition": "右移两个端点直到相同，公共前缀之外的位在区间内一定出现过0。",
+  "invariant": "被移走的低位在区间AND中都应为0。",
+  "walkthrough": [
+    {
+      "title": "找公共前缀",
+      "text": "端点不同就一起右移。"
+    },
+    {
+      "title": "记录位数",
+      "text": "每次右移让shift加一。"
+    },
+    {
+      "title": "恢复高位",
+      "text": "把公共前缀左移shift位。"
+    }
+  ],
+  "pitfalls": [
+    "结果不是只对两个端点AND，例如5和7还包含6。"
+  ],
+  "hints": [
+    "端点不同就一起右移。",
+    "右移两个端点直到相同，公共前缀之外的位在区间内一定出现过0。"
+  ],
+  "quiz": {
+    "question": "为什么丢掉的低位最后补0？",
+    "options": [
+      "区间跨越了这些位的变化，至少有一个数该位为0",
+      "AND会让所有位变1",
+      "低位不影响结果"
+    ],
+    "answer": 0,
+    "explanation": "区间跨越了这些位的变化，至少有一个数该位为0。被移走的低位在区间AND中都应为0。"
+  },
+  "complexity": {
+    "time": "O(log right)",
+    "space": "O(1)",
+    "explanation": "最多右移31次，完全避免逐个遍历。"
+  },
+  "constraints": [
+    "0 <= left <= right <= 2147483647。"
+  ],
+  "functionName": "bitwiseAndRange",
+  "parameters": [
+    {
+      "name": "left",
+      "goType": "int"
+    },
+    {
+      "name": "right",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func bitwiseAndRange(left int, right int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func bitwiseAndRange(left int, right int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"left\": left, \"right\": right}})\n\tanswer := func() int {\n\t\tshift := 0\n\t\tfor left < right {\n\t\t\tleft >>= 1\n\t\t\tright >>= 1\n\t\t\tshift++\n\n\t\t\ttrace(\"右移端点直到公共高位相同\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%032b\", uint32(left)), \"\"), \"auxiliary\": strings.Split(fmt.Sprintf(\"%032b\", uint32(right)), \"\"), \"variables\": map[string]any{\"leftPrefix\": left, \"rightPrefix\": right, \"removedBits\": shift, \"width\": 32}})\n\n\t\t}\n\t\treturn left << shift\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "left": 5,
+    "right": 7
+  },
+  "tests": [
+    {
+      "name": "跨低位变化",
+      "input": {
+        "left": 5,
+        "right": 7
+      },
+      "expected": 4
+    },
+    {
+      "name": "同一零",
+      "input": {
+        "left": 0,
+        "right": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "大范围",
+      "input": {
+        "left": 1,
+        "right": 2147483647
+      },
+      "expected": 0
+    },
+    {
+      "name": "共同高位",
+      "input": {
+        "left": 12,
+        "right": 15
+      },
+      "expected": 12
+    },
+    {
+      "name": "单个数",
+      "input": {
+        "left": 7,
+        "right": 7
+      },
+      "expected": 7
+    }
+  ]
+}

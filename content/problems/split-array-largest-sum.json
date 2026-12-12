@@ -1,0 +1,147 @@
+{
+  "id": "split-array-largest-sum",
+  "number": 410,
+  "title": "分割数组的最大值",
+  "englishTitle": "Split Array Largest Sum",
+  "topic": "binary-search",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10410,
+  "description": "把非负数组分成恰好 k 个非空连续段，使最大的段和最小。返回这个最小上界，1≤k≤数组长度，S 为总和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [7,2,5,10,8]，k = 2 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分上界。按这个上界尽量把元素留在当前段，统计至少要几段。",
+  "invariant": "非负数保证贪心切出的每段最长，所用段数最少；放宽上界只会让所需段数减少。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [7,2,5,10,8]，k = 2。二分上界。按这个上界尽量把元素留在当前段，统计至少要几段。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "非负数保证贪心切出的每段最长，所用段数最少；放宽上界只会让所需段数减少。第 3 步结束时，cnt = 3，l = 16，mid = 15，r = 21。先推算 cnt，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 18。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3,4,5]，k = 2 时，答案为 9。段数小于 k 也可行，还能把部分段拆短且不会增大段和。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分上界。按这个上界尽量把元素留在当前段，统计至少要几段。"
+  ],
+  "pitfalls": [
+    "段数小于 k 也可行，还能把部分段拆短且不会增大段和。"
+  ],
+  "complexity": {
+    "time": "O(n log(S+1))",
+    "space": "O(1)",
+    "explanation": "二分上界。按这个上界尽量把元素留在当前段，统计至少要几段。按这一路径，时间为 O(n log(S+1))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func splitArray(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func splitArray(nums []int, k int) int {\n\ttrace(\"开始：二分上界。按这个上界尽量把元素留在当前段，统计至少要几段。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tl, r := 0, 0\n\t\tfor _, x := range nums {\n\t\t\tl = max(l, x)\n\t\t\tr += x\n\t\t}\n\t\tfor l < r {\n\t\t\tmid := l + (r-l)/2\n\t\t\tcnt, sum := 1, 0\n\t\t\tfor _, x := range nums {\n\t\t\t\tif sum+x > mid {\n\t\t\t\t\tcnt++\n\t\t\t\t\tsum = 0\n\t\t\t\t}\n\t\t\t\tsum += x\n\t\t\t}\n\t\t\tif cnt <= k {\n\t\t\t\tr = mid\n\t\t\t} else {\n\t\t\t\tl = mid + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，中点 = %v\", l, r, mid), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"mid\": mid, \"cnt\": cnt}, \"array\": nums})\n\t\t}\n\t\treturn l\n\t}()\n\ttrace(\"完成：非负数保证贪心切出的每段最长，所用段数最少；放宽上界只会让所需段数减少。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "splitArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      7,
+      2,
+      5,
+      10,
+      8
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          7,
+          2,
+          5,
+          10,
+          8
+        ],
+        "k": 2
+      },
+      "expected": 18,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 2
+      },
+      "expected": 9,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          5,
+          3
+        ],
+        "k": 1
+      },
+      "expected": 11,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ],
+        "k": 2
+      },
+      "expected": 0,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 cnt 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "非负数保证贪心切出的每段最长，所用段数最少；放宽上界只会让所需段数减少。前一步 cnt = 3，这一步 l = 16，mid = 18，r = 18，cnt = 2。"
+  }
+}

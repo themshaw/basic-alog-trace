@@ -1,0 +1,136 @@
+{
+  "id": "fruit-into-baskets",
+  "number": 904,
+  "title": "水果成篮",
+  "englishTitle": "Fruit Into Baskets",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10904,
+  "description": "每棵树只有一个水果，数字代表种类。选一个连续区间，至多出现两种水果，求最多能采多少个。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 fruits = [1,2,3,2,2] 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "右端引入新水果，一旦超过两种就移动左端，直到重新合法。",
+  "invariant": "收缩结束时，左端是当前右端下最早可行的起点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "fruits = [1,2,3,2,2]。右端引入新水果，一旦超过两种就移动左端，直到重新合法。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "收缩结束时，左端是当前右端下最早可行的起点。第 4 步结束时，ans = 2，l = 1，len(freq) = 2，r = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "fruits = [1,2,1] 时，答案为 3。某种水果计数归零后必须删除键，否则种类数始终偏大。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "右端引入新水果，一旦超过两种就移动左端，直到重新合法。"
+  ],
+  "pitfalls": [
+    "某种水果计数归零后必须删除键，否则种类数始终偏大。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "右端引入新水果，一旦超过两种就移动左端，直到重新合法。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func fruitIntoBaskets(fruits []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func fruitIntoBaskets(fruits []int) int {\n\ttrace(\"开始：右端引入新水果，一旦超过两种就移动左端，直到重新合法。\", map[string]any{\"array\": fruits})\n\tanswer := func() int {\n\t\tfreq := map[int]int{}\n\t\tl, ans := 0, 0\n\t\tfor r := range fruits {\n\t\t\tx := fruits[r]\n\t\t\tfreq[x]++\n\t\t\tfor len(freq) > 2 {\n\t\t\t\tv := fruits[l]\n\t\t\t\tl++\n\t\t\t\tfreq[v]--\n\t\t\t\tif freq[v] == 0 {\n\t\t\t\t\tdelete(freq, v)\n\t\t\t\t}\n\t\t\t}\n\t\t\tans = max(ans, r-l+1)\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，len(freq) = %v\", l, r, len(freq)), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"len(freq)\": len(freq), \"ans\": ans}, \"array\": fruits})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：收缩结束时，左端是当前右端下最早可行的起点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "fruitIntoBaskets",
+  "parameters": [
+    {
+      "name": "fruits",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "fruits": [
+      1,
+      2,
+      3,
+      2,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "fruits": [
+          1,
+          2,
+          3,
+          2,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "fruits": [
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "fruits": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "fruits": [
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "fruits": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "收缩结束时，左端是当前右端下最早可行的起点。前一步 ans = 2，这一步 l = 1，len(freq) = 2，r = 3，ans = 3。"
+  }
+}

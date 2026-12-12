@@ -1,0 +1,159 @@
+{
+  "id": "spiral-matrix-ii",
+  "number": 59,
+  "title": "螺旋矩阵 II",
+  "englishTitle": "Spiral Matrix II",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1059,
+  "minutes": 30,
+  "description": "生成n×n矩阵，把1到n²按顺时针螺旋顺序写入，起点是左上角。n为0时返回空矩阵。",
+  "story": "沿一圈圈收缩的跑道给每块地砖编号，外圈编完再走内圈。",
+  "intuition": "四条边界限制尚未填写的区域，每填完一条边就收缩。",
+  "invariant": "value是下一个待写数字，边界外已经按螺旋顺序填写。",
+  "walkthrough": [
+    {
+      "title": "创建方格",
+      "text": "准备n行n列。"
+    },
+    {
+      "title": "沿四边填写",
+      "text": "上、右、下、左依次推进数字。"
+    },
+    {
+      "title": "缩小未填区域",
+      "text": "重复直到边界用尽。"
+    }
+  ],
+  "pitfalls": [
+    "中心只有一格时不能写多次。"
+  ],
+  "hints": [
+    "准备n行n列。",
+    "四条边界限制尚未填写的区域，每填完一条边就收缩。"
+  ],
+  "quiz": {
+    "question": "如何保证不会覆盖中心格？",
+    "options": [
+      "忽略最后一圈",
+      "每读写一条边后更新边界，再检查剩余区域",
+      "从2开始编号"
+    ],
+    "answer": 1,
+    "explanation": "每读写一条边后更新边界，再检查剩余区域。value是下一个待写数字，边界外已经按螺旋顺序填写。"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "explanation": "生成n²个输出格；除结果之外只保存四边界。"
+  },
+  "constraints": [
+    "0 <= n <= 100。"
+  ],
+  "functionName": "spiralMatrixIi",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func spiralMatrixIi(n int) [][]int {\n    // 先定义状态的含义，再写更新步骤。\n    return [][]int{}\n}",
+  "referenceCode": "func spiralMatrixIi(n int) [][]int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() [][]int {\n\t\ta := make([][]int, n)\n\t\tfor i := range a {\n\t\t\ta[i] = make([]int, n)\n\t\t}\n\t\ttop, bottom, left, right, v := 0, n-1, 0, n-1, 1\n\t\tfor top <= bottom && left <= right {\n\t\t\tfor c := left; c <= right; c++ {\n\t\t\t\ta[top][c] = v\n\t\t\t\tv++\n\t\t\t}\n\t\t\ttop++\n\t\t\tfor r := top; r <= bottom; r++ {\n\t\t\t\ta[r][right] = v\n\t\t\t\tv++\n\t\t\t}\n\t\t\tright--\n\t\t\tif top <= bottom {\n\t\t\t\tfor c := right; c >= left; c-- {\n\t\t\t\t\ta[bottom][c] = v\n\t\t\t\t\tv++\n\t\t\t\t}\n\t\t\t\tbottom--\n\t\t\t}\n\t\t\tif left <= right {\n\t\t\t\tfor r := bottom; r >= top; r-- {\n\t\t\t\t\ta[r][left] = v\n\t\t\t\t\tv++\n\t\t\t\t}\n\t\t\t\tleft++\n\t\t\t}\n\n\t\t\ttrace(\"完成一圈编号并收缩边界\", map[string]any{\"matrix\": a, \"variables\": map[string]any{\"next\": v, \"top\": top, \"bottom\": bottom, \"left\": left, \"right\": right}})\n\n\t\t}\n\t\treturn a\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "n": 3
+  },
+  "tests": [
+    {
+      "name": "奇数阶",
+      "input": {
+        "n": 3
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          8,
+          9,
+          4
+        ],
+        [
+          7,
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "偶数阶",
+      "input": {
+        "n": 2
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "单格",
+      "input": {
+        "n": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "空阵",
+      "input": {
+        "n": 0
+      },
+      "expected": []
+    },
+    {
+      "name": "双层",
+      "input": {
+        "n": 4
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          12,
+          13,
+          14,
+          5
+        ],
+        [
+          11,
+          16,
+          15,
+          6
+        ],
+        [
+          10,
+          9,
+          8,
+          7
+        ]
+      ]
+    }
+  ]
+}

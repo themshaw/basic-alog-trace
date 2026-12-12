@@ -1,0 +1,187 @@
+{
+  "id": "insert-delete-getrandom",
+  "number": 380,
+  "title": "常数时间插入删除和随机取值",
+  "englishTitle": "Insert Delete GetRandom O(1)",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 880,
+  "minutes": 40,
+  "description": "ops为insert/remove/getRandom，values等长。insert/remove成功返回1、失败0；getRandom返回当前任意成员，空集合本地约定-1。此练习验证集合合法结果与O(1)结构，不对随机分布作统计判定；参考使用伪随机状态选择下标。",
+  "constraints": [
+    "ops仅insert/remove/getRandom，values等长；getRandom忽略对应values项。"
+  ],
+  "story": "删掉抽屉中间一个物品时，把最后一个搬进空位，并更新地址簿。",
+  "intuition": "数组提供按下标访问，哈希表提供值的位置；交换末尾避免整段搬移。",
+  "invariant": "map[value]恰好是该值在紧凑数组中的下标，每值只出现一次。",
+  "walkthrough": [
+    {
+      "title": "插入末端",
+      "text": "不存在时追加并记录新下标。"
+    },
+    {
+      "title": "交换删除",
+      "text": "把末尾值搬到被删位置并修改映射，再缩短数组。"
+    },
+    {
+      "title": "按位抽取",
+      "text": "对当前长度取伪随机下标，返回对应成员。"
+    }
+  ],
+  "hints": [
+    "不存在时追加并记录新下标。",
+    "把末尾值搬到被删位置并修改映射，再缩短数组。"
+  ],
+  "pitfalls": [
+    "交换后忘记更新末尾值下标会破坏下次删除。",
+    "直接删除数组中间需要O(n)移动。"
+  ],
+  "complexity": {
+    "time": "每次均摊 O(1)",
+    "space": "O(n)",
+    "explanation": "哈希定位和末尾交换，动态切片追加均摊常数。"
+  },
+  "functionName": "exercise380",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise380(ops []string, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise380(ops []string, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, values []int) []int {\n\ta := []int{}\n\tindex := map[int]int{}\n\tout := []int{}\n\tseed := uint64(88172645463325252)\n\tfor i, op := range ops {\n\t\tv := values[i]\n\t\tanswer := 0\n\t\tswitch op {\n\t\tcase \"insert\":\n\t\t\tif _, ok := index[v]; !ok {\n\t\t\t\tindex[v] = len(a)\n\t\t\t\ta = append(a, v)\n\t\t\t\tanswer = 1\n\t\t\t}\n\t\tcase \"remove\":\n\t\t\tif j, ok := index[v]; ok {\n\t\t\t\tlast := a[len(a)-1]\n\t\t\t\ta[j] = last\n\t\t\t\tindex[last] = j\n\t\t\t\ta = a[:len(a)-1]\n\t\t\t\tdelete(index, v)\n\t\t\t\tanswer = 1\n\t\t\t}\n\t\tcase \"getRandom\":\n\t\t\tanswer = -1\n\t\t\tif len(a) > 0 {\n\t\t\t\tseed ^= seed << 13\n\t\t\t\tseed ^= seed >> 7\n\t\t\t\tseed ^= seed << 17\n\t\t\t\tanswer = a[seed%uint64(len(a))]\n\t\t\t}\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"紧凑数组与值下标映射保持同步\", map[string]any{\"array\": a, \"variables\": map[string]any{\"operation\": op}, \"result\": out})\n\t}\n\treturn out\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "ops": [
+      "insert",
+      "remove",
+      "insert",
+      "getRandom",
+      "remove",
+      "getRandom"
+    ],
+    "values": [
+      1,
+      2,
+      2,
+      0,
+      1,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "remove",
+          "insert",
+          "getRandom",
+          "remove",
+          "getRandom"
+        ],
+        "values": [
+          1,
+          2,
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "name": "删除后补位"
+    },
+    {
+      "input": {
+        "ops": [],
+        "values": []
+      },
+      "expected": [],
+      "name": "无操作"
+    },
+    {
+      "input": {
+        "ops": [
+          "getRandom"
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "空集合扩展"
+    },
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "insert",
+          "remove",
+          "remove"
+        ],
+        "values": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "name": "重复操作"
+    },
+    {
+      "input": {
+        "ops": [
+          "insert",
+          "getRandom",
+          "remove",
+          "getRandom"
+        ],
+        "values": [
+          -1,
+          0,
+          -1,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "name": "成员负一与空状态"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "map[value]恰好是该值在紧凑数组中的下标，每值只出现一次。",
+      "交换后忘记更新末尾值下标会破坏下次删除。"
+    ],
+    "answer": 1,
+    "explanation": "数组提供按下标访问，哈希表提供值的位置；交换末尾避免整段搬移。 map[value]恰好是该值在紧凑数组中的下标，每值只出现一次。"
+  }
+}

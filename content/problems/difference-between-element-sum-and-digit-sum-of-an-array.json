@@ -1,0 +1,130 @@
+{
+  "id": "difference-between-element-sum-and-digit-sum-of-an-array",
+  "number": 2535,
+  "title": "数组元素和与数字和的绝对差",
+  "englishTitle": "Difference Between Element Sum and Digit Sum of an Array",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12535,
+  "description": "求正整数数组的元素总和与全部十进制数位总和之差的绝对值。U 为最大数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,15,6,3] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "将每个数加进总差后逐位减去数码。",
+  "invariant": "十进制位权都不小于一，原数不会小于数位和。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,15,6,3]。将每个数加进总差后逐位减去数码。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "十进制位权都不小于一，原数不会小于数位和。第 2 步结束时，ans = 0，i = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 9。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3] 时，答案为 0。个位数的净贡献为零。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "将每个数加进总差后逐位减去数码。"
+  ],
+  "pitfalls": [
+    "个位数的净贡献为零。"
+  ],
+  "complexity": {
+    "time": "O(n log U)",
+    "space": "O(1)",
+    "explanation": "将每个数加进总差后逐位减去数码。按这一路径，时间为 O(n log U)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func differenceBetweenElementSumAndDigitSumOfAnArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func differenceBetweenElementSumAndDigitSumOfAnArray(nums []int) int {\n\ttrace(\"开始：将每个数加进总差后逐位减去数码。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tans += x\n\t\t\tfor x > 0 {\n\t\t\t\tans -= x % 10\n\t\t\t\tx /= 10\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，答案 = %v\", i, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：十进制位权都不小于一，原数不会小于数位和。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "differenceBetweenElementSumAndDigitSumOfAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      15,
+      6,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          15,
+          6,
+          3
+        ]
+      },
+      "expected": 9,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          100
+        ]
+      },
+      "expected": 99,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          11,
+          11
+        ]
+      },
+      "expected": 18,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          99
+        ]
+      },
+      "expected": 81,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "9",
+      "0",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "十进制位权都不小于一，原数不会小于数位和。前一步 ans = 0，这一步 i = 1，ans = 9。"
+  }
+}

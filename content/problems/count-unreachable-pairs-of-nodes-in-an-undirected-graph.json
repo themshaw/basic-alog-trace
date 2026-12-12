@@ -1,0 +1,159 @@
+{
+  "id": "count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+  "number": 2316,
+  "title": "统计无向图中无法互相到达的点对数",
+  "englishTitle": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12316,
+  "description": "顶点为 0 到 n−1，edges 给出 m 条无向边。求没有路径相连的无序点对数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5，edges = [[0,1],[2,3]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "依次遍历连通块，用当前块大小乘还没处理的点数。",
+  "invariant": "不同块之间没有边，每一对恰在较早的块被统计。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5，edges = [[0,1],[2,3]]。依次遍历连通块，用当前块大小乘还没处理的点数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "不同块之间没有边，每一对恰在较早的块被统计。第 2 步结束时，ans = 6，q = [0,1]，remain = 3，u = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，edges = [] 时，答案为 0。孤立点也单独构成一个块。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "依次遍历连通块，用当前块大小乘还没处理的点数。"
+  ],
+  "pitfalls": [
+    "孤立点也单独构成一个块。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "依次遍历连通块，用当前块大小乘还没处理的点数。按这一路径，时间为 O(n+m)，辅助空间为 O(n+m)。"
+  },
+  "starterCode": "func countUnreachablePairsOfNodesInAnUndirectedGraph(n int, edges [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countUnreachablePairsOfNodesInAnUndirectedGraph(n int, edges [][]int) int {\n\ttrace(\"开始：依次遍历连通块，用当前块大小乘还没处理的点数。\", map[string]any{\"matrix\": edges})\n\tanswer := func() int {\n\t\tadj := make([][]int, n)\n\t\tfor _, e := range edges {\n\t\t\tu, v := e[0], e[1]\n\t\t\tadj[u] = append(adj[u], v)\n\t\t\tadj[v] = append(adj[v], u)\n\t\t}\n\t\tseen := make([]bool, n)\n\t\tremain, ans := n, 0\n\t\tfor u := 0; u < n; u++ {\n\t\t\tif seen[u] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tseen[u] = true\n\t\t\tq := []int{u}\n\t\t\tfor i := 0; i < len(q); i++ {\n\t\t\t\tfor _, v := range adj[q[i]] {\n\t\t\t\t\tif !seen[v] {\n\t\t\t\t\t\tseen[v] = true\n\t\t\t\t\t\tq = append(q, v)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tremain -= len(q)\n\t\t\tans += len(q) * remain\n\t\t\ttrace(fmt.Sprintf(\"u = %v，q = %v，remain = %v\", u, q, remain), map[string]any{\"variables\": map[string]any{\"u\": u, \"q\": q, \"remain\": remain, \"ans\": ans}, \"matrix\": edges})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：不同块之间没有边，每一对恰在较早的块被统计。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countUnreachablePairsOfNodesInAnUndirectedGraph",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "edges",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "edges": []
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 3,
+        "edges": []
+      },
+      "expected": 3,
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "n": 3,
+        "edges": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "8",
+      "6",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "不同块之间没有边，每一对恰在较早的块被统计。前一步 ans = 6，这一步 q = [2,3]，remain = 1，u = 2，ans = 8。"
+  }
+}

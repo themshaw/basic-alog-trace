@@ -1,0 +1,116 @@
+{
+  "id": "delete-operation-for-two-strings",
+  "number": 583,
+  "title": "两个字符串的删除操作",
+  "englishTitle": "Delete Operation for Two Strings",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1583,
+  "minutes": 30,
+  "description": "每次可以从任意一个字符串删除一个字符，求使两个字符串相同的最少删除次数。",
+  "story": "两份名单要删成一样，保留下来的必须是两者共有且顺序一致的部分。",
+  "intuition": "前缀末字符相同时无需删除；不同时可以删第一串末尾或第二串末尾，取更少的方案。",
+  "invariant": "dp[i][j]表示使前i个字符和前j个字符相同所需的最少删除数。",
+  "walkthrough": [
+    {
+      "title": "空串边界",
+      "text": "另一串有多长，就要删除多少字符。"
+    },
+    {
+      "title": "相同则继承",
+      "text": "末字符相同，沿左上角的成本。"
+    },
+    {
+      "title": "不同则删除",
+      "text": "上方或左方成本加1，取较小值。"
+    }
+  ],
+  "hints": [
+    "另一串有多长，就要删除多少字符。",
+    "前缀末字符相同时无需删除；不同时可以删第一串末尾或第二串末尾，取更少的方案。"
+  ],
+  "pitfalls": [
+    "替换不是本题允许的操作。",
+    "空串对应第0行与第0列不能全设0。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "枚举两个前缀长度组合，每格两种删除决策。"
+  },
+  "constraints": [
+    "两串均为ASCII，长度各不超过500"
+  ],
+  "functionName": "deleteOperationForTwoStrings",
+  "parameters": [
+    {
+      "name": "word1",
+      "goType": "string"
+    },
+    {
+      "name": "word2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func deleteOperationForTwoStrings(word1 string, word2 string) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func deleteOperationForTwoStrings(word1 string, word2 string) int {\n\ttrace(\"开始：另一串有多长，就要删除多少字符。\", map[string]any{\"array\": strings.Split(word1, \"\")})\n\tanswer := solve(word1, word2)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(word1, word2 string) int {\n\tm, n := len(word1), len(word2)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t\tdp[i][0] = i\n\t}\n\tfor j := 0; j <= n; j++ {\n\t\tdp[0][j] = j\n\t}\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif word1[i-1] == word2[j-1] {\n\t\t\t\tdp[i][j] = dp[i-1][j-1]\n\t\t\t} else {\n\t\t\t\tdp[i][j] = min(dp[i-1][j], dp[i][j-1]) + 1\n\t\t\t}\n\t\t\ttrace(\"比较两个前缀末字符，决定保留还是删除\", map[string]any{\"matrix\": dp, \"cell\": []int{i, j}})\n\t\t}\n\t}\n\treturn dp[m][n]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "word1": "sea",
+    "word2": "eat"
+  },
+  "tests": [
+    {
+      "input": {
+        "word1": "sea",
+        "word2": "eat"
+      },
+      "expected": 2,
+      "name": "两侧各删一次"
+    },
+    {
+      "input": {
+        "word1": "abc",
+        "word2": "abc"
+      },
+      "expected": 0,
+      "name": "已经相同"
+    },
+    {
+      "input": {
+        "word1": "",
+        "word2": "ab"
+      },
+      "expected": 2,
+      "name": "一侧为空"
+    },
+    {
+      "input": {
+        "word1": "abc",
+        "word2": "def"
+      },
+      "expected": 6,
+      "name": "无公共字符"
+    },
+    {
+      "input": {
+        "word1": "leetcode",
+        "word2": "etco"
+      },
+      "expected": 4,
+      "name": "子序列完整保留"
+    }
+  ],
+  "quiz": {
+    "question": "理解「两个字符串的删除操作」时，哪条性质支撑这套解法？",
+    "options": [
+      "替换不是本题允许的操作。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[i][j]表示使前i个字符和前j个字符相同所需的最少删除数。"
+    ],
+    "answer": 2,
+    "explanation": "前缀末字符相同时无需删除；不同时可以删第一串末尾或第二串末尾，取更少的方案。 dp[i][j]表示使前i个字符和前j个字符相同所需的最少删除数。"
+  }
+}

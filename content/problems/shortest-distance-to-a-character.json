@@ -1,0 +1,142 @@
+{
+  "id": "shortest-distance-to-a-character",
+  "number": 821,
+  "title": "字符的最短距离",
+  "englishTitle": "Shortest Distance to a Character",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10821,
+  "description": "给定小写字母串 s 和其中一个字母 c，返回每个位置到最近 c 的下标距离。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"aaab\"，c = \"b\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "正向记录离左侧 c 的距离，再反向用右侧 c 的距离取最小值。",
+  "invariant": "最近的匹配位置只能是左右相邻的两次出现之一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"aaab\"，c = \"b\"。正向记录离左侧 c 的距离，再反向用右侧 c 的距离取最小值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "最近的匹配位置只能是左右相邻的两次出现之一。第 3 步结束时，ans[i] = 1，i = 2，last = 3。先推算 ans[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [3,2,1,0]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"a\"，c = \"a\" 时，答案为 [0]。左右扫描都要使用足够远的哨兵，防止虚构更近的匹配。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "正向记录离左侧 c 的距离，再反向用右侧 c 的距离取最小值。"
+  ],
+  "pitfalls": [
+    "左右扫描都要使用足够远的哨兵，防止虚构更近的匹配。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "正向记录离左侧 c 的距离，再反向用右侧 c 的距离取最小值。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func shortestDistanceToACharacter(s string, c string) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func shortestDistanceToACharacter(s string, c string) []int {\n\ttrace(\"开始：正向记录离左侧 c 的距离，再反向用右侧 c 的距离取最小值。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() []int {\n\t\tn := len(s)\n\t\tans := make([]int, n)\n\t\tlast := -n\n\t\tfor i := range s {\n\t\t\tif s[i] == c[0] {\n\t\t\t\tlast = i\n\t\t\t}\n\t\t\tans[i] = i - last\n\t\t}\n\t\tlast = 2 * n\n\t\tfor i := n - 1; i >= 0; i-- {\n\t\t\tif s[i] == c[0] {\n\t\t\t\tlast = i\n\t\t\t}\n\t\t\tans[i] = min(ans[i], last-i)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，last = %v，ans[i] = %v\", i, last, ans[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"last\": last, \"ans[i]\": ans[i]}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：最近的匹配位置只能是左右相邻的两次出现之一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shortestDistanceToACharacter",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "c",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "aaab",
+    "c": "b"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aaab",
+        "c": "b"
+      },
+      "expected": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "a",
+        "c": "a"
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "bab",
+        "c": "b"
+      },
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "cccc",
+        "c": "c"
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "abcde",
+        "c": "c"
+      },
+      "expected": [
+        2,
+        1,
+        0,
+        1,
+        2
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans[i] 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "最近的匹配位置只能是左右相邻的两次出现之一。前一步 ans[i] = 1，这一步 i = 1，last = 3，ans[i] = 2。"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "remove-outer-parentheses",
+  "number": 1021,
+  "title": "删除最外层的括号",
+  "englishTitle": "Remove Outermost Parentheses",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 121,
+  "minutes": 15,
+  "description": "有效括号串可以拆成若干最小的非空有效段。删除每段最外面一对括号，连接剩余内容。",
+  "constraints": [
+    "s 只含(和)，整体有效；允许空串",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "把每个独立套盒的外包装拆掉，内部小盒都保留。",
+  "intuition": "不必保存每个括号，嵌套深度就是栈大小。进入第一层和离开第一层的括号属于外包装。",
+  "invariant": "depth 表示当前位置未关闭的左括号数量；只保留深度大于外层的括号。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 进入一层",
+      "text": "左括号在旧depth>0时保留，然后depth加一。"
+    },
+    {
+      "title": "第2步 · 离开一层",
+      "text": "右括号先depth减一，新depth>0才保留。"
+    },
+    {
+      "title": "第3步 · 连接内容",
+      "text": "深度回0表示一段外包装已经拆完。"
+    }
+  ],
+  "hints": [
+    "左括号在旧depth>0时保留，然后depth加一。",
+    "不必保存每个括号，嵌套深度就是栈大小。进入第一层和离开第一层的括号属于外包装。"
+  ],
+  "pitfalls": [
+    "左右括号的判断时机不同，否则会多留或误删一侧。",
+    "不是删除整个字符串首尾一对，多段都要各删一层。"
+  ],
+  "quiz": {
+    "question": "()() 删除每段最外层后得到什么？",
+    "options": [
+      "()",
+      "(())",
+      "空字符串"
+    ],
+    "answer": 2,
+    "explanation": "它由两段独立的()组成，每段删除外层后都为空。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n) 输出空间",
+    "explanation": "用一个深度计数代替显式栈，结果最多n个字符。"
+  },
+  "functionName": "removeOuterParentheses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func removeOuterParentheses(s string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func removeOuterParentheses(s string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tdepth := 0\n\tout := []byte{}\n\tfor i := 0; i < len(s); i++ {\n\t\tif s[i] == '(' {\n\t\t\tif depth > 0 {\n\t\t\t\tout = append(out, s[i])\n\t\t\t}\n\t\t\tdepth++\n\t\t} else {\n\t\t\tdepth--\n\t\t\tif depth > 0 {\n\t\t\t\tout = append(out, s[i])\n\t\t\t}\n\t\t}\n\t\ttrace(\"用深度区分外包装与内部括号\", map[string]any{\"array\": strings.Split(s, \"\"), \"auxiliary\": strings.Split(string(out), \"\"), \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"depth\": depth}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": string(out)})\n\treturn string(out)\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "(()())(())"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "(()())(())"
+      },
+      "expected": "()()()",
+      "name": "多个原始段"
+    },
+    {
+      "input": {
+        "s": "()()"
+      },
+      "expected": "",
+      "name": "全是外层"
+    },
+    {
+      "input": {
+        "s": "((()))"
+      },
+      "expected": "(())",
+      "name": "深度三"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": "",
+      "name": "空"
+    }
+  ]
+}

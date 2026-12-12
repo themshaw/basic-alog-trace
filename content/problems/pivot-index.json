@@ -1,0 +1,132 @@
+{
+  "id": "pivot-index",
+  "number": 724,
+  "title": "寻找数组的中心下标",
+  "englishTitle": "Find Pivot Index",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "order": 62,
+  "minutes": 15,
+  "description": "找最左边的下标，使其左侧元素和等于右侧元素和，当前元素不计入任一侧。不存在则返回 -1。",
+  "constraints": [
+    "允许空数组、负数；空的一侧元素和视为0",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "选一根支点，让它两边的货物重量平衡，支点自身不放在任何一边。",
+  "intuition": "知道总和 total 和左侧和 left 后，右侧和直接是 total-left-current。",
+  "invariant": "检查 i 前，left 精确等于下标小于 i 的元素和。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 先求总量",
+      "text": "扫描一次得到 total。"
+    },
+    {
+      "title": "第2步 · 比较两边",
+      "text": "right=total-left-nums[i]，相等立即返回最左答案。"
+    },
+    {
+      "title": "第3步 · 移过当前项",
+      "text": "未命中才把 nums[i] 加到 left。"
+    }
+  ],
+  "hints": [
+    "扫描一次得到 total。",
+    "知道总和 total 和左侧和 left 后，右侧和直接是 total-left-current。"
+  ],
+  "pitfalls": [
+    "先加当前元素再比较会把支点算进左侧。",
+    "边界也能是中心，空侧和为0。"
+  ],
+  "quiz": {
+    "question": "为什么右侧和要减当前值？",
+    "options": [
+      "当前值一定是0",
+      "总和没包含当前值",
+      "中心元素不属于任一侧"
+    ],
+    "answer": 2,
+    "explanation": "total 包含左右和中心，扣除左侧与中心才得到右侧。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "一次总和与一次中心扫描。"
+  },
+  "functionName": "pivotIndex",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func pivotIndex(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func pivotIndex(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\ttotal := 0\n\tfor _, x := range nums {\n\t\ttotal += x\n\t}\n\tleft := 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tright := total - left - x\n\t\ttrace(\"支点自身不参与左右比较\", map[string]any{\"array\": nums, \"active\": []int{i}, \"pointers\": map[string]int{\"pivot\": i}, \"variables\": map[string]any{\"leftSum\": left, \"rightSum\": right}})\n\t\tif left == right {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": i})\n\t\t\treturn i\n\t\t}\n\t\tleft += x\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": -1})\n\treturn -1\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      7,
+      3,
+      6,
+      5,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          7,
+          3,
+          6,
+          5,
+          6
+        ]
+      },
+      "expected": 3,
+      "name": "中间平衡"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          -1
+        ]
+      },
+      "expected": 0,
+      "name": "左边界"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": -1,
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": -1,
+      "name": "无解"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "返回最左"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "coloring-a-border",
+  "number": 1034,
+  "title": "边界着色",
+  "englishTitle": "Coloring A Border",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11034,
+  "description": "从合法坐标 (row,col) 出发，找出颜色相同且四向连接的区域。将区域内位于网格边缘或紧邻区域外格子的点改成 color，其他点不变，返回网格。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,1,1],[1,1,1],[1,1,1]]，row = 1，col = 1，color = 2 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "先用搜索标出整块同色区域，检查四邻居时把需要变色的格子单独记下。",
+  "invariant": "搜索期间所有颜色保持原始值，某个四邻居越界或不同色就说明当前点处在边界。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,1,1],[1,1,1],[1,1,1]]，row = 1，col = 1，color = 2。先用搜索标出整块同色区域，检查四邻居时把需要变色的格子单独记下。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "搜索期间所有颜色保持原始值，某个四邻居越界或不同色就说明当前点处在边界。第 5 步结束时，edge = true，i = 1，j = 0，len(border) = 4。先推算 len(border)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 [[2,2,2],[2,1,2],[2,2,2]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[1,1],[1,2]]，row = 0，col = 0，color = 3 时，答案为 [[3,3],[3,2]]。提前变色会把内部点相邻的原区域误认成外部。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "先用搜索标出整块同色区域，检查四邻居时把需要变色的格子单独记下。"
+  ],
+  "pitfalls": [
+    "提前变色会把内部点相邻的原区域误认成外部。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "先用搜索标出整块同色区域，检查四邻居时把需要变色的格子单独记下。按这一路径，时间为 O(mn)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func coloringABorder(grid [][]int, row int, col int, color int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func coloringABorder(grid [][]int, row int, col int, color int) [][]int {\n\ttrace(\"开始：先用搜索标出整块同色区域，检查四邻居时把需要变色的格子单独记下。\", map[string]any{\"matrix\": grid})\n\tanswer := func() [][]int {\n\t\tm, n := len(grid), len(grid[0])\n\t\told := grid[row][col]\n\t\tseen := map[[2]int]bool{}\n\t\tborder := [][2]int{}\n\t\tvar dfs func(int, int)\n\t\tdfs = func(i, j int) {\n\t\t\tseen[[2]int{i, j}] = true\n\t\t\tedge := false\n\t\t\tfor _, d := range [][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}} {\n\t\t\t\tx, y := i+d[0], j+d[1]\n\t\t\t\tif x < 0 || x >= m || y < 0 || y >= n || grid[x][y] != old {\n\t\t\t\t\tedge = true\n\t\t\t\t} else if !seen[[2]int{x, y}] {\n\t\t\t\t\tdfs(x, y)\n\t\t\t\t}\n\t\t\t}\n\t\t\tif edge {\n\t\t\t\tborder = append(border, [2]int{i, j})\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，edge = %v\", i, j, edge), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"edge\": edge, \"len(border)\": len(border)}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t}\n\t\tdfs(row, col)\n\t\tfor _, v := range border {\n\t\t\tgrid[v[0]][v[1]] = color\n\t\t}\n\t\treturn grid\n\t}()\n\ttrace(\"完成：搜索期间所有颜色保持原始值，某个四邻居越界或不同色就说明当前点处在边界。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "coloringABorder",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    },
+    {
+      "name": "row",
+      "goType": "int"
+    },
+    {
+      "name": "col",
+      "goType": "int"
+    },
+    {
+      "name": "color",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "row": 1,
+    "col": 1,
+    "color": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "row": 1,
+        "col": 1,
+        "color": 2
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "row": 0,
+        "col": 0,
+        "color": 3
+      },
+      "expected": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            4
+          ]
+        ],
+        "row": 0,
+        "col": 0,
+        "color": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "row": 0,
+        "col": 0,
+        "color": 3
+      },
+      "expected": [
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            2
+          ]
+        ],
+        "row": 0,
+        "col": 0,
+        "color": 2
+      },
+      "expected": [
+        [
+          2,
+          2
+        ]
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 len(border) 的值是多少？",
+    "options": [
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "搜索期间所有颜色保持原始值，某个四邻居越界或不同色就说明当前点处在边界。前一步 len(border) = 4，这一步 edge = true，i = 2，j = 0，len(border) = 5。"
+  }
+}

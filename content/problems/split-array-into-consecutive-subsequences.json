@@ -1,0 +1,146 @@
+{
+  "id": "split-array-into-consecutive-subsequences",
+  "number": 659,
+  "title": "分割数组为连续子序列",
+  "englishTitle": "Split Array into Consecutive Subsequences",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10659,
+  "description": "非递减数组中的每个元素都必须分配到一个连续整数子序列，每个子序列至少有三项，且相邻项恰好差一。判断能否完成分配。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,3,3,4,5] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "按从小到大使用数字，优先延长已有序列；不能延长才预支后两个数新开一条。",
+  "invariant": "每条已开序列都已经满足最低长度。延长旧序列比立即占用两个未来数字更灵活。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,3,3,4,5]。按从小到大使用数字，优先延长已有序列；不能延长才预支后两个数新开一条。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每条已开序列都已经满足最低长度。延长旧序列比立即占用两个未来数字更灵活。第 2 步结束时，left[x] = 0，need[x+1] = 0，x = 1。先推算 need[x+1]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3,4,4,5] 时，答案为 false。未来的两个数一旦被预支就要从余量中扣掉，后续扫描不能重复使用。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "按从小到大使用数字，优先延长已有序列；不能延长才预支后两个数新开一条。"
+  ],
+  "pitfalls": [
+    "未来的两个数一旦被预支就要从余量中扣掉，后续扫描不能重复使用。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按从小到大使用数字，优先延长已有序列；不能延长才预支后两个数新开一条。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func isPossible(nums []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func isPossible(nums []int) bool {\n\ttrace(\"开始：按从小到大使用数字，优先延长已有序列；不能延长才预支后两个数新开一条。\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\tleft, need := map[int]int{}, map[int]int{}\n\t\tfor _, x := range nums {\n\t\t\tleft[x]++\n\t\t}\n\t\tfor _, x := range nums {\n\t\t\tif left[x] == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tleft[x]--\n\t\t\tif need[x] > 0 {\n\t\t\t\tneed[x]--\n\t\t\t\tneed[x+1]++\n\t\t\t} else if left[x+1] > 0 && left[x+2] > 0 {\n\t\t\t\tleft[x+1]--\n\t\t\t\tleft[x+2]--\n\t\t\t\tneed[x+3]++\n\t\t\t} else {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，left[x] = %v，need[x+1] = %v\", x, left[x], need[x+1]), map[string]any{\"variables\": map[string]any{\"x\": x, \"left[x]\": left[x], \"need[x+1]\": need[x+1]}, \"array\": nums})\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：每条已开序列都已经满足最低长度。延长旧序列比立即占用两个未来数字更灵活。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "isPossible",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 need[x+1] 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "每条已开序列都已经满足最低长度。延长旧序列比立即占用两个未来数字更灵活。前一步 need[x+1] = 0，这一步 left[x] = 0，x = 3，need[x+1] = 1。"
+  }
+}

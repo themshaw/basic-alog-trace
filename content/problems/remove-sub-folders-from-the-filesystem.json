@@ -1,0 +1,148 @@
+{
+  "id": "remove-sub-folders-from-the-filesystem",
+  "number": 1233,
+  "title": "删除子文件夹",
+  "englishTitle": "Remove Sub-Folders from the Filesystem",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11233,
+  "description": "绝对路径由斜杠和小写字母组成，没有重复、空段或末尾斜杠。删去其他路径的所有后代，仅返回顶层路径，顺序不限。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 folder = [\"/a\",\"/a/b\",\"/c/d\",\"/c/d/e\",\"/c/f\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "按字典序排列路径，拿当前路径和最后保留的路径比较。",
+  "invariant": "父路径排在后代之前，所有后代连续出现。L 为最长路径长度。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "folder = [\"/a\",\"/a/b\",\"/c/d\",\"/c/d/e\",\"/c/f\"]。按字典序排列路径，拿当前路径和最后保留的路径比较。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "父路径排在后代之前，所有后代连续出现。L 为最长路径长度。第 3 步结束时，len(out) = 1，p = \"/a/b\"。先推算 len(out)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 [\"/a\",\"/c/d\",\"/c/f\"]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "folder = [\"/ab\",\"/a\"] 时，答案为 [\"/a\",\"/ab\"]。检查前缀时必须匹配目录边界，/ab 不是 /a 的后代。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "按字典序排列路径，拿当前路径和最后保留的路径比较。"
+  ],
+  "pitfalls": [
+    "检查前缀时必须匹配目录边界，/ab 不是 /a 的后代。"
+  ],
+  "complexity": {
+    "time": "O(nL log n)",
+    "space": "O(log n)",
+    "explanation": "按字典序排列路径，拿当前路径和最后保留的路径比较。按这一路径，时间为 O(nL log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func removeSubFoldersFromTheFilesystem(folder []string) []string {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func removeSubFoldersFromTheFilesystem(folder []string) []string {\n\ttrace(\"开始：按字典序排列路径，拿当前路径和最后保留的路径比较。\", map[string]any{\"array\": folder})\n\tanswer := func() []string {\n\t\tsort.Strings(folder)\n\t\tout := []string{}\n\t\tfor _, p := range folder {\n\t\t\tn := len(out)\n\t\t\tif n == 0 || len(p) <= len(out[n-1]) || !strings.HasPrefix(p, out[n-1]) || p[len(out[n-1])] != '/' {\n\t\t\t\tout = append(out, p)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"p = %v，len(out) = %v\", p, len(out)), map[string]any{\"variables\": map[string]any{\"p\": p, \"len(out)\": len(out)}, \"array\": folder})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：父路径排在后代之前，所有后代连续出现。L 为最长路径长度。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "removeSubFoldersFromTheFilesystem",
+  "parameters": [
+    {
+      "name": "folder",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "folder": [
+      "/a",
+      "/a/b",
+      "/c/d",
+      "/c/d/e",
+      "/c/f"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "folder": [
+          "/a",
+          "/a/b",
+          "/c/d",
+          "/c/d/e",
+          "/c/f"
+        ]
+      },
+      "expected": [
+        "/a",
+        "/c/d",
+        "/c/f"
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "folder": [
+          "/ab",
+          "/a"
+        ]
+      },
+      "expected": [
+        "/a",
+        "/ab"
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "folder": [
+          "/x"
+        ]
+      },
+      "expected": [
+        "/x"
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "folder": [
+          "/p/q/r",
+          "/p/q",
+          "/p"
+        ]
+      },
+      "expected": [
+        "/p"
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "folder": [
+          "/a/b",
+          "/a/c"
+        ]
+      },
+      "expected": [
+        "/a/b",
+        "/a/c"
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 len(out) 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "父路径排在后代之前，所有后代连续出现。L 为最长路径长度。前一步 len(out) = 1，这一步 p = \"/c/d\"，len(out) = 2。"
+  }
+}

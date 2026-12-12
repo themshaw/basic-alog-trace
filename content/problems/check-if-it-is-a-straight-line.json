@@ -1,0 +1,191 @@
+{
+  "id": "check-if-it-is-a-straight-line",
+  "number": 1232,
+  "title": "缀点成线",
+  "englishTitle": "Check If It Is a Straight Line",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11232,
+  "description": "给定至少两个互不重合的整数坐标点，判断它们是否在同一直线上。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 coordinates = [[1,2],[2,3],[3,4],[4,5]] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "固定前两点形成基准向量，检查后续点到起点的向量是否都与它平行。",
+  "invariant": "基准向量非零，两个方向平行恰好等价于它们的叉积为零。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "coordinates = [[1,2],[2,3],[3,4],[4,5]]。固定前两点形成基准向量，检查后续点到起点的向量是否都与它平行。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "基准向量非零，两个方向平行恰好等价于它们的叉积为零。第 2 步结束时，cross = 0，i = 2。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "coordinates = [[1,1],[2,2],[3,4]] 时，答案为 false。不用直接除以横坐标差，避免竖直线除以零。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "固定前两点形成基准向量，检查后续点到起点的向量是否都与它平行。"
+  ],
+  "pitfalls": [
+    "不用直接除以横坐标差，避免竖直线除以零。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "固定前两点形成基准向量，检查后续点到起点的向量是否都与它平行。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfItIsAStraightLine(coordinates [][]int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfItIsAStraightLine(coordinates [][]int) bool {\n\ttrace(\"开始：固定前两点形成基准向量，检查后续点到起点的向量是否都与它平行。\", map[string]any{\"matrix\": coordinates})\n\tanswer := func() bool {\n\t\ta, b := coordinates[0], coordinates[1]\n\t\tdx, dy := b[0]-a[0], b[1]-a[1]\n\t\tfor i := 2; i < len(coordinates); i++ {\n\t\t\tp := coordinates[i]\n\t\t\tcross := dx*(p[1]-a[1]) - dy*(p[0]-a[0])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，cross = %v\", i, cross), map[string]any{\"variables\": map[string]any{\"i\": i, \"cross\": cross}, \"matrix\": coordinates})\n\t\t\tif cross != 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：基准向量非零，两个方向平行恰好等价于它们的叉积为零。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfItIsAStraightLine",
+  "parameters": [
+    {
+      "name": "coordinates",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "coordinates": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "coordinates": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "coordinates": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "coordinates": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 i 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "基准向量非零，两个方向平行恰好等价于它们的叉积为零。前一步 i = 2，这一步 cross = 0，i = 3。"
+  }
+}

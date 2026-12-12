@@ -1,0 +1,132 @@
+{
+  "id": "kth-largest-element-in-an-array",
+  "number": 215,
+  "title": "数组中的第 K 个最大元素",
+  "englishTitle": "Kth Largest Element in an Array",
+  "topic": "heap",
+  "difficulty": "medium",
+  "order": 4,
+  "minutes": 35,
+  "description": "返回数组按降序排列后的第 k 项。重复数字分别占名次，无需对整个数组排序。\n\n题号参考：https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "constraints": [
+    "1 ≤ k ≤ nums.length ≤ 10000。"
+  ],
+  "story": "用只能站 k 人的领奖台保留当前最强者。台上最弱的人守在门口，新人若更强就替换他，最后门口那人就是第 k 名。",
+  "intuition": "堆中只保留至多 k 个数，堆顶是这批候选中最小的一个。 每读入一个数就入堆；若大小超过 k，弹出最小值。 扫描结束后堆内恰好是最大的 k 个数，堆顶就是第 k 大。",
+  "invariant": "处理每个前缀后，堆保存该前缀中最大的 min(k,前缀长度) 个元素。",
+  "walkthrough": [
+    {
+      "title": "建立小顶堆",
+      "text": "堆中只保留至多 k 个数，堆顶是这批候选中最小的一个。"
+    },
+    {
+      "title": "淘汰较小候选",
+      "text": "每读入一个数就入堆；若大小超过 k，弹出最小值。"
+    },
+    {
+      "title": "读取门槛",
+      "text": "扫描结束后堆内恰好是最大的 k 个数，堆顶就是第 k 大。"
+    }
+  ],
+  "hints": [
+    "堆中只保留至多 k 个数，堆顶是这批候选中最小的一个。",
+    "每读入一个数就入堆；若大小超过 k，弹出最小值。",
+    "处理每个前缀后，堆保存该前缀中最大的 min(k,前缀长度) 个元素。"
+  ],
+  "pitfalls": [
+    "第 k 大不是第 k 个不同的值，不能先去重。",
+    "保留 k 个候选时需要小顶堆，才能淘汰最弱者。"
+  ],
+  "complexity": {
+    "time": "O(n log k)",
+    "space": "O(k)",
+    "explanation": "每个值入堆一次，堆大小最多 k+1。"
+  },
+  "functionName": "kthLargestElementInAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func kthLargestElementInAnArray(nums []int, k int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func kthLargestElementInAnArray(nums []int, k int) int {\n\ttrace(\"开始：堆中只保留至多 k 个数，堆顶是这批候选中最小的一个。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums, k)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int, k int) int {\n\th := &intHeap{}\n\theap.Init(h)\n\tfor _, v := range nums {\n\t\theap.Push(h, v)\n\t\tif h.Len() > k {\n\t\t\theap.Pop(h)\n\t\t}\n\t\ttrace(\"只保留目前最大的 k 个候选\", map[string]any{\"array\": nums, \"auxiliary\": []int(*h), \"variables\": map[string]any{\"k\": k}})\n\t}\n\treturn (*h)[0]\n}\n\ntype intHeap []int\n\nfunc (h intHeap) Len() int           { return len(h) }\nfunc (h intHeap) Less(i, j int) bool { return h[i] < h[j] }\nfunc (h intHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *intHeap) Push(v any)        { *h = append(*h, v.(int)) }\nfunc (h *intHeap) Pop() any          { a := *h; v := a[len(a)-1]; *h = a[:len(a)-1]; return v }",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      4,
+      1,
+      7,
+      3,
+      7
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          1,
+          7,
+          3,
+          7
+        ],
+        "k": 2
+      },
+      "expected": 7,
+      "name": "重复值占不同名次"
+    },
+    {
+      "input": {
+        "nums": [
+          9
+        ],
+        "k": 1
+      },
+      "expected": 9,
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "nums": [
+          -3,
+          -1,
+          -2
+        ],
+        "k": 3
+      },
+      "expected": -3,
+      "name": "取最小名次"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          2,
+          8,
+          1
+        ],
+        "k": 1
+      },
+      "expected": 8,
+      "name": "取最大值"
+    }
+  ],
+  "quiz": {
+    "question": "数组 [5,5,2] 的第 2 大元素是多少？",
+    "options": [
+      "2",
+      "不存在",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "名次按元素而非不同值计数，两次 5 分别占前两名。"
+  }
+}

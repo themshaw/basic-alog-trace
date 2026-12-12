@@ -1,0 +1,110 @@
+{
+  "id": "basic-calculator-ii",
+  "number": 227,
+  "title": "基本计算器 II",
+  "englishTitle": "Basic Calculator II",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10227,
+  "description": "计算非负整数与加减乘除组成的合法无括号算式，可含空格，整数除法向零截断。除数非零。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"3+2*2\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "维护已结算总和与最后一项。乘除只改最后一项，加减才把旧项汇入总和。",
+  "invariant": "已结算部分不再参与后续乘除，最后一项带着自己的加减号。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"3+2*2\"。维护已结算总和与最后一项。乘除只改最后一项，加减才把旧项汇入总和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "已结算部分不再参与后续乘除，最后一项带着自己的加减号。第 2 步结束时，last = 3，n = 3，sum = 0。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \" 3/2 \" 时，答案为 1。末项之后没有运算符，可加一个加号作为收尾标记。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "维护已结算总和与最后一项。乘除只改最后一项，加减才把旧项汇入总和。"
+  ],
+  "pitfalls": [
+    "末项之后没有运算符，可加一个加号作为收尾标记。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "维护已结算总和与最后一项。乘除只改最后一项，加减才把旧项汇入总和。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func calculate(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func calculate(s string) int {\n\ttrace(\"开始：维护已结算总和与最后一项。乘除只改最后一项，加减才把旧项汇入总和。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tsum, last, n := 0, 0, 0\n\t\top := byte(43)\n\t\tfor i := 0; i <= len(s); i++ {\n\t\t\tc := byte(43)\n\t\t\tif i < len(s) {\n\t\t\t\tc = s[i]\n\t\t\t}\n\t\t\tif c == 32 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif c >= 48 && c <= 57 {\n\t\t\t\tn = n*10 + int(c-48)\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tswitch op {\n\t\t\tcase 43:\n\t\t\t\tsum += last\n\t\t\t\tlast = n\n\t\t\tcase 45:\n\t\t\t\tsum += last\n\t\t\t\tlast = -n\n\t\t\tcase 42:\n\t\t\t\tlast *= n\n\t\t\tcase 47:\n\t\t\t\tlast /= n\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"规模 = %v，和 = %v，last = %v\", n, sum, last), map[string]any{\"variables\": map[string]any{\"n\": n, \"sum\": sum, \"last\": last}, \"array\": strings.Split(s, \"\")})\n\t\t\top = c\n\t\t\tn = 0\n\t\t}\n\t\treturn sum + last\n\t}()\n\ttrace(\"完成：已结算部分不再参与后续乘除，最后一项带着自己的加减号。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "calculate",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "3+2*2"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "3+2*2"
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": " 3/2 "
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "10-9/2"
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "1-8/3*2"
+      },
+      "expected": -3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "42"
+      },
+      "expected": 42,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "已结算部分不再参与后续乘除，最后一项带着自己的加减号。前一步 sum = 0，这一步 last = 2，n = 2，sum = 3。"
+  }
+}

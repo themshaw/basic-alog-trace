@@ -1,0 +1,106 @@
+{
+  "id": "palindromic-substrings",
+  "number": 647,
+  "title": "回文子串",
+  "englishTitle": "Palindromic Substrings",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1647,
+  "minutes": 30,
+  "description": "统计字符串中回文子串的个数。不同起止位置算不同子串，即使内容相同。",
+  "story": "把每个字符或两个字符之间当作镜子中心，只要左右相同就向外展开。",
+  "intuition": "长度为奇数和偶数的回文拥有不同中心，共2n-1个候选中心。",
+  "invariant": "每次成功扩展得到一个此前未计算过的起止位置对。",
+  "walkthrough": [
+    {
+      "title": "枚举中心",
+      "text": "分别从单字符和相邻字符出发。"
+    },
+    {
+      "title": "检查两端",
+      "text": "左右都在范围内且字符相同时记一个回文。"
+    },
+    {
+      "title": "向外继续",
+      "text": "左减1、右加1，直到不同或越界。"
+    }
+  ],
+  "hints": [
+    "分别从单字符和相邻字符出发。",
+    "长度为奇数和偶数的回文拥有不同中心，共2n-1个候选中心。"
+  ],
+  "pitfalls": [
+    "按内容去重会漏掉不同位置的相同回文。",
+    "只检查单字符中心会漏掉偶数长度回文。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "最多2n-1个中心，每个中心向外扩展O(n)次。"
+  },
+  "constraints": [
+    "0≤ASCII字符串长度≤1000；按字节比较"
+  ],
+  "functionName": "palindromicSubstrings",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func palindromicSubstrings(s string) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func palindromicSubstrings(s string) int {\n\ttrace(\"开始：分别从单字符和相邻字符出发。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) int {\n\tcount := 0\n\tfor c := 0; c < 2*len(s)-1; c++ {\n\t\tl, r := c/2, c/2+c%2\n\t\tfor l >= 0 && r < len(s) && s[l] == s[r] {\n\t\t\tcount++\n\t\t\ttrace(\"两端相同，发现一个新的回文区间\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": l, \"right\": r}, \"variables\": map[string]any{\"回文个数\": count}})\n\t\t\tl--\n\t\t\tr++\n\t\t}\n\t}\n\treturn count\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "aaa"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aaa"
+      },
+      "expected": 6,
+      "name": "重复字符"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": 3,
+      "name": "只有单字符"
+    },
+    {
+      "input": {
+        "s": "abba"
+      },
+      "expected": 6,
+      "name": "偶数中心"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": 0,
+      "name": "空字符串"
+    },
+    {
+      "input": {
+        "s": "aba"
+      },
+      "expected": 4,
+      "name": "奇数中心"
+    }
+  ],
+  "quiz": {
+    "question": "理解「回文子串」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "每次成功扩展得到一个此前未计算过的起止位置对。",
+      "按内容去重会漏掉不同位置的相同回文。"
+    ],
+    "answer": 1,
+    "explanation": "长度为奇数和偶数的回文拥有不同中心，共2n-1个候选中心。 每次成功扩展得到一个此前未计算过的起止位置对。"
+  }
+}

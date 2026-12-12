@@ -1,0 +1,119 @@
+{
+  "id": "count-odd-numbers-in-an-interval-range",
+  "number": 1523,
+  "title": "在区间范围内统计奇数数目",
+  "englishTitle": "Count Odd Numbers in an Interval Range",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11523,
+  "description": "给定 0≤low≤high≤10⁹，计算闭区间内的奇数个数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 low = 3，high = 7 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "从零到右端的奇数总量中，减去左端之前的奇数总量。",
+  "invariant": "每两个连续整数恰有一个奇数。从 0 到 high 共 high+1 个数，首项为偶数，因此取一半向下取整。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "low = 3，high = 7。从零到右端的奇数总量中，减去左端之前的奇数总量。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "每两个连续整数恰有一个奇数。从 0 到 high 共 high+1 个数，首项为偶数，因此取一半向下取整。第 1 步结束时，high = 7，low = 3。先推算 through，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "low = 8，high = 10 时，答案为 1。左端本身可能为奇数，只扣除严格小于它的部分。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "从零到右端的奇数总量中，减去左端之前的奇数总量。"
+  ],
+  "pitfalls": [
+    "左端本身可能为奇数，只扣除严格小于它的部分。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "从零到右端的奇数总量中，减去左端之前的奇数总量。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countOddNumbersInAnIntervalRange(low int, high int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countOddNumbersInAnIntervalRange(low int, high int) int {\n\ttrace(\"开始：从零到右端的奇数总量中，减去左端之前的奇数总量。\", map[string]any{\"variables\": map[string]any{\"low\": low, \"high\": high}})\n\tanswer := func() int {\n\t\tbefore, through := low/2, (high+1)/2\n\t\ttrace(fmt.Sprintf(\"before = %v，through = %v\", before, through), map[string]any{\"variables\": map[string]any{\"before\": before, \"through\": through}})\n\t\treturn through - before\n\t}()\n\ttrace(\"完成：每两个连续整数恰有一个奇数。从 0 到 high 共 high+1 个数，首项为偶数，因此取一半向下取整。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countOddNumbersInAnIntervalRange",
+  "parameters": [
+    {
+      "name": "low",
+      "goType": "int"
+    },
+    {
+      "name": "high",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "low": 3,
+    "high": 7
+  },
+  "tests": [
+    {
+      "input": {
+        "low": 3,
+        "high": 7
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "low": 8,
+        "high": 10
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "low": 0,
+        "high": 0
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "low": 1,
+        "high": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "low": 0,
+        "high": 7
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 through 的值是多少？",
+    "options": [
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "每两个连续整数恰有一个奇数。从 0 到 high 共 high+1 个数，首项为偶数，因此取一半向下取整。这一步 before = 1，through = 4。"
+  }
+}

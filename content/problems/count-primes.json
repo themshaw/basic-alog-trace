@@ -1,0 +1,113 @@
+{
+  "id": "count-primes",
+  "number": 204,
+  "title": "计数质数",
+  "englishTitle": "Count Primes",
+  "topic": "math",
+  "difficulty": "medium",
+  "order": 1204,
+  "minutes": 30,
+  "description": "统计严格小于n的非负整数中质数的个数。质数大于1且只有1和自身两个正因子。",
+  "story": "筛沙子：每遇到一个还没筛掉的小因子，就把它的倍数标记为合数。",
+  "intuition": "质数的倍数都不是质数；从p²开始筛，因为更小倍数早已被更小因子处理。",
+  "invariant": "遍历到p时，所有具有更小质因子的合数已经被标记。",
+  "walkthrough": [
+    {
+      "title": "准备筛网",
+      "text": "0和1不计为质数。"
+    },
+    {
+      "title": "筛掉倍数",
+      "text": "未标记的p从p²开始标记。"
+    },
+    {
+      "title": "统计余下",
+      "text": "数2到n-1中未标记的位置。"
+    }
+  ],
+  "pitfalls": [
+    "题目是严格小于n，不包含n。",
+    "从p²开始而不是2p能减少重复筛。"
+  ],
+  "hints": [
+    "0和1不计为质数。",
+    "质数的倍数都不是质数；从p²开始筛，因为更小倍数早已被更小因子处理。"
+  ],
+  "quiz": {
+    "question": "为什么筛到平方根就够了？",
+    "options": [
+      "任何合数至少有一个不超过其平方根的因子",
+      "大于平方根的数全是质数",
+      "质数都小于平方根"
+    ],
+    "answer": 0,
+    "explanation": "任何合数至少有一个不超过其平方根的因子。遍历到p时，所有具有更小质因子的合数已经被标记。"
+  },
+  "complexity": {
+    "time": "O(n log log n)",
+    "space": "O(n)",
+    "explanation": "埃氏筛按质数倍数标记，布尔数组占n格。"
+  },
+  "constraints": [
+    "0 <= n <= 1000000。"
+  ],
+  "functionName": "countPrimes",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func countPrimes(n int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func countPrimes(n int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tif n < 3 {\n\t\t\ttrace(\"范围内没有质数\", map[string]any{\"result\": 0})\n\t\t\treturn 0\n\t\t}\n\t\tcomposite := make([]bool, n)\n\t\tfor p := 2; p*p < n; p++ {\n\t\t\tif !composite[p] {\n\t\t\t\tfor m := p * p; m < n; m += p {\n\t\t\t\t\tcomposite[m] = true\n\t\t\t\t}\n\n\t\t\t\ttrace(\"筛去当前质数的倍数\", map[string]any{\"variables\": map[string]any{\"prime\": p, \"firstMultiple\": p * p}})\n\n\t\t\t}\n\t\t}\n\t\tcount := 0\n\t\tfor i := 2; i < n; i++ {\n\t\t\tif !composite[i] {\n\t\t\t\tcount++\n\t\t\t}\n\t\t}\n\n\t\ttrace(\"统计未被筛去的数\", map[string]any{\"variables\": map[string]any{\"count\": count}})\n\n\t\treturn count\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 20
+  },
+  "tests": [
+    {
+      "name": "普通范围",
+      "input": {
+        "n": 20
+      },
+      "expected": 8
+    },
+    {
+      "name": "十以内",
+      "input": {
+        "n": 10
+      },
+      "expected": 4
+    },
+    {
+      "name": "空范围",
+      "input": {
+        "n": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "不含上界2",
+      "input": {
+        "n": 2
+      },
+      "expected": 0
+    },
+    {
+      "name": "仅质数2",
+      "input": {
+        "n": 3
+      },
+      "expected": 1
+    },
+    {
+      "name": "较大范围",
+      "input": {
+        "n": 100
+      },
+      "expected": 25
+    }
+  ]
+}

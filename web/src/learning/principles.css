@@ -1,0 +1,210 @@
+.idea-lab {
+  --idea-violet: #5a3bc7;
+  --idea-ink: #211e37;
+  --idea-muted: #65617c;
+  --idea-line: #e5e0f3;
+  --idea-quiet: #f6f5fc;
+  border: 1px solid var(--idea-line);
+  border-radius: 18px;
+  overflow: hidden;
+  color: var(--idea-ink);
+  background: white;
+  margin: 30px 0;
+  font-size: 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.idea-lab .idea-header,
+.idea-lab .idea-pages,
+.idea-lab .idea-header > div,
+.idea-lab .idea-transfer,
+.idea-lab .idea-hint summary {
+  display: flex;
+  align-items: center;
+}
+.idea-lab .idea-header {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px clamp(15px, 4cqi, 28px);
+  border-bottom: 1px solid var(--idea-line);
+  color: var(--idea-violet);
+  background: var(--idea-quiet);
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.idea-lab .idea-header > div {
+  gap: 9px;
+}
+.idea-lab .idea-header span {
+  color: var(--idea-muted);
+  font-size: 0.89em;
+  font-weight: 500;
+}
+.idea-lab .idea-header > div:first-child span {
+  padding-left: 12px;
+  border-left: 1px solid #cecae3;
+  line-height: 1;
+  margin-left: 2px;
+}
+.idea-lab .idea-pages {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.idea-lab .idea-pages button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--idea-ink);
+  border: 1px solid #dbd6eb;
+  background: white;
+}
+.idea-lab .idea-pages button:enabled:hover,
+.idea-lab .idea-choices button:hover {
+  color: var(--idea-violet);
+  border-color: #a895ef;
+}
+.idea-lab .idea-body {
+  padding: clamp(17px, 4cqi, 28px);
+}
+.idea-lab .idea-body h3 {
+  margin: 0 0 10px;
+  color: var(--idea-ink);
+  font-size: 1.36em;
+  line-height: 1.5;
+  font-weight: 680;
+}
+.idea-lab .idea-body p {
+  font-size: 1em;
+  color: #443f5a;
+  margin: 0;
+  line-height: 1.85;
+}
+.idea-lab .idea-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.idea-lab .idea-choices button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #dcd8ea;
+  border-radius: 11px;
+  font-size: 0.95em;
+  line-height: 1.55;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.idea-lab .idea-choices button > span {
+  flex: 0 0 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 0.83em;
+  font-weight: 650;
+  border-radius: 8px;
+  color: var(--idea-violet);
+  background: #eeebfc;
+}
+.idea-lab .idea-choices button[data-outcome='right'] {
+  border-color: #45b59e;
+  color: #076651;
+  background: #effaf7;
+}
+.idea-lab .idea-choices button[data-outcome='wrong'] {
+  color: #97491a;
+  background: #fff7ee;
+  border-color: #e9b383;
+}
+.idea-lab .idea-choices button[data-outcome] > span {
+  color: inherit;
+  background: white;
+}
+.idea-lab .idea-feedback {
+  margin-top: 21px;
+}
+.idea-lab .idea-feedback strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9em;
+  color: #97491a;
+}
+.idea-lab .idea-feedback strong[data-correct='true'] {
+  color: #087963;
+}
+.idea-lab .idea-feedback > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 10px;
+  font-size: 0.94em;
+  line-height: 1.8;
+  color: var(--idea-violet);
+}
+.idea-lab .idea-feedback svg {
+  flex: none;
+  margin-top: 0.35em;
+}
+.idea-lab .idea-hint summary {
+  gap: 6px;
+  width: fit-content;
+  color: var(--idea-violet);
+  cursor: pointer;
+  font-size: 0.9em;
+  line-height: 1.7;
+  margin: 16px 0 0;
+  list-style: none;
+}
+.idea-lab .idea-hint summary::-webkit-details-marker {
+  display: none;
+}
+.idea-lab .idea-hint[open] summary {
+  margin-bottom: 7px;
+}
+.idea-lab .idea-transfer {
+  border-top: 1px solid var(--idea-line);
+  margin-top: 22px;
+  padding-top: 18px;
+  gap: 20px;
+  justify-content: space-between;
+  color: var(--idea-violet);
+  font-weight: 500;
+  line-height: 1.7;
+}
+.idea-lab .idea-transfer small {
+  font-size: 0.79em;
+  color: var(--idea-muted);
+  margin-right: 11px;
+}
+.idea-lab .idea-transfer span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.92em;
+  color: var(--idea-muted);
+}
+.idea-lab .idea-transfer:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-text='large'] .idea-lab {
+  font-size: 1.12rem;
+}
+@container (width < 530px) {
+  .idea-lab .idea-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .idea-lab .idea-header > div:first-child span {
+    display: none;
+  }
+  .idea-lab .idea-transfer small {
+    display: block;
+  }
+}

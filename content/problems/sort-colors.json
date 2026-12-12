@@ -1,0 +1,150 @@
+{
+  "id": "sort-colors",
+  "number": 75,
+  "title": "颜色分类",
+  "englishTitle": "Sort Colors",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1075,
+  "minutes": 30,
+  "description": "nums仅含0、1、2，原地将其排成所有0、所有1、所有2的顺序并返回数组。不能直接调用排序库。",
+  "story": "把三种球分到左、中、右三个区，扫描到右区球时先送右边，换回来的球还得再看。",
+  "intuition": "维护零区末端、扫描位置、二区起点，未知区不断缩小。",
+  "invariant": "[0,low)为0，[low,mid)为1，(high,n)为2。",
+  "walkthrough": [
+    {
+      "title": "遇到0",
+      "text": "和low交换，low和mid一起右移。"
+    },
+    {
+      "title": "遇到1",
+      "text": "已经属于中区，只推进mid。"
+    },
+    {
+      "title": "遇到2",
+      "text": "和high交换并缩小右区，不立刻推进mid。"
+    }
+  ],
+  "pitfalls": [
+    "交换2后新换来的值还未分类，不能直接mid++。"
+  ],
+  "hints": [
+    "和low交换，low和mid一起右移。",
+    "维护零区末端、扫描位置、二区起点，未知区不断缩小。"
+  ],
+  "quiz": {
+    "question": "把2交换到右端后为什么停在原mid？",
+    "options": [
+      "换回来的元素尚未检查",
+      "右端总是0",
+      "扫描必须从头重启"
+    ],
+    "answer": 0,
+    "explanation": "换回来的元素尚未检查。[0,low)为0，[low,mid)为1，(high,n)为2。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每步缩小未知区，最多n轮分类。"
+  },
+  "constraints": [
+    "nums长度0到10000，每项只能为0、1、2。"
+  ],
+  "functionName": "sortColors",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func sortColors(nums []int) []int {\n    // 先定义状态的含义，再写更新步骤。\n    return []int{}\n}",
+  "referenceCode": "func sortColors(nums []int) []int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tlow, mid, high := 0, 0, len(nums)-1\n\t\tfor mid <= high {\n\t\t\tif nums[mid] == 0 {\n\t\t\t\tnums[low], nums[mid] = nums[mid], nums[low]\n\t\t\t\tlow++\n\t\t\t\tmid++\n\t\t\t} else if nums[mid] == 1 {\n\t\t\t\tmid++\n\t\t\t} else {\n\t\t\t\tnums[mid], nums[high] = nums[high], nums[mid]\n\t\t\t\thigh--\n\t\t\t}\n\n\t\t\ttrace(\"缩小未知区，保持三色分区\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"low\": low, \"scan\": mid, \"high\": high}})\n\n\t\t}\n\t\treturn nums\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      0,
+      2,
+      1,
+      1,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "name": "混合",
+      "input": {
+        "nums": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "三色各一",
+      "input": {
+        "nums": [
+          2,
+          0,
+          1
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": []
+      },
+      "expected": []
+    },
+    {
+      "name": "全部2",
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "已有序",
+      "input": {
+        "nums": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

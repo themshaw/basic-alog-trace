@@ -1,0 +1,134 @@
+{
+  "id": "distribute-coins-in-binary-tree",
+  "number": 979,
+  "title": "在二叉树中分配硬币",
+  "englishTitle": "Distribute Coins in Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10979,
+  "description": "二叉树中节点值表示该点的非负硬币数，所有硬币总数等于节点数。每步把一枚硬币移给父节点或孩子。让每点恰有一枚，求最少步数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,0,0] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "后序遍历计算每个子树的盈余，正数上交，负数向上索取。",
+  "invariant": "一棵子树只有一条边通往外部，其硬币数减节点数的绝对值就是必须经过这条边的最少硬币数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,0,0]。后序遍历计算每个子树的盈余，正数上交，负数向上索取。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "一棵子树只有一条边通往外部，其硬币数减节点数的绝对值就是必须经过这条边的最少硬币数。第 3 步结束时，ans = 0，l = 0，p.Val = 0，r = 0，v = -1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [0,3,0] 时，答案为 3。左右子树一正一负不能直接抵消步数，它们各自经过不同的边。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "后序遍历计算每个子树的盈余，正数上交，负数向上索取。"
+  ],
+  "pitfalls": [
+    "左右子树一正一负不能直接抵消步数，它们各自经过不同的边。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "后序遍历计算每个子树的盈余，正数上交，负数向上索取。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func distributeCoinsInBinaryTree(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func distributeCoinsInBinaryTree(root *TreeNode) int {\n\ttrace(\"开始：后序遍历计算每个子树的盈余，正数上交，负数向上索取。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tans := 0\n\t\tvar balance func(*TreeNode) int\n\t\tbalance = func(p *TreeNode) int {\n\t\t\tif p == nil {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tl, r := balance(p.Left), balance(p.Right)\n\t\t\tans += max(l, -l) + max(r, -r)\n\t\t\tv := p.Val + l + r - 1\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，左界 = %v，右界 = %v\", p.Val, l, r), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"l\": l, \"r\": r, \"v\": v, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\treturn v\n\t\t}\n\t\tbalance(root)\n\t\treturn ans\n\t}()\n\ttrace(\"完成：一棵子树只有一条边通往外部，其硬币数减节点数的绝对值就是必须经过这条边的最少硬币数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "distributeCoinsInBinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      3,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          0,
+          0
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          3,
+          0
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          0,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          null,
+          0,
+          null,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "0",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "一棵子树只有一条边通往外部，其硬币数减节点数的绝对值就是必须经过这条边的最少硬币数。前一步 ans = 0，这一步 l = -1，p.Val = 3，r = -1，v = 0，ans = 2。"
+  }
+}

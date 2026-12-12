@@ -1,0 +1,129 @@
+{
+  "id": "water-and-jug-problem",
+  "number": 365,
+  "title": "水壶问题",
+  "englishTitle": "Water and Jug Problem",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10365,
+  "description": "容量为 x 和 y 的两个空水壶，可装满、倒空或互倒到一边空或满。能否让两壶水量之和恰为 target？容量为正，目标非负。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 x = 3，y = 5，target = 4 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先排除总容量不够的情况，再用辗转相除求最大公约数。",
+  "invariant": "每次操作都保留公约数的整倍数。反复装满、互倒、清空可以逐个得到这些可达余量。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "x = 3，y = 5，target = 4。先排除总容量不够的情况，再用辗转相除求最大公约数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每次操作都保留公约数的整倍数。反复装满、互倒、清空可以逐个得到这些可达余量。第 3 步结束时，x = 3，y = 2。先推算 y，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "x = 2，y = 6，target = 5 时，答案为 false。可把两壶水合计，所以目标不必小于单壶最大容量。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先排除总容量不够的情况，再用辗转相除求最大公约数。"
+  ],
+  "pitfalls": [
+    "可把两壶水合计，所以目标不必小于单壶最大容量。"
+  ],
+  "complexity": {
+    "time": "O(log(min(x,y)+1))",
+    "space": "O(1)",
+    "explanation": "先排除总容量不够的情况，再用辗转相除求最大公约数。按这一路径，时间为 O(log(min(x,y)+1))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func canMeasureWater(x int, y int, target int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func canMeasureWater(x int, y int, target int) bool {\n\ttrace(\"开始：先排除总容量不够的情况，再用辗转相除求最大公约数。\", map[string]any{\"variables\": map[string]any{\"x\": x, \"y\": y, \"target\": target}})\n\tanswer := func() bool {\n\t\tif target > x+y {\n\t\t\treturn false\n\t\t}\n\t\tfor y != 0 {\n\t\t\tx, y = y, x%y\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，y = %v\", x, y), map[string]any{\"variables\": map[string]any{\"x\": x, \"y\": y}})\n\t\t}\n\t\treturn target%x == 0\n\t}()\n\ttrace(\"完成：每次操作都保留公约数的整倍数。反复装满、互倒、清空可以逐个得到这些可达余量。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "canMeasureWater",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "int"
+    },
+    {
+      "name": "y",
+      "goType": "int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "x": 3,
+    "y": 5,
+    "target": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "x": 3,
+        "y": 5,
+        "target": 4
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "x": 2,
+        "y": 6,
+        "target": 5
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "x": 1,
+        "y": 2,
+        "target": 3
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "x": 3,
+        "y": 5,
+        "target": 9
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "x": 2,
+        "y": 2,
+        "target": 0
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 y 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "每次操作都保留公约数的整倍数。反复装满、互倒、清空可以逐个得到这些可达余量。前一步 y = 2，这一步 x = 2，y = 1。"
+  }
+}

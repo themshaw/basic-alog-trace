@@ -1,0 +1,179 @@
+{
+  "id": "number-of-boomerangs",
+  "number": 447,
+  "title": "回旋镖的数量",
+  "englishTitle": "Number of Boomerangs",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10447,
+  "description": "平面上 n 个互异整数点，坐标绝对值不超过一万。统计有序三元组 (i,j,k)，三点不同且 i 到 j、k 的距离相等。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 points = [[0,0],[1,0],[2,0]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "固定中心 i，用距离平方作键，逐个加入其他点。",
+  "invariant": "新点和同距离的每个旧点都能组成两个不同次序的三元组。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "points = [[0,0],[1,0],[2,0]]。固定中心 i，用距离平方作键，逐个加入其他点。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "新点和同距离的每个旧点都能组成两个不同次序的三元组。第 4 步结束时，ans = 0，d = 1，i = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "points = [[0,0]] 时，答案为 0。每换一个中心必须重建频次表，不同中心的距离不能合并。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "固定中心 i，用距离平方作键，逐个加入其他点。"
+  ],
+  "pitfalls": [
+    "每换一个中心必须重建频次表，不同中心的距离不能合并。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "固定中心 i，用距离平方作键，逐个加入其他点。按这一路径，时间为 O(n²)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfBoomerangs(points [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfBoomerangs(points [][]int) int {\n\ttrace(\"开始：固定中心 i，用距离平方作键，逐个加入其他点。\", map[string]any{\"matrix\": points})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range points {\n\t\t\tp := points[i]\n\t\t\tcnt := map[int]int{}\n\t\t\tfor j := range points {\n\t\t\t\tq := points[j]\n\t\t\t\tif j == i {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tx, y := p[0]-q[0], p[1]-q[1]\n\t\t\t\td := x*x + y*y\n\t\t\t\tans += 2 * cnt[d]\n\t\t\t\tcnt[d]++\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，d = %v，答案 = %v\", i, d, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"d\": d, \"ans\": ans}, \"matrix\": points})\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：新点和同距离的每个旧点都能组成两个不同次序的三元组。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfBoomerangs",
+  "parameters": [
+    {
+      "name": "points",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "新点和同距离的每个旧点都能组成两个不同次序的三元组。前一步 ans = 0，这一步 d = 1，i = 1，ans = 2。"
+  }
+}

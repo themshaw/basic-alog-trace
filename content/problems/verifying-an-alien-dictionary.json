@@ -1,0 +1,138 @@
+{
+  "id": "verifying-an-alien-dictionary",
+  "number": 953,
+  "title": "验证外星语词典",
+  "englishTitle": "Verifying an Alien Dictionary",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10953,
+  "description": "order 为所有小写英文字母的一个排列，表示从小到大的次序。判断词表是否按此字典序非递减。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"hello\",\"leetcode\"]，order = \"hlabcdefgijkmnopqrstuvwxyz\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "给字母建立排名，比较相邻词第一处不同的字符。",
+  "invariant": "字典序具有传递性，相邻词都符合即可。L 是总字符数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"hello\",\"leetcode\"]，order = \"hlabcdefgijkmnopqrstuvwxyz\"。给字母建立排名，比较相邻词第一处不同的字符。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "字典序具有传递性，相邻词都符合即可。L 是总字符数。从输入开始，先看第一轮要处理什么。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"apple\",\"app\"]，order = \"abcdefghijklmnopqrstuvwxyz\" 时，答案为 false。若公共前缀等于较短的词，较长者不能排在前面。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "给字母建立排名，比较相邻词第一处不同的字符。"
+  ],
+  "pitfalls": [
+    "若公共前缀等于较短的词，较长者不能排在前面。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(1)",
+    "explanation": "给字母建立排名，比较相邻词第一处不同的字符。按这一路径，时间为 O(L)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func verifyingAnAlienDictionary(words []string, order string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func verifyingAnAlienDictionary(words []string, order string) bool {\n\ttrace(\"开始：给字母建立排名，比较相邻词第一处不同的字符。\", map[string]any{\"array\": words})\n\tanswer := func() bool {\n\t\tvar rank [256]int\n\t\tfor i := range order {\n\t\t\trank[order[i]] = i\n\t\t}\n\t\tfor i := 1; i < len(words); i++ {\n\t\t\ta, b := words[i-1], words[i]\n\t\t\tj := 0\n\t\t\tfor j < len(a) && j < len(b) && a[j] == b[j] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v\", i, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j}, \"array\": words, \"active\": []int{i}})\n\t\t\tif j < len(a) && (j == len(b) || rank[a[j]] > rank[b[j]]) {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：字典序具有传递性，相邻词都符合即可。L 是总字符数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "verifyingAnAlienDictionary",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    },
+    {
+      "name": "order",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "words": [
+      "hello",
+      "leetcode"
+    ],
+    "order": "hlabcdefgijkmnopqrstuvwxyz"
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "hello",
+          "leetcode"
+        ],
+        "order": "hlabcdefgijkmnopqrstuvwxyz"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "apple",
+          "app"
+        ],
+        "order": "abcdefghijklmnopqrstuvwxyz"
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "x",
+          "a"
+        ],
+        "order": "abcdefghijklmnopqrstuvwxyz"
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "a",
+          "a"
+        ],
+        "order": "abcdefghijklmnopqrstuvwxyz"
+      },
+      "expected": true,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "x",
+          "w"
+        ],
+        "order": "zyxwvutsrqponmlkjihgfedcba"
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 j 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "字典序具有传递性，相邻词都符合即可。L 是总字符数。这一步 i = 1，j = 0。"
+  }
+}

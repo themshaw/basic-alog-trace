@@ -1,0 +1,128 @@
+{
+  "id": "letter-case-permutation",
+  "number": 784,
+  "title": "字母大小写全排列",
+  "englishTitle": "Letter Case Permutation",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10784,
+  "description": "字母和数字组成的串 s 长度至多 12，改变任意英文字母的大小写，返回全部结果，顺序任意。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"a1B\" 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "递归确定第 i 位。数字只有一条路，字母多走一次切换大小写的分支。",
+  "invariant": "进入下一层时前缀已经确定，每个叶子对应 k 个字母的唯一选择。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"a1B\"。递归确定第 i 位。数字只有一条路，字母多走一次切换大小写的分支。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "进入下一层时前缀已经确定，每个叶子对应 k 个字母的唯一选择。第 2 步结束时，i = 2，len(out) = 1，string(a) = \"a1b\"。先推算 len(out)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [\"a1B\",\"a1b\",\"A1B\",\"A1b\"]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"3z\" 时，答案为 [\"3z\",\"3Z\"]。第二条路返回时要恢复原字符，避免影响兄弟分支。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "递归确定第 i 位。数字只有一条路，字母多走一次切换大小写的分支。"
+  ],
+  "pitfalls": [
+    "第二条路返回时要恢复原字符，避免影响兄弟分支。"
+  ],
+  "complexity": {
+    "time": "O(n·2ᵏ)",
+    "space": "O(n)",
+    "explanation": "递归确定第 i 位。数字只有一条路，字母多走一次切换大小写的分支。按这一路径，时间为 O(n·2ᵏ)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func letterCasePermutation(s string) []string {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func letterCasePermutation(s string) []string {\n\ttrace(\"开始：递归确定第 i 位。数字只有一条路，字母多走一次切换大小写的分支。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() []string {\n\t\ta := []byte(s)\n\t\tout := []string{}\n\t\tvar dfs func(int)\n\t\tdfs = func(i int) {\n\t\t\tif i == len(a) {\n\t\t\t\tout = append(out, string(a))\n\t\t\t\treturn\n\t\t\t}\n\t\t\tdfs(i + 1)\n\t\t\tif a[i] > '9' {\n\t\t\t\ta[i] ^= 32\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，string(a) = %v，len(out) = %v\", i, string(a), len(out)), map[string]any{\"variables\": map[string]any{\"i\": i, \"string(a)\": string(a), \"len(out)\": len(out)}, \"array\": strings.Split(s, \"\")})\n\t\t\t\tdfs(i + 1)\n\t\t\t\ta[i] ^= 32\n\t\t\t}\n\t\t}\n\t\tdfs(0)\n\t\treturn out\n\t}()\n\ttrace(\"完成：进入下一层时前缀已经确定，每个叶子对应 k 个字母的唯一选择。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "letterCasePermutation",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "s": "a1B"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "a1B"
+      },
+      "expected": [
+        "a1b",
+        "a1B",
+        "A1B",
+        "A1b"
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "3z"
+      },
+      "expected": [
+        "3z",
+        "3Z"
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "7"
+      },
+      "expected": [
+        "7"
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "Q"
+      },
+      "expected": [
+        "q",
+        "Q"
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "xy"
+      },
+      "expected": [
+        "xy",
+        "xY",
+        "Xy",
+        "XY"
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 len(out) 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "进入下一层时前缀已经确定，每个叶子对应 k 个字母的唯一选择。前一步 len(out) = 1，这一步 i = 0，string(a) = \"A1B\"，len(out) = 2。"
+  }
+}

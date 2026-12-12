@@ -1,0 +1,110 @@
+{
+  "id": "number-of-different-integers-in-a-string",
+  "number": 1805,
+  "title": "字符串中不同整数的数目",
+  "englishTitle": "Number of Different Integers in a String",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11805,
+  "description": "小写字母与数字混合的字符串中，每段连续数字代表一个整数，求不同整数的数量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word = \"a123bc34d8ef34\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "扫描数字段，删除前导零后将规范字符串放进集合。",
+  "invariant": "规范表示相同等价于整数值相同，无需将长数字转成机器整数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word = \"a123bc34d8ef34\"。扫描数字段，删除前导零后将规范字符串放进集合。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "规范表示相同等价于整数值相同，无需将长数字转成机器整数。第 3 步结束时，i = 6，j = 8，len(seen) = 2。先推算 len(seen)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word = \"a1b01c001\" 时，答案为 1。全零的段都规范成同一个 0。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "扫描数字段，删除前导零后将规范字符串放进集合。"
+  ],
+  "pitfalls": [
+    "全零的段都规范成同一个 0。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "扫描数字段，删除前导零后将规范字符串放进集合。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfDifferentIntegersInAString(word string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfDifferentIntegersInAString(word string) int {\n\ttrace(\"开始：扫描数字段，删除前导零后将规范字符串放进集合。\", map[string]any{\"array\": strings.Split(word, \"\")})\n\tanswer := func() int {\n\t\tseen := map[string]bool{}\n\t\tfor i := 0; i < len(word); {\n\t\t\tif word[i] > 57 {\n\t\t\t\ti++\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tj := i\n\t\t\tfor j < len(word) && word[j] <= 57 {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tfor i+1 < j && word[i] == 48 {\n\t\t\t\ti++\n\t\t\t}\n\t\t\tseen[word[i:j]] = true\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，len(seen) = %v\", i, j, len(seen)), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"len(seen)\": len(seen)}, \"array\": strings.Split(word, \"\"), \"active\": []int{i}})\n\t\t\ti = j\n\t\t}\n\t\treturn len(seen)\n\t}()\n\ttrace(\"完成：规范表示相同等价于整数值相同，无需将长数字转成机器整数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfDifferentIntegersInAString",
+  "parameters": [
+    {
+      "name": "word",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word": "a123bc34d8ef34"
+  },
+  "tests": [
+    {
+      "input": {
+        "word": "a123bc34d8ef34"
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word": "a1b01c001"
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word": "abc"
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "word": "00a0"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "word": "123a0123b12"
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 len(seen) 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "规范表示相同等价于整数值相同，无需将长数字转成机器整数。前一步 len(seen) = 2，这一步 i = 9，j = 10，len(seen) = 3。"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "grumpy-bookstore-owner",
+  "number": 1052,
+  "title": "爱生气的书店老板",
+  "englishTitle": "Grumpy Bookstore Owner",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 2052,
+  "minutes": 30,
+  "description": "customers[i]是第i分钟顾客数，grumpy[i]为1时这些顾客原本不满意。可连续minutes分钟压制生气一次，返回最多满意顾客数。",
+  "story": "本来满意的顾客已确定，秘密技巧只用来挽回一段时间里原本不满意的人。",
+  "intuition": "先算固定满意量，再找定长窗口内可挽回人数最大值。",
+  "invariant": "gain只累加窗口中grumpy为1的顾客，base只统计原本满意顾客。",
+  "walkthrough": [
+    {
+      "title": "分开固定收益",
+      "text": "不生气时的顾客全部加入base。"
+    },
+    {
+      "title": "滑动补救窗口",
+      "text": "只计算生气位置能挽回的顾客。"
+    },
+    {
+      "title": "合并最佳收益",
+      "text": "base加最大gain。"
+    }
+  ],
+  "pitfalls": [
+    "不能把窗口内本来满意的顾客再加一次。"
+  ],
+  "hints": [
+    "不生气时的顾客全部加入base。",
+    "先算固定满意量，再找定长窗口内可挽回人数最大值。"
+  ],
+  "quiz": {
+    "question": "为什么窗口收益只统计生气分钟？",
+    "options": [
+      "技巧会让满意顾客离开",
+      "原本满意的顾客已经计入base，不能重复计算",
+      "其他分钟顾客数为0"
+    ],
+    "answer": 1,
+    "explanation": "原本满意的顾客已经计入base，不能重复计算。gain只累加窗口中grumpy为1的顾客，base只统计原本满意顾客。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "固定长度窗口每步加入一个、移出一个位置。"
+  },
+  "constraints": [
+    "customers与grumpy等长且长度1到10000。",
+    "customers非负，grumpy仅0或1，1<=minutes<=长度。"
+  ],
+  "functionName": "grumpyBookstoreOwner",
+  "parameters": [
+    {
+      "name": "customers",
+      "goType": "[]int"
+    },
+    {
+      "name": "grumpy",
+      "goType": "[]int"
+    },
+    {
+      "name": "minutes",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func grumpyBookstoreOwner(customers []int, grumpy []int, minutes int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func grumpyBookstoreOwner(customers []int, grumpy []int, minutes int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": customers})\n\tanswer := func() int {\n\t\tbase, gain, best := 0, 0, 0\n\t\tfor right := 0; right < len(customers); right++ {\n\t\t\tif grumpy[right] == 0 {\n\t\t\t\tbase += customers[right]\n\t\t\t} else {\n\t\t\t\tgain += customers[right]\n\t\t\t}\n\t\t\tif right >= minutes && grumpy[right-minutes] == 1 {\n\t\t\t\tgain -= customers[right-minutes]\n\t\t\t}\n\t\t\tbest = max(best, gain)\n\n\t\t\ttrace(\"固定满意量与窗口挽回量分开统计\", map[string]any{\"array\": customers, \"pointers\": map[string]int{\"left\": max(0, right-minutes+1), \"right\": right}, \"variables\": map[string]any{\"base\": base, \"gain\": gain, \"best\": best}})\n\n\t\t}\n\t\treturn base + best\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "customers": [
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      7,
+      5
+    ],
+    "grumpy": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "minutes": 3
+  },
+  "tests": [
+    {
+      "name": "选择最后窗口",
+      "input": {
+        "customers": [
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          7,
+          5
+        ],
+        "grumpy": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "minutes": 3
+      },
+      "expected": 16
+    },
+    {
+      "name": "原本满意",
+      "input": {
+        "customers": [
+          1
+        ],
+        "grumpy": [
+          0
+        ],
+        "minutes": 1
+      },
+      "expected": 1
+    },
+    {
+      "name": "选择较多顾客",
+      "input": {
+        "customers": [
+          2,
+          3
+        ],
+        "grumpy": [
+          1,
+          1
+        ],
+        "minutes": 1
+      },
+      "expected": 3
+    },
+    {
+      "name": "覆盖全部",
+      "input": {
+        "customers": [
+          2,
+          3
+        ],
+        "grumpy": [
+          1,
+          1
+        ],
+        "minutes": 2
+      },
+      "expected": 5
+    },
+    {
+      "name": "无需技巧",
+      "input": {
+        "customers": [
+          2,
+          3
+        ],
+        "grumpy": [
+          0,
+          0
+        ],
+        "minutes": 1
+      },
+      "expected": 5
+    }
+  ]
+}

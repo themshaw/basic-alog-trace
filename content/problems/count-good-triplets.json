@@ -1,0 +1,172 @@
+{
+  "id": "count-good-triplets",
+  "number": 1534,
+  "title": "统计好三元组",
+  "englishTitle": "Count Good Triplets",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11534,
+  "description": "数组长度至多一百。求有多少下标三元组 i<j<k，使 i 与 j、j 与 k、i 与 k 对应值的绝对差依次不超过 a、b、c。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [3,0,1,1,9,7]，a = 7，b = 2，c = 3 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先枚举前两个下标检查第一项限制，通过后再枚举末项并同时核对其余两项。",
+  "invariant": "下标递增使同一组三元组只枚举一次，前两项已不合法时任何末项都无法补救。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [3,0,1,1,9,7]，a = 7，b = 2，c = 3。先枚举前两个下标检查第一项限制，通过后再枚举末项并同时核对其余两项。"
+    },
+    {
+      "title": "停在第 11 步",
+      "text": "下标递增使同一组三元组只枚举一次，前两项已不合法时任何末项都无法补救。第 11 步结束时，ans = 3，i = 0，j = 4，k = 5。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 19 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1,1,2,2,3]，a = 0，b = 0，c = 1 时，答案为 0。比较的是数值差而非下标差，三项条件都包含等号。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先枚举前两个下标检查第一项限制，通过后再枚举末项并同时核对其余两项。"
+  ],
+  "pitfalls": [
+    "比较的是数值差而非下标差，三项条件都包含等号。"
+  ],
+  "complexity": {
+    "time": "O(n³)",
+    "space": "O(1)",
+    "explanation": "先枚举前两个下标检查第一项限制，通过后再枚举末项并同时核对其余两项。按这一路径，时间为 O(n³)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countGoodTriplets(arr []int, a int, b int, c int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countGoodTriplets(arr []int, a int, b int, c int) int {\n\ttrace(\"开始：先枚举前两个下标检查第一项限制，通过后再枚举末项并同时核对其余两项。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tabs := func(x int) int { return max(x, -x) }\n\t\tans := 0\n\t\tfor i := range arr {\n\t\t\tx := arr[i]\n\t\t\tfor j := i + 1; j < len(arr); j++ {\n\t\t\t\tif abs(x-arr[j]) > a {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tfor k := j + 1; k < len(arr); k++ {\n\t\t\t\t\tif abs(arr[j]-arr[k]) <= b && abs(x-arr[k]) <= c {\n\t\t\t\t\t\tans++\n\t\t\t\t\t}\n\t\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，k = %v\", i, j, k), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"k\": k, \"ans\": ans}, \"array\": arr, \"active\": []int{i}})\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：下标递增使同一组三元组只枚举一次，前两项已不合法时任何末项都无法补救。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countGoodTriplets",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    },
+    {
+      "name": "a",
+      "goType": "int"
+    },
+    {
+      "name": "b",
+      "goType": "int"
+    },
+    {
+      "name": "c",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      3,
+      0,
+      1,
+      1,
+      9,
+      7
+    ],
+    "a": 7,
+    "b": 2,
+    "c": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          3,
+          0,
+          1,
+          1,
+          9,
+          7
+        ],
+        "a": 7,
+        "b": 2,
+        "c": 3
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "a": 0,
+        "b": 0,
+        "c": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          2,
+          2,
+          2
+        ],
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "a": 3,
+        "b": 3,
+        "c": 3
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3
+        ],
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 12 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "下标递增使同一组三元组只枚举一次，前两项已不合法时任何末项都无法补救。前一步 ans = 3，这一步 i = 1，j = 2，k = 3，ans = 4。"
+  }
+}

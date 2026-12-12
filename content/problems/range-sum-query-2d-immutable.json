@@ -1,0 +1,230 @@
+{
+  "id": "range-sum-query-2d-immutable",
+  "number": 304,
+  "title": "二维区域和检索 - 矩阵不可变",
+  "englishTitle": "Range Sum Query 2D - Immutable",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10304,
+  "description": "给非空 m 行 n 列矩阵和 q 个查询，每行查询为 [上,左,下,右]，下标从零起、两端包含。按顺序返回每个子矩形的和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 matrix = [[1,2,3],[4,5,6]]，queries = [[0,0,1,2],[1,1,1,2],[0,1,1,1]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "先求左上角各矩形的总和，再对每个查询做四次表格读取。",
+  "invariant": "从大矩形中减掉上边和左边后，左上角交叠块被减了两次，需要补回。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "matrix = [[1,2,3],[4,5,6]]，queries = [[0,0,1,2],[1,1,1,2],[0,1,1,1]]。先求左上角各矩形的总和，再对每个查询做四次表格读取。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "从大矩形中减掉上边和左边后，左上角交叠块被减了两次，需要补回。第 5 步结束时，i = 1，j = 0，p[i+1][j+1] = 5。先推算 p[i+1][j+1]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 [21,11,7]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "matrix = [[-2]]，queries = [[0,0,0,0]] 时，答案为 [-2]。让前缀表多出一行一列零，查询右下角下标都要加一。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "先求左上角各矩形的总和，再对每个查询做四次表格读取。"
+  ],
+  "pitfalls": [
+    "让前缀表多出一行一列零，查询右下角下标都要加一。"
+  ],
+  "complexity": {
+    "time": "O(mn+q)",
+    "space": "O(mn)",
+    "explanation": "先求左上角各矩形的总和，再对每个查询做四次表格读取。按这一路径，时间为 O(mn+q)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func sumRegions(matrix [][]int, queries [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func sumRegions(matrix [][]int, queries [][]int) []int {\n\ttrace(\"开始：先求左上角各矩形的总和，再对每个查询做四次表格读取。\", map[string]any{\"matrix\": matrix})\n\tanswer := func() []int {\n\t\tm, n := len(matrix), len(matrix[0])\n\t\tp := make([][]int, m+1)\n\t\tfor i := range p {\n\t\t\tp[i] = make([]int, n+1)\n\t\t}\n\t\tfor i := range matrix {\n\t\t\trow := matrix[i]\n\t\t\tfor j, v := range row {\n\t\t\t\tp[i+1][j+1] = v + p[i+1][j] + p[i][j+1] - p[i][j]\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，p[i+1][j+1] = %v\", i, j, p[i+1][j+1]), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"p[i+1][j+1]\": p[i+1][j+1]}, \"matrix\": matrix, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\ta := []int{}\n\t\tfor _, q := range queries {\n\t\t\tt, l, b, r := q[0], q[1], q[2]+1, q[3]+1\n\t\t\ts := p[b][r] - p[t][r] - p[b][l] + p[t][l]\n\t\t\ta = append(a, s)\n\t\t\ttrace(fmt.Sprintf(\"t = %v，左界 = %v，b = %v\", t, l, b), map[string]any{\"variables\": map[string]any{\"t\": t, \"l\": l, \"b\": b, \"r\": r, \"s\": s}, \"matrix\": matrix})\n\t\t}\n\t\treturn a\n\t}()\n\ttrace(\"完成：从大矩形中减掉上边和左边后，左上角交叠块被减了两次，需要补回。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumRegions",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    },
+    {
+      "name": "queries",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "queries": [
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "queries": [
+          [
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        21,
+        11,
+        7
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            -2
+          ]
+        ],
+        "queries": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        -2
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            -1
+          ]
+        ],
+        "queries": [
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "queries": [
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        4
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            0
+          ]
+        ],
+        "queries": []
+      },
+      "expected": [],
+      "name": "空输入 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 p[i+1][j+1] 的值是多少？",
+    "options": [
+      "5",
+      "13",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "从大矩形中减掉上边和左边后，左上角交叠块被减了两次，需要补回。前一步 p[i+1][j+1] = 5，这一步 i = 1，j = 1，p[i+1][j+1] = 12。"
+  }
+}

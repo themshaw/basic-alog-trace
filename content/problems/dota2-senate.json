@@ -1,0 +1,106 @@
+{
+  "id": "dota2-senate",
+  "number": 649,
+  "title": "Dota2 参议院",
+  "englishTitle": "Dota2 Senate",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1649,
+  "minutes": 30,
+  "description": "R与D两派议员按字符串顺序循环行动，每次可永久禁止一名对方议员，双方采用最优策略。返回获胜方Radiant或Dire。",
+  "story": "两派各排一条按出场时间排序的队伍，谁先行动就禁止对方最近将行动的人。",
+  "intuition": "当前最早可行动者优先禁用对方最早者最有利，胜出的人下一轮时间加总人数。",
+  "invariant": "两个队列的下标表示仍可行动议员的未来出场顺序。",
+  "walkthrough": [
+    {
+      "title": "按派别收集下标",
+      "text": "下标越小越早行动。"
+    },
+    {
+      "title": "比较两队队首",
+      "text": "早者禁止晚者。"
+    },
+    {
+      "title": "早者排到下一轮",
+      "text": "下标加n再入自己的队列，直到一方为空。"
+    }
+  ],
+  "hints": [
+    "下标越小越早行动。",
+    "当前最早可行动者优先禁用对方最早者最有利，胜出的人下一轮时间加总人数。"
+  ],
+  "pitfalls": [
+    "只比较两派总人数会忽略出场先后。",
+    "获胜本轮者不重新入队，会漏掉下一轮权利。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每轮永久移除一个议员，因此比较次数线性。"
+  },
+  "constraints": [
+    "1≤字符串长度≤10000；只含R或D"
+  ],
+  "functionName": "dota2Senate",
+  "parameters": [
+    {
+      "name": "senate",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func dota2Senate(senate string) string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn \"\"\n}\n",
+  "referenceCode": "func dota2Senate(senate string) string {\n\ttrace(\"开始：下标越小越早行动。\", map[string]any{\"array\": strings.Split(senate, \"\")})\n\tanswer := solve(senate)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(senate string) string {\n\tr, d := []int{}, []int{}\n\tn := len(senate)\n\tfor i := range senate {\n\t\tc := senate[i]\n\t\tif c == 'R' {\n\t\t\tr = append(r, i)\n\t\t} else {\n\t\t\td = append(d, i)\n\t\t}\n\t}\n\ta, b := 0, 0\n\tfor a < len(r) && b < len(d) {\n\t\tri, di := r[a], d[b]\n\t\ta++\n\t\tb++\n\t\tif ri < di {\n\t\t\tr = append(r, ri+n)\n\t\t} else {\n\t\t\td = append(d, di+n)\n\t\t}\n\t\ttrace(\"较早行动者禁止对方队首，并进入下一轮\", map[string]any{\"array\": strings.Split(senate, \"\"), \"queue\": r[a:], \"auxiliary\": d[b:], \"variables\": map[string]any{\"天辉出场\": ri, \"夜魇出场\": di}})\n\t}\n\tif a < len(r) {\n\t\treturn \"Radiant\"\n\t}\n\treturn \"Dire\"\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "senate": "RDD"
+  },
+  "tests": [
+    {
+      "input": {
+        "senate": "RDD"
+      },
+      "expected": "Dire",
+      "name": "夜魇人数优势"
+    },
+    {
+      "input": {
+        "senate": "RD"
+      },
+      "expected": "Radiant",
+      "name": "先手禁用"
+    },
+    {
+      "input": {
+        "senate": "D"
+      },
+      "expected": "Dire",
+      "name": "仅一派"
+    },
+    {
+      "input": {
+        "senate": "RRDDD"
+      },
+      "expected": "Radiant",
+      "name": "先手连续禁用"
+    },
+    {
+      "input": {
+        "senate": "DR"
+      },
+      "expected": "Dire",
+      "name": "另一派先手"
+    }
+  ],
+  "quiz": {
+    "question": "理解「Dota2 参议院」时，哪条性质支撑这套解法？",
+    "options": [
+      "只比较两派总人数会忽略出场先后。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "两个队列的下标表示仍可行动议员的未来出场顺序。"
+    ],
+    "answer": 2,
+    "explanation": "当前最早可行动者优先禁用对方最早者最有利，胜出的人下一轮时间加总人数。 两个队列的下标表示仍可行动议员的未来出场顺序。"
+  }
+}

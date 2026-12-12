@@ -1,0 +1,146 @@
+{
+  "id": "max-area-of-island",
+  "number": 695,
+  "title": "岛屿的最大面积",
+  "englishTitle": "Max Area of Island",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 3,
+  "minutes": 35,
+  "description": "1 表示陆地，0 表示水，上下左右相邻陆地属于同一岛。返回最大岛包含的格子数，没有陆地时返回 0。\n\n题号参考：https://leetcode.com/problems/max-area-of-island/",
+  "constraints": [
+    "grid 为矩形，元素是整数 0 或 1；行列数各 0..100。"
+  ],
+  "story": "给每座岛做人口普查，踏上一块未访问陆地就把它登记一次。每座岛单独计数，最后比较哪座最大。",
+  "intuition": "扫描到陆地时启动一次 DFS；已计数陆地改成 0，防止重复。 越界或水返回 0；合法陆地先清除标记，再返回 1 加四个方向面积。 一次 DFS 给出整座岛面积，用它更新目前最大值。",
+  "invariant": "一次 DFS 返回起点所在尚未访问连通块的格子总数，并把这些格子全部标记完成。",
+  "walkthrough": [
+    {
+      "title": "逐格找新岛",
+      "text": "扫描到陆地时启动一次 DFS；已计数陆地改成 0，防止重复。"
+    },
+    {
+      "title": "递归累加面积",
+      "text": "越界或水返回 0；合法陆地先清除标记，再返回 1 加四个方向面积。"
+    },
+    {
+      "title": "跨岛取最大",
+      "text": "一次 DFS 给出整座岛面积，用它更新目前最大值。"
+    }
+  ],
+  "hints": [
+    "扫描到陆地时启动一次 DFS；已计数陆地改成 0，防止重复。",
+    "越界或水返回 0；合法陆地先清除标记，再返回 1 加四个方向面积。",
+    "一次 DFS 返回起点所在尚未访问连通块的格子总数，并把这些格子全部标记完成。"
+  ],
+  "pitfalls": [
+    "对角相接不属于同一岛。",
+    "把全图陆地数相加会把不同岛的面积混在一起。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每块陆地只访问一次，递归栈最坏覆盖全部格子。"
+  },
+  "functionName": "maxAreaOfIsland",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maxAreaOfIsland(grid [][]int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func maxAreaOfIsland(grid [][]int) int {\n\ttrace(\"开始：扫描到陆地时启动一次 DFS；已计数陆地改成 0，防止重复。\", map[string]any{\"matrix\": grid})\n\tanswer := solve(grid)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": grid, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(grid [][]int) int {\n\tif len(grid) == 0 || len(grid[0]) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(grid), len(grid[0])\n\tvar area func(int, int) int\n\tarea = func(r, c int) int {\n\t\tif r < 0 || r >= m || c < 0 || c >= n || grid[r][c] == 0 {\n\t\t\treturn 0\n\t\t}\n\t\tgrid[r][c] = 0\n\t\ttrace(\"登记一格陆地，避免后续再次计数\", map[string]any{\"matrix\": grid, \"cell\": [2]int{r, c}})\n\t\treturn 1 + area(r-1, c) + area(r+1, c) + area(r, c-1) + area(r, c+1)\n\t}\n\tbest := 0\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\ta := area(r, c)\n\t\t\tif a > best {\n\t\t\t\tbest = a\n\t\t\t}\n\t\t}\n\t}\n\treturn best\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "最大岛三个格子"
+    },
+    {
+      "input": {
+        "grid": []
+      },
+      "expected": 0,
+      "name": "空网格"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "全海水"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "整块陆地"
+    }
+  ],
+  "quiz": {
+    "question": "两座岛面积分别是 2 和 5，答案是多少？",
+    "options": [
+      "7",
+      "2",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "题目求最大单岛面积，不是全图陆地总数。"
+  }
+}

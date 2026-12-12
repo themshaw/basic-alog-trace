@@ -1,0 +1,116 @@
+{
+  "id": "word-pattern",
+  "number": 290,
+  "title": "单词规律",
+  "englishTitle": "Word Pattern",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 1290,
+  "minutes": 18,
+  "description": "pattern中的每个字符对应s中的一个非空格单词，要求双向一一对应。连续空格视作单词分隔。",
+  "story": "用字母表示整句单词的重复方式，例如abba表示第一第四词相同、第二第三词相同。",
+  "intuition": "同构检查的目标从一个字符扩展到一个单词。",
+  "invariant": "字母到词与词到字母两个表始终互为逆映射。",
+  "walkthrough": [
+    {
+      "title": "拆分单词",
+      "text": "用空白分出词，数量必须等于模式长度。"
+    },
+    {
+      "title": "检查已有映射",
+      "text": "两个方向都不能冲突。"
+    },
+    {
+      "title": "建立对应",
+      "text": "扫描完没有冲突即满足规律。"
+    }
+  ],
+  "pitfalls": [
+    "同一个单词不能对应两个不同字母。"
+  ],
+  "hints": [
+    "用空白分出词，数量必须等于模式长度。",
+    "同构检查的目标从一个字符扩展到一个单词。"
+  ],
+  "quiz": {
+    "question": "abba能对应dog dog dog dog吗？",
+    "options": [
+      "只要最后两个词相同即可",
+      "不能，a和b不能指向同一个词",
+      "能，因为四个位置长度相同"
+    ],
+    "answer": 1,
+    "explanation": "不能，a和b不能指向同一个词。字母到词与词到字母两个表始终互为逆映射。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "扫描全部文字一次，存储单词和映射。"
+  },
+  "constraints": [
+    "pattern为ASCII字符串，长度0到2000。",
+    "s为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "wordPattern",
+  "parameters": [
+    {
+      "name": "pattern",
+      "goType": "string"
+    },
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func wordPattern(pattern string, s string) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func wordPattern(pattern string, s string) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(pattern, \"\")})\n\tanswer := func() bool {\n\t\twords := strings.Fields(s)\n\t\tif len(words) != len(pattern) {\n\t\t\ttrace(\"模式长度与单词数量不同\", map[string]any{\"array\": words})\n\t\t\treturn false\n\t\t}\n\t\ta, b := map[byte]string{}, map[string]byte{}\n\t\tfor i := range words {\n\t\t\tw := words[i]\n\t\t\tc := pattern[i]\n\t\t\tif v, ok := a[c]; ok && v != w {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif v, ok := b[w]; ok && v != c {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\ta[c] = w\n\t\t\tb[w] = c\n\n\t\t\ttrace(\"按整词建立双向对应\", map[string]any{\"array\": words, \"active\": []int{i}, \"variables\": map[string]any{\"pattern\": string(c), \"word\": w}})\n\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "pattern": "abba",
+    "s": "dog cat cat dog"
+  },
+  "tests": [
+    {
+      "name": "符合重复规律",
+      "input": {
+        "pattern": "abba",
+        "s": "dog cat cat dog"
+      },
+      "expected": true
+    },
+    {
+      "name": "同字不同词",
+      "input": {
+        "pattern": "abba",
+        "s": "dog cat cat fish"
+      },
+      "expected": false
+    },
+    {
+      "name": "单字冲突",
+      "input": {
+        "pattern": "aaaa",
+        "s": "dog cat cat dog"
+      },
+      "expected": false
+    },
+    {
+      "name": "反向冲突",
+      "input": {
+        "pattern": "abba",
+        "s": "dog dog dog dog"
+      },
+      "expected": false
+    },
+    {
+      "name": "两者为空",
+      "input": {
+        "pattern": "",
+        "s": ""
+      },
+      "expected": true
+    }
+  ]
+}

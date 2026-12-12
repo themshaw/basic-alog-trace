@@ -1,0 +1,99 @@
+{
+  "id": "perfect-square",
+  "number": 367,
+  "title": "有效的完全平方数",
+  "englishTitle": "Valid Perfect Square",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "order": 6,
+  "minutes": 15,
+  "description": "判断非负整数 num 是否恰好等于某个整数的平方。",
+  "constraints": [
+    "0 <= num <= 2147483647"
+  ],
+  "story": "方砖必须一块不剩，铺成长宽相同的地面。",
+  "intuition": "平方随非负边长增加，因此比较一次就知道该尝试更短还是更长的边。",
+  "invariant": "如果存在整数平方根，它始终在尚未排除的闭区间里。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 处理零",
+      "text": "零块砖对应边长零。"
+    },
+    {
+      "title": "第2步 · 比较平方",
+      "text": "使用 int64 保存乘法结果。"
+    },
+    {
+      "title": "第3步 · 收缩候选",
+      "text": "平方过小向右，过大向左，恰好相等返回真。"
+    }
+  ],
+  "hints": [
+    "零块砖对应边长零。",
+    "平方随非负边长增加，因此比较一次就知道该尝试更短还是更长的边。"
+  ],
+  "pitfalls": [
+    "返回近似平方根不等于判断完全平方。",
+    "乘法先转为 int64，再相乘，避免窄类型先溢出。"
+  ],
+  "quiz": {
+    "question": "num=15 的结果是什么？",
+    "options": [
+      "true，因为接近16",
+      "true，因为整数平方根为3",
+      "false"
+    ],
+    "answer": 2,
+    "explanation": "必须恰好相等，接近某个平方数不能算成功。"
+  },
+  "complexity": {
+    "time": "O(log num)",
+    "space": "O(1)",
+    "explanation": "候选边长减半，不创建额外集合。"
+  },
+  "functionName": "perfectSquare",
+  "parameters": [
+    {
+      "name": "num",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func perfectSquare(num int) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func perfectSquare(num int) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"variables\": map[string]any{\"num\": num}})\n\tleft, right := int64(0), int64(num)\n\tfor left <= right {\n\t\tmid := left + (right-left)/2\n\t\tsquare := mid * mid\n\t\ttrace(\"比较候选边长的平方\", map[string]any{\"variables\": map[string]any{\"left\": left, \"right\": right, \"mid\": mid, \"square\": square, \"num\": num}})\n\t\tif square == int64(num) {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\t\t\treturn true\n\t\t}\n\t\tif square < int64(num) {\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid - 1\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\treturn false\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "num": 25
+  },
+  "tests": [
+    {
+      "input": {
+        "num": 25
+      },
+      "expected": true,
+      "name": "完整方形"
+    },
+    {
+      "input": {
+        "num": 0
+      },
+      "expected": true,
+      "name": "零"
+    },
+    {
+      "input": {
+        "num": 15
+      },
+      "expected": false,
+      "name": "差一块"
+    },
+    {
+      "input": {
+        "num": 2147395600
+      },
+      "expected": true,
+      "name": "大平方"
+    }
+  ]
+}

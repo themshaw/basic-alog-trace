@@ -1,0 +1,150 @@
+{
+  "id": "word-search",
+  "number": 79,
+  "title": "单词搜索",
+  "englishTitle": "Word Search",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 10,
+  "minutes": 35,
+  "description": "在字母网格上沿上下左右移动，判断能否依次拼出 word。同一条路径不能重复使用同一格。board 每格是一个 ASCII 英文字母，word 非空。\n\n题号参考：https://leetcode.com/problems/word-search/",
+  "constraints": [
+    "board 为矩形，行列数 0..6；每格一个 ASCII 英文字母。",
+    "word 只含 ASCII 英文字母，长度 1..12。"
+  ],
+  "story": "在字母地砖上走出一个单词，脚下的砖暂时占用，不能在同一条路线中再次踩它；路线失败退回时，把占用标记撤掉。",
+  "intuition": "逐格尝试匹配 word[0]；递归参数 k 表示当前要匹配的字符位置。 越界、已访问、字符不等时返回 false；匹配最后一个字符时成功。否则标记当前格并探索四方向。 无论子分支成功与否，离开当前调用前恢复占用状态，保证其他起点不受影响。",
+  "invariant": "当前搜索路径中的格子恰好对应 word 的一个前缀，且所有这些格子互不重复。",
+  "walkthrough": [
+    {
+      "title": "每格都可作起点",
+      "text": "逐格尝试匹配 word[0]；递归参数 k 表示当前要匹配的字符位置。"
+    },
+    {
+      "title": "先验证再占用",
+      "text": "越界、已访问、字符不等时返回 false；匹配最后一个字符时成功。否则标记当前格并探索四方向。"
+    },
+    {
+      "title": "返回前撤销标记",
+      "text": "无论子分支成功与否，离开当前调用前恢复占用状态，保证其他起点不受影响。"
+    }
+  ],
+  "hints": [
+    "逐格尝试匹配 word[0]；递归参数 k 表示当前要匹配的字符位置。",
+    "越界、已访问、字符不等时返回 false；匹配最后一个字符时成功。否则标记当前格并探索四方向。",
+    "当前搜索路径中的格子恰好对应 word 的一个前缀，且所有这些格子互不重复。"
+  ],
+  "pitfalls": [
+    "全局访问标记不撤销会阻止其他路径使用同一格。",
+    "可以在不同尝试中重复用格，但同一条路径内不允许。"
+  ],
+  "complexity": {
+    "time": "O(mn·4^L)",
+    "space": "O(mn+L)",
+    "explanation": "L 为单词长度，使用宽松分支上界；访问表 O(mn)，递归路径 O(L)。"
+  },
+  "functionName": "wordSearch",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[][]string"
+    },
+    {
+      "name": "word",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func wordSearch(board [][]string, word string) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func wordSearch(board [][]string, word string) bool {\n\ttrace(\"开始：逐格尝试匹配 word[0]；递归参数 k 表示当前要匹配的字符位置。\", map[string]any{\"matrix\": board})\n\tanswer := solve(board, word)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": board, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(board [][]string, word string) bool {\n\tif len(board) == 0 || len(board[0]) == 0 {\n\t\treturn false\n\t}\n\tm, n := len(board), len(board[0])\n\tseen := make([][]bool, m)\n\tfor r := range seen {\n\t\tseen[r] = make([]bool, n)\n\t}\n\tpath := []string{}\n\tvar dfs func(int, int, int) bool\n\tdfs = func(r, c, k int) bool {\n\t\tif r < 0 || r >= m || c < 0 || c >= n || seen[r][c] || board[r][c] != string(word[k]) {\n\t\t\treturn false\n\t\t}\n\t\tpath = append(path, board[r][c])\n\t\tseen[r][c] = true\n\t\ttrace(\"匹配当前字符，暂时占用这块格子\", map[string]any{\"matrix\": board, \"cell\": [2]int{r, c}, \"path\": path, \"variables\": map[string]any{\"matched\": k + 1}})\n\t\tok := k == len(word)-1\n\t\tif !ok {\n\t\t\tok = dfs(r-1, c, k+1) || dfs(r+1, c, k+1) || dfs(r, c-1, k+1) || dfs(r, c+1, k+1)\n\t\t}\n\t\tseen[r][c] = false\n\t\tpath = path[:len(path)-1]\n\t\ttrace(\"离开格子并撤销占用\", map[string]any{\"matrix\": board, \"path\": path, \"variables\": map[string]any{\"matchedBranch\": ok}})\n\t\treturn ok\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif dfs(r, c, 0) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t}\n\treturn false\n}",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "board": [
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "D",
+        "E",
+        "F"
+      ]
+    ],
+    "word": "ABE"
+  },
+  "tests": [
+    {
+      "input": {
+        "board": [
+          [
+            "A",
+            "B",
+            "C"
+          ],
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        "word": "ABE"
+      },
+      "expected": true,
+      "name": "折线路径"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "word": "ABA"
+      },
+      "expected": false,
+      "name": "不能重复使用格子"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "A"
+          ]
+        ],
+        "word": "A"
+      },
+      "expected": true,
+      "name": "单格匹配"
+    },
+    {
+      "input": {
+        "board": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "word": "AD"
+      },
+      "expected": false,
+      "name": "不能走对角"
+    }
+  ],
+  "quiz": {
+    "question": "搜索 \"ABA\" 时只有一行 [A,B]，可返回左边 A 再用一次吗？",
+    "options": [
+      "仅当它是起点时可以",
+      "不能",
+      "可以"
+    ],
+    "answer": 1,
+    "explanation": "同一条单词路径内同一格不能重复使用。"
+  }
+}

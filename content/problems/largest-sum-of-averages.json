@@ -1,0 +1,148 @@
+{
+  "id": "largest-sum-of-averages",
+  "number": 813,
+  "title": "最大平均值和的分组",
+  "englishTitle": "Largest Sum of Averages",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10813,
+  "description": "将正整数数组切为至多 k 个非空连续段，得分为各段平均值的和。求最大得分，1≤k≤数组长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [9,1,2,3,9]，k = 3 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "用前缀和快速求每段平均值，逐层枚举最后一段的起点。",
+  "invariant": "正数段拆成两份后，两份平均值之和必然更大，所以恰好用满 k 段。第 g 层只从第 g−1 层的合法前缀转移。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [9,1,2,3,9]，k = 3。用前缀和快速求每段平均值，逐层枚举最后一段的起点。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "正数段拆成两份后，两份平均值之和必然更大，所以恰好用满 k 段。第 g 层只从第 g−1 层的合法前缀转移。第 4 步结束时，end = 4，g = 2，next[end] = 11。先推算 end，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 20。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3,4,5,6,7]，k = 4 时，答案为 20.5。除法前转成浮点数。第一层应直接使用整个前缀的平均值。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "用前缀和快速求每段平均值，逐层枚举最后一段的起点。"
+  ],
+  "pitfalls": [
+    "除法前转成浮点数。第一层应直接使用整个前缀的平均值。"
+  ],
+  "complexity": {
+    "time": "O(kn²)",
+    "space": "O(n)",
+    "explanation": "用前缀和快速求每段平均值，逐层枚举最后一段的起点。按这一路径，时间为 O(kn²)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func largestSumOfAverages(nums []int, k int) float64 {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func largestSumOfAverages(nums []int, k int) float64 {\n\ttrace(\"开始：用前缀和快速求每段平均值，逐层枚举最后一段的起点。\", map[string]any{\"array\": nums})\n\tanswer := func() float64 {\n\t\tn := len(nums)\n\t\tpre := make([]int, n+1)\n\t\tdp := make([]float64, n+1)\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tpre[i+1] = pre[i] + x\n\t\t\tdp[i+1] = float64(pre[i+1]) / float64(i+1)\n\t\t}\n\t\tfor g := 2; g <= k; g++ {\n\t\t\tnext := make([]float64, n+1)\n\t\t\tfor end := g; end <= n; end++ {\n\t\t\t\tfor j := g - 1; j < end; j++ {\n\t\t\t\t\tnext[end] = max(next[end], dp[j]+float64(pre[end]-pre[j])/float64(end-j))\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"g = %v，end = %v，next[end] = %v\", g, end, next[end]), map[string]any{\"variables\": map[string]any{\"g\": g, \"end\": end, \"next[end]\": next[end]}, \"array\": nums})\n\t\t\t}\n\t\t\tdp = next\n\t\t}\n\t\treturn dp[n]\n\t}()\n\ttrace(\"完成：正数段拆成两份后，两份平均值之和必然更大，所以恰好用满 k 段。第 g 层只从第 g−1 层的合法前缀转移。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "largestSumOfAverages",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "float64",
+  "judgeMode": "float",
+  "defaultInput": {
+    "nums": [
+      9,
+      1,
+      2,
+      3,
+      9
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          9,
+          1,
+          2,
+          3,
+          9
+        ],
+        "k": 3
+      },
+      "expected": 20.0,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "k": 4
+      },
+      "expected": 20.5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "k": 1
+      },
+      "expected": 1.5,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          4
+        ],
+        "k": 1
+      },
+      "expected": 4.0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ],
+        "k": 2
+      },
+      "expected": 4.0,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 end 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "正数段拆成两份后，两份平均值之和必然更大，所以恰好用满 k 段。第 g 层只从第 g−1 层的合法前缀转移。前一步 end = 4，这一步 g = 2，next[end] = 12.75，end = 5。"
+  }
+}

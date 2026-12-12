@@ -1,0 +1,133 @@
+{
+  "id": "max-water",
+  "number": 11,
+  "title": "盛最多水的容器",
+  "englishTitle": "Container With Most Water",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 49,
+  "minutes": 25,
+  "description": "选择两根竖线与底边围成容器，容量等于两线间距乘较短线的高度。求最大容量。",
+  "constraints": [
+    "height 非负；长度至少2；不考虑中间竖线对容量的影响",
+    "height 的元素/节点数不超过 1000"
+  ],
+  "story": "用两块木板装水，水位由短板决定，板间距离决定底宽。",
+  "intuition": "内移会让宽度变窄。若移动长板而短板不变，高度上限不会增加，因此只能尝试移动短板。",
+  "invariant": "best 是已检查容量的最大值；被丢弃的短板与更近任何板组合都不可能改进当前容量。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 检查当前容器",
+      "text": "短板高度乘两端距离。"
+    },
+    {
+      "title": "第2步 · 记录历史最大",
+      "text": "当前值更大就更新。"
+    },
+    {
+      "title": "第3步 · 移动短板",
+      "text": "只有换更高短板才可能弥补宽度损失。"
+    }
+  ],
+  "hints": [
+    "短板高度乘两端距离。",
+    "内移会让宽度变窄。若移动长板而短板不变，高度上限不会增加，因此只能尝试移动短板。"
+  ],
+  "pitfalls": [
+    "不是相加两边高度，也不是寻找最高的两根。",
+    "容器面积与接雨水问题的总积水不同。"
+  ],
+  "quiz": {
+    "question": "为什么不优先移动长板？",
+    "options": [
+      "长板不能移动",
+      "短板限制水位，变窄且水位不提高不可能更好",
+      "长板永远是最终答案"
+    ],
+    "answer": 1,
+    "explanation": "排除的是以当前短板为一端且宽度更小的所有组合。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "两个端点合计移动不超过 n 次。"
+  },
+  "functionName": "maxWater",
+  "parameters": [
+    {
+      "name": "height",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maxWater(height []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func maxWater(height []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": height})\n\tleft, right, best := 0, len(height)-1, 0\n\tfor left < right {\n\t\th := height[left]\n\t\tif height[right] < h {\n\t\t\th = height[right]\n\t\t}\n\t\tarea := h * (right - left)\n\t\tif area > best {\n\t\t\tbest = area\n\t\t}\n\t\ttrace(\"计算短板限制的容量\", map[string]any{\"array\": height, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"area\": area, \"best\": best}})\n\t\tif height[left] < height[right] {\n\t\t\tleft++\n\t\t} else {\n\t\t\tright--\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "height": [
+      1,
+      8,
+      6,
+      2,
+      5,
+      4,
+      8,
+      3,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "height": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ]
+      },
+      "expected": 49,
+      "name": "宽高平衡"
+    },
+    {
+      "input": {
+        "height": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "两根"
+    },
+    {
+      "input": {
+        "height": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "零高度"
+    },
+    {
+      "input": {
+        "height": [
+          4,
+          3,
+          2,
+          1,
+          4
+        ]
+      },
+      "expected": 16,
+      "name": "两端最佳"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "next-permutation",
+  "number": 31,
+  "title": "下一个排列",
+  "englishTitle": "Next Permutation",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10031,
+  "description": "原地改写数组，得到字典序中紧邻的下一个排列。若已经最大则回到最小。本地返回改写后的数组。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,3,2] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "从右找最后一个上升位置，与后面最小的更大元素交换，再翻转后缀。",
+  "invariant": "下降后缀已经不能单独变大。改动最右边可增加的位置，能保住最长前缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,3,2]。从右找最后一个上升位置，与后面最小的更大元素交换，再翻转后缀。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "下降后缀已经不能单独变大。改动最右边可增加的位置，能保住最长前缀。第 2 步结束时，i = 0，j = 2。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [2,1,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [3,2,1] 时，答案为 [1,2,3]。必须找严格更大的数，重复值不能拿来制造一次无效交换。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "从右找最后一个上升位置，与后面最小的更大元素交换，再翻转后缀。"
+  ],
+  "pitfalls": [
+    "必须找严格更大的数，重复值不能拿来制造一次无效交换。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从右找最后一个上升位置，与后面最小的更大元素交换，再翻转后缀。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func nextPermutation(nums []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func nextPermutation(nums []int) []int {\n\ttrace(\"开始：从右找最后一个上升位置，与后面最小的更大元素交换，再翻转后缀。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\ti := len(nums) - 2\n\t\tfor i >= 0 && nums[i] >= nums[i+1] {\n\t\t\ti--\n\t\t}\n\t\tif i >= 0 {\n\t\t\tj := len(nums) - 1\n\t\t\tfor nums[j] <= nums[i] {\n\t\t\t\tj--\n\t\t\t}\n\t\t\tnums[i], nums[j] = nums[j], nums[i]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v\", i, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\tfor l, r := max(i+1, 0), len(nums)-1; l < r; l, r = l+1, r-1 {\n\t\t\tnums[l], nums[r] = nums[r], nums[l]\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v\", l, r), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r}, \"array\": nums})\n\t\t}\n\t\treturn nums\n\t}()\n\ttrace(\"完成：下降后缀已经不能单独变大。改动最右边可增加的位置，能保住最长前缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "nextPermutation",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          5
+        ]
+      },
+      "expected": [
+        1,
+        5,
+        1
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          3,
+          1
+        ]
+      },
+      "expected": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 r 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "下降后缀已经不能单独变大。改动最右边可增加的位置，能保住最长前缀。这一步 l = 1，r = 2。"
+  }
+}

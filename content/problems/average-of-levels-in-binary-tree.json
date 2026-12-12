@@ -1,0 +1,148 @@
+{
+  "id": "average-of-levels-in-binary-tree",
+  "number": 637,
+  "title": "二叉树的层平均值",
+  "englishTitle": "Average of Levels in Binary Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10637,
+  "description": "按从根到叶的层次顺序返回每一层节点值的平均数。空树返回空数组，w 为最宽层节点数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,9,20,null,null,15,7] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "用队列固定这一层的节点数，取出该批节点累加后除以该层数量。",
+  "invariant": "本轮开始时队列恰好是一整层，本轮新加入的子节点不参与本次计算。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,9,20,null,null,15,7]。用队列固定这一层的节点数，取出该批节点累加后除以该层数量。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "本轮开始时队列恰好是一整层，本轮新加入的子节点不参与本次计算。第 2 步结束时，avg = 3，n = 1，sum = 3。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [3,14.5,11]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1] 时，答案为 [1]。要先转换为浮点数再做除法，避免丢掉小数。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "用队列固定这一层的节点数，取出该批节点累加后除以该层数量。"
+  ],
+  "pitfalls": [
+    "要先转换为浮点数再做除法，避免丢掉小数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(w)",
+    "explanation": "用队列固定这一层的节点数，取出该批节点累加后除以该层数量。按这一路径，时间为 O(n)，辅助空间为 O(w)。"
+  },
+  "starterCode": "func averageOfLevels(root *TreeNode) []float64 {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func averageOfLevels(root *TreeNode) []float64 {\n\ttrace(\"开始：用队列固定这一层的节点数，取出该批节点累加后除以该层数量。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() []float64 {\n\t\tans := []float64{}\n\t\tif root == nil {\n\t\t\treturn ans\n\t\t}\n\t\tq := []*TreeNode{root}\n\t\tfor len(q) > 0 {\n\t\t\tn := len(q)\n\t\t\tsum := 0\n\t\t\tfor _, t := range q[:n] {\n\t\t\t\tsum += t.Val\n\t\t\t\tif t.Left != nil {\n\t\t\t\t\tq = append(q, t.Left)\n\t\t\t\t}\n\t\t\t\tif t.Right != nil {\n\t\t\t\t\tq = append(q, t.Right)\n\t\t\t\t}\n\t\t\t}\n\t\t\tavg := float64(sum) / float64(n)\n\t\t\tans = append(ans, avg)\n\t\t\tq = q[n:]\n\t\t\ttrace(fmt.Sprintf(\"规模 = %v，和 = %v，avg = %v\", n, sum, avg), map[string]any{\"variables\": map[string]any{\"n\": n, \"sum\": sum, \"avg\": avg}, \"array\": encodeTree(root)})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：本轮开始时队列恰好是一整层，本轮新加入的子节点不参与本次计算。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "averageOfLevels",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[]float64",
+  "judgeMode": "float",
+  "defaultInput": {
+    "root": [
+      3,
+      9,
+      20,
+      null,
+      null,
+      15,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      },
+      "expected": [
+        3,
+        14.5,
+        11
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        1,
+        3.5
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          -1,
+          -2,
+          1
+        ]
+      },
+      "expected": [
+        -1,
+        -0.5
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空输入 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "3",
+      "30",
+      "29"
+    ],
+    "answer": 2,
+    "explanation": "本轮开始时队列恰好是一整层，本轮新加入的子节点不参与本次计算。前一步 sum = 3，这一步 avg = 14.5，n = 2，sum = 29。"
+  }
+}

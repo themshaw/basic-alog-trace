@@ -1,0 +1,209 @@
+{
+  "id": "flipping-an-image",
+  "number": 832,
+  "title": "翻转图像",
+  "englishTitle": "Flipping an Image",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10832,
+  "description": "把 n 阶二值方阵的每一行左右反转，然后将所有位取反，返回结果。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 image = [[1,1,0],[1,0,1],[0,0,0]] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "每行从两端向内，同时交换并用异或 1 翻转两边。",
+  "invariant": "指针外面的格子都已得到镜像位置的反值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "image = [[1,1,0],[1,0,1],[0,0,0]]。每行从两端向内，同时交换并用异或 1 翻转两边。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "指针外面的格子都已得到镜像位置的反值。第 4 步结束时，i = 1，l = 0，r = 2。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 [[1,0,0],[0,1,0],[1,1,1]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "image = [[1]] 时，答案为 [[0]]。奇数长度的中间格也需取反一次，用同时赋值读取原值。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "每行从两端向内，同时交换并用异或 1 翻转两边。"
+  ],
+  "pitfalls": [
+    "奇数长度的中间格也需取反一次，用同时赋值读取原值。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "每行从两端向内，同时交换并用异或 1 翻转两边。按这一路径，时间为 O(n²)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func flippingAnImage(image [][]int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func flippingAnImage(image [][]int) [][]int {\n\ttrace(\"开始：每行从两端向内，同时交换并用异或 1 翻转两边。\", map[string]any{\"matrix\": image})\n\tanswer := func() [][]int {\n\t\tfor i := range image {\n\t\t\ta := image[i]\n\t\t\tfor l, r := 0, len(a)-1; l <= r; l, r = l+1, r-1 {\n\t\t\t\ta[l], a[r] = a[r]^1, a[l]^1\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，右界 = %v\", i, l, r), map[string]any{\"variables\": map[string]any{\"i\": i, \"l\": l, \"r\": r}, \"matrix\": image})\n\t\t\t}\n\t\t}\n\t\treturn image\n\t}()\n\ttrace(\"完成：指针外面的格子都已得到镜像位置的反值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "flippingAnImage",
+  "parameters": [
+    {
+      "name": "image",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "image": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "image": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 r 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "指针外面的格子都已得到镜像位置的反值。前一步 r = 2，这一步 i = 1，l = 1，r = 1。"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "compare-version-numbers",
+  "number": 165,
+  "title": "比较版本号",
+  "englishTitle": "Compare Version Numbers",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1165,
+  "minutes": 30,
+  "description": "版本号由点分隔的非负整数段构成。逐段比较，忽略每段前导零，缺失段视为0；较小返回-1，相等0，较大1。",
+  "story": "比较书的卷、章、节编号，前面的层级先决定大小，不能当小数比较。",
+  "intuition": "用字符串长度和字典序比较去零后的段，避免超大版本段溢出。",
+  "invariant": "前面所有已比较段都相等时，当前段才有决定权。",
+  "walkthrough": [
+    {
+      "title": "拆出段",
+      "text": "按点分隔并将缺段补0。"
+    },
+    {
+      "title": "忽略前导零",
+      "text": "空掉的段等价于0。"
+    },
+    {
+      "title": "首次差异决定",
+      "text": "比较有效位数，再比较字典序。"
+    }
+  ],
+  "pitfalls": [
+    "1.10大于1.2，不能当浮点数。"
+  ],
+  "hints": [
+    "按点分隔并将缺段补0。",
+    "用字符串长度和字典序比较去零后的段，避免超大版本段溢出。"
+  ],
+  "quiz": {
+    "question": "1.0与1.0.0相比如何？",
+    "options": [
+      "相等，缺失段视为0",
+      "前者更小，因为更短",
+      "前者更大，因为零更少"
+    ],
+    "answer": 0,
+    "explanation": "相等，缺失段视为0。前面所有已比较段都相等时，当前段才有决定权。"
+  },
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "扫描并拆分两串，比较各段总字符数。"
+  },
+  "constraints": [
+    "version1为ASCII字符串，长度0到2000。",
+    "version2为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "compareVersionNumbers",
+  "parameters": [
+    {
+      "name": "version1",
+      "goType": "string"
+    },
+    {
+      "name": "version2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func compareVersionNumbers(version1 string, version2 string) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func compareVersionNumbers(version1 string, version2 string) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(version1, \"\")})\n\tanswer := func() int {\n\t\ta, b := strings.Split(version1, \".\"), strings.Split(version2, \".\")\n\t\tn := max(len(a), len(b))\n\t\tfor i := 0; i < n; i++ {\n\t\t\tx, y := \"\", \"\"\n\t\t\tif i < len(a) {\n\t\t\t\tx = strings.TrimLeft(a[i], \"0\")\n\t\t\t}\n\t\t\tif i < len(b) {\n\t\t\t\ty = strings.TrimLeft(b[i], \"0\")\n\t\t\t}\n\n\t\t\ttrace(\"比较当前层级的有效数字\", map[string]any{\"variables\": map[string]any{\"part\": i, \"left\": x, \"right\": y}})\n\n\t\t\tif len(x) < len(y) {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tif len(x) > len(y) {\n\t\t\t\treturn 1\n\t\t\t}\n\t\t\tif x < y {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tif x > y {\n\t\t\t\treturn 1\n\t\t\t}\n\t\t}\n\t\treturn 0\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "version1": "1.01",
+    "version2": "1.001"
+  },
+  "tests": [
+    {
+      "name": "前导零",
+      "input": {
+        "version1": "1.01",
+        "version2": "1.001"
+      },
+      "expected": 0
+    },
+    {
+      "name": "缺段视零",
+      "input": {
+        "version1": "1.0",
+        "version2": "1.0.0"
+      },
+      "expected": 0
+    },
+    {
+      "name": "第一段较小",
+      "input": {
+        "version1": "0.1",
+        "version2": "1.1"
+      },
+      "expected": -1
+    },
+    {
+      "name": "按整数段",
+      "input": {
+        "version1": "1.10",
+        "version2": "1.2"
+      },
+      "expected": 1
+    },
+    {
+      "name": "超大段",
+      "input": {
+        "version1": "99999999999999999999",
+        "version2": "2"
+      },
+      "expected": 1
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "sign-of-the-product-of-an-array",
+  "number": 1822,
+  "title": "数组元素积的符号",
+  "englishTitle": "Sign of the Product of an Array",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11822,
+  "description": "返回数组乘积的符号，正数为 1，负数为 −1，零为 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [-1,2,-3] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "只记录符号，负数令符号翻转。",
+  "invariant": "无零时负数个数的奇偶性决定最终符号。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [-1,2,-3]。只记录符号，负数令符号翻转。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "无零时负数个数的奇偶性决定最终符号。第 3 步结束时，i = 1，sign = -1，x = 2。先推算 sign，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,0,3] 时，答案为 0。见零即可结束，直接连乘可能溢出。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "只记录符号，负数令符号翻转。"
+  ],
+  "pitfalls": [
+    "见零即可结束，直接连乘可能溢出。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只记录符号，负数令符号翻转。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func signOfTheProductOfAnArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func signOfTheProductOfAnArray(nums []int) int {\n\ttrace(\"开始：只记录符号，负数令符号翻转。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsign := 1\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif x == 0 {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tif x < 0 {\n\t\t\t\tsign = -sign\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，sign = %v\", i, x, sign), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"sign\": sign}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn sign\n\t}()\n\ttrace(\"完成：无零时负数个数的奇偶性决定最终符号。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "signOfTheProductOfAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      -1,
+      2,
+      -3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -1,
+          2,
+          -3
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          0,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          -3
+        ]
+      },
+      "expected": -1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "expected": -1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sign 的值是多少？",
+    "options": [
+      "-1",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "无零时负数个数的奇偶性决定最终符号。前一步 sign = -1，这一步 i = 2，x = -3，sign = 1。"
+  }
+}

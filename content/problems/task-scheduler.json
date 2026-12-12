@@ -1,0 +1,148 @@
+{
+  "id": "task-scheduler",
+  "number": 621,
+  "title": "任务调度器",
+  "englishTitle": "Task Scheduler",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1621,
+  "minutes": 30,
+  "description": "每个任务耗时1，同类任务之间至少隔n个时间单位，允许空闲。任务可任意重排，求完成全部任务的最短总时长。",
+  "story": "出现最多的任务像书架隔板，先固定它们之间的冷却空位，再用其他任务填空。",
+  "intuition": "最高频f形成f-1个长度n+1的完整块，末尾还有所有同最高频任务；最终不能短于任务总数。",
+  "invariant": "最短时长同时受总任务量和最高频冷却骨架两个下界约束，取最大即可达到。",
+  "walkthrough": [
+    {
+      "title": "统计最高频",
+      "text": "同时数出有多少任务达到这个频率。"
+    },
+    {
+      "title": "搭冷却骨架",
+      "text": "长度为(f-1)×(n+1)+同最高频种数。"
+    },
+    {
+      "title": "与总量比较",
+      "text": "任务足够填满空位时，直接连续执行。"
+    }
+  ],
+  "hints": [
+    "同时数出有多少任务达到这个频率。",
+    "最高频f形成f-1个长度n+1的完整块，末尾还有所有同最高频任务；最终不能短于任务总数。"
+  ],
+  "pitfalls": [
+    "只用最高频公式可能小于实际任务数。",
+    "最后一组后面不需要再强行填完整冷却间隔。"
+  ],
+  "complexity": {
+    "time": "O(T+26)",
+    "space": "O(26)",
+    "explanation": "扫描任务频次后按最高频计算；仅26种大写字母。"
+  },
+  "constraints": [
+    "0≤任务数≤10000；每项为一个A到Z字符",
+    "0≤冷却间隔n≤100"
+  ],
+  "functionName": "taskScheduler",
+  "parameters": [
+    {
+      "name": "tasks",
+      "goType": "[]string"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func taskScheduler(tasks []string, n int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func taskScheduler(tasks []string, n int) int {\n\ttrace(\"开始：同时数出有多少任务达到这个频率。\", map[string]any{\"array\": tasks})\n\tanswer := solve(tasks, n)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(tasks []string, n int) int {\n\tfreq := map[string]int{}\n\tfor _, t := range tasks {\n\t\tfreq[t]++\n\t}\n\thighest, kinds := 0, 0\n\tfor _, count := range freq {\n\t\tif count > highest {\n\t\t\thighest = count\n\t\t\tkinds = 1\n\t\t} else if count == highest {\n\t\t\tkinds++\n\t\t}\n\t}\n\tif len(tasks) == 0 {\n\t\treturn 0\n\t}\n\tskeleton := (highest-1)*(n+1) + kinds\n\ttrace(\"最高频任务撑开冷却骨架，其他任务填入空位\", map[string]any{\"array\": tasks, \"variables\": map[string]any{\"最高频率\": highest, \"并列种数\": kinds, \"骨架长度\": skeleton, \"任务总数\": len(tasks)}})\n\treturn max(len(tasks), skeleton)\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "tasks": [
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B"
+    ],
+    "n": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "tasks": [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B"
+        ],
+        "n": 2
+      },
+      "expected": 8,
+      "name": "需要空闲"
+    },
+    {
+      "input": {
+        "tasks": [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B"
+        ],
+        "n": 0
+      },
+      "expected": 6,
+      "name": "无冷却"
+    },
+    {
+      "input": {
+        "tasks": [
+          "A"
+        ],
+        "n": 3
+      },
+      "expected": 1,
+      "name": "单任务"
+    },
+    {
+      "input": {
+        "tasks": [],
+        "n": 2
+      },
+      "expected": 0,
+      "name": "空任务"
+    },
+    {
+      "input": {
+        "tasks": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "C"
+        ],
+        "n": 2
+      },
+      "expected": 10,
+      "name": "主频决定长度"
+    }
+  ],
+  "quiz": {
+    "question": "理解「任务调度器」时，哪条性质支撑这套解法？",
+    "options": [
+      "最短时长同时受总任务量和最高频冷却骨架两个下界约束，取最大即可达到。",
+      "只用最高频公式可能小于实际任务数。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "最高频f形成f-1个长度n+1的完整块，末尾还有所有同最高频任务；最终不能短于任务总数。 最短时长同时受总任务量和最高频冷却骨架两个下界约束，取最大即可达到。"
+  }
+}

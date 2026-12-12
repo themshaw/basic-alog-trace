@@ -1,0 +1,109 @@
+{
+  "id": "permutation-in-string",
+  "number": 567,
+  "title": "字符串的排列",
+  "englishTitle": "Permutation in String",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 76,
+  "minutes": 25,
+  "description": "判断 s2 是否包含一个连续子串，它恰好是 s1 的一种字母重排。",
+  "constraints": [
+    "s1 非空，s2 可为空；均为ASCII小写字母",
+    "s1 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定；s2 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "钥匙的齿序可以重排，但每种齿的数量必须和锁孔模板一致。",
+  "intuition": "只检查与 s1 等长的窗口。任意窗口的26种计数全相同，就证明存在某个排列。",
+  "invariant": "窗口只保留最近 len(s1) 个字母，need 始终表示模板。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 统计模板",
+      "text": "记录每种字母数量。"
+    },
+    {
+      "title": "第2步 · 移动固定窗口",
+      "text": "加入新字母并移出过期字母。"
+    },
+    {
+      "title": "第3步 · 及时返回",
+      "text": "第一个完整计数匹配就返回 true。"
+    }
+  ],
+  "hints": [
+    "记录每种字母数量。",
+    "只检查与 s1 等长的窗口。任意窗口的26种计数全相同，就证明存在某个排列。"
+  ],
+  "pitfalls": [
+    "不是寻找子序列，字符必须连续。",
+    "排序整个 s2 会丢失连续性条件。"
+  ],
+  "quiz": {
+    "question": "s1=\"ab\", s2=\"acb\" 是否成功？",
+    "options": [
+      "否，a和b没有连续组成长度2窗口",
+      "是，a在b前面",
+      "是，只要两种字母都出现"
+    ],
+    "answer": 0,
+    "explanation": "排列可以换顺序，但必须落在同一个连续窗口。"
+  },
+  "complexity": {
+    "time": "O(26m+n)",
+    "space": "O(1)",
+    "explanation": "n 为模板长度、m为文本长度，固定26计数。"
+  },
+  "functionName": "permutationInString",
+  "parameters": [
+    {
+      "name": "s1",
+      "goType": "string"
+    },
+    {
+      "name": "s2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func permutationInString(s1 string, s2 string) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func permutationInString(s1 string, s2 string) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s1, \"\")})\n\tvar need, window [26]int\n\tfor i := 0; i < len(s1); i++ {\n\t\tneed[s1[i]-'a']++\n\t}\n\tfor right := 0; right < len(s2); right++ {\n\t\twindow[s2[right]-'a']++\n\t\tif right >= len(s1) {\n\t\t\twindow[s2[right-len(s1)]-'a']--\n\t\t}\n\t\tleft := right - len(s1) + 1\n\t\tfull := left >= 0\n\t\tif left < 0 {\n\t\t\tleft = 0\n\t\t}\n\t\ttrace(\"固定长度窗口检查排列计数\", map[string]any{\"array\": strings.Split(s2, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"counts\": window, \"complete\": full, \"equal\": window == need}})\n\t\tif full && window == need {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\t\t\treturn true\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\treturn false\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s1": "ab",
+    "s2": "eidbaooo"
+  },
+  "tests": [
+    {
+      "input": {
+        "s1": "ab",
+        "s2": "eidbaooo"
+      },
+      "expected": true,
+      "name": "重排出现"
+    },
+    {
+      "input": {
+        "s1": "ab",
+        "s2": "acb"
+      },
+      "expected": false,
+      "name": "不连续"
+    },
+    {
+      "input": {
+        "s1": "a",
+        "s2": ""
+      },
+      "expected": false,
+      "name": "空文本"
+    },
+    {
+      "input": {
+        "s1": "aab",
+        "s2": "xxaba"
+      },
+      "expected": true,
+      "name": "重复次数"
+    }
+  ]
+}

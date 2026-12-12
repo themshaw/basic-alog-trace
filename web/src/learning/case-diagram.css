@@ -1,0 +1,36 @@
+.idea-lab .case-diagram {
+  margin: 16px 0 0;
+  padding: 12px 8px;
+  background: #faf9ff;
+  border-radius: 12px;
+  text-align: center;
+}
+.idea-lab .case-diagram svg {
+  width: min(100%, 384px);
+  height: auto;
+  display: block;
+  margin: auto;
+}
+.idea-lab .case-diagram figcaption {
+  margin-top: 8px;
+  color: var(--idea-muted);
+  font-size: 0.87em;
+  line-height: 1.65;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .idea-lab .case-node {
+    transition: transform 0.42s cubic-bezier(0.33, 0.84, 0.35, 1);
+  }
+  :root:not([data-motion='reduced']) .idea-lab .redirect-link {
+    stroke-dasharray: 1;
+    animation: idea-redirect 0.42s 0.22s ease-out both;
+  }
+}
+@keyframes idea-redirect {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

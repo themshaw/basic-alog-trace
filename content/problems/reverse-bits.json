@@ -1,0 +1,105 @@
+{
+  "id": "reverse-bits",
+  "number": 190,
+  "title": "颠倒二进制位",
+  "englishTitle": "Reverse Bits",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1190,
+  "minutes": 18,
+  "description": "把一个无符号32位数的二进制位顺序反转，返回0到4294967295之间的整数。必须保留并反转全部32位，包括前导零。",
+  "story": "一排固定32盏灯，把最右灯拿到新灯排最左侧，空位也必须保留。",
+  "intuition": "逐次读取最低位，把结果左移后接上这一位，总共重复32次。",
+  "invariant": "result保存已经读取的低位序列的反转结果。",
+  "walkthrough": [
+    {
+      "title": "固定宽度",
+      "text": "明确只处理32个二进制位。"
+    },
+    {
+      "title": "移动并接位",
+      "text": "result左移，接n的最低位。"
+    },
+    {
+      "title": "移除已读位",
+      "text": "n右移，继续下一位。"
+    }
+  ],
+  "pitfalls": [
+    "不能在n变成0时提前停止，否则丢掉前导零对应的位置。"
+  ],
+  "hints": [
+    "明确只处理32个二进制位。",
+    "逐次读取最低位，把结果左移后接上这一位，总共重复32次。"
+  ],
+  "quiz": {
+    "question": "为什么一定循环32次？",
+    "options": [
+      "所有输入都有32个1",
+      "循环次数等于数值大小",
+      "位反转作用于固定宽度，包括值为0的位置"
+    ],
+    "answer": 2,
+    "explanation": "位反转作用于固定宽度，包括值为0的位置。result保存已经读取的低位序列的反转结果。"
+  },
+  "complexity": {
+    "time": "O(32)",
+    "space": "O(1)",
+    "explanation": "固定32轮，变量数量固定；教学二进制字符串不计入解法空间。"
+  },
+  "constraints": [
+    "0 <= n <= 4294967295；输入输出使用int64表达无符号32位范围。"
+  ],
+  "functionName": "reverseBits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int64"
+    }
+  ],
+  "returnType": "int64",
+  "judgeMode": "exact",
+  "starterCode": "func reverseBits(n int64) int64 {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func reverseBits(n int64) int64 {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int64 {\n\t\tresult := int64(0)\n\t\tfor i := 0; i < 32; i++ {\n\t\t\tbit := n & 1\n\t\t\tresult = (result << 1) | bit\n\t\t\tn >>= 1\n\n\t\t\ttrace(\"把最低位接到反转结果右端\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%032b\", result), \"\"), \"variables\": map[string]any{\"processed\": i + 1, \"bit\": bit, \"remaining\": n}})\n\n\t\t}\n\t\treturn result\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 43261596
+  },
+  "tests": [
+    {
+      "name": "普通位模式",
+      "input": {
+        "n": 43261596
+      },
+      "expected": 964176192
+    },
+    {
+      "name": "最低位变最高位",
+      "input": {
+        "n": 1
+      },
+      "expected": 2147483648
+    },
+    {
+      "name": "全零",
+      "input": {
+        "n": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "全一",
+      "input": {
+        "n": 4294967295
+      },
+      "expected": 4294967295
+    },
+    {
+      "name": "最高位变最低位",
+      "input": {
+        "n": 2147483648
+      },
+      "expected": 1
+    }
+  ]
+}

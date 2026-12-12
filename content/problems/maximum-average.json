@@ -1,0 +1,132 @@
+{
+  "id": "maximum-average",
+  "number": 643,
+  "title": "子数组最大平均数 I",
+  "englishTitle": "Maximum Average Subarray I",
+  "topic": "sliding-window",
+  "difficulty": "easy",
+  "order": 73,
+  "minutes": 15,
+  "description": "找长度恰好为 k 的连续子数组中的最大平均数，返回浮点数。",
+  "constraints": [
+    "1<=k<=len(nums)；nums 非空，可含负数",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "比较每连续 k 天的平均表现，所有小组人数一样，只需比较总分。",
+  "intuition": "固定长度时最大平均数与最大总和等价。窗口右移只增一个新数、减一个旧数。",
+  "invariant": "sum 始终是当前长度 k 窗口的总和，best 保存已见最大总和。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 首窗求和",
+      "text": "先加前k项。"
+    },
+    {
+      "title": "第2步 · 一进一出",
+      "text": "后续每步加 nums[right]，减 nums[right-k]。"
+    },
+    {
+      "title": "第3步 · 最后除法",
+      "text": "把最大总和转浮点后除以k。"
+    }
+  ],
+  "hints": [
+    "先加前k项。",
+    "固定长度时最大平均数与最大总和等价。窗口右移只增一个新数、减一个旧数。"
+  ],
+  "pitfalls": [
+    "best 初始化为0会把全负数数据算错。",
+    "先做整数除法再转浮点会丢失小数。"
+  ],
+  "quiz": {
+    "question": "为什么可以只比较窗口总和？",
+    "options": [
+      "平均数与长度无关",
+      "输入没有负数",
+      "所有窗口长度同为 k"
+    ],
+    "answer": 2,
+    "explanation": "分母固定且为正，比较分子与比较平均数等价。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "固定长度窗口每次常数更新。"
+  },
+  "functionName": "maximumAverage",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "float64",
+  "judgeMode": "float",
+  "starterCode": "func maximumAverage(nums []int, k int) float64 {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func maximumAverage(nums []int, k int) float64 {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tsum := 0\n\tfor i := 0; i < k; i++ {\n\t\tsum += nums[i]\n\t}\n\tbest := sum\n\ttrace(\"建立第一个完整窗口\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": 0, \"right\": k - 1}, \"variables\": map[string]any{\"sum\": sum, \"best\": best}})\n\tfor right := k; right < len(nums); right++ {\n\t\tsum += nums[right] - nums[right-k]\n\t\tif sum > best {\n\t\t\tbest = sum\n\t\t}\n\t\ttrace(\"固定窗口一进一出\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": right - k + 1, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": float64(best) / float64(k)})\n\treturn float64(best) / float64(k)\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      12,
+      -5,
+      -6,
+      50,
+      3
+    ],
+    "k": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          12,
+          -5,
+          -6,
+          50,
+          3
+        ],
+        "k": 4
+      },
+      "expected": 12.75,
+      "name": "带小数"
+    },
+    {
+      "input": {
+        "nums": [
+          -5,
+          -2,
+          -3
+        ],
+        "k": 2
+      },
+      "expected": -2.5,
+      "name": "全负数"
+    },
+    {
+      "input": {
+        "nums": [
+          7
+        ],
+        "k": 1
+      },
+      "expected": 7.0,
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4
+        ],
+        "k": 2
+      },
+      "expected": 3.0,
+      "name": "全长度"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "minimum-score-by-changing-two-elements",
+  "number": 2567,
+  "title": "更改两个元素的最小分数",
+  "englishTitle": "Minimum Score by Changing Two Elements",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12567,
+  "description": "至少三个数，最多改两项。分数是最大两两绝对差加最小两两绝对差，求最低分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,4,3] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "排序后分别尝试改最小两个、最大两个、首尾各一个。",
+  "invariant": "保留 n−2 个数的最小跨度一定能用连续段取得，把改动项改成段内已有值还能令最小差为零。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,4,3]。排序后分别尝试改最小两个、最大两个、首尾各一个。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "保留 n−2 个数的最小跨度一定能用连续段取得，把改动项改成段内已有值还能令最小差为零。第 2 步结束时，best = 0，i = 0，span = 0。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 0。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,4,7,8,5] 时，答案为 3。不能漏掉两头各去一个的情况。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "排序后分别尝试改最小两个、最大两个、首尾各一个。"
+  ],
+  "pitfalls": [
+    "不能漏掉两头各去一个的情况。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后分别尝试改最小两个、最大两个、首尾各一个。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimumScoreByChangingTwoElements(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumScoreByChangingTwoElements(nums []int) int {\n\ttrace(\"开始：排序后分别尝试改最小两个、最大两个、首尾各一个。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tn := len(nums)\n\t\tbest := math.MaxInt\n\t\tfor i := 0; i <= 2; i++ {\n\t\t\tspan := nums[n-3+i] - nums[i]\n\t\t\tbest = min(best, span)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，span = %v，当前最优 = %v\", i, span, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"span\": span, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：保留 n−2 个数的最小跨度一定能用连续段取得，把改动项改成段内已有值还能令最小差为零。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumScoreByChangingTwoElements",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      4,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          4,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          4,
+          7,
+          8,
+          5
+        ]
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          5,
+          6,
+          7,
+          20
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 i 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "保留 n−2 个数的最小跨度一定能用连续段取得，把改动项改成段内已有值还能令最小差为零。前一步 i = 0，这一步 best = 0，span = 0，i = 1。"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "count-number-of-ways-to-place-houses",
+  "number": 2320,
+  "title": "统计放置房子的方式数",
+  "englishTitle": "Count Number of Ways to Place Houses",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12320,
+  "description": "街道两边各有 n 个地块，同一侧相邻地块不能都建房。求方案数模 1000000007，n 为正数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 1 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "先算一侧末位为空或有房的方案，再平方。",
+  "invariant": "末位空可接任意布局，有房只能接上一个空位；两侧独立。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 1。先算一侧末位为空或有房的方案，再平方。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "末位空可接任意布局，有房只能接上一个空位；两侧独立。第 1 步结束时，n = 1。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 2 时，答案为 9。两侧正对的地块可以同时建房。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "先算一侧末位为空或有房的方案，再平方。"
+  ],
+  "pitfalls": [
+    "两侧正对的地块可以同时建房。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先算一侧末位为空或有房的方案，再平方。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countNumberOfWaysToPlaceHouses(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNumberOfWaysToPlaceHouses(n int) int {\n\ttrace(\"开始：先算一侧末位为空或有房的方案，再平方。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\ta, b := 1, 0\n\t\tfor i := 1; i <= n; i++ {\n\t\t\ta, b = (a+b)%1000000007, a\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，a = %v，b = %v\", i, a, b), map[string]any{\"variables\": map[string]any{\"i\": i, \"a\": a, \"b\": b}})\n\t\t}\n\t\treturn (a + b) * (a + b) % 1000000007\n\t}()\n\ttrace(\"完成：末位空可接任意布局，有房只能接上一个空位；两侧独立。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNumberOfWaysToPlaceHouses",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 9,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 25,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 64,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 169,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 b 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "末位空可接任意布局，有房只能接上一个空位；两侧独立。这一步 a = 1，i = 1，b = 1。"
+  }
+}

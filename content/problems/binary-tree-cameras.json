@@ -1,0 +1,143 @@
+{
+  "id": "binary-tree-cameras",
+  "number": 968,
+  "title": "监控二叉树",
+  "englishTitle": "Binary Tree Cameras",
+  "topic": "tree",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10968,
+  "description": "在二叉树节点放置相机，每台可覆盖本节点、父节点及直接子节点。覆盖所有节点需要的最少相机数是多少？树节点值均为 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [0,0,null,0,0] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "从叶到根传回三种状态，0 待覆盖、1 已安装、2 已覆盖但未安装。",
+  "invariant": "若孩子还未覆盖，把相机放在当前节点既能照顾孩子，也能覆盖存在的父节点。两边都已覆盖时可暂缓决策。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [0,0,null,0,0]。从叶到根传回三种状态，0 待覆盖、1 已安装、2 已覆盖但未安装。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "若孩子还未覆盖，把相机放在当前节点既能照顾孩子，也能覆盖存在的父节点。两边都已覆盖时可暂缓决策。第 3 步结束时，ans = 0，l = 2，r = 2，state = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [0] 时，答案为 1。空孩子按已覆盖处理；若根最后仍待覆盖，需要额外补一台。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "从叶到根传回三种状态，0 待覆盖、1 已安装、2 已覆盖但未安装。"
+  ],
+  "pitfalls": [
+    "空孩子按已覆盖处理；若根最后仍待覆盖，需要额外补一台。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "从叶到根传回三种状态，0 待覆盖、1 已安装、2 已覆盖但未安装。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func binaryTreeCameras(root *TreeNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func binaryTreeCameras(root *TreeNode) int {\n\ttrace(\"开始：从叶到根传回三种状态，0 待覆盖、1 已安装、2 已覆盖但未安装。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tans := 0\n\t\tvar visit func(*TreeNode) int\n\t\tvisit = func(p *TreeNode) int {\n\t\t\tif p == nil {\n\t\t\t\treturn 2\n\t\t\t}\n\t\t\tl, r := visit(p.Left), visit(p.Right)\n\t\t\tstate := 0\n\t\t\tif l == 0 || r == 0 {\n\t\t\t\tans++\n\t\t\t\tstate = 1\n\t\t\t} else if l == 1 || r == 1 {\n\t\t\t\tstate = 2\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，state = %v\", l, r, state), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"state\": state, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\treturn state\n\t\t}\n\t\tif visit(root) == 0 {\n\t\t\tans++\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：若孩子还未覆盖，把相机放在当前节点既能照顾孩子，也能覆盖存在的父节点。两边都已覆盖时可暂缓决策。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "binaryTreeCameras",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      0,
+      0,
+      null,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          null,
+          0,
+          null,
+          0
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "若孩子还未覆盖，把相机放在当前节点既能照顾孩子，也能覆盖存在的父节点。两边都已覆盖时可暂缓决策。前一步 ans = 0，这一步 l = 0，r = 0，state = 1，ans = 1。"
+  }
+}

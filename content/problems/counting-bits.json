@@ -1,0 +1,131 @@
+{
+  "id": "counting-bits",
+  "number": 338,
+  "title": "比特位计数",
+  "englishTitle": "Counting Bits",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1338,
+  "minutes": 18,
+  "description": "返回长度n+1的数组，其中第i项是整数i二进制表示中1的数量。要求复用较小数的结果。",
+  "story": "一个二进制编号去掉最后一位后，变成已经数过的小编号，再加回最后那盏灯。",
+  "intuition": "bits[i]=bits[i>>1]+(i&1)，右移后的数更小，答案已经在表中。",
+  "invariant": "计算到i时，0到i的每个计数都正确。",
+  "walkthrough": [
+    {
+      "title": "初始化0",
+      "text": "零没有任何1。"
+    },
+    {
+      "title": "复用前半",
+      "text": "读取右移一位后的计数。"
+    },
+    {
+      "title": "补回末位",
+      "text": "最低位为1就多加一。"
+    }
+  ],
+  "pitfalls": [
+    "i&1是最低位，不是i中所有1的数量。"
+  ],
+  "hints": [
+    "零没有任何1。",
+    "bits[i]=bits[i>>1]+(i&1)，右移后的数更小，答案已经在表中。"
+  ],
+  "quiz": {
+    "question": "为什么可以直接读取bits[i>>1]？",
+    "options": [
+      "所有偶数都没有1",
+      "右移结果比i小，按递增顺序已经算好",
+      "它总是等于i-1"
+    ],
+    "answer": 1,
+    "explanation": "右移结果比i小，按递增顺序已经算好。计算到i时，0到i的每个计数都正确。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个数字一次递推，返回表占n+1格。"
+  },
+  "constraints": [
+    "0 <= n <= 10000。"
+  ],
+  "functionName": "countingBits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func countingBits(n int) []int {\n    // 先定义状态的含义，再写更新步骤。\n    return []int{}\n}",
+  "referenceCode": "func countingBits(n int) []int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() []int {\n\t\tbits := make([]int, n+1)\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tbits[i] = bits[i>>1] + (i & 1)\n\n\t\t\ttrace(\"复用去掉最低位后的计数\", map[string]any{\"array\": bits, \"active\": []int{i}, \"variables\": map[string]any{\"parent\": i >> 1, \"lastBit\": i & 1}})\n\n\t\t}\n\t\treturn bits\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 5
+  },
+  "tests": [
+    {
+      "name": "逐项递推",
+      "input": {
+        "n": 5
+      },
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "仅零",
+      "input": {
+        "n": 0
+      },
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "最小扩展",
+      "input": {
+        "n": 1
+      },
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "偶数复用",
+      "input": {
+        "n": 2
+      },
+      "expected": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "二的幂",
+      "input": {
+        "n": 8
+      },
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        3,
+        1
+      ]
+    }
+  ]
+}

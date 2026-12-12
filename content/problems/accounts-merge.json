@@ -1,0 +1,203 @@
+{
+  "id": "accounts-merge",
+  "number": 721,
+  "title": "账户合并",
+  "englishTitle": "Accounts Merge",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 1721,
+  "minutes": 30,
+  "description": "每条账户第一个字符串是姓名，后面是邮箱。共享任一邮箱的账户属于同一人，关系可传递；同名但无共享邮箱不合并。返回姓名加升序去重邮箱，账户组之间顺序不限。",
+  "story": "同一个邮箱像身份证线索，把散落的多个账户档案连到一起，最后按连通分量整理。",
+  "intuition": "先用邮箱映射到账户下标，再把出现相同邮箱的账户合并；聚合时按最终根分组。",
+  "invariant": "共享邮箱的账户始终处于同一并查集，分组的邮箱集合去重后完整覆盖原记录。",
+  "walkthrough": [
+    {
+      "title": "记录邮箱拥有者",
+      "text": "首次出现保存下标，再次出现合并两账户。"
+    },
+    {
+      "title": "按最终根收集",
+      "text": "每个邮箱只加入它对应的分量。"
+    },
+    {
+      "title": "排序输出",
+      "text": "姓名在首位，邮箱按字典序排列。"
+    }
+  ],
+  "hints": [
+    "首次出现保存下标，再次出现合并两账户。",
+    "先用邮箱映射到账户下标，再把出现相同邮箱的账户合并；聚合时按最终根分组。"
+  ],
+  "pitfalls": [
+    "按姓名直接合并会混淆同名不同人。",
+    "只合并直接重合而不处理传递关系，会漏掉链式连接。"
+  ],
+  "complexity": {
+    "time": "O(M·α(N)+M log M)",
+    "space": "O(N+M)",
+    "explanation": "M为邮箱总数，并查集合并后对每组邮箱排序。"
+  },
+  "constraints": [
+    "0≤账户数≤1000；每个账户至少有姓名与一个邮箱",
+    "共享邮箱的账户保证姓名一致；字符串为非空ASCII"
+  ],
+  "functionName": "accountsMerge",
+  "parameters": [
+    {
+      "name": "accounts",
+      "goType": "[][]string"
+    }
+  ],
+  "returnType": "[][]string",
+  "judgeMode": "unordered",
+  "starterCode": "func accountsMerge(accounts [][]string) [][]string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func accountsMerge(accounts [][]string) [][]string {\n\ttrace(\"开始：首次出现保存下标，再次出现合并两账户。\", map[string]any{\"matrix\": accounts})\n\tanswer := solve(accounts)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(accounts [][]string) [][]string {\n\tn := len(accounts)\n\tparent := make([]int, n)\n\tfor i := range parent {\n\t\tparent[i] = i\n\t}\n\tvar find func(int) int\n\tfind = func(x int) int {\n\t\tif parent[x] != x {\n\t\t\tparent[x] = find(parent[x])\n\t\t}\n\t\treturn parent[x]\n\t}\n\towner := map[string]int{}\n\tfor i := range accounts {\n\t\ta := accounts[i]\n\t\tfor _, email := range a[1:] {\n\t\t\tif j, ok := owner[email]; ok {\n\t\t\t\tparent[find(i)] = find(j)\n\t\t\t} else {\n\t\t\t\towner[email] = i\n\t\t\t}\n\t\t}\n\t\ttrace(\"共享邮箱把不同账户合并到同一身份分量\", map[string]any{\"array\": parent, \"active\": []int{i}, \"variables\": map[string]any{\"账户姓名\": a[0], \"已知邮箱数\": len(owner)}})\n\t}\n\tgroups := map[int][]string{}\n\tfor email := range owner {\n\t\ti := owner[email]\n\t\tr := find(i)\n\t\tgroups[r] = append(groups[r], email)\n\t}\n\tout := [][]string{}\n\tfor r := range groups {\n\t\temails := groups[r]\n\t\tsort.Strings(emails)\n\t\tout = append(out, append([]string{accounts[r][0]}, emails...))\n\t}\n\tsort.Slice(out, func(i, j int) bool { return strings.Join(out[i], \"|\") < strings.Join(out[j], \"|\") })\n\treturn out\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "accounts": [
+      [
+        "John",
+        "a@mail",
+        "b@mail"
+      ],
+      [
+        "John",
+        "b@mail",
+        "c@mail"
+      ],
+      [
+        "Mary",
+        "m@mail"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "accounts": [
+          [
+            "John",
+            "a@mail",
+            "b@mail"
+          ],
+          [
+            "John",
+            "b@mail",
+            "c@mail"
+          ],
+          [
+            "Mary",
+            "m@mail"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "John",
+          "a@mail",
+          "b@mail",
+          "c@mail"
+        ],
+        [
+          "Mary",
+          "m@mail"
+        ]
+      ],
+      "name": "共享邮箱合并"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            "A",
+            "a"
+          ],
+          [
+            "A",
+            "b"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "A",
+          "a"
+        ],
+        [
+          "A",
+          "b"
+        ]
+      ],
+      "name": "同名不合并"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            "B",
+            "x",
+            "y"
+          ],
+          [
+            "B",
+            "y",
+            "z"
+          ],
+          [
+            "B",
+            "z",
+            "w"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "B",
+          "w",
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "name": "传递合并"
+    },
+    {
+      "input": {
+        "accounts": []
+      },
+      "expected": [],
+      "name": "空账户列表"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            "C",
+            "z",
+            "a",
+            "z"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "C",
+          "a",
+          "z"
+        ]
+      ],
+      "name": "邮箱去重排序"
+    }
+  ],
+  "quiz": {
+    "question": "理解「账户合并」时，哪条性质支撑这套解法？",
+    "options": [
+      "按姓名直接合并会混淆同名不同人。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "共享邮箱的账户始终处于同一并查集，分组的邮箱集合去重后完整覆盖原记录。"
+    ],
+    "answer": 2,
+    "explanation": "先用邮箱映射到账户下标，再把出现相同邮箱的账户合并；聚合时按最终根分组。 共享邮箱的账户始终处于同一并查集，分组的邮箱集合去重后完整覆盖原记录。"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "string-compression",
+  "number": 443,
+  "title": "压缩字符串",
+  "englishTitle": "String Compression",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1443,
+  "minutes": 30,
+  "description": "每项是一个ASCII字符，将连续相同字符压缩为字符与次数；次数1省略。站内返回压缩后的字符数组，例如12个a返回[\"a\",\"1\",\"2\"]，等价于原题有效前缀。",
+  "story": "把连续相同的车票打成一捆，用一张标签写名称和数量。",
+  "intuition": "读指针找一段连续重复，写指针写压缩结果。",
+  "invariant": "写指针之前都是已完成的压缩片段，写位置不会超过读过的范围。",
+  "walkthrough": [
+    {
+      "title": "找重复段",
+      "text": "从read扩展到不同字符。"
+    },
+    {
+      "title": "写字符和次数",
+      "text": "先写一个字符，重复时写十进制数字。"
+    },
+    {
+      "title": "处理下一段",
+      "text": "返回写指针之前的有效前缀。"
+    }
+  ],
+  "pitfalls": [
+    "次数大于9时要拆成多位字符。",
+    "只能压缩连续重复，不能把不同位置的同字符合并。"
+  ],
+  "hints": [
+    "从read扩展到不同字符。",
+    "读指针找一段连续重复，写指针写压缩结果。"
+  ],
+  "quiz": {
+    "question": "aaabaaa应有几组？",
+    "options": [
+      "一组，因为首尾相同",
+      "三组：aaa、b、aaa",
+      "两组：a与b"
+    ],
+    "answer": 1,
+    "explanation": "三组：aaa、b、aaa。写指针之前都是已完成的压缩片段，写位置不会超过读过的范围。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个字符被读写常数次，返回原数组的有效前缀。"
+  },
+  "constraints": [
+    "chars长度不超过10000，每项恰好一个ASCII字符。",
+    "输出采用字符数组，不返回原题的长度整数。"
+  ],
+  "functionName": "stringCompression",
+  "parameters": [
+    {
+      "name": "chars",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "starterCode": "func stringCompression(chars []string) []string {\n    // 先定义状态的含义，再写更新步骤。\n    return []string{}\n}",
+  "referenceCode": "func stringCompression(chars []string) []string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": chars})\n\tanswer := func() []string {\n\t\twrite := 0\n\t\tfor read := 0; read < len(chars); {\n\t\t\tend := read + 1\n\t\t\tfor end < len(chars) && chars[end] == chars[read] {\n\t\t\t\tend++\n\t\t\t}\n\t\t\tc := chars[read]\n\t\t\tcount := end - read\n\t\t\tchars[write] = c\n\t\t\twrite++\n\t\t\tif count > 1 {\n\t\t\t\tfor _, d := range strconv.Itoa(count) {\n\t\t\t\t\tchars[write] = string(d)\n\t\t\t\t\twrite++\n\t\t\t\t}\n\t\t\t}\n\n\t\t\ttrace(\"把一个连续段压缩到已完成前缀\", map[string]any{\"array\": chars, \"pointers\": map[string]int{\"read\": end - 1, \"write\": write - 1}, \"variables\": map[string]any{\"count\": count, \"length\": write}})\n\n\t\t\tread = end\n\t\t}\n\t\treturn chars[:write]\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "chars": [
+      "a",
+      "a",
+      "b",
+      "b",
+      "c",
+      "c",
+      "c"
+    ]
+  },
+  "tests": [
+    {
+      "name": "多个连续段",
+      "input": {
+        "chars": [
+          "a",
+          "a",
+          "b",
+          "b",
+          "c",
+          "c",
+          "c"
+        ]
+      },
+      "expected": [
+        "a",
+        "2",
+        "b",
+        "2",
+        "c",
+        "3"
+      ]
+    },
+    {
+      "name": "单字符",
+      "input": {
+        "chars": [
+          "a"
+        ]
+      },
+      "expected": [
+        "a"
+      ]
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "chars": []
+      },
+      "expected": []
+    },
+    {
+      "name": "两位次数",
+      "input": {
+        "chars": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a"
+        ]
+      },
+      "expected": [
+        "a",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "非连续不合并",
+      "input": {
+        "chars": [
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      "expected": [
+        "a",
+        "b",
+        "a"
+      ]
+    }
+  ]
+}

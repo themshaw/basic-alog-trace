@@ -1,0 +1,160 @@
+{
+  "id": "delete-leaves-with-a-given-value",
+  "number": 1325,
+  "title": "删除给定值的叶子节点",
+  "englishTitle": "Delete Leaves With a Given Value",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11325,
+  "description": "反复删除二叉树中值为 target 的叶节点，直到没有符合条件的叶子。返回剩余树，删空用空数组表示。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,2,3,2,null,2,4]，target = 2 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "后序递归先清理孩子，接回剩余子树，再根据更新后的左右指针判断当前节点。",
+  "invariant": "当两侧都处理完，当前节点才知道自己最终会不会变成叶子，所以每个点只需检查一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,2,3,2,null,2,4]，target = 2。后序递归先清理孩子，接回剩余子树，再根据更新后的左右指针判断当前节点。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "当两侧都处理完，当前节点才知道自己最终会不会变成叶子，所以每个点只需检查一次。第 4 步结束时，drop = true，p.Val = 2。先推算 p.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 [1,null,3,null,4]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1,1,1]，target = 1 时，答案为 []。目标值出现在内部节点时不能直接删，它可能仍保留其他值的后代。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "后序递归先清理孩子，接回剩余子树，再根据更新后的左右指针判断当前节点。"
+  ],
+  "pitfalls": [
+    "目标值出现在内部节点时不能直接删，它可能仍保留其他值的后代。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "后序递归先清理孩子，接回剩余子树，再根据更新后的左右指针判断当前节点。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func deleteLeavesWithAGivenValue(root *TreeNode, target int) *TreeNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func deleteLeavesWithAGivenValue(root *TreeNode, target int) *TreeNode {\n\ttrace(\"开始：后序递归先清理孩子，接回剩余子树，再根据更新后的左右指针判断当前节点。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() *TreeNode {\n\t\tvar trim func(*TreeNode) *TreeNode\n\t\ttrim = func(p *TreeNode) *TreeNode {\n\t\t\tif p == nil {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\tp.Left = trim(p.Left)\n\t\t\tp.Right = trim(p.Right)\n\t\t\tdrop := p.Val == target && p.Left == nil && p.Right == nil\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，drop = %v\", p.Val, drop), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"drop\": drop}, \"array\": encodeTree(root)})\n\t\t\tif drop {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\treturn p\n\t\t}\n\t\treturn trim(root)\n\t}()\n\ttrace(\"完成：当两侧都处理完，当前节点才知道自己最终会不会变成叶子，所以每个点只需检查一次。\", map[string]any{\"result\": encodeTree(answer), \"array\": encodeTree(answer)})\n\treturn answer\n}",
+  "functionName": "deleteLeavesWithAGivenValue",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      2,
+      null,
+      2,
+      4
+    ],
+    "target": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          2,
+          null,
+          2,
+          4
+        ],
+        "target": 2
+      },
+      "expected": [
+        1,
+        null,
+        3,
+        null,
+        4
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          1,
+          1
+        ],
+        "target": 1
+      },
+      "expected": [],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "target": 2
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2
+        ],
+        "target": 1
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          null,
+          2
+        ],
+        "target": 2
+      },
+      "expected": [],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 p.Val 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "当两侧都处理完，当前节点才知道自己最终会不会变成叶子，所以每个点只需检查一次。前一步 p.Val = 2，这一步 drop = false，p.Val = 4。"
+  }
+}

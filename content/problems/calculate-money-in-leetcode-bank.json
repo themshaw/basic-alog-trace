@@ -1,0 +1,109 @@
+{
+  "id": "calculate-money-in-leetcode-bank",
+  "number": 1716,
+  "title": "计算力扣银行的钱",
+  "englishTitle": "Calculate Money in Leetcode Bank",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11716,
+  "description": "第一周一存 1 元，之后每天多存一元，每周一比上周一多存一元。求从第一天起共 n 天的总存款。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 10 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "把第 i 天拆成周序号和周内下标。",
+  "invariant": "从 0 计数时金额恰好为 1 加两个下标。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 10。把第 i 天拆成周序号和周内下标。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "从 0 计数时金额恰好为 1 加两个下标。第 6 步结束时，i = 4，money = 5，sum = 15。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 12 步，函数返回 37。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。每周一要重新从该周的起始金额开始。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "把第 i 天拆成周序号和周内下标。"
+  ],
+  "pitfalls": [
+    "每周一要重新从该周的起始金额开始。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "把第 i 天拆成周序号和周内下标。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func calculateMoneyInLeetcodeBank(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func calculateMoneyInLeetcodeBank(n int) int {\n\ttrace(\"开始：把第 i 天拆成周序号和周内下标。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tsum := 0\n\t\tfor i := 0; i < n; i++ {\n\t\t\tmoney := 1 + i/7 + i%7\n\t\t\tsum += money\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，money = %v，和 = %v\", i, money, sum), map[string]any{\"variables\": map[string]any{\"i\": i, \"money\": money, \"sum\": sum}})\n\t\t}\n\t\treturn sum\n\t}()\n\ttrace(\"完成：从 0 计数时金额恰好为 1 加两个下标。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "calculateMoneyInLeetcodeBank",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 37,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 10,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 7
+      },
+      "expected": 28,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 14
+      },
+      "expected": 63,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 sum 的值是多少？",
+    "options": [
+      "21",
+      "15",
+      "22"
+    ],
+    "answer": 0,
+    "explanation": "从 0 计数时金额恰好为 1 加两个下标。前一步 sum = 15，这一步 i = 5，money = 6，sum = 21。"
+  }
+}

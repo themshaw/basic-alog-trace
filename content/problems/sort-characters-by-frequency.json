@@ -1,0 +1,101 @@
+{
+  "id": "sort-characters-by-frequency",
+  "number": 451,
+  "title": "根据字符出现频率排序",
+  "englishTitle": "Sort Characters By Frequency",
+  "topic": "heap",
+  "difficulty": "medium",
+  "order": 6,
+  "minutes": 35,
+  "description": "重排 ASCII 字符串，让同种字符相邻，并按出现频率从高到低排列。频率相同的字符块可以任意排序。\n\n题号参考：https://leetcode.com/problems/sort-characters-by-frequency/",
+  "constraints": [
+    "0 ≤ s.length ≤ 1000，只包含可打印 ASCII 字符。",
+    "同一字符必须连续输出；同频字符块之间的顺序不限。"
+  ],
+  "story": "仓库要把相同标签的盒子堆在一起，盒子最多的一堆先出货；同样多的几堆，谁先出货都符合要求。",
+  "intuition": "先统计字节频率，为每种字符形成一条 [负频率,字符编码] 优先级记录。 小顶堆先弹出负频率最小的记录，也就是次数最多的字符。 每次把该字符重复写入指定次数，直到所有记录取完。",
+  "invariant": "已输出字符块的优先级不低于堆中任何剩余字符块。",
+  "walkthrough": [
+    {
+      "title": "数每种字符",
+      "text": "先统计字节频率，为每种字符形成一条 [负频率,字符编码] 优先级记录。"
+    },
+    {
+      "title": "按优先级弹出",
+      "text": "小顶堆先弹出负频率最小的记录，也就是次数最多的字符。"
+    },
+    {
+      "title": "连续写出字符",
+      "text": "每次把该字符重复写入指定次数，直到所有记录取完。"
+    }
+  ],
+  "hints": [
+    "先统计字节频率，为每种字符形成一条 [负频率,字符编码] 优先级记录。",
+    "小顶堆先弹出负频率最小的记录，也就是次数最多的字符。",
+    "已输出字符块的优先级不低于堆中任何剩余字符块。"
+  ],
+  "pitfalls": [
+    "只对原字符串逐字排序无法优先考虑频率。",
+    "本练习限定 ASCII；直接按字节处理任意中文会拆开编码。"
+  ],
+  "complexity": {
+    "time": "O(n+u log u)",
+    "space": "O(n+u)",
+    "explanation": "u≤128；计数和建堆使用 O(u)，输出长度 n。"
+  },
+  "functionName": "sortCharactersByFrequency",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func sortCharactersByFrequency(s string) string {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn \"\"\n}",
+  "referenceCode": "func sortCharactersByFrequency(s string) string {\n\ttrace(\"开始：先统计字节频率，为每种字符形成一条 [负频率,字符编码] 优先级记录。\", map[string]any{\"variables\": map[string]any{\"s\": s}})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"s\": s}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(s string) string {\n\tfreq := map[byte]int{}\n\tfor i := 0; i < len(s); i++ {\n\t\tfreq[s[i]]++\n\t}\n\th := &pairHeap{}\n\tfor c, f := range freq {\n\t\t*h = append(*h, []int{-f, int(c)})\n\t}\n\theap.Init(h)\n\tout := \"\"\n\tfor h.Len() > 0 {\n\t\tp := heap.Pop(h).([]int)\n\t\tout += strings.Repeat(string(byte(p[1])), -p[0])\n\t\ttrace(\"输出当前频率最高的字符块\", map[string]any{\"array\": strings.Split(out, \"\"), \"variables\": map[string]any{\"character\": string(byte(p[1])), \"frequency\": -p[0]}, \"result\": out})\n\t}\n\treturn out\n}\n\ntype pairHeap [][]int\n\nfunc (h pairHeap) Len() int { return len(h) }\nfunc (h pairHeap) Less(i, j int) bool {\n\tif h[i][0] != h[j][0] {\n\t\treturn h[i][0] < h[j][0]\n\t}\n\treturn h[i][1] < h[j][1]\n}\nfunc (h pairHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }\nfunc (h *pairHeap) Push(v any)   { *h = append(*h, v.([]int)) }\nfunc (h *pairHeap) Pop() any     { a := *h; v := a[len(a)-1]; *h = a[:len(a)-1]; return v }",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "tree"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "tree"
+      },
+      "expected": "eert",
+      "name": "频率优先且并列字典序"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": "a",
+      "name": "单字符"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": "",
+      "name": "空字符串"
+    },
+    {
+      "input": {
+        "s": "bbaacc"
+      },
+      "expected": "aabbcc",
+      "name": "全部频率并列"
+    }
+  ],
+  "quiz": {
+    "question": "\"bbaa\" 中两种字符频率相同，哪些输出符合要求？",
+    "options": [
+      "abab 也正确",
+      "aabb 和 bbaa 都正确",
+      "只有 aabb 正确"
+    ],
+    "answer": 1,
+    "explanation": "同频字符块可以互换，但同一字符要连续且字符计数必须一致。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "goal-parser-interpretation",
+  "number": 1678,
+  "title": "设计 Goal 解析器",
+  "englishTitle": "Goal Parser Interpretation",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11678,
+  "description": "输入只由 G、()、(al) 拼接而成，依次翻译成 G、o、al 后输出。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 command = \"G()(al)\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "遇到左括号就看后一位，判断应消耗两个还是四个字符。",
+  "invariant": "每轮结束时 i 正好落在下一个完整符号的开头。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "command = \"G()(al)\"。遇到左括号就看后一位，判断应消耗两个还是四个字符。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每轮结束时 i 正好落在下一个完整符号的开头。第 2 步结束时，out.String() = \"G\"。试着预测下一步。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"Goal\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "command = \"G\" 时，答案为 \"G\"。括号不能照抄到输出中。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "遇到左括号就看后一位，判断应消耗两个还是四个字符。"
+  ],
+  "pitfalls": [
+    "括号不能照抄到输出中。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "遇到左括号就看后一位，判断应消耗两个还是四个字符。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func goalParserInterpretation(command string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func goalParserInterpretation(command string) string {\n\ttrace(\"开始：遇到左括号就看后一位，判断应消耗两个还是四个字符。\", map[string]any{\"array\": strings.Split(command, \"\")})\n\tanswer := func() string {\n\t\tvar out strings.Builder\n\t\tfor i := 0; i < len(command); {\n\t\t\tif command[i] == 71 {\n\t\t\t\tout.WriteString(\"G\")\n\t\t\t\ti++\n\t\t\t} else if command[i+1] == 41 {\n\t\t\t\tout.WriteString(\"o\")\n\t\t\t\ti += 2\n\t\t\t} else {\n\t\t\t\tout.WriteString(\"al\")\n\t\t\t\ti += 4\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"out.String() = %v\", out.String()), map[string]any{\"variables\": map[string]any{\"out.String()\": out.String()}, \"array\": strings.Split(command, \"\")})\n\t\t}\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：每轮结束时 i 正好落在下一个完整符号的开头。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "goalParserInterpretation",
+  "parameters": [
+    {
+      "name": "command",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "command": "G()(al)"
+  },
+  "tests": [
+    {
+      "input": {
+        "command": "G()(al)"
+      },
+      "expected": "Goal",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "command": "G"
+      },
+      "expected": "G",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "command": "()"
+      },
+      "expected": "o",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "command": "(al)"
+      },
+      "expected": "al",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "command": "()()G"
+      },
+      "expected": "ooG",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "读取 G() 后还没处理 (al)，输出是什么？",
+    "options": [
+      "G",
+      "Goal",
+      "Go"
+    ],
+    "answer": 2,
+    "explanation": "每轮结束时 i 正好落在下一个完整符号的开头。空括号这一步只补一个 o。"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "longest-arithmetic-subsequence-of-given-difference",
+  "number": 1218,
+  "title": "最长定差子序列",
+  "englishTitle": "Longest Arithmetic Subsequence of Given Difference",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11218,
+  "description": "从数组中按原顺序选取若干项，使相邻两项的后一项减前一项恒等于 difference，求最长长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [1,5,7,8,5,3,4,2,1]，difference = -2 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "以最后一个数的值作为状态，读到 x 时只查 x−difference。",
+  "invariant": "任何以 x 结束的合法序列都只能接在指定前驱后面，先前保留最长长度就够了。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [1,5,7,8,5,3,4,2,1]，difference = -2。以最后一个数的值作为状态，读到 x 时只查 x−difference。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "任何以 x 结束的合法序列都只能接在指定前驱后面，先前保留最长长度就够了。第 5 步结束时，ans = 1，dp[x] = 1，x = 8。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1,2,3,4]，difference = 1 时，答案为 4。difference 可以为零，要用更新前的同一键进行转移。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "以最后一个数的值作为状态，读到 x 时只查 x−difference。"
+  ],
+  "pitfalls": [
+    "difference 可以为零，要用更新前的同一键进行转移。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "以最后一个数的值作为状态，读到 x 时只查 x−difference。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func longestArithmeticSubsequenceOfGivenDifference(arr []int, difference int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func longestArithmeticSubsequenceOfGivenDifference(arr []int, difference int) int {\n\ttrace(\"开始：以最后一个数的值作为状态，读到 x 时只查 x−difference。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tdp := map[int]int{}\n\t\tans := 0\n\t\tfor _, x := range arr {\n\t\t\tdp[x] = dp[x-difference] + 1\n\t\t\tans = max(ans, dp[x])\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，dp[x] = %v，答案 = %v\", x, dp[x], ans), map[string]any{\"variables\": map[string]any{\"x\": x, \"dp[x]\": dp[x], \"ans\": ans}, \"array\": arr})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：任何以 x 结束的合法序列都只能接在指定前驱后面，先前保留最长长度就够了。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestArithmeticSubsequenceOfGivenDifference",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    },
+    {
+      "name": "difference",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      1,
+      5,
+      7,
+      8,
+      5,
+      3,
+      4,
+      2,
+      1
+    ],
+    "difference": -2
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          1,
+          5,
+          7,
+          8,
+          5,
+          3,
+          4,
+          2,
+          1
+        ],
+        "difference": -2
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "difference": 1
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "difference": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          2,
+          2,
+          2
+        ],
+        "difference": 0
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          3,
+          1,
+          2
+        ],
+        "difference": 1
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "任何以 x 结束的合法序列都只能接在指定前驱后面，先前保留最长长度就够了。前一步 ans = 1，这一步 dp[x] = 2，x = 5，ans = 2。"
+  }
+}

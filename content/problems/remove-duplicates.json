@@ -1,0 +1,130 @@
+{
+  "id": "remove-duplicates",
+  "number": 26,
+  "title": "删除有序数组中的重复项",
+  "englishTitle": "Remove Duplicates from Sorted Array",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 42,
+  "minutes": 15,
+  "description": "非递减数组中每个值只保留一次。本练习返回有效前缀数组，仍在原数组上完成压紧。",
+  "constraints": [
+    "nums 非递减，允许为空；练习返回切片而非原题长度",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "同姓的人已经连续排好队，每一组只留下一个代表。",
+  "intuition": "有序让重复值紧挨着，只要当前值不同于最后保留值，就开启了新一组。",
+  "invariant": "[0,write) 是扫描前缀去重后的升序结果。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 处理空队列",
+      "text": "空数组直接返回空结果。"
+    },
+    {
+      "title": "第2步 · 比较代表",
+      "text": "当前值与 nums[write-1] 不同才保留。"
+    },
+    {
+      "title": "第3步 · 返回有效段",
+      "text": "write 后面的残留不属于结果。"
+    }
+  ],
+  "hints": [
+    "空数组直接返回空结果。",
+    "有序让重复值紧挨着，只要当前值不同于最后保留值，就开启了新一组。"
+  ],
+  "pitfalls": [
+    "比较上一个保留值，而不是未受控制的尾部旧值。",
+    "本练习返回 nums[:write]，不要返回含残留的整个数组。"
+  ],
+  "quiz": {
+    "question": "为什么仅比较最后保留值就足够？",
+    "options": [
+      "所有不同值只出现一次",
+      "有序数组中的同值总是连续",
+      "数组不会出现重复"
+    ],
+    "answer": 1,
+    "explanation": "一旦离开某个值的连续段，后面就不再出现它。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "同向读写指针完成稳定去重。"
+  },
+  "functionName": "removeDuplicates",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func removeDuplicates(nums []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func removeDuplicates(nums []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\twrite := 0\n\tfor read := range nums {\n\t\tx := nums[read]\n\n\t\tif write == 0 || x != nums[write-1] {\n\t\t\tnums[write] = x\n\t\t\twrite++\n\t\t}\n\t\ttrace(\"同一段只保留首个代表\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"read\": read, \"write\": write}, \"auxiliary\": nums[:write]})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": nums[:write]})\n\treturn nums[:write]\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      2,
+      4,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2,
+          4,
+          4
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        4
+      ],
+      "name": "多个重复段"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        3
+      ],
+      "name": "全同"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          0,
+          4
+        ]
+      },
+      "expected": [
+        -2,
+        0,
+        4
+      ],
+      "name": "无重复"
+    }
+  ]
+}

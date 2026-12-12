@@ -1,0 +1,155 @@
+{
+  "id": "delete-node-bst",
+  "number": 450,
+  "title": "删除二叉搜索树中的节点",
+  "englishTitle": "Delete Node in a BST",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 950,
+  "minutes": 40,
+  "description": "删除BST中等于key的节点并返回根，key不存在时保留原树。允许使用前驱或后继替换，只需结果包含正确剩余值且仍是严格BST。",
+  "constraints": [
+    "root为值互异BST，key可不存在。"
+  ],
+  "story": "移走负责人时，可以从右组找最小成员补位，它比左组所有人都大，又不超过右组其他人。",
+  "intuition": "无孩子直接删，一个孩子直接接，两个孩子用有序邻居替换并删掉邻居原位置。",
+  "invariant": "递归返回子树的中序等于原中序删去key，且仍严格递增。",
+  "walkthrough": [
+    {
+      "title": "定位",
+      "text": "按BST关系找key。"
+    },
+    {
+      "title": "处理简单分支",
+      "text": "任一孩子为空，直接返回另一孩子。"
+    },
+    {
+      "title": "处理双孩子",
+      "text": "复制右子树最小值，再从右侧删除该值。"
+    }
+  ],
+  "hints": [
+    "按BST关系找key。",
+    "任一孩子为空，直接返回另一孩子。"
+  ],
+  "pitfalls": [
+    "只复制后继值却不删后继，会产生重复。",
+    "删除根时必须接收新的根指针。"
+  ],
+  "complexity": {
+    "time": "O(h)",
+    "space": "O(h)",
+    "explanation": "查找与后继删除沿树高进行。"
+  },
+  "functionName": "exercise450",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "key",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise450(root *TreeNode, key int) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise450(root *TreeNode, key int) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root, key)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(root *TreeNode, key int) *TreeNode {\n\tif root == nil {\n\t\treturn nil\n\t}\n\ttrace(\"按大小定位待删除节点\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"key\": key, \"current\": root.Val}})\n\tif key < root.Val {\n\t\troot.Left = solve(root.Left, key)\n\t} else if key > root.Val {\n\t\troot.Right = solve(root.Right, key)\n\t} else {\n\t\tif root.Left == nil {\n\t\t\treturn root.Right\n\t\t}\n\t\tif root.Right == nil {\n\t\t\treturn root.Left\n\t\t}\n\t\ts := root.Right\n\t\tfor s.Left != nil {\n\t\t\ts = s.Left\n\t\t}\n\t\troot.Val = s.Val\n\t\troot.Right = solve(root.Right, s.Val)\n\t}\n\treturn root\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      5,
+      3,
+      6,
+      2,
+      4,
+      null,
+      7
+    ],
+    "key": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          7
+        ],
+        "key": 3
+      },
+      "expected": [
+        5,
+        4,
+        6,
+        2,
+        null,
+        null,
+        7
+      ],
+      "name": "双孩子删除"
+    },
+    {
+      "input": {
+        "root": [],
+        "key": 1
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ],
+        "key": 8
+      },
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "name": "键不存在"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "key": 1
+      },
+      "expected": [],
+      "name": "删除唯一根"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1
+        ],
+        "key": 2
+      },
+      "expected": [
+        1
+      ],
+      "name": "一个孩子"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "递归返回子树的中序等于原中序删去key，且仍严格递增。",
+      "只复制后继值却不删后继，会产生重复。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "无孩子直接删，一个孩子直接接，两个孩子用有序邻居替换并删掉邻居原位置。 递归返回子树的中序等于原中序删去key，且仍严格递增。"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "hand-of-straights",
+  "number": 846,
+  "title": "一手顺子",
+  "englishTitle": "Hand of Straights",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1846,
+  "minutes": 30,
+  "description": "把全部牌分成长度为groupSize的组，每组数字必须连续。牌值可以重复，但每张只能使用一次。空牌组约定可以划分。",
+  "story": "当前最小的牌不可能放在某个更大起点的顺子里，因此它必须成为新组起点。",
+  "intuition": "每次从最小剩余值开始，按它的剩余张数同时扣除后面连续牌的同等数量。",
+  "invariant": "处理完一个最小剩余值后，它及所有更小值都已经完整分组。",
+  "walkthrough": [
+    {
+      "title": "先检查张数",
+      "text": "总数必须能整除组长。"
+    },
+    {
+      "title": "按值升序",
+      "text": "最小剩余牌被迫作为组起点。"
+    },
+    {
+      "title": "扣除连续值",
+      "text": "任一后续牌数量不足就失败。"
+    }
+  ],
+  "hints": [
+    "总数必须能整除组长。",
+    "每次从最小剩余值开始，按它的剩余张数同时扣除后面连续牌的同等数量。"
+  ],
+  "pitfalls": [
+    "只检查最大最小差或总张数不足以保证每种牌数量。",
+    "把重复牌当成一个值会丢失必须分配的副本。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "排序后每次成功扣减至少消费一张牌，哈希保存计数。"
+  },
+  "constraints": [
+    "0≤牌数≤10000；1≤groupSize≤1000",
+    "牌值0到1000000000"
+  ],
+  "functionName": "handOfStraights",
+  "parameters": [
+    {
+      "name": "hand",
+      "goType": "[]int"
+    },
+    {
+      "name": "groupSize",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func handOfStraights(hand []int, groupSize int) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func handOfStraights(hand []int, groupSize int) bool {\n\ttrace(\"开始：总数必须能整除组长。\", map[string]any{\"array\": hand})\n\tanswer := solve(hand, groupSize)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(hand []int, groupSize int) bool {\n\tif len(hand)%groupSize != 0 {\n\t\treturn false\n\t}\n\tsort.Ints(hand)\n\tcount := map[int]int{}\n\tfor _, x := range hand {\n\t\tcount[x]++\n\t}\n\tfor _, x := range hand {\n\t\tc := count[x]\n\t\tif c == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tfor y := x; y < x+groupSize; y++ {\n\t\t\tif count[y] < c {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tcount[y] -= c\n\t\t}\n\t\ttrace(\"最小剩余牌必须开组，一次消耗对应数量的连续值\", map[string]any{\"array\": hand, \"variables\": map[string]any{\"起点\": x, \"终点\": x + groupSize - 1, \"本轮组数\": c}})\n\t}\n\treturn true\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "hand": [
+      1,
+      2,
+      3,
+      6,
+      2,
+      3,
+      4,
+      7,
+      8
+    ],
+    "groupSize": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "hand": [
+          1,
+          2,
+          3,
+          6,
+          2,
+          3,
+          4,
+          7,
+          8
+        ],
+        "groupSize": 3
+      },
+      "expected": true,
+      "name": "三组顺子"
+    },
+    {
+      "input": {
+        "hand": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "groupSize": 3
+      },
+      "expected": false,
+      "name": "总数不整除"
+    },
+    {
+      "input": {
+        "hand": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "groupSize": 2
+      },
+      "expected": true,
+      "name": "两组"
+    },
+    {
+      "input": {
+        "hand": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "groupSize": 3
+      },
+      "expected": true,
+      "name": "重叠取值"
+    },
+    {
+      "input": {
+        "hand": [],
+        "groupSize": 3
+      },
+      "expected": true,
+      "name": "空牌组"
+    }
+  ],
+  "quiz": {
+    "question": "理解「一手顺子」时，哪条性质支撑这套解法？",
+    "options": [
+      "处理完一个最小剩余值后，它及所有更小值都已经完整分组。",
+      "只检查最大最小差或总张数不足以保证每种牌数量。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "每次从最小剩余值开始，按它的剩余张数同时扣除后面连续牌的同等数量。 处理完一个最小剩余值后，它及所有更小值都已经完整分组。"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "solving-questions-with-brainpower",
+  "number": 2140,
+  "title": "解决智力问题",
+  "englishTitle": "Solving Questions With Brainpower",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12140,
+  "description": "每道题 [分数,冷却]，顺序作答。可跳过或获得分数并强制跳过随后指定道数。求最高得分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 questions = [[3,2],[4,3],[4,4],[2,5]] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "从最后一题开始，比较跳过与作答两种选择。",
+  "invariant": "dp[i] 是从第 i 题重新开始时可得的最高分，之前的选择不再影响剩余子问题。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "questions = [[3,2],[4,3],[4,4],[2,5]]。从最后一题开始，比较跳过与作答两种选择。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "dp[i] 是从第 i 题重新开始时可得的最高分，之前的选择不再影响剩余子问题。第 4 步结束时，dp[i] = 4，i = 1，next = 4。先推算 next，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "questions = [[8,9]] 时，答案为 8。下一道可答题的下标要再加一，跳过末尾时后续收益为零。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "从最后一题开始，比较跳过与作答两种选择。"
+  ],
+  "pitfalls": [
+    "下一道可答题的下标要再加一，跳过末尾时后续收益为零。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "从最后一题开始，比较跳过与作答两种选择。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func solvingQuestionsWithBrainpower(questions [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func solvingQuestionsWithBrainpower(questions [][]int) int {\n\ttrace(\"开始：从最后一题开始，比较跳过与作答两种选择。\", map[string]any{\"matrix\": questions})\n\tanswer := func() int {\n\t\tn := len(questions)\n\t\tdp := make([]int, n+1)\n\t\tfor i := n - 1; i >= 0; i-- {\n\t\t\tq := questions[i]\n\t\t\tnext := min(n, i+q[1]+1)\n\t\t\tdp[i] = max(dp[i+1], q[0]+dp[next])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，next = %v，dp[i] = %v\", i, next, dp[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"next\": next, \"dp[i]\": dp[i]}, \"matrix\": questions})\n\t\t}\n\t\treturn dp[0]\n\t}()\n\ttrace(\"完成：dp[i] 是从第 i 题重新开始时可得的最高分，之前的选择不再影响剩余子问题。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "solvingQuestionsWithBrainpower",
+  "parameters": [
+    {
+      "name": "questions",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "questions": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "questions": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "questions": [
+          [
+            8,
+            9
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "questions": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "questions": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": 5,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "questions": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 next 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "dp[i] 是从第 i 题重新开始时可得的最高分，之前的选择不再影响剩余子问题。前一步 next = 4，这一步 dp[i] = 5，i = 0，next = 3。"
+  }
+}

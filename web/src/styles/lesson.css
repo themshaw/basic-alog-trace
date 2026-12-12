@@ -1,0 +1,479 @@
+.workspace {
+  padding-top: 21px;
+}
+.workspace .lesson-top {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.lesson-top > .lesson-num,
+.lesson-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.workspace .lesson-top,
+.workspace .lesson-top > div,
+.workspace .back-link {
+  font-size: 13px;
+  color: var(--muted);
+}
+.workspace .lesson-top > div {
+  margin-left: auto;
+  gap: 14px;
+}
+.workspace .back-link:hover,
+.workspace .icon-button.bookmarked {
+  color: var(--accent);
+}
+.workspace .icon-button.bookmarked {
+  background: var(--violet-wash);
+}
+.workspace .core-course-label {
+  border-radius: 6px;
+  font-size: 12px;
+}
+.workspace .difficulty {
+  border-radius: 6px;
+  font-size: 12px;
+}
+.workspace .difficulty.easy {
+  color: #087765;
+  background: #def6ec;
+}
+.lesson-bar,
+.workspace .lesson-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lesson-bar {
+  justify-content: space-between;
+  margin: 12px 0 24px;
+}
+.workspace .lesson-title {
+  padding: 0;
+  flex: 1;
+  text-align: left;
+  gap: 6px 14px;
+  min-width: 250px;
+}
+.workspace .lesson-title h1 {
+  font:
+    750 34px/1.35 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.workspace .lesson-title p {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #878398;
+}
+.workspace .lesson-mode {
+  border: 1px solid #e5e2f0;
+  background: #efedf6;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 3px;
+  margin: 0;
+}
+.workspace .lesson-mode button {
+  padding: 10px 15px;
+  color: #736e88;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.3;
+  border-radius: 9px;
+  border: 0;
+}
+.workspace .lesson-mode button.active {
+  background: #fff;
+  color: var(--accent);
+  box-shadow:
+    0 2px 6px #29176810,
+    0 0 0 1px #e6e2f1;
+  font-weight: 650;
+}
+.workspace .lesson-mode button:hover {
+  color: var(--plum);
+}
+.workspace:not(.mode-practice) .workbench-grid {
+  gap: 32px;
+}
+.workspace:not(.mode-practice) .experiment-column {
+  max-width: none;
+}
+.workspace:not(.mode-practice) .reading-column {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 770px);
+  gap: clamp(36px, 5vw, 90px);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 31px;
+}
+.lesson-outline {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 4px;
+  align-content: flex-start;
+}
+.lesson-outline strong {
+  padding: 3px 0 12px 11px;
+  font-size: 15px;
+}
+.lesson-outline button {
+  text-align: left;
+  color: #65617a;
+  padding: 10px 11px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.lesson-outline span {
+  font: 12px monospace;
+  color: #9a91b9;
+}
+.lesson-outline button:hover,
+.lesson-outline .jump-up {
+  color: var(--plum);
+  background: var(--violet-wash);
+}
+.lesson-outline .jump-up {
+  margin-top: 12px;
+  justify-content: center;
+}
+.workspace .lesson-reading {
+  width: 100%;
+  min-width: 0;
+}
+.workspace .lesson-reading [id] {
+  scroll-margin-top: 20px;
+}
+.workspace .lesson-reading .story-block {
+  padding-top: 3px;
+}
+.workspace .lesson-reading .story-block h2 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+.workspace .lesson-reading .lesson-section h3 {
+  font-size: 22px;
+  color: var(--ink);
+}
+.workspace .lesson-reading :is(.walkthrough p, .lesson-section > p, .story-block p, .pitfalls) {
+  color: #4b4960;
+  font-size: 16px;
+  line-height: 1.95;
+}
+.workspace .sample-card,
+.workspace .note-panel,
+.workspace .checkpoint,
+.workspace .invariant,
+.workspace .learning-rating,
+.workspace .practice-panel,
+.workspace .complexity-cards > div,
+.workspace .hint {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 14px;
+}
+.workspace .lesson-reading .invariant,
+.workspace .lesson-reading .learning-rating {
+  background: #f2effe;
+  border-color: #e3ddf9;
+  color: var(--plum);
+}
+.workspace .lesson-reading .invariant strong,
+.workspace .lesson-reading .learning-rating button,
+.workspace .note-panel summary,
+.workspace .lesson-reading .walkthrough > div > span,
+.workspace .complexity-cards strong {
+  color: var(--plum);
+}
+.workspace .lesson-reading .learning-rating button,
+.workspace .lesson-reading .walkthrough > div > span {
+  background: white;
+  border-color: #d5cfeb;
+  border-radius: 8px;
+}
+.workspace .lesson-reading .learning-rating button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.workspace .invariant p,
+.workspace .lesson-reading .learning-rating p,
+.workspace .quiz-explanation p,
+.workspace .lesson-reading .quiz-options button {
+  font-size: 15px;
+  color: #514968;
+  line-height: 1.8;
+}
+.workspace .lesson-reading .hint,
+.workspace .lesson-reading .note-panel {
+  padding-inline: 16px;
+}
+.workspace .lesson-reading .checkpoint {
+  background: #fff9ed;
+  border-color: #f0dfbc;
+}
+.workspace .lesson-reading .quiz-options button.chosen {
+  border-color: var(--accent);
+}
+.workspace .lesson-reading .quiz-options button.correct {
+  background: #e2f7ed;
+  border-color: #7cd6b8;
+}
+.workspace .lesson-reading .quiz-options button.incorrect {
+  background: #fff0e8;
+  border-color: #e9a98d;
+}
+.workspace .lesson-reading .note-panel textarea {
+  font-size: 15px;
+  color: var(--ink);
+}
+.workspace .practice-panel {
+  border-radius: 16px;
+}
+.workspace .practice-panel .draft-status,
+.workspace .practice-panel .language-tag {
+  color: #5a5278;
+  font-size: 13px;
+}
+.workspace.mode-practice .lesson-outline {
+  display: none;
+}
+.workspace.mode-practice .reading-column {
+  max-width: 100%;
+  width: 100%;
+}
+.workspace .lesson-bottom .button {
+  max-width: 70%;
+  white-space: normal;
+  line-height: 1.5;
+}
+[data-text='large'] .workspace .lesson-reading p,
+[data-text='large'] .studio-guide p {
+  font-size: 19px;
+}
+@media (max-width: 910px) {
+  .workspace .lesson-title h1 {
+    font-size: 28px;
+  }
+  .workspace .lesson-title p {
+    font-size: 14px;
+  }
+  .workspace .lesson-mode button {
+    padding: 9px 11px;
+  }
+  .workspace:not(.mode-practice) .reading-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 23px;
+    padding-top: 20px;
+  }
+  .lesson-outline {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .lesson-outline strong,
+  .lesson-outline .jump-up,
+  .lesson-outline span {
+    display: none;
+  }
+  .lesson-outline button {
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    font-size: 13px;
+    background: white;
+  }
+  .workspace .lesson-bar {
+    gap: 14px;
+  }
+  .workspace.mode-practice .experiment-column {
+    position: static;
+  }
+}
+@media (max-width: 700px) {
+  .workspace {
+    padding-top: 13px;
+  }
+  .workspace .lesson-top > div {
+    gap: 9px;
+  }
+  .workspace .lesson-top,
+  .workspace .lesson-top > div,
+  .workspace .back-link {
+    font-size: 12px;
+  }
+  .workspace .core-course-label {
+    display: none;
+  }
+  .workspace .lesson-mode {
+    width: 100%;
+    margin-top: 2px;
+  }
+  .workspace .lesson-mode button {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 2px;
+    font-size: 13px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .workspace .lesson-title {
+    flex-basis: 100%;
+    gap: 2px 10px;
+  }
+  .workspace .lesson-title p {
+    font-size: 13px;
+  }
+  .workspace .lesson-bar {
+    margin: 9px 0 15px;
+  }
+  .workspace:not(.mode-practice) .workbench-grid {
+    gap: 18px;
+  }
+  .workspace .lesson-bottom {
+    flex-wrap: wrap;
+  }
+  .workspace .lesson-bottom .button {
+    max-width: 100%;
+  }
+}
+@media (max-width: 405px) {
+  .lesson-duration {
+    display: none;
+  }
+  .workspace .lesson-mode button {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 911px) and (max-height: 790px) {
+  .is-workspace .masthead {
+    min-height: 62px;
+  }
+  .workspace {
+    padding-top: 13px;
+  }
+  .workspace .lesson-bar {
+    margin: 5px 0 15px;
+  }
+  .studio .studio-tools,
+  .studio .guide-tabs {
+    min-height: 50px;
+  }
+  .studio .guide-tabs button {
+    height: 50px;
+  }
+  .studio .studio-controls {
+    padding-block: 10px;
+  }
+  .studio .studio-values {
+    padding-top: 11px;
+  }
+}
+
+.practice-panel .editor-contract,
+.practice-panel .practice-actions,
+.practice-panel .test-results summary {
+  background: #f8f7fd;
+  border-color: var(--line);
+  font-size: 13px;
+  color: #484358;
+}
+.practice-panel .editor-container {
+  background: #fdfdff;
+}
+.practice-panel .editor-contract p,
+.practice-panel .editor-contract pre,
+.practice-panel .language-tag > span,
+.practice-panel .practice-empty p,
+.practice-panel .verdict-heading p,
+.practice-panel .case-detail label,
+.practice-panel .test-results summary > span:last-child,
+.practice-panel .judge-pending p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.practice-panel .case-detail code,
+.practice-panel .result-note,
+.practice-panel .practice-empty > span,
+.practice-panel .judge-pending strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.practice-panel .verdict-heading,
+.practice-panel .test-results .unhealthy {
+  color: #9e4e22;
+}
+.practice-panel .test-results details,
+.practice-panel .case-detail {
+  border-color: var(--line);
+}
+.practice-panel .accepted .verdict-heading,
+.practice-panel .test-results .healthy {
+  color: #087968;
+}
+.practice-status {
+  font-size: 13px;
+  color: var(--plum);
+}
+.practice-status button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.practice-status .needs-work {
+  color: #95411f;
+  background: #fff1df;
+}
+.practice-status .ok {
+  background: #e2f7ee;
+  color: #087367;
+}
+.practice-status .outdated {
+  background: #f4f1fe;
+  color: #5b478b;
+}
+.practice-status button:hover {
+  box-shadow: 0 0 0 1px currentColor;
+}
+@media (max-width: 580px) {
+  .practice-panel .editor-toolbar {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .practice-panel .language-tag > span {
+    display: none;
+  }
+  .practice-panel .practice-actions {
+    padding: 10px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .practice-panel .practice-actions .button {
+    padding: 9px;
+  }
+  .practice-panel .practice-actions > div {
+    gap: 6px;
+  }
+}

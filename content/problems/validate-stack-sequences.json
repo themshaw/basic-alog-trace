@@ -1,0 +1,173 @@
+{
+  "id": "validate-stack-sequences",
+  "number": 946,
+  "title": "验证栈序列",
+  "englishTitle": "Validate Stack Sequences",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10946,
+  "description": "两个序列互为排列且元素互异，给定入栈次序，是否能穿插出栈操作得到指定的 popped 序列？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 pushed = [1,2,3,4,5]，popped = [4,5,3,2,1] 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "按顺序压栈，栈顶一旦匹配下一个出栈目标就立刻弹出。",
+  "invariant": "目标在栈顶时，如果先压入另一个值，它会挡住当前目标，所以立即弹出不损失解。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "pushed = [1,2,3,4,5]，popped = [4,5,3,2,1]。按顺序压栈，栈顶一旦匹配下一个出栈目标就立刻弹出。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "目标在栈顶时，如果先压入另一个值，它会挡住当前目标，所以立即弹出不损失解。第 3 步结束时，j = 0，st = [1,2]，x = 2。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "pushed = [1,2,3,4,5]，popped = [4,3,5,1,2] 时，答案为 false。每次入栈后可能连续弹出多项，要用循环。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "按顺序压栈，栈顶一旦匹配下一个出栈目标就立刻弹出。"
+  ],
+  "pitfalls": [
+    "每次入栈后可能连续弹出多项，要用循环。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按顺序压栈，栈顶一旦匹配下一个出栈目标就立刻弹出。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func validateStackSequences(pushed []int, popped []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func validateStackSequences(pushed []int, popped []int) bool {\n\ttrace(\"开始：按顺序压栈，栈顶一旦匹配下一个出栈目标就立刻弹出。\", map[string]any{\"array\": pushed})\n\tanswer := func() bool {\n\t\tst := []int{}\n\t\tj := 0\n\t\tfor _, x := range pushed {\n\t\t\tst = append(st, x)\n\t\t\tfor len(st) > 0 && st[len(st)-1] == popped[j] {\n\t\t\t\tst = st[:len(st)-1]\n\t\t\t\tj++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，下标 j = %v，st = %v\", x, j, st), map[string]any{\"variables\": map[string]any{\"x\": x, \"j\": j, \"st\": st}, \"array\": pushed})\n\t\t}\n\t\treturn len(st) == 0\n\t}()\n\ttrace(\"完成：目标在栈顶时，如果先压入另一个值，它会挡住当前目标，所以立即弹出不损失解。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "validateStackSequences",
+  "parameters": [
+    {
+      "name": "pushed",
+      "goType": "[]int"
+    },
+    {
+      "name": "popped",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "pushed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "popped": [
+      4,
+      5,
+      3,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "pushed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "popped": [
+          4,
+          5,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "pushed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "popped": [
+          4,
+          3,
+          5,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "pushed": [
+          1
+        ],
+        "popped": [
+          1
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "pushed": [
+          1,
+          2
+        ],
+        "popped": [
+          1,
+          2
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "pushed": [
+          1,
+          2,
+          3
+        ],
+        "popped": [
+          3,
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 x 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "目标在栈顶时，如果先压入另一个值，它会挡住当前目标，所以立即弹出不损失解。前一步 x = 2，这一步 j = 0，st = [1,2,3]，x = 3。"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "minimum-number-of-operations-to-move-all-balls-to-each-box",
+  "number": 1769,
+  "title": "移动所有球到每个盒子所需的最小操作数",
+  "englishTitle": "Minimum Number of Operations to Move All Balls to Each Box",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11769,
+  "description": "二进制串中 1 表示一个球，一步将一个球移动到相邻盒。逐个求把所有球移到各位置的最少步数，各目标彼此独立。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 boxes = \"110\" 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "先从左扫再从右扫，各累加一侧球的总距离。",
+  "invariant": "目标向前一格，已经过的每个球都多走一格，所以总距离增加已遇球数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "boxes = \"110\"。先从左扫再从右扫，各累加一侧球的总距离。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "目标向前一格，已经过的每个球都多走一格，所以总距离增加已遇球数。第 4 步结束时，balls = 2，cost = 3，out[pos] = 3，pos = 2。先推算 cost，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 [1,1,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "boxes = \"0\" 时，答案为 [0]。本格的球移动到本格不用花费。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "先从左扫再从右扫，各累加一侧球的总距离。"
+  ],
+  "pitfalls": [
+    "本格的球移动到本格不用花费。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先从左扫再从右扫，各累加一侧球的总距离。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumNumberOfOperationsToMoveAllBallsToEachBox(boxes string) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func minimumNumberOfOperationsToMoveAllBallsToEachBox(boxes string) []int {\n\ttrace(\"开始：先从左扫再从右扫，各累加一侧球的总距离。\", map[string]any{\"array\": strings.Split(boxes, \"\")})\n\tanswer := func() []int {\n\t\tn := len(boxes)\n\t\tout := make([]int, n)\n\t\tfor _, step := range []int{1, -1} {\n\t\t\tpos := 0\n\t\t\tif step < 0 {\n\t\t\t\tpos = n - 1\n\t\t\t}\n\t\t\tballs, cost := 0, 0\n\t\t\tfor ; pos >= 0 && pos < n; pos += step {\n\t\t\t\tout[pos] += cost\n\t\t\t\tballs += int(boxes[pos] - 48)\n\t\t\t\ttrace(fmt.Sprintf(\"pos = %v，balls = %v，代价 = %v\", pos, balls, cost), map[string]any{\"variables\": map[string]any{\"pos\": pos, \"balls\": balls, \"cost\": cost, \"out[pos]\": out[pos]}, \"array\": strings.Split(boxes, \"\")})\n\t\t\t\tcost += balls\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：目标向前一格，已经过的每个球都多走一格，所以总距离增加已遇球数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumNumberOfOperationsToMoveAllBallsToEachBox",
+  "parameters": [
+    {
+      "name": "boxes",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "boxes": "110"
+  },
+  "tests": [
+    {
+      "input": {
+        "boxes": "110"
+      },
+      "expected": [
+        1,
+        1,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "boxes": "0"
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "boxes": "10"
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "boxes": "111"
+      },
+      "expected": [
+        3,
+        2,
+        3
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "boxes": "001011"
+      },
+      "expected": [
+        11,
+        8,
+        5,
+        4,
+        3,
+        4
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 cost 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "目标向前一格，已经过的每个球都多走一格，所以总距离增加已遇球数。前一步 cost = 3，这一步 balls = 0，out[pos] = 3，pos = 2，cost = 0。"
+  }
+}

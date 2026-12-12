@@ -1,0 +1,116 @@
+{
+  "id": "multiply-strings",
+  "number": 43,
+  "title": "字符串相乘",
+  "englishTitle": "Multiply Strings",
+  "topic": "math",
+  "difficulty": "medium",
+  "order": 1043,
+  "minutes": 30,
+  "description": "两个无前导零的非负整数字符串相乘，返回十进制字符串。不能把整串转为内置整数；允许单独处理每位。",
+  "story": "把小学竖式乘法摊开：每一对数位的乘积都有固定落点。",
+  "intuition": "长度m和n的数相乘最多m+n位，乘积落在i+j+1，进位落在i+j。",
+  "invariant": "低位已整理的格子都小于10，较高格子保留待传播的进位。",
+  "walkthrough": [
+    {
+      "title": "准备结果格",
+      "text": "分配m+n个数位。"
+    },
+    {
+      "title": "逐位相乘",
+      "text": "从低位组合乘积并分出进位。"
+    },
+    {
+      "title": "去前导零",
+      "text": "全部为零时保留一个0。"
+    }
+  ],
+  "pitfalls": [
+    "不能用int解析整串，长数字会溢出。"
+  ],
+  "hints": [
+    "分配m+n个数位。",
+    "长度m和n的数相乘最多m+n位，乘积落在i+j+1，进位落在i+j。"
+  ],
+  "quiz": {
+    "question": "两个下标i和j的个位积存在哪？",
+    "options": [
+      "只放在i位置",
+      "永远放在最后一位",
+      "结果的i+j+1位置"
+    ],
+    "answer": 2,
+    "explanation": "结果的i+j+1位置。低位已整理的格子都小于10，较高格子保留待传播的进位。"
+  },
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(m+n)",
+    "explanation": "每对数位相乘一次，结果使用最多m+n格。"
+  },
+  "constraints": [
+    "num1与num2各包含1到200个十进制数字。",
+    "除了字符串0，不含前导零。"
+  ],
+  "functionName": "multiplyStrings",
+  "parameters": [
+    {
+      "name": "num1",
+      "goType": "string"
+    },
+    {
+      "name": "num2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func multiplyStrings(num1 string, num2 string) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func multiplyStrings(num1 string, num2 string) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(num1, \"\")})\n\tanswer := func() string {\n\t\tdigits := make([]int, len(num1)+len(num2))\n\t\tfor i := len(num1) - 1; i >= 0; i-- {\n\t\t\tfor j := len(num2) - 1; j >= 0; j-- {\n\t\t\t\tp := int(num1[i]-'0')*int(num2[j]-'0') + digits[i+j+1]\n\t\t\t\tdigits[i+j+1] = p % 10\n\t\t\t\tdigits[i+j] += p / 10\n\t\t\t}\n\n\t\t\ttrace(\"完成一行竖式乘法并保留进位\", map[string]any{\"array\": digits, \"variables\": map[string]any{\"row\": i}})\n\n\t\t}\n\t\tstart := 0\n\t\tfor start < len(digits)-1 && digits[start] == 0 {\n\t\t\tstart++\n\t\t}\n\t\tout := \"\"\n\t\tfor _, d := range digits[start:] {\n\t\t\tout += strconv.Itoa(d)\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "num1": "123",
+    "num2": "456"
+  },
+  "tests": [
+    {
+      "name": "多位进位",
+      "input": {
+        "num1": "123",
+        "num2": "456"
+      },
+      "expected": "56088"
+    },
+    {
+      "name": "单位数",
+      "input": {
+        "num1": "2",
+        "num2": "3"
+      },
+      "expected": "6"
+    },
+    {
+      "name": "零",
+      "input": {
+        "num1": "0",
+        "num2": "999"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "连续进位",
+      "input": {
+        "num1": "99",
+        "num2": "99"
+      },
+      "expected": "9801"
+    },
+    {
+      "name": "末尾零",
+      "input": {
+        "num1": "1000",
+        "num2": "1000"
+      },
+      "expected": "1000000"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "convert-binary-number-in-a-linked-list-to-integer",
+  "number": 1290,
+  "title": "二进制链表转整数",
+  "englishTitle": "Convert Binary Number in a Linked List to Integer",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11290,
+  "description": "非空单链表从高位到低位存放一个二进制数，每个节点为 0 或 1，长度至多 30。返回整数值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 head = [1,0,1] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "沿 next 前进，把已有值左移一位，再加当前节点的数位。",
+  "invariant": "每处理一个节点，累计值都等于到当前节点为止的二进制前缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "head = [1,0,1]。沿 next 前进，把已有值左移一位，再加当前节点的数位。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每处理一个节点，累计值都等于到当前节点为止的二进制前缀。第 2 步结束时，ans = 1，p.Val = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "head = [0] 时，答案为 0。头节点是最高位，不能从最低位开始逐个赋权。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "沿 next 前进，把已有值左移一位，再加当前节点的数位。"
+  ],
+  "pitfalls": [
+    "头节点是最高位，不能从最低位开始逐个赋权。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "沿 next 前进，把已有值左移一位，再加当前节点的数位。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func convertBinaryNumberInALinkedListToInteger(head *ListNode) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func convertBinaryNumberInALinkedListToInteger(head *ListNode) int {\n\ttrace(\"开始：沿 next 前进，把已有值左移一位，再加当前节点的数位。\", map[string]any{\"array\": encodeList(head)})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor p := head; p != nil; p = p.Next {\n\t\t\tans = ans*2 + p.Val\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，答案 = %v\", p.Val, ans), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"ans\": ans}, \"array\": encodeList(head)})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每处理一个节点，累计值都等于到当前节点为止的二进制前缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "convertBinaryNumberInALinkedListToInteger",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "head": [
+      1,
+      0,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          0,
+          1
+        ]
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "head": [
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "head": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 15,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 8,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "每处理一个节点，累计值都等于到当前节点为止的二进制前缀。前一步 ans = 1，这一步 p.Val = 0，ans = 2。"
+  }
+}

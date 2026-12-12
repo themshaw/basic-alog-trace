@@ -1,0 +1,187 @@
+{
+  "id": "valid-boomerang",
+  "number": 1037,
+  "title": "有效的回旋镖",
+  "englishTitle": "Valid Boomerang",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11037,
+  "description": "给定平面三个整数坐标点，判断三点是否互异且不在同一直线上。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 points = [[1,1],[2,3],[3,2]] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "以第一个点为起点作两个向量，计算二维叉积。",
+  "invariant": "叉积的绝对值是三角形面积的两倍。为零就说明共线或有重合点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "points = [[1,1],[2,3],[3,2]]。以第一个点为起点作两个向量，计算二维叉积。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "叉积的绝对值是三角形面积的两倍。为零就说明共线或有重合点。从输入开始，先看第一轮要处理什么。先推算 cross，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "points = [[1,1],[2,2],[3,3]] 时，答案为 false。无需除法算斜率，竖直方向也能直接判断。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "以第一个点为起点作两个向量，计算二维叉积。"
+  ],
+  "pitfalls": [
+    "无需除法算斜率，竖直方向也能直接判断。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "以第一个点为起点作两个向量，计算二维叉积。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func validBoomerang(points [][]int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func validBoomerang(points [][]int) bool {\n\ttrace(\"开始：以第一个点为起点作两个向量，计算二维叉积。\", map[string]any{\"matrix\": points})\n\tanswer := func() bool {\n\t\ta, b, c := points[0], points[1], points[2]\n\t\tcross := (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])\n\t\ttrace(fmt.Sprintf(\"a = %v，b = %v，c = %v\", a, b, c), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b, \"c\": c, \"cross\": cross}, \"matrix\": points})\n\t\treturn cross != 0\n\t}()\n\ttrace(\"完成：叉积的绝对值是三角形面积的两倍。为零就说明共线或有重合点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "validBoomerang",
+  "parameters": [
+    {
+      "name": "points",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "points": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 cross 的值是多少？",
+    "options": [
+      "-4",
+      "-3",
+      "-2"
+    ],
+    "answer": 1,
+    "explanation": "叉积的绝对值是三角形面积的两倍。为零就说明共线或有重合点。这一步 a = [1,1]，b = [2,3]，c = [3,2]，cross = -3。"
+  }
+}

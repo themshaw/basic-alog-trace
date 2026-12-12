@@ -1,0 +1,179 @@
+{
+  "id": "rectangle-area",
+  "number": 223,
+  "title": "矩形面积",
+  "englishTitle": "Rectangle Area",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10223,
+  "description": "每个轴对齐矩形由左下角和右上角坐标给出，求两个矩形合并后的面积，重叠部分只计一次。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 ax1 = 0，ay1 = 0，ax2 = 3，ay2 = 3，bx1 = 1，by1 = 1，bx2 = 4，by2 = 4 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "分别求两个坐标轴上交集的长度，再用两面积之和减去交集面积。",
+  "invariant": "两个点的横坐标和纵坐标都处在交集中，才落在公共矩形内。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "ax1 = 0，ay1 = 0，ax2 = 3，ay2 = 3，bx1 = 1，by1 = 1，bx2 = 4，by2 = 4。分别求两个坐标轴上交集的长度，再用两面积之和减去交集面积。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "两个点的横坐标和纵坐标都处在交集中，才落在公共矩形内。第 1 步结束时，ax1 = 0，ax2 = 3，ay1 = 0，ay2 = 3，bx1 = 1，bx2 = 4，by1 = 1，by2 = 4。先推算 w，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 14。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "ax1 = -2，ay1 = -2，ax2 = 2，ay2 = 2，bx1 = -2，by1 = -2，bx2 = 2，by2 = 2 时，答案为 16。没有交集的轴要把相交长度截到零，不能让两个负长度相乘。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "分别求两个坐标轴上交集的长度，再用两面积之和减去交集面积。"
+  ],
+  "pitfalls": [
+    "没有交集的轴要把相交长度截到零，不能让两个负长度相乘。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "分别求两个坐标轴上交集的长度，再用两面积之和减去交集面积。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func computeArea(ax1 int, ay1 int, ax2 int, ay2 int, bx1 int, by1 int, bx2 int, by2 int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func computeArea(ax1 int, ay1 int, ax2 int, ay2 int, bx1 int, by1 int, bx2 int, by2 int) int {\n\ttrace(\"开始：分别求两个坐标轴上交集的长度，再用两面积之和减去交集面积。\", map[string]any{\"variables\": map[string]any{\"ax1\": ax1, \"ay1\": ay1, \"ax2\": ax2, \"ay2\": ay2, \"bx1\": bx1, \"by1\": by1, \"bx2\": bx2, \"by2\": by2}})\n\tanswer := func() int {\n\t\tw := max(0, min(ax2, bx2)-max(ax1, bx1))\n\t\th := max(0, min(ay2, by2)-max(ay1, by1))\n\t\ttrace(fmt.Sprintf(\"w = %v，h = %v\", w, h), map[string]any{\"variables\": map[string]any{\"w\": w, \"h\": h}})\n\t\treturn (ax2-ax1)*(ay2-ay1) + (bx2-bx1)*(by2-by1) - w*h\n\t}()\n\ttrace(\"完成：两个点的横坐标和纵坐标都处在交集中，才落在公共矩形内。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "computeArea",
+  "parameters": [
+    {
+      "name": "ax1",
+      "goType": "int"
+    },
+    {
+      "name": "ay1",
+      "goType": "int"
+    },
+    {
+      "name": "ax2",
+      "goType": "int"
+    },
+    {
+      "name": "ay2",
+      "goType": "int"
+    },
+    {
+      "name": "bx1",
+      "goType": "int"
+    },
+    {
+      "name": "by1",
+      "goType": "int"
+    },
+    {
+      "name": "bx2",
+      "goType": "int"
+    },
+    {
+      "name": "by2",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "ax1": 0,
+    "ay1": 0,
+    "ax2": 3,
+    "ay2": 3,
+    "bx1": 1,
+    "by1": 1,
+    "bx2": 4,
+    "by2": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "ax1": 0,
+        "ay1": 0,
+        "ax2": 3,
+        "ay2": 3,
+        "bx1": 1,
+        "by1": 1,
+        "bx2": 4,
+        "by2": 4
+      },
+      "expected": 14,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "ax1": -2,
+        "ay1": -2,
+        "ax2": 2,
+        "ay2": 2,
+        "bx1": -2,
+        "by1": -2,
+        "bx2": 2,
+        "by2": 2
+      },
+      "expected": 16,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "ax1": 0,
+        "ay1": 0,
+        "ax2": 1,
+        "ay2": 1,
+        "bx1": 2,
+        "by1": 2,
+        "bx2": 3,
+        "by2": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "ax1": 0,
+        "ay1": 0,
+        "ax2": 2,
+        "ay2": 2,
+        "bx1": 2,
+        "by1": 1,
+        "bx2": 3,
+        "by2": 2
+      },
+      "expected": 5,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "ax1": 0,
+        "ay1": 0,
+        "ax2": 5,
+        "ay2": 5,
+        "bx1": 1,
+        "by1": 1,
+        "bx2": 2,
+        "by2": 2
+      },
+      "expected": 25,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 w 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "两个点的横坐标和纵坐标都处在交集中，才落在公共矩形内。这一步 h = 2，w = 2。"
+  }
+}

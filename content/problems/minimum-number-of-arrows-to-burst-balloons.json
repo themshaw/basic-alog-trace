@@ -1,0 +1,157 @@
+{
+  "id": "minimum-number-of-arrows-to-burst-balloons",
+  "number": 452,
+  "title": "用最少数量的箭引爆气球",
+  "englishTitle": "Minimum Number of Arrows to Burst Balloons",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 8,
+  "minutes": 35,
+  "description": "每个闭区间表示气球在 x 轴上的投影。在位置 x 发箭会引爆所有包含 x 的气球。返回引爆全部气球的最少箭数。\n\n题号参考：https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+  "constraints": [
+    "0 ≤ points.length ≤ 10000；每个 [start,end] 满足 start≤end。",
+    "气球投影为闭区间，箭射到端点也会命中。"
+  ],
+  "story": "先看右边缘最靠左的气球，它必须被射中。把箭尽量向右放在它的右边缘，还能顺便穿过尽可能多的后续气球。",
+  "intuition": "先处理最早结束的区间，它的右端点是当前最有利的射击位置。 若新气球左端点≤当前箭位置，已有箭就能命中它，无需增加。 新左端点>当前箭位置时增加一箭，位置设为新气球右端点。",
+  "invariant": "当前箭位于本组最早结束气球的右端点，已经命中所有左端点不超过该位置的已扫描气球。",
+  "walkthrough": [
+    {
+      "title": "按右端点排序",
+      "text": "先处理最早结束的区间，它的右端点是当前最有利的射击位置。"
+    },
+    {
+      "title": "一箭覆盖当前交点",
+      "text": "若新气球左端点≤当前箭位置，已有箭就能命中它，无需增加。"
+    },
+    {
+      "title": "遇到间隔再射箭",
+      "text": "新左端点>当前箭位置时增加一箭，位置设为新气球右端点。"
+    }
+  ],
+  "hints": [
+    "先处理最早结束的区间，它的右端点是当前最有利的射击位置。",
+    "若新气球左端点≤当前箭位置，已有箭就能命中它，无需增加。",
+    "当前箭位于本组最早结束气球的右端点，已经命中所有左端点不超过该位置的已扫描气球。"
+  ],
+  "pitfalls": [
+    "闭区间端点也能命中，因此相等时不必加箭。",
+    "给每两个重叠区间合并后只看整体范围，可能错误假设整组存在公共交点。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1) 额外状态",
+    "explanation": "排序后只维护箭数和最后箭位置，排序栈另计。"
+  },
+  "functionName": "minimumNumberOfArrowsToBurstBalloons",
+  "parameters": [
+    {
+      "name": "points",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func minimumNumberOfArrowsToBurstBalloons(points [][]int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func minimumNumberOfArrowsToBurstBalloons(points [][]int) int {\n\ttrace(\"开始：先处理最早结束的区间，它的右端点是当前最有利的射击位置。\", map[string]any{\"matrix\": points})\n\tanswer := solve(points)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": points, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(points [][]int) int {\n\tsort.Slice(points, func(i, j int) bool { return points[i][1] < points[j][1] })\n\tarrows := 0\n\tposition := 0\n\tfor _, p := range points {\n\t\tif arrows == 0 || p[0] > position {\n\t\t\tarrows++\n\t\t\tposition = p[1]\n\t\t}\n\t\ttrace(\"检查已有箭能否命中，必要时在当前右端点补箭\", map[string]any{\"matrix\": points, \"variables\": map[string]any{\"balloon\": p, \"arrowPosition\": position, \"arrows\": arrows}})\n\t}\n\treturn arrows\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "points": [
+      [
+        10,
+        16
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        12
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "points": [
+          [
+            10,
+            16
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            7,
+            12
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "两组共同交点"
+    },
+    {
+      "input": {
+        "points": []
+      },
+      "expected": 0,
+      "name": "没有气球"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "箭射共同端点"
+    },
+    {
+      "input": {
+        "points": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "完全分离"
+    }
+  ],
+  "quiz": {
+    "question": "气球 [1,2] 与 [2,3] 最少需要几支箭？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "在共同端点 x=2 发射即可同时命中两个闭区间。"
+  }
+}

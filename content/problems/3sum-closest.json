@@ -1,0 +1,148 @@
+{
+  "id": "3sum-closest",
+  "number": 16,
+  "title": "最接近的三数之和",
+  "englishTitle": "3Sum Closest",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10016,
+  "description": "选取三个不同下标，返回最接近 target 的和。至少三个数，最优和唯一。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [-1,2,1,-4]，target = 1 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "排序后固定第一项，另两项从两端相向移动。",
+  "invariant": "和偏小时固定左端已无法得到更大的和，右移左端才有机会更接近目标。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [-1,2,1,-4]，target = 1。排序后固定第一项，另两项从两端相向移动。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "和偏小时固定左端已无法得到更大的和，右移左端才有机会更接近目标。第 2 步结束时，best = -3，i = 0，l = 1，r = 3，s = -3。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [0,0,0]，target = 1 时，答案为 0。初始化用真实三元组，避免把不存在的零和当成答案。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "排序后固定第一项，另两项从两端相向移动。"
+  ],
+  "pitfalls": [
+    "初始化用真实三元组，避免把不存在的零和当成答案。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(log n)",
+    "explanation": "排序后固定第一项，另两项从两端相向移动。按这一路径，时间为 O(n²)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func threeSumClosest(nums []int, target int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func threeSumClosest(nums []int, target int) int {\n\ttrace(\"开始：排序后固定第一项，另两项从两端相向移动。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tabs := func(x int) int {\n\t\t\tif x < 0 {\n\t\t\t\treturn -x\n\t\t\t}\n\t\t\treturn x\n\t\t}\n\t\tsort.Ints(nums)\n\t\tbest := nums[0] + nums[1] + nums[2]\n\t\tfor i := 0; i+2 < len(nums); i++ {\n\t\t\tl, r := i+1, len(nums)-1\n\t\t\tfor l < r {\n\t\t\t\ts := nums[i] + nums[l] + nums[r]\n\t\t\t\tif abs(s-target) < abs(best-target) {\n\t\t\t\t\tbest = s\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，右界 = %v\", i, l, r), map[string]any{\"variables\": map[string]any{\"i\": i, \"l\": l, \"r\": r, \"s\": s, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t\t\tif s == target {\n\t\t\t\t\treturn s\n\t\t\t\t}\n\t\t\t\tif s < target {\n\t\t\t\t\tl++\n\t\t\t\t} else {\n\t\t\t\t\tr--\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：和偏小时固定左端已无法得到更大的和，右移左端才有机会更接近目标。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "threeSumClosest",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      -1,
+      2,
+      1,
+      -4
+    ],
+    "target": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          -1,
+          2,
+          1,
+          -4
+        ],
+        "target": 1
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0
+        ],
+        "target": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "target": 9
+      },
+      "expected": 9,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          -9,
+          -5,
+          -3,
+          -1
+        ],
+        "target": 20
+      },
+      "expected": -9,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "target": -2
+      },
+      "expected": 3,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "-3",
+      "0",
+      "-1"
+    ],
+    "answer": 2,
+    "explanation": "和偏小时固定左端已无法得到更大的和，右移左端才有机会更接近目标。前一步 best = -3，这一步 i = 0，l = 2，r = 3，s = -1，best = -1。"
+  }
+}

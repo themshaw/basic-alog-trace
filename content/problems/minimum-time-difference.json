@@ -1,0 +1,130 @@
+{
+  "id": "minimum-time-difference",
+  "number": 539,
+  "title": "最小时间差",
+  "englishTitle": "Minimum Time Difference",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10539,
+  "description": "给至少两个 24 小时制 HH:MM 时间，按一天循环计时，求任意两条记录间的最小分钟差。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 timePoints = [\"23:59\",\"00:00\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "把所有时间映射到一天的 1440 个分钟位置。按分钟顺序扫描相邻差，并补上跨午夜的一对。",
+  "invariant": "圆环上最近的两个标记一定相邻；同一位置重复出现则答案已是零。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "timePoints = [\"23:59\",\"00:00\"]。把所有时间映射到一天的 1440 个分钟位置。按分钟顺序扫描相邻差，并补上跨午夜的一对。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "圆环上最近的两个标记一定相邻；同一位置重复出现则答案已是零。第 2 步结束时，best = 1440，first = 0，v = 0。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "timePoints = [\"00:00\",\"00:00\"] 时，答案为 0。最后时刻和次日第一时刻也相邻，不能只检查白天内部的间距。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "把所有时间映射到一天的 1440 个分钟位置。按分钟顺序扫描相邻差，并补上跨午夜的一对。"
+  ],
+  "pitfalls": [
+    "最后时刻和次日第一时刻也相邻，不能只检查白天内部的间距。"
+  ],
+  "complexity": {
+    "time": "O(n+1440)",
+    "space": "O(1440)",
+    "explanation": "把所有时间映射到一天的 1440 个分钟位置。按分钟顺序扫描相邻差，并补上跨午夜的一对。按这一路径，时间为 O(n+1440)，辅助空间为 O(1440)。"
+  },
+  "starterCode": "func findMinDifference(timePoints []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findMinDifference(timePoints []string) int {\n\ttrace(\"开始：把所有时间映射到一天的 1440 个分钟位置。按分钟顺序扫描相邻差，并补上跨午夜的一对。\", map[string]any{\"array\": timePoints})\n\tanswer := func() int {\n\t\tvar seen [1440]bool\n\t\tfor _, s := range timePoints {\n\t\t\th, _ := strconv.Atoi(s[:2])\n\t\t\tm, _ := strconv.Atoi(s[3:])\n\t\t\tp := h*60 + m\n\t\t\tif seen[p] {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tseen[p] = true\n\t\t}\n\t\tfirst, prev, best := -1, -1, 1440\n\t\tfor v, ok := range seen {\n\t\t\tif !ok {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif prev < 0 {\n\t\t\t\tfirst = v\n\t\t\t} else {\n\t\t\t\tbest = min(best, v-prev)\n\t\t\t}\n\t\t\tprev = v\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，first = %v，当前最优 = %v\", v, first, best), map[string]any{\"variables\": map[string]any{\"v\": v, \"first\": first, \"best\": best}, \"array\": timePoints})\n\t\t}\n\t\treturn min(best, first+1440-prev)\n\t}()\n\ttrace(\"完成：圆环上最近的两个标记一定相邻；同一位置重复出现则答案已是零。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findMinDifference",
+  "parameters": [
+    {
+      "name": "timePoints",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "timePoints": [
+      "23:59",
+      "00:00"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "timePoints": [
+          "23:59",
+          "00:00"
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "timePoints": [
+          "00:00",
+          "00:00"
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "timePoints": [
+          "12:00",
+          "00:00"
+        ]
+      },
+      "expected": 720,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "timePoints": [
+          "05:05",
+          "05:15",
+          "05:30"
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "timePoints": [
+          "23:50",
+          "00:20",
+          "12:00"
+        ]
+      },
+      "expected": 30,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "1438",
+      "1439",
+      "1440"
+    ],
+    "answer": 1,
+    "explanation": "圆环上最近的两个标记一定相邻；同一位置重复出现则答案已是零。前一步 best = 1440，这一步 first = 0，v = 1439，best = 1439。"
+  }
+}

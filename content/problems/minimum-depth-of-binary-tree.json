@@ -1,0 +1,121 @@
+{
+  "id": "minimum-depth-of-binary-tree",
+  "number": 111,
+  "title": "二叉树的最小深度",
+  "englishTitle": "Minimum Depth of Binary Tree",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 6,
+  "minutes": 20,
+  "description": "返回根到最近叶节点路径上的节点数。叶节点必须没有左、右孩子；空树返回 0。\n\n题号参考：https://leetcode.com/problems/minimum-depth-of-binary-tree/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。"
+  ],
+  "story": "找最近的真正出口，缺了一扇门不代表走到了出口。一个节点只有两个方向都没有继续道路时才是叶子。",
+  "intuition": "空树返回 0；非空节点若只有一侧孩子，必须沿那一侧走。 左空则取右深度加一，右空则取左深度加一，不能让空侧的 0 参与最小值。 两个孩子都存在时，取较小深度再加当前这一层。",
+  "invariant": "返回的深度对应一条实际到达叶节点的路径，不把空指针当作出口。",
+  "walkthrough": [
+    {
+      "title": "区分空树与叶子",
+      "text": "空树返回 0；非空节点若只有一侧孩子，必须沿那一侧走。"
+    },
+    {
+      "title": "处理单侧孩子",
+      "text": "左空则取右深度加一，右空则取左深度加一，不能让空侧的 0 参与最小值。"
+    },
+    {
+      "title": "两侧都有才取小",
+      "text": "两个孩子都存在时，取较小深度再加当前这一层。"
+    }
+  ],
+  "hints": [
+    "空树返回 0；非空节点若只有一侧孩子，必须沿那一侧走。",
+    "左空则取右深度加一，右空则取左深度加一，不能让空侧的 0 参与最小值。",
+    "返回的深度对应一条实际到达叶节点的路径，不把空指针当作出口。"
+  ],
+  "pitfalls": [
+    "直接 min(左高度,右高度)+1 会把单侧树算成深度 1。",
+    "叶节点要求两个孩子都为空，不是任意一个为空。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "递归检查节点，最深调用链长度为 h。"
+  },
+  "functionName": "minimumDepthOfBinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func minimumDepthOfBinaryTree(root *TreeNode) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func minimumDepthOfBinaryTree(root *TreeNode) int {\n\ttrace(\"开始：空树返回 0；非空节点若只有一侧孩子，必须沿那一侧走。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": answer})\n\treturn answer\n}\n\nfunc solve(root *TreeNode) int {\n\tif root == nil {\n\t\treturn 0\n\t}\n\ta, b := solve(root.Left), solve(root.Right)\n\td := 0\n\tif a == 0 {\n\t\td = b + 1\n\t} else if b == 0 {\n\t\td = a + 1\n\t} else {\n\t\tif b < a {\n\t\t\ta = b\n\t\t}\n\t\td = a + 1\n\t}\n\ttrace(\"排除不存在的出口，选最近真实叶子\", map[string]any{\"array\": treeValues(root), \"variables\": map[string]any{\"leftDepth\": a, \"rightDepth\": b, \"minimumDepth\": d}})\n\treturn d\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      null,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          null,
+          4
+        ]
+      },
+      "expected": 2,
+      "name": "右侧叶子更近"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": 0,
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "空孩子不算叶子"
+    },
+    {
+      "input": {
+        "root": [
+          7
+        ]
+      },
+      "expected": 1,
+      "name": "根也是叶子"
+    }
+  ],
+  "quiz": {
+    "question": "树是一条三节点单侧链，最小深度是多少？",
+    "options": [
+      "3",
+      "1",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "空孩子不是叶子出口，唯一真实叶子在第三层。"
+  }
+}

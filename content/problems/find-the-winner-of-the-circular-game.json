@@ -1,0 +1,119 @@
+{
+  "id": "find-the-winner-of-the-circular-game",
+  "number": 1823,
+  "title": "找出游戏的获胜者",
+  "englishTitle": "Find the Winner of the Circular Game",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11823,
+  "description": "n 人按 1 至 n 围成一圈，从 1 号开始报数，每次淘汰第 k 位，下一人从 1 重新报数。求最后一人编号，k≥1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5，k = 2 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "用下标从零开始的子问题，从一人逐步恢复到 n 人。",
+  "invariant": "第一位淘汰者的下一人是新下标 0，对应旧下标 k 对人数取模，所以倒推时整体偏移 k。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5，k = 2。用下标从零开始的子问题，从一人逐步恢复到 n 人。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "第一位淘汰者的下一人是新下标 0，对应旧下标 k 对人数取模，所以倒推时整体偏移 k。第 3 步结束时，size = 3，winner = 2。先推算 winner，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，k = 9 时，答案为 1。最终编号需要加一。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "用下标从零开始的子问题，从一人逐步恢复到 n 人。"
+  ],
+  "pitfalls": [
+    "最终编号需要加一。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "用下标从零开始的子问题，从一人逐步恢复到 n 人。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheWinnerOfTheCircularGame(n int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findTheWinnerOfTheCircularGame(n int, k int) int {\n\ttrace(\"开始：用下标从零开始的子问题，从一人逐步恢复到 n 人。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k}})\n\tanswer := func() int {\n\t\twinner := 0\n\t\tfor size := 2; size <= n; size++ {\n\t\t\twinner = (winner + k) % size\n\t\t\ttrace(fmt.Sprintf(\"大小 = %v，winner = %v\", size, winner), map[string]any{\"variables\": map[string]any{\"size\": size, \"winner\": winner}})\n\t\t}\n\t\treturn winner + 1\n\t}()\n\ttrace(\"完成：第一位淘汰者的下一人是新下标 0，对应旧下标 k 对人数取模，所以倒推时整体偏移 k。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheWinnerOfTheCircularGame",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5,
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5,
+        "k": 2
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 9
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 6,
+        "k": 5
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 4,
+        "k": 1
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 7,
+        "k": 3
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 winner 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "第一位淘汰者的下一人是新下标 0，对应旧下标 k 对人数取模，所以倒推时整体偏移 k。前一步 winner = 2，这一步 size = 4，winner = 0。"
+  }
+}

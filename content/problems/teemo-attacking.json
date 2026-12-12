@@ -1,0 +1,136 @@
+{
+  "id": "teemo-attacking",
+  "number": 495,
+  "title": "提莫攻击",
+  "englishTitle": "Teemo Attacking",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10495,
+  "description": "攻击时刻为非负整数且非递减，每次使目标持续中毒 duration 秒，重叠时刷新时间而不叠加，返回总中毒秒数。持续时间非负。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 timeSeries = [1,2]，duration = 2 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "记录此前已覆盖到的右开端点，每次只累加新攻击超出旧覆盖范围的部分。",
+  "invariant": "新攻击的结束时间不早于旧结束时间，过去覆盖中的空隙不会再被填上。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "timeSeries = [1,2]，duration = 2。记录此前已覆盖到的右开端点，每次只累加新攻击超出旧覆盖范围的部分。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "新攻击的结束时间不早于旧结束时间，过去覆盖中的空隙不会再被填上。第 2 步结束时，end = 3，t = 1，total = 2。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "timeSeries = [1,4]，duration = 2 时，答案为 4。相同时间的两次攻击不能重复计入，恰好首尾相接则都要计入。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "记录此前已覆盖到的右开端点，每次只累加新攻击超出旧覆盖范围的部分。"
+  ],
+  "pitfalls": [
+    "相同时间的两次攻击不能重复计入，恰好首尾相接则都要计入。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "记录此前已覆盖到的右开端点，每次只累加新攻击超出旧覆盖范围的部分。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findPoisonedDuration(timeSeries []int, duration int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findPoisonedDuration(timeSeries []int, duration int) int {\n\ttrace(\"开始：记录此前已覆盖到的右开端点，每次只累加新攻击超出旧覆盖范围的部分。\", map[string]any{\"array\": timeSeries})\n\tanswer := func() int {\n\t\tend, total := 0, 0\n\t\tfor _, t := range timeSeries {\n\t\t\tnext := t + duration\n\t\t\ttotal += next - max(t, end)\n\t\t\tend = next\n\t\t\ttrace(fmt.Sprintf(\"t = %v，end = %v，累计值 = %v\", t, end, total), map[string]any{\"variables\": map[string]any{\"t\": t, \"end\": end, \"total\": total}, \"array\": timeSeries})\n\t\t}\n\t\treturn total\n\t}()\n\ttrace(\"完成：新攻击的结束时间不早于旧结束时间，过去覆盖中的空隙不会再被填上。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findPoisonedDuration",
+  "parameters": [
+    {
+      "name": "timeSeries",
+      "goType": "[]int"
+    },
+    {
+      "name": "duration",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "timeSeries": [
+      1,
+      2
+    ],
+    "duration": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "timeSeries": [
+          1,
+          2
+        ],
+        "duration": 2
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "timeSeries": [
+          1,
+          4
+        ],
+        "duration": 2
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "timeSeries": [
+          1,
+          1
+        ],
+        "duration": 3
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "timeSeries": [
+          0,
+          3
+        ],
+        "duration": 3
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "timeSeries": [
+          2
+        ],
+        "duration": 0
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 total 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "新攻击的结束时间不早于旧结束时间，过去覆盖中的空隙不会再被填上。前一步 total = 2，这一步 end = 4，t = 2，total = 3。"
+  }
+}

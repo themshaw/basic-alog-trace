@@ -1,0 +1,147 @@
+{
+  "id": "merge-two-lists",
+  "number": 21,
+  "title": "合并两个有序链表",
+  "englishTitle": "Merge Two Sorted Lists",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "order": 92,
+  "minutes": 15,
+  "description": "把两条非递减单链表合并为一条非递减链表，复用已有节点并返回新头。",
+  "constraints": [
+    "两链均无环且节点互不共享，可为空；各自非递减",
+    "list1 的元素/节点数不超过 1000；list2 的元素/节点数不超过 1000"
+  ],
+  "story": "从两条已经排好号码的传送带取货，每次接走较小的带头货物。",
+  "intuition": "两个头分别是各自剩余最小值，选更小的就能保证输出顺序。哨兵让第一节点与后续节点一样处理。",
+  "invariant": "tail 之前的已接入前缀有序；两个输入头指向尚未选取的剩余链。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 设置哨兵",
+      "text": "dummy.Next 将最终指向真正头节点。"
+    },
+    {
+      "title": "第2步 · 选择较小头",
+      "text": "链接到 tail，并推进被选输入和 tail。"
+    },
+    {
+      "title": "第3步 · 接上剩余",
+      "text": "一边用尽后，另一边已整体有序，可以直接接上。"
+    }
+  ],
+  "hints": [
+    "dummy.Next 将最终指向真正头节点。",
+    "两个头分别是各自剩余最小值，选更小的就能保证输出顺序。哨兵让第一节点与后续节点一样处理。"
+  ],
+  "pitfalls": [
+    "返回 dummy.Next 而不是值为0的哨兵。",
+    "移动被选链的头，不要两边一起移动。"
+  ],
+  "quiz": {
+    "question": "为什么一边空后可整段接上另一边？",
+    "options": [
+      "另一边内部已排序且不小于最后选出的值",
+      "另一边一定只有一个节点",
+      "合并允许剩余部分无序"
+    ],
+    "answer": 0,
+    "explanation": "已选取的是两个头中较小者，剩余链的顺序和下界都已得到保证。"
+  },
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "复用节点，只额外创建一个哨兵。"
+  },
+  "functionName": "mergeTwoLists",
+  "parameters": [
+    {
+      "name": "list1",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "list2",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(list1)})\n\tdummy := &ListNode{}\n\ttail := dummy\n\tfor list1 != nil && list2 != nil {\n\t\tif list1.Val <= list2.Val {\n\t\t\ttail.Next = list1\n\t\t\tlist1 = list1.Next\n\t\t} else {\n\t\t\ttail.Next = list2\n\t\t\tlist2 = list2.Next\n\t\t}\n\t\ttail = tail.Next\n\t\ttrace(\"接入较小的头节点，推进对应输入\", map[string]any{\"array\": listValues(dummy.Next), \"auxiliary\": listValues(list2), \"variables\": map[string]any{\"chosen\": tail.Val, \"remainingLeft\": listValues(list1), \"remainingRight\": listValues(list2)}})\n\t}\n\tif list1 != nil {\n\t\ttail.Next = list1\n\t} else {\n\t\ttail.Next = list2\n\t}\n\ttrace(\"把未用尽的有序后缀直接接上\", map[string]any{\"array\": listValues(dummy.Next)})\n\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(dummy.Next), \"result\": listValues(dummy.Next)})\n\treturn dummy.Next\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "list1": [
+      1,
+      4,
+      7
+    ],
+    "list2": [
+      2,
+      3,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "list1": [
+          1,
+          4,
+          7
+        ],
+        "list2": [
+          2,
+          3,
+          8
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "name": "交错合并"
+    },
+    {
+      "input": {
+        "list1": [],
+        "list2": []
+      },
+      "expected": [],
+      "name": "双空"
+    },
+    {
+      "input": {
+        "list1": [],
+        "list2": [
+          2,
+          3
+        ]
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "单边空"
+    },
+    {
+      "input": {
+        "list1": [
+          1,
+          1
+        ],
+        "list2": [
+          1
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "name": "重复值"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "valid-parenthesis-string",
+  "number": 678,
+  "title": "有效的括号字符串",
+  "englishTitle": "Valid Parenthesis String",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1678,
+  "minutes": 30,
+  "description": "字符串含左括号、右括号和星号。星号可表示左括号、右括号或空串，判断能否解释成合法括号字符串。",
+  "story": "星号让未闭合左括号数量变得不确定，但这些可能数量可以用一个最小值和最大值包住。",
+  "intuition": "维护可行余额区间，右括号让两端减1，星号让下界减1上界加1；下界最低截为0。",
+  "invariant": "处理每个前缀后，所有可行的未闭合数量都落在[low,high]内；high<0说明没有合法解释。",
+  "walkthrough": [
+    {
+      "title": "余额从0开始",
+      "text": "表示尚无未闭合括号。"
+    },
+    {
+      "title": "更新可能区间",
+      "text": "普通括号确定改变，星号展开多种解释。"
+    },
+    {
+      "title": "检查能否归零",
+      "text": "过程中high不能负，结束时low必须为0。"
+    }
+  ],
+  "hints": [
+    "表示尚无未闭合括号。",
+    "维护可行余额区间，右括号让两端减1，星号让下界减1上界加1；下界最低截为0。"
+  ],
+  "pitfalls": [
+    "只统计总括号数量而忽略前缀，会接受先右后左的非法串。",
+    "把low允许为负，会保留不合法的解释。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只保存未匹配左括号数量的上下界。"
+  },
+  "constraints": [
+    "0≤长度≤10000；仅含(、)、*"
+  ],
+  "functionName": "validParenthesisString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func validParenthesisString(s string) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func validParenthesisString(s string) bool {\n\ttrace(\"开始：表示尚无未闭合括号。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) bool {\n\tlow, high := 0, 0\n\tfor i := range s {\n\t\tc := s[i]\n\t\tswitch c {\n\t\tcase '(':\n\t\t\tlow++\n\t\t\thigh++\n\t\tcase ')':\n\t\t\tlow--\n\t\t\thigh--\n\t\tdefault:\n\t\t\tlow--\n\t\t\thigh++\n\t\t}\n\t\tif high < 0 {\n\t\t\treturn false\n\t\t}\n\t\tlow = max(0, low)\n\t\ttrace(\"保留所有可能的未闭合数量范围，而不固定星号解释\", map[string]any{\"array\": strings.Split(s, \"\"), \"active\": []int{i}, \"variables\": map[string]any{\"最少未闭合\": low, \"最多未闭合\": high}})\n\t}\n\treturn low == 0\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "(*)"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "(*)"
+      },
+      "expected": true,
+      "name": "星号可为空"
+    },
+    {
+      "input": {
+        "s": "(*))"
+      },
+      "expected": true,
+      "name": "星号作左括号"
+    },
+    {
+      "input": {
+        "s": "("
+      },
+      "expected": false,
+      "name": "未闭合"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": true,
+      "name": "空串合法"
+    },
+    {
+      "input": {
+        "s": "*)("
+      },
+      "expected": false,
+      "name": "顺序无法修复"
+    }
+  ],
+  "quiz": {
+    "question": "理解「有效的括号字符串」时，哪条性质支撑这套解法？",
+    "options": [
+      "处理每个前缀后，所有可行的未闭合数量都落在[low,high]内；high<0说明没有合法解释。",
+      "只统计总括号数量而忽略前缀，会接受先右后左的非法串。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "维护可行余额区间，右括号让两端减1，星号让下界减1上界加1；下界最低截为0。 处理每个前缀后，所有可行的未闭合数量都落在[low,high]内；high<0说明没有合法解释。"
+  }
+}

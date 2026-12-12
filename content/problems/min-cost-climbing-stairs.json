@@ -1,0 +1,125 @@
+{
+  "id": "min-cost-climbing-stairs",
+  "number": 746,
+  "title": "使用最小花费爬楼梯",
+  "englishTitle": "Min Cost Climbing Stairs",
+  "topic": "dp",
+  "difficulty": "easy",
+  "order": 2,
+  "minutes": 20,
+  "description": "cost[i] 是踩上第 i 级后离开它所付的费用。每次可上 1 或 2 级，可免费从第 0 或第 1 级开始。返回到达数组之外楼顶的最小费用。\n\n题号参考：https://leetcode.com/problems/min-cost-climbing-stairs/",
+  "constraints": [
+    "2 ≤ cost.length ≤ 1000；每项费用 0..10000。"
+  ],
+  "story": "楼顶没有收费站。到达某层的账单来自前一层或前两层，而且离开那一层时才把它的费用加到账单。",
+  "intuition": "dp[i] 表示到达位置 i 前已经支付的最低费用，dp[0]=dp[1]=0。 从 i-1 来花 dp[i-1]+cost[i-1]；从 i-2 来花 dp[i-2]+cost[i-2]。 对 i=2..n 取最小值；返回 dp[n]，不要再给楼顶收一次费。",
+  "invariant": "dp[i] 记录到达位置 i 的费用，不包含未来离开位置 i 的费用。",
+  "walkthrough": [
+    {
+      "title": "定义到达费用",
+      "text": "dp[i] 表示到达位置 i 前已经支付的最低费用，dp[0]=dp[1]=0。"
+    },
+    {
+      "title": "比较两个来源",
+      "text": "从 i-1 来花 dp[i-1]+cost[i-1]；从 i-2 来花 dp[i-2]+cost[i-2]。"
+    },
+    {
+      "title": "楼顶是 n",
+      "text": "对 i=2..n 取最小值；返回 dp[n]，不要再给楼顶收一次费。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示到达位置 i 前已经支付的最低费用，dp[0]=dp[1]=0。",
+    "从 i-1 来花 dp[i-1]+cost[i-1]；从 i-2 来花 dp[i-2]+cost[i-2]。",
+    "dp[i] 记录到达位置 i 的费用，不包含未来离开位置 i 的费用。"
+  ],
+  "pitfalls": [
+    "把 dp[0] 初始化为 cost[0] 会混淆状态，免费起点语义需要保持一致。",
+    "楼顶在 n，不是最后一个收费台阶 n-1。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每层比较两个来源，可把表压缩到两个滚动变量。"
+  },
+  "functionName": "minCostClimbingStairs",
+  "parameters": [
+    {
+      "name": "cost",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func minCostClimbingStairs(cost []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func minCostClimbingStairs(cost []int) int {\n\ttrace(\"开始：dp[i] 表示到达位置 i 前已经支付的最低费用，dp[0]=dp[1]=0。\", map[string]any{\"array\": cost})\n\tanswer := solve(cost)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": cost, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(cost []int) int {\n\tn := len(cost)\n\tdp := make([]int, n+1)\n\tfor i := 2; i <= n; i++ {\n\t\ta, b := dp[i-1]+cost[i-1], dp[i-2]+cost[i-2]\n\t\tdp[i] = a\n\t\tif b < a {\n\t\t\tdp[i] = b\n\t\t}\n\t\ttrace(\"比较跨一级和跨两级到达当前位置的费用\", map[string]any{\"array\": dp, \"active\": []int{i}, \"variables\": map[string]any{\"fromPrevious\": a, \"fromTwoBack\": b}})\n\t}\n\treturn dp[n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "cost": [
+      10,
+      15,
+      20
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "cost": [
+          10,
+          15,
+          20
+        ]
+      },
+      "expected": 15,
+      "name": "从第二级起步"
+    },
+    {
+      "input": {
+        "cost": [
+          1,
+          100,
+          1,
+          1,
+          1,
+          100,
+          1,
+          1,
+          100,
+          1
+        ]
+      },
+      "expected": 6,
+      "name": "多次跳过高价台阶"
+    },
+    {
+      "input": {
+        "cost": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "零费用"
+    },
+    {
+      "input": {
+        "cost": [
+          5,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "直接从较便宜起点上楼"
+    }
+  ],
+  "quiz": {
+    "question": "两级费用 [5,2]，最少到顶费用是多少？",
+    "options": [
+      "5",
+      "7",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "可以从第 1 级免费起步，支付 2 后直接跨到楼顶。"
+  }
+}

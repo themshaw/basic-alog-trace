@@ -1,0 +1,158 @@
+{
+  "id": "count-the-number-of-fair-pairs",
+  "number": 2563,
+  "title": "统计公平数对的数目",
+  "englishTitle": "Count the Number of Fair Pairs",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12563,
+  "description": "统计数组中下标不同且和值在闭区间内的无序对数，元素和边界绝对值至多十亿。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [0,1,7,4,4,5]，lower = 3，upper = 6 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "排序后用两次双指针分别求和不超过上界与小于下界的对数。",
+  "invariant": "最小与最大值的和达标时，固定最小值可以一次计入全部更小搭档。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [0,1,7,4,4,5]，lower = 3，upper = 6。排序后用两次双指针分别求和不超过上界与小于下界的对数。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "最小与最大值的和达标时，固定最小值可以一次计入全部更小搭档。第 6 步结束时，l = 2，limit = 6，r = 2，total = 7。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 12 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,7,9,2,5]，lower = 11，upper = 11 时，答案为 1。要减去的是不超过 lower−1 的数量。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "排序后用两次双指针分别求和不超过上界与小于下界的对数。"
+  ],
+  "pitfalls": [
+    "要减去的是不超过 lower−1 的数量。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后用两次双指针分别求和不超过上界与小于下界的对数。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func countTheNumberOfFairPairs(nums []int, lower int, upper int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countTheNumberOfFairPairs(nums []int, lower int, upper int) int {\n\ttrace(\"开始：排序后用两次双指针分别求和不超过上界与小于下界的对数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tcount := func(limit int) int {\n\t\t\tl, r, total := 0, len(nums)-1, 0\n\t\t\tfor l < r {\n\t\t\t\tif nums[l]+nums[r] <= limit {\n\t\t\t\t\ttotal += r - l\n\t\t\t\t\tl++\n\t\t\t\t} else {\n\t\t\t\t\tr--\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"limit = %v，左界 = %v，右界 = %v\", limit, l, r), map[string]any{\"variables\": map[string]any{\"limit\": limit, \"l\": l, \"r\": r, \"total\": total}, \"array\": nums})\n\t\t\t}\n\t\t\treturn total\n\t\t}\n\t\treturn count(upper) - count(lower-1)\n\t}()\n\ttrace(\"完成：最小与最大值的和达标时，固定最小值可以一次计入全部更小搭档。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countTheNumberOfFairPairs",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "lower",
+      "goType": "int"
+    },
+    {
+      "name": "upper",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      0,
+      1,
+      7,
+      4,
+      4,
+      5
+    ],
+    "lower": 3,
+    "upper": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          7,
+          4,
+          4,
+          5
+        ],
+        "lower": 3,
+        "upper": 6
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          7,
+          9,
+          2,
+          5
+        ],
+        "lower": 11,
+        "upper": 11
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "lower": 0,
+        "upper": 1
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          -2,
+          -2
+        ],
+        "lower": -4,
+        "upper": -4
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          3
+        ],
+        "lower": 8,
+        "upper": 9
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 total 的值是多少？",
+    "options": [
+      "7",
+      "1",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "最小与最大值的和达标时，固定最小值可以一次计入全部更小搭档。前一步 total = 7，这一步 l = 0，limit = 2，r = 4，total = 0。"
+  }
+}

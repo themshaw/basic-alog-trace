@@ -1,0 +1,173 @@
+{
+  "id": "reverse-linked-list-ii",
+  "number": 92,
+  "title": "反转链表 II",
+  "englishTitle": "Reverse Linked List II",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 592,
+  "minutes": 40,
+  "description": "将第left到第right个节点的连接顺序反转，位置从1开始；位置有效且链表非空。",
+  "constraints": [
+    "将第left到第right个节点的连接顺序反转，位置从1开始；位置有效且链表非空。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "只调换书架中间一段，段外的两端仍接在原处。",
+  "intuition": "固定区间前驱，不断把区间内下一个节点摘到最前面。",
+  "invariant": "cur始终是已反转段的尾，它后面是尚未移动的节点。",
+  "walkthrough": [
+    {
+      "title": "找前驱",
+      "text": "移动left-1次定位哨兵或区间前节点。"
+    },
+    {
+      "title": "摘取后继",
+      "text": "把cur.Next从原位置取出。"
+    },
+    {
+      "title": "头插区间",
+      "text": "将摘出的节点插到pre后，共做right-left次。"
+    }
+  ],
+  "hints": [
+    "移动left-1次定位哨兵或区间前节点。",
+    "把cur.Next从原位置取出。"
+  ],
+  "pitfalls": [
+    "left从1计数，不是数组下标。",
+    "先丢失摘出节点的Next会断链。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "前驱定位加区间头插，最多线性次数。"
+  },
+  "functionName": "exercise92",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "left",
+      "goType": "int"
+    },
+    {
+      "name": "right",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise92(head *ListNode, left int, right int) *ListNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise92(head *ListNode, left int, right int) *ListNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head, left, right)\n\ttrace(\"汇总结果\", map[string]any{\"result\": listView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode, left int, right int) *ListNode {\n\td := &ListNode{Next: head}\n\tpre := d\n\tfor i := 1; i < left; i++ {\n\t\tpre = pre.Next\n\t}\n\tcur := pre.Next\n\ttrace(\"固定区间前驱和原区间头\", map[string]any{\"array\": listView(d.Next), \"variables\": map[string]any{\"left\": left, \"right\": right}})\n\tfor i := 0; i < right-left; i++ {\n\t\tnode := cur.Next\n\t\tcur.Next = node.Next\n\t\tnode.Next = pre.Next\n\t\tpre.Next = node\n\t\ttrace(\"把后继摘到区间最前面\", map[string]any{\"array\": listView(d.Next)})\n\t}\n\treturn d.Next\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "left": 2,
+    "right": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "left": 2,
+        "right": 4
+      },
+      "expected": [
+        1,
+        4,
+        3,
+        2,
+        5
+      ],
+      "name": "中间区间"
+    },
+    {
+      "input": {
+        "head": [
+          5
+        ],
+        "left": 1,
+        "right": 1
+      },
+      "expected": [
+        5
+      ],
+      "name": "无需反转"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ],
+        "left": 1,
+        "right": 3
+      },
+      "expected": [
+        3,
+        2,
+        1
+      ],
+      "name": "全链"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ],
+        "left": 1,
+        "right": 2
+      },
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "name": "包含头"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ],
+        "left": 2,
+        "right": 3
+      },
+      "expected": [
+        1,
+        3,
+        2
+      ],
+      "name": "包含尾"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "cur始终是已反转段的尾，它后面是尚未移动的节点。",
+      "left从1计数，不是数组下标。"
+    ],
+    "answer": 1,
+    "explanation": "固定区间前驱，不断把区间内下一个节点摘到最前面。 cur始终是已反转段的尾，它后面是尚未移动的节点。"
+  }
+}

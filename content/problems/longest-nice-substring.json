@@ -1,0 +1,110 @@
+{
+  "id": "longest-nice-substring",
+  "number": 1763,
+  "title": "最长的美好子字符串",
+  "englishTitle": "Longest Nice Substring",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11763,
+  "description": "英文字母串中，找最长的连续段，使段内出现的每种字母均同时有大写和小写。并列取最早，没有则返回空串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"YazaAay\" 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "枚举左端，向右扩展时分别设置大小写字母的位。",
+  "invariant": "两个掩码相等说明每种字母成双出现。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"YazaAay\"。枚举左端，向右扩展时分别设置大小写字母的位。"
+    },
+    {
+      "title": "停在第 15 步",
+      "text": "两个掩码相等说明每种字母成双出现。第 15 步结束时，high = 0，i = 2，j = 2，low = 33554432。先推算 low，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 30 步，函数返回 \"aAa\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"Bb\" 时，答案为 \"Bb\"。只在严格变长时替换答案。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "枚举左端，向右扩展时分别设置大小写字母的位。"
+  ],
+  "pitfalls": [
+    "只在严格变长时替换答案。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "枚举左端，向右扩展时分别设置大小写字母的位。按这一路径，时间为 O(n²)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func longestNiceSubstring(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func longestNiceSubstring(s string) string {\n\ttrace(\"开始：枚举左端，向右扩展时分别设置大小写字母的位。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tbest := \"\"\n\t\tfor i := range s {\n\t\t\tlow, high := 0, 0\n\t\t\tfor j := i; j < len(s); j++ {\n\t\t\t\tif s[j] >= 97 {\n\t\t\t\t\tlow |= 1 << (s[j] - 97)\n\t\t\t\t} else {\n\t\t\t\t\thigh |= 1 << (s[j] - 65)\n\t\t\t\t}\n\t\t\t\tif low == high && j-i+1 > len(best) {\n\t\t\t\t\tbest = s[i : j+1]\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，low = %v\", i, j, low), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"low\": low, \"high\": high}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t\t}\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：两个掩码相等说明每种字母成双出现。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestNiceSubstring",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "YazaAay"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "YazaAay"
+      },
+      "expected": "aAa",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "Bb"
+      },
+      "expected": "Bb",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": "",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "aAzbB"
+      },
+      "expected": "aA",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "abAB"
+      },
+      "expected": "abAB",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 16 步。此时 low 的值是多少？",
+    "options": [
+      "33554434",
+      "33554433",
+      "33554432"
+    ],
+    "answer": 1,
+    "explanation": "两个掩码相等说明每种字母成双出现。前一步 low = 33554432，这一步 high = 0，i = 2，j = 3，low = 33554433。"
+  }
+}

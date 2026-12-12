@@ -1,0 +1,137 @@
+{
+  "id": "minimum-increment-to-make-array-unique",
+  "number": 945,
+  "title": "使数组唯一的最小增量",
+  "englishTitle": "Minimum Increment to Make Array Unique",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10945,
+  "description": "每次可将任意一个元素增加 1。使所有数互不相同最少需要几次操作？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,2,1,2,1,7] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "排序后，将与前一项冲突的数提高到前一项加一。",
+  "invariant": "已确定的前缀在保持升序且只增不减的条件下逐项最小，给后面留下最多可用位置。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,2,1,2,1,7]。排序后，将与前一项冲突的数提高到前一项加一。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "已确定的前缀在保持升序且只增不减的条件下逐项最小，给后面留下最多可用位置。第 3 步结束时，ans = 2，i = 2，v = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,2] 时，答案为 1。即使当前值与原始前一项不同，也可能和提高后的前缀冲突。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "排序后，将与前一项冲突的数提高到前一项加一。"
+  ],
+  "pitfalls": [
+    "即使当前值与原始前一项不同，也可能和提高后的前缀冲突。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后，将与前一项冲突的数提高到前一项加一。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimumIncrementToMakeArrayUnique(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumIncrementToMakeArrayUnique(nums []int) int {\n\ttrace(\"开始：排序后，将与前一项冲突的数提高到前一项加一。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tans := 0\n\t\tfor i := 1; i < len(nums); i++ {\n\t\t\tv := max(nums[i], nums[i-1]+1)\n\t\t\tans += v - nums[i]\n\t\t\tnums[i] = v\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，答案 = %v\", i, v, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"v\": v, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：已确定的前缀在保持升序且只增不减的条件下逐项最小，给后面留下最多可用位置。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumIncrementToMakeArrayUnique",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      2,
+      1,
+      2,
+      1,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1,
+          2,
+          1,
+          7
+        ]
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "已确定的前缀在保持升序且只增不减的条件下逐项最小，给后面留下最多可用位置。前一步 ans = 2，这一步 i = 3，v = 4，ans = 4。"
+  }
+}

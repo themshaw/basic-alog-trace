@@ -1,0 +1,158 @@
+{
+  "id": "course-schedule",
+  "number": 207,
+  "title": "课程表",
+  "englishTitle": "Course Schedule",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 11,
+  "minutes": 35,
+  "description": "课程编号为 0 到 numCourses-1。每个 [a,b] 表示学 a 前必须先学 b。判断能否完成全部课程。\n\n题号参考：https://leetcode.com/problems/course-schedule/",
+  "constraints": [
+    "1 ≤ numCourses ≤ 200；所有课程编号有效。",
+    "重复依赖允许出现，将按相同次数记账和消账。"
+  ],
+  "story": "课程像一组有前置任务的工单。只有欠下的前置工单数归零，才能开工；完成它会解除后续工单的一笔欠账。",
+  "intuition": "从 b 向 a 建边，并统计每门课的入度；入度为零的课先入队。 每取出一门课，给它的后续课程入度减一；刚变零的后续课程入队。 若处理数等于课程数则全部可学；否则剩余部分被环锁住。",
+  "invariant": "未处理课程的入度等于它尚未完成的前置课程数量。",
+  "walkthrough": [
+    {
+      "title": "统计欠账",
+      "text": "从 b 向 a 建边，并统计每门课的入度；入度为零的课先入队。"
+    },
+    {
+      "title": "消除依赖",
+      "text": "每取出一门课，给它的后续课程入度减一；刚变零的后续课程入队。"
+    },
+    {
+      "title": "判断是否卡住",
+      "text": "若处理数等于课程数则全部可学；否则剩余部分被环锁住。"
+    }
+  ],
+  "hints": [
+    "从 b 向 a 建边，并统计每门课的入度；入度为零的课先入队。",
+    "每取出一门课，给它的后续课程入度减一；刚变零的后续课程入队。",
+    "未处理课程的入度等于它尚未完成的前置课程数量。"
+  ],
+  "pitfalls": [
+    "把 [a,b] 的先修方向看反会误解课程顺序。",
+    "只检查是否存在一个入度零节点，无法排除另一连通块中的环。"
+  ],
+  "complexity": {
+    "time": "O(V+E)",
+    "space": "O(V+E)",
+    "explanation": "建邻接表后，每个课程和每条依赖最多处理一次。"
+  },
+  "functionName": "courseSchedule",
+  "parameters": [
+    {
+      "name": "numCourses",
+      "goType": "int"
+    },
+    {
+      "name": "prerequisites",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func courseSchedule(numCourses int, prerequisites [][]int) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func courseSchedule(numCourses int, prerequisites [][]int) bool {\n\ttrace(\"开始：从 b 向 a 建边，并统计每门课的入度；入度为零的课先入队。\", map[string]any{\"matrix\": prerequisites, \"variables\": map[string]any{\"courses\": numCourses}})\n\tanswer := solve(numCourses, prerequisites)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": prerequisites, \"variables\": map[string]any{\"courses\": numCourses}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(numCourses int, prerequisites [][]int) bool {\n\tadj := make([][]int, numCourses)\n\tdegree := make([]int, numCourses)\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tfor i := 0; i < numCourses; i++ {\n\t\tnodes = append(nodes, map[string]any{\"id\": strconv.Itoa(i), \"label\": strconv.Itoa(i)})\n\t}\n\tfor _, p := range prerequisites {\n\t\tadj[p[1]] = append(adj[p[1]], p[0])\n\t\tdegree[p[0]]++\n\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(p[1]), \"to\": strconv.Itoa(p[0])})\n\t}\n\tq := []int{}\n\tfor i, d := range degree {\n\t\tif d == 0 {\n\t\t\tq = append(q, i)\n\t\t}\n\t}\n\tdone := []int{}\n\tfor len(q) > 0 {\n\t\tu := q[0]\n\t\tq = q[1:]\n\t\tdone = append(done, u)\n\t\tfor _, v := range adj[u] {\n\t\t\tdegree[v]--\n\t\t\tif degree[v] == 0 {\n\t\t\t\tq = append(q, v)\n\t\t\t}\n\t\t}\n\t\ttrace(\"完成一门课，解除它的后续依赖\", map[string]any{\"nodes\": nodes, \"edges\": edges, \"array\": degree, \"queue\": q, \"done\": done})\n\t}\n\treturn len(done) == numCourses\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "numCourses": 4,
+    "prerequisites": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "numCourses": 4,
+        "prerequisites": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "菱形依赖"
+    },
+    {
+      "input": {
+        "numCourses": 2,
+        "prerequisites": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "两课互相依赖"
+    },
+    {
+      "input": {
+        "numCourses": 3,
+        "prerequisites": []
+      },
+      "expected": true,
+      "name": "没有依赖"
+    },
+    {
+      "input": {
+        "numCourses": 1,
+        "prerequisites": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "自环"
+    }
+  ],
+  "quiz": {
+    "question": "依赖为 [[1,0],[2,1],[0,2]]，初始可学课程有几门？",
+    "options": [
+      "0",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "每门课入度都是 1，没有零入度入口，三门课构成环。"
+  }
+}

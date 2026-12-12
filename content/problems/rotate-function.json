@@ -1,0 +1,131 @@
+{
+  "id": "rotate-function",
+  "number": 396,
+  "title": "旋转函数",
+  "englishTitle": "Rotate Function",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10396,
+  "description": "将非空整数数组循环右移任意次，求所有排列中下标乘对应值的总和的最大值，下标从零算。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [4,3,2,6] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "先求元素总和及初始加权和，每右移一次只修正回到首位的元素。",
+  "invariant": "所有权重加一相当于加上数组总和，越过末尾的那项还要再减去 n 倍自身。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [4,3,2,6]。先求元素总和及初始加权和，每右移一次只修正回到首位的元素。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "所有权重加一相当于加上数组总和，越过末尾的那项还要再减去 n 倍自身。第 3 步结束时，best = 25，f = 23，i = 2。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 26。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [10] 时，答案为 0。结果可能为负，最大值从真实初始加权和开始。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "先求元素总和及初始加权和，每右移一次只修正回到首位的元素。"
+  ],
+  "pitfalls": [
+    "结果可能为负，最大值从真实初始加权和开始。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先求元素总和及初始加权和，每右移一次只修正回到首位的元素。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maxRotateFunction(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maxRotateFunction(nums []int) int {\n\ttrace(\"开始：先求元素总和及初始加权和，每右移一次只修正回到首位的元素。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsum, f := 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tsum += x\n\t\t\tf += i * x\n\t\t}\n\t\tbest := f\n\t\tfor i := len(nums) - 1; i > 0; i-- {\n\t\t\tf += sum - len(nums)*nums[i]\n\t\t\tbest = max(best, f)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，f = %v，当前最优 = %v\", i, f, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"f\": f, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：所有权重加一相当于加上数组总和，越过末尾的那项还要再减去 n 倍自身。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maxRotateFunction",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      4,
+      3,
+      2,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          3,
+          2,
+          6
+        ]
+      },
+      "expected": 26,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          10
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          -2
+        ]
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 8,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "26",
+      "25",
+      "27"
+    ],
+    "answer": 0,
+    "explanation": "所有权重加一相当于加上数组总和，越过末尾的那项还要再减去 n 倍自身。前一步 best = 25，这一步 f = 26，i = 1，best = 26。"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "max-consecutive-ones-flips",
+  "number": 1004,
+  "title": "最大连续 1：允许翻转",
+  "englishTitle": "Max Consecutive Ones III",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 78,
+  "minutes": 25,
+  "description": "最多把 k 个0翻转为1，返回能得到的最长连续1段长度。",
+  "constraints": [
+    "nums 只含0、1，可为空；0<=k<=len(nums)",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "道路上的0是需要修补的坑，预算能修 k 个坑，找最长可通行路段。",
+  "intuition": "窗口中0的数量就是修补成本；成本超额就从左端缩短。",
+  "invariant": "完成收缩后，[left,right] 中0的数量不超过k。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 记录坑数",
+      "text": "右端读到0就加一。"
+    },
+    {
+      "title": "第2步 · 预算超限",
+      "text": "不断移走左端，若移走0则成本减一。"
+    },
+    {
+      "title": "第3步 · 刷新长度",
+      "text": "所有可行窗口中取最大长度。"
+    }
+  ],
+  "hints": [
+    "右端读到0就加一。",
+    "窗口中0的数量就是修补成本；成本超额就从左端缩短。"
+  ],
+  "pitfalls": [
+    "窗口长度不是1的数量，翻转的0也占位置。",
+    "k=0时仍可以寻找原本连续的1段。"
+  ],
+  "quiz": {
+    "question": "一个可行窗口的长度应该如何计算？",
+    "options": [
+      "k加数组中所有1的数量",
+      "right-left+1，包含将被翻转的0",
+      "窗口内原始1的数量"
+    ],
+    "answer": 1,
+    "explanation": "翻转后整个连续窗口都会成为1，长度包括原来的0。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个元素最多进入和离开窗口各一次。"
+  },
+  "functionName": "maxConsecutiveOnesFlips",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maxConsecutiveOnesFlips(nums []int, k int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func maxConsecutiveOnesFlips(nums []int, k int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tleft, zeros, best := 0, 0, 0\n\tfor right := range nums {\n\t\tx := nums[right]\n\n\t\tif x == 0 {\n\t\t\tzeros++\n\t\t}\n\t\tfor zeros > k {\n\t\t\tif nums[left] == 0 {\n\t\t\t\tzeros--\n\t\t\t}\n\t\t\tleft++\n\t\t\ttrace(\"零的数量超预算，收缩左端\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"zeros\": zeros, \"budget\": k}})\n\t\t}\n\t\tif right-left+1 > best {\n\t\t\tbest = right - left + 1\n\t\t}\n\t\ttrace(\"预算允许整个窗口都变为1\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"zeros\": zeros, \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "k": 2
+      },
+      "expected": 7,
+      "name": "窗口含两零"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "全零"
+    },
+    {
+      "input": {
+        "nums": [],
+        "k": 0
+      },
+      "expected": 0,
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "k": 0
+      },
+      "expected": 2,
+      "name": "不翻转"
+    }
+  ]
+}

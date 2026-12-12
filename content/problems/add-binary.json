@@ -1,0 +1,116 @@
+{
+  "id": "add-binary",
+  "number": 67,
+  "title": "二进制求和",
+  "englishTitle": "Add Binary",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1067,
+  "minutes": 18,
+  "description": "两个二进制字符串相加，返回规范二进制字符串。不能直接把完整字符串转成整数，输入0可单独出现。",
+  "story": "像十进制竖式加法，只是满二就向高位进一。",
+  "intuition": "从右向左把两位和进位加起来，当前位取模2，下一进位除2。",
+  "invariant": "carry是已经处理的低位向当前位产生的唯一进位。",
+  "walkthrough": [
+    {
+      "title": "对齐低位",
+      "text": "两个指针分别从末尾开始。"
+    },
+    {
+      "title": "逐位相加",
+      "text": "缺失位当0，记录当前位与进位。"
+    },
+    {
+      "title": "反转结果",
+      "text": "低位先得到，最后恢复正常顺序。"
+    }
+  ],
+  "pitfalls": [
+    "循环结束还可能剩一个进位。"
+  ],
+  "hints": [
+    "两个指针分别从末尾开始。",
+    "从右向左把两位和进位加起来，当前位取模2，下一进位除2。"
+  ],
+  "quiz": {
+    "question": "1+1+1的当前位和进位是什么？",
+    "options": [
+      "当前位0，进位1",
+      "当前位3，进位0",
+      "当前位1，进位1"
+    ],
+    "answer": 2,
+    "explanation": "当前位1，进位1。carry是已经处理的低位向当前位产生的唯一进位。"
+  },
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "每位处理一次，输出最多多一位。"
+  },
+  "constraints": [
+    "a和b仅含0和1，长度1到10000。",
+    "除0外没有前导零。"
+  ],
+  "functionName": "addBinary",
+  "parameters": [
+    {
+      "name": "a",
+      "goType": "string"
+    },
+    {
+      "name": "b",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func addBinary(a string, b string) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func addBinary(a string, b string) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(a, \"\")})\n\tanswer := func() string {\n\t\ti, j, carry := len(a)-1, len(b)-1, 0\n\t\tout := []byte{}\n\t\tfor i >= 0 || j >= 0 || carry > 0 {\n\t\t\tsum := carry\n\t\t\tif i >= 0 {\n\t\t\t\tsum += int(a[i] - '0')\n\t\t\t\ti--\n\t\t\t}\n\t\t\tif j >= 0 {\n\t\t\t\tsum += int(b[j] - '0')\n\t\t\t\tj--\n\t\t\t}\n\t\t\tout = append(out, byte(sum%2)+'0')\n\t\t\tcarry = sum / 2\n\n\t\t\ttrace(\"写入一个二进制位并传递进位\", map[string]any{\"array\": strings.Split(string(out), \"\"), \"variables\": map[string]any{\"carry\": carry}})\n\n\t\t}\n\t\tfor l, r := 0, len(out)-1; l < r; l, r = l+1, r-1 {\n\t\t\tout[l], out[r] = out[r], out[l]\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "a": "1010",
+    "b": "1011"
+  },
+  "tests": [
+    {
+      "name": "多位相加",
+      "input": {
+        "a": "1010",
+        "b": "1011"
+      },
+      "expected": "10101"
+    },
+    {
+      "name": "连续进位",
+      "input": {
+        "a": "11",
+        "b": "1"
+      },
+      "expected": "100"
+    },
+    {
+      "name": "双零",
+      "input": {
+        "a": "0",
+        "b": "0"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "单零",
+      "input": {
+        "a": "1",
+        "b": "0"
+      },
+      "expected": "1"
+    },
+    {
+      "name": "同长度进位",
+      "input": {
+        "a": "1111",
+        "b": "1111"
+      },
+      "expected": "11110"
+    }
+  ]
+}

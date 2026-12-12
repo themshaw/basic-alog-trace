@@ -1,0 +1,134 @@
+{
+  "id": "maximum-length-of-subarray-with-positive-product",
+  "number": 1567,
+  "title": "乘积为正数的最长子数组长度",
+  "englishTitle": "Maximum Length of Subarray With Positive Product",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11567,
+  "description": "求非空连续子数组乘积为正的最大长度；不存在返回 0。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,-2,-3,4] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "不做乘法。分别维护以当前位置结尾且乘积为正、为负的最长长度。",
+  "invariant": "遇到负数时原来的正负两类交换角色；没有负积前缀时，负数自身不能生成正积。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,-2,-3,4]。不做乘法。分别维护以当前位置结尾且乘积为正、为负的最长长度。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "遇到负数时原来的正负两类交换角色；没有负积前缀时，负数自身不能生成正积。第 3 步结束时，best = 1，neg = 2，pos = 0，x = -2。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [-1] 时，答案为 0。零把两种连续段一起切断。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "不做乘法。分别维护以当前位置结尾且乘积为正、为负的最长长度。"
+  ],
+  "pitfalls": [
+    "零把两种连续段一起切断。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "不做乘法。分别维护以当前位置结尾且乘积为正、为负的最长长度。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumLengthOfSubarrayWithPositiveProduct(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumLengthOfSubarrayWithPositiveProduct(nums []int) int {\n\ttrace(\"开始：不做乘法。分别维护以当前位置结尾且乘积为正、为负的最长长度。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tpos, neg, best := 0, 0, 0\n\t\tfor _, x := range nums {\n\t\t\tif x == 0 {\n\t\t\t\tpos, neg = 0, 0\n\t\t\t} else if x > 0 {\n\t\t\t\tpos++\n\t\t\t\tif neg > 0 {\n\t\t\t\t\tneg++\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tpos, neg = neg, pos+1\n\t\t\t\tif pos > 0 {\n\t\t\t\t\tpos++\n\t\t\t\t}\n\t\t\t}\n\t\t\tbest = max(best, pos)\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，pos = %v，neg = %v\", x, pos, neg), map[string]any{\"variables\": map[string]any{\"x\": x, \"pos\": pos, \"neg\": neg, \"best\": best}, \"array\": nums})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：遇到负数时原来的正负两类交换角色；没有负积前缀时，负数自身不能生成正积。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumLengthOfSubarrayWithPositiveProduct",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      -2,
+      -3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          -2,
+          -3,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          -1
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          -2,
+          -3,
+          -4
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          -1,
+          -3
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "遇到负数时原来的正负两类交换角色；没有负积前缀时，负数自身不能生成正积。前一步 best = 1，这一步 neg = 1，pos = 3，x = -3，best = 3。"
+  }
+}

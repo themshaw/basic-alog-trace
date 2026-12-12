@@ -1,0 +1,110 @@
+{
+  "id": "construct-smallest-number-from-di-string",
+  "number": 2375,
+  "title": "根据模式串构造最小数字",
+  "englishTitle": "Construct Smallest Number From DI String",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12375,
+  "description": "给出长度 1 到 8 的 I、D 模式，用互不重复的数字 1 至 9 构造最小字符串。I 要求下一位变大，D 要求变小。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 pattern = \"IIIDIDDD\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "数字从小到大入栈，遇到 I 或结尾就全部弹出。",
+  "invariant": "一段连续下降必须倒排，分给它最小可用的一组数字能让首位最小。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "pattern = \"IIIDIDDD\"。数字从小到大入栈，遇到 I 或结尾就全部弹出。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "一段连续下降必须倒排，分给它最小可用的一组数字能让首位最小。第 5 步结束时，i = 3，string(out) = \"123\"，string(st) = \"4\"。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 \"123549876\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "pattern = \"DDD\" 时，答案为 \"4321\"。模式长度为 n 时结果有 n+1 位。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "数字从小到大入栈，遇到 I 或结尾就全部弹出。"
+  ],
+  "pitfalls": [
+    "模式长度为 n 时结果有 n+1 位。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "数字从小到大入栈，遇到 I 或结尾就全部弹出。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func constructSmallestNumberFromDiString(pattern string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func constructSmallestNumberFromDiString(pattern string) string {\n\ttrace(\"开始：数字从小到大入栈，遇到 I 或结尾就全部弹出。\", map[string]any{\"array\": strings.Split(pattern, \"\")})\n\tanswer := func() string {\n\t\tst, out := []byte{}, []byte{}\n\t\tfor i := 0; i <= len(pattern); i++ {\n\t\t\tst = append(st, byte(49+i))\n\t\t\tif i == len(pattern) || pattern[i] == 73 {\n\t\t\t\tfor len(st) > 0 {\n\t\t\t\t\tout = append(out, st[len(st)-1])\n\t\t\t\t\tst = st[:len(st)-1]\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，string(st) = %v，string(out) = %v\", i, string(st), string(out)), map[string]any{\"variables\": map[string]any{\"i\": i, \"string(st)\": string(st), \"string(out)\": string(out)}, \"array\": strings.Split(pattern, \"\")})\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：一段连续下降必须倒排，分给它最小可用的一组数字能让首位最小。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "constructSmallestNumberFromDiString",
+  "parameters": [
+    {
+      "name": "pattern",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "pattern": "IIIDIDDD"
+  },
+  "tests": [
+    {
+      "input": {
+        "pattern": "IIIDIDDD"
+      },
+      "expected": "123549876",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "pattern": "DDD"
+      },
+      "expected": "4321",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "pattern": "I"
+      },
+      "expected": "12",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "pattern": "DI"
+      },
+      "expected": "213",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "pattern": "ID"
+      },
+      "expected": "132",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 i 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "一段连续下降必须倒排，分给它最小可用的一组数字能让首位最小。前一步 i = 3，这一步 string(out) = \"12354\"，string(st) = \"\"，i = 4。"
+  }
+}

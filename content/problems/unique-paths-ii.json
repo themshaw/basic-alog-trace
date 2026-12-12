@@ -1,0 +1,165 @@
+{
+  "id": "unique-paths-ii",
+  "number": 63,
+  "title": "不同路径 II",
+  "englishTitle": "Unique Paths II",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1063,
+  "minutes": 30,
+  "description": "0表示可通行，1表示障碍。从左上角到右下角每步只能向右或向下，返回路径数量。",
+  "story": "每个路口收到从上面和左边来的路线；有障碍的格子不允许任何路线穿过。",
+  "intuition": "到达当前格子的最后一步只能来自上方或左方，两个来源没有重叠。",
+  "invariant": "处理一行时dp[j]更新前是上方路线数，dp[j-1]更新后是左方路线数。",
+  "walkthrough": [
+    {
+      "title": "初始化入口",
+      "text": "dp[0]=1，其余位置为0。"
+    },
+    {
+      "title": "遇障碍清零",
+      "text": "当前格子不能被到达。"
+    },
+    {
+      "title": "汇合两路",
+      "text": "无障碍时把左侧路线数加到原有上方路线数。"
+    }
+  ],
+  "hints": [
+    "dp[0]=1，其余位置为0。",
+    "到达当前格子的最后一步只能来自上方或左方，两个来源没有重叠。"
+  ],
+  "pitfalls": [
+    "障碍格不清零会让路线穿墙。",
+    "起点被障碍覆盖时答案也必须是0。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(n)",
+    "explanation": "扫描每个格子，复用一行状态。"
+  },
+  "constraints": [
+    "非空矩形网格，行列各不超过100",
+    "元素仅0或1；结果不超过32位整数"
+  ],
+  "functionName": "uniquePathsIi",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func uniquePathsIi(grid [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func uniquePathsIi(grid [][]int) int {\n\ttrace(\"开始：dp[0]=1，其余位置为0。\", map[string]any{\"matrix\": grid})\n\tanswer := solve(grid)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(grid [][]int) int {\n\tif len(grid) == 0 || len(grid[0]) == 0 {\n\t\treturn 0\n\t}\n\tdp := make([]int, len(grid[0]))\n\tdp[0] = 1\n\tfor i := range grid {\n\t\tfor j := range grid[i] {\n\t\t\tif grid[i][j] == 1 {\n\t\t\t\tdp[j] = 0\n\t\t\t} else if j > 0 {\n\t\t\t\tdp[j] += dp[j-1]\n\t\t\t}\n\t\t\ttrace(\"障碍格清零，空格汇合上方与左方路线\", map[string]any{\"matrix\": grid, \"cell\": []int{i, j}, \"auxiliary\": dp})\n\t\t}\n\t}\n\treturn dp[len(dp)-1]\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "grid": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "绕过中间障碍"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "起点封闭"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "已经到终点"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "仅一条路线"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "终点封闭"
+    }
+  ],
+  "quiz": {
+    "question": "理解「不同路径 II」时，哪条性质支撑这套解法？",
+    "options": [
+      "处理一行时dp[j]更新前是上方路线数，dp[j-1]更新后是左方路线数。",
+      "障碍格不清零会让路线穿墙。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "到达当前格子的最后一步只能来自上方或左方，两个来源没有重叠。 处理一行时dp[j]更新前是上方路线数，dp[j-1]更新后是左方路线数。"
+  }
+}

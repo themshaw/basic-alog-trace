@@ -1,0 +1,170 @@
+{
+  "id": "range-addition-ii",
+  "number": 598,
+  "title": "区间加法 II",
+  "englishTitle": "Range Addition II",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10598,
+  "description": "m 行 n 列矩阵原来全零。每次操作 [a,b] 给左上角 a 行 b 列都加一，1≤a≤m，1≤b≤n。执行 q 次后有多少格取最大值？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 m = 3，n = 3，ops = [[2,2],[3,3]] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "所有操作都包含左上角，因此只需数出所有被加区域的共同部分。",
+  "invariant": "若一个格子没有被某次操作覆盖，它的值就必然小于左上角。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "m = 3，n = 3，ops = [[2,2],[3,3]]。所有操作都包含左上角，因此只需数出所有被加区域的共同部分。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "若一个格子没有被某次操作覆盖，它的值就必然小于左上角。第 2 步结束时，m = 2，n = 2。先推算 m，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "m = 3，n = 3，ops = [] 时，答案为 9。没有操作时所有格子都是最大值，应初始化为整个矩阵。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "所有操作都包含左上角，因此只需数出所有被加区域的共同部分。"
+  ],
+  "pitfalls": [
+    "没有操作时所有格子都是最大值，应初始化为整个矩阵。"
+  ],
+  "complexity": {
+    "time": "O(q+1)",
+    "space": "O(1)",
+    "explanation": "所有操作都包含左上角，因此只需数出所有被加区域的共同部分。按这一路径，时间为 O(q+1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maxCount(m int, n int, ops [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maxCount(m int, n int, ops [][]int) int {\n\ttrace(\"开始：所有操作都包含左上角，因此只需数出所有被加区域的共同部分。\", map[string]any{\"matrix\": ops})\n\tanswer := func() int {\n\t\tfor _, op := range ops {\n\t\t\tm = min(m, op[0])\n\t\t\tn = min(n, op[1])\n\t\t\ttrace(fmt.Sprintf(\"m = %v，规模 = %v\", m, n), map[string]any{\"variables\": map[string]any{\"m\": m, \"n\": n}, \"matrix\": ops})\n\t\t}\n\t\treturn m * n\n\t}()\n\ttrace(\"完成：若一个格子没有被某次操作覆盖，它的值就必然小于左上角。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maxCount",
+  "parameters": [
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "ops",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "m": 3,
+    "n": 3,
+    "ops": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "m": 3,
+        "n": 3,
+        "ops": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "m": 3,
+        "n": 3,
+        "ops": []
+      },
+      "expected": 9,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "m": 2,
+        "n": 4,
+        "ops": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 1,
+        "ops": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "m": 4,
+        "n": 5,
+        "ops": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 m 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "若一个格子没有被某次操作覆盖，它的值就必然小于左上角。前一步 m = 2，这一步 n = 2，m = 2。"
+  }
+}

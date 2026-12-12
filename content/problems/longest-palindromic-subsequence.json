@@ -1,0 +1,106 @@
+{
+  "id": "longest-palindromic-subsequence",
+  "number": 516,
+  "title": "最长回文子序列",
+  "englishTitle": "Longest Palindromic Subsequence",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1516,
+  "minutes": 30,
+  "description": "可删除任意字符但保持剩余字符的相对顺序，求最长回文子序列长度。",
+  "story": "一段文字的两端相同就可以共同包住内部答案；不同就必须至少舍弃一端。",
+  "intuition": "区间状态dp[l][r]依赖更短区间，因此从短区间向长区间填表。",
+  "invariant": "填dp[l][r]时，它依赖的内部和两侧子区间已经完成。",
+  "walkthrough": [
+    {
+      "title": "单字符起步",
+      "text": "dp[i][i]=1。"
+    },
+    {
+      "title": "两端相同",
+      "text": "把两端计入，取内部长度加2。"
+    },
+    {
+      "title": "两端不同",
+      "text": "在舍左或舍右的方案中取最大。"
+    }
+  ],
+  "hints": [
+    "dp[i][i]=1。",
+    "区间状态dp[l][r]依赖更短区间，因此从短区间向长区间填表。"
+  ],
+  "pitfalls": [
+    "子序列不要求连续，不能用最长回文子串替代。",
+    "填表顺序不对会读到尚未求出的区间。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "explanation": "有O(n²)区间，每个区间常数次转移。"
+  },
+  "constraints": [
+    "0≤ASCII字符串长度≤500"
+  ],
+  "functionName": "longestPalindromicSubsequence",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func longestPalindromicSubsequence(s string) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func longestPalindromicSubsequence(s string) int {\n\ttrace(\"开始：dp[i][i]=1。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) int {\n\tn := len(s)\n\tif n == 0 {\n\t\treturn 0\n\t}\n\tdp := make([][]int, n)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n)\n\t}\n\tfor l := n - 1; l >= 0; l-- {\n\t\tdp[l][l] = 1\n\t\tfor r := l + 1; r < n; r++ {\n\t\t\tif s[l] == s[r] {\n\t\t\t\tdp[l][r] = dp[l+1][r-1] + 2\n\t\t\t} else {\n\t\t\t\tdp[l][r] = max(dp[l+1][r], dp[l][r-1])\n\t\t\t}\n\t\t\ttrace(\"比较两端字符，利用已完成的更短区间\", map[string]any{\"matrix\": dp, \"cell\": []int{l, r}, \"variables\": map[string]any{\"左端\": l, \"右端\": r}})\n\t\t}\n\t}\n\treturn dp[0][n-1]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": "bbbab"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "bbbab"
+      },
+      "expected": 4,
+      "name": "可以跳字符"
+    },
+    {
+      "input": {
+        "s": "cbbd"
+      },
+      "expected": 2,
+      "name": "中间一对"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "name": "单字符"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": 0,
+      "name": "空字符串"
+    },
+    {
+      "input": {
+        "s": "abcba"
+      },
+      "expected": 5,
+      "name": "整体回文"
+    }
+  ],
+  "quiz": {
+    "question": "理解「最长回文子序列」时，哪条性质支撑这套解法？",
+    "options": [
+      "填dp[l][r]时，它依赖的内部和两侧子区间已经完成。",
+      "子序列不要求连续，不能用最长回文子串替代。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "区间状态dp[l][r]依赖更短区间，因此从短区间向长区间填表。 填dp[l][r]时，它依赖的内部和两侧子区间已经完成。"
+  }
+}

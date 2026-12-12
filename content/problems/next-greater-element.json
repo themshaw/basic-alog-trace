@@ -1,0 +1,147 @@
+{
+  "id": "next-greater-element",
+  "number": 496,
+  "title": "下一个更大元素 I",
+  "englishTitle": "Next Greater Element I",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 112,
+  "minutes": 15,
+  "description": "nums1 是 nums2 的值子集，两边各自无重复。对 nums1 每个值，返回它在 nums2 中右侧遇到的第一个更大值，没有则返回-1。",
+  "constraints": [
+    "nums2 元素互异；nums1 元素互异且均在nums2中；均可为空",
+    "nums1 的元素/节点数不超过 1000；nums2 的元素/节点数不超过 1000"
+  ],
+  "story": "一队待回复的人等右边第一个更高的人出现，新来高个子可以一次回复栈顶多个矮个子。",
+  "intuition": "单调递减栈保存尚未找到更大值的元素。新值比栈顶大就成为它的第一个更大值。",
+  "invariant": "栈内值从底到顶递减，且每个值在已扫描右侧都未遇到更大值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 扫描大数组",
+      "text": "用栈保存待回答元素。"
+    },
+    {
+      "title": "第2步 · 解决较小栈顶",
+      "text": "当前值大于栈顶时弹出，并登记答案。"
+    },
+    {
+      "title": "第3步 · 按小数组读取",
+      "text": "字典不存在的值返回-1。"
+    }
+  ],
+  "hints": [
+    "用栈保存待回答元素。",
+    "单调递减栈保存尚未找到更大值的元素。新值比栈顶大就成为它的第一个更大值。"
+  ],
+  "pitfalls": [
+    "需要右侧第一个更大，不是右侧最大。",
+    "通过值做字典键依赖nums2无重复。"
+  ],
+  "quiz": {
+    "question": "当前值为何是被弹元素的第一个更大值？",
+    "options": [
+      "当前值是数组最大值",
+      "弹栈元素与当前值必须相邻",
+      "它一直留在栈中，说明之前没有更大值出现"
+    ],
+    "answer": 2,
+    "explanation": "若此前已有更大值，该元素当时就会被弹出并回答。"
+  },
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n)",
+    "explanation": "每个nums2元素入栈出栈各至多一次，再回答m项。"
+  },
+  "functionName": "nextGreaterElement",
+  "parameters": [
+    {
+      "name": "nums1",
+      "goType": "[]int"
+    },
+    {
+      "name": "nums2",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func nextGreaterElement(nums1 []int, nums2 []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func nextGreaterElement(nums1 []int, nums2 []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums1})\n\tstack := []int{}\n\tnext := map[int]int{}\n\tfor i := range nums2 {\n\t\tx := nums2[i]\n\n\t\tfor len(stack) > 0 && stack[len(stack)-1] < x {\n\t\t\tvalue := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tnext[value] = x\n\t\t\ttrace(\"当前值回答一个等待中的较小值\", map[string]any{\"array\": nums2, \"stack\": stack, \"active\": []int{i}, \"variables\": map[string]any{\"waitingValue\": value, \"nextGreater\": x}})\n\t\t}\n\t\tstack = append(stack, x)\n\t\ttrace(\"当前值进入递减等待栈\", map[string]any{\"array\": nums2, \"stack\": stack, \"active\": []int{i}})\n\t}\n\tout := make([]int, len(nums1))\n\tfor i := range nums1 {\n\t\tx := nums1[i]\n\t\tif v, ok := next[x]; ok {\n\t\t\tout[i] = v\n\t\t} else {\n\t\t\tout[i] = -1\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "nums1": [
+      4,
+      1,
+      2
+    ],
+    "nums2": [
+      1,
+      3,
+      4,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums1": [
+          4,
+          1,
+          2
+        ],
+        "nums2": [
+          1,
+          3,
+          4,
+          2
+        ]
+      },
+      "expected": [
+        -1,
+        3,
+        -1
+      ],
+      "name": "按查询顺序"
+    },
+    {
+      "input": {
+        "nums1": [],
+        "nums2": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums1": [
+          2
+        ],
+        "nums2": [
+          2
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "无右侧"
+    },
+    {
+      "input": {
+        "nums1": [
+          1,
+          3
+        ],
+        "nums2": [
+          1,
+          3,
+          5
+        ]
+      },
+      "expected": [
+        3,
+        5
+      ],
+      "name": "首个更大"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "reverse-nodes-in-k-group",
+  "number": 25,
+  "title": "K 个一组翻转链表",
+  "englishTitle": "Reverse Nodes in k-Group",
+  "topic": "linked-list",
+  "difficulty": "hard",
+  "order": 525,
+  "minutes": 55,
+  "description": "每连续 k 个节点翻转连接；最后不足 k 个的部分原样保留。k为正整数，不能仅交换值。",
+  "constraints": [
+    "1 ≤ k ≤ 1000；链表无环。"
+  ],
+  "story": "每三节车厢一起调转，最后剩两节时原封不动。",
+  "intuition": "先确定这一组足够长，再以组后继为终点反转，避免回滚。",
+  "invariant": "已经完成的前缀连接正确，待处理后缀仍保持原顺序。",
+  "walkthrough": [
+    {
+      "title": "探测组尾",
+      "text": "从组前节点向后走k步，不足则结束。"
+    },
+    {
+      "title": "局部反转",
+      "text": "把组后继记为终点，逐节点改Next。"
+    },
+    {
+      "title": "拼回整链",
+      "text": "前驱接新组头，旧组头成为下一组的前驱。"
+    }
+  ],
+  "hints": [
+    "从组前节点向后走k步，不足则结束。",
+    "把组后继记为终点，逐节点改Next。"
+  ],
+  "pitfalls": [
+    "没有预先检查长度就反转，会错误处理短尾。",
+    "重接后仍要保留旧组头作为新组尾。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每组只探测和翻转常数次；算法本身O(1)辅助空间。动画额外保存O(n)节点身份用于稳定展示，不计入算法辅助空间。"
+  },
+  "functionName": "exercise25",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise25(head *ListNode, k int) *ListNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise25(head *ListNode, k int) *ListNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head, k)\n\ttrace(\"汇总结果\", map[string]any{\"result\": listView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode, k int) *ListNode {\n\tids := chainIDs(head)\n\t_ = ids\n\ttrace(\"先固定节点身份，后续只改Next\", chainState(ids, map[string]*ListNode{\"head\": head}))\n\tdummy := &ListNode{Next: head}\n\tpre := dummy\n\tfor {\n\t\tend := pre\n\t\tfor i := 0; i < k && end != nil; i++ {\n\t\t\tend = end.Next\n\t\t}\n\t\tif end == nil {\n\t\t\tbreak\n\t\t}\n\t\tafter := end.Next\n\t\tstart := pre.Next\n\t\tprev, cur := after, start\n\t\tfor cur != after {\n\t\t\tnext := cur.Next\n\t\t\tcur.Next = prev\n\t\t\tprev = cur\n\t\t\tcur = next\n\t\t}\n\t\tpre.Next = end\n\t\tpre = start\n\t\ttrace(\"完整一组已经调转并接回\", chainState(ids, map[string]*ListNode{\"head\": dummy.Next, \"groupTail\": start}))\n\t}\n\treturn dummy.Next\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 2
+      },
+      "expected": [
+        2,
+        1,
+        4,
+        3,
+        5
+      ],
+      "name": "尾部不足一组"
+    },
+    {
+      "input": {
+        "head": [],
+        "k": 3
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "head": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": [
+        1
+      ],
+      "name": "一组一个"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ],
+        "k": 3
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "不足首组"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "k": 3
+      },
+      "expected": [
+        3,
+        2,
+        1,
+        6,
+        5,
+        4
+      ],
+      "name": "完整两组"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "没有预先检查长度就反转，会错误处理短尾。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "已经完成的前缀连接正确，待处理后缀仍保持原顺序。"
+    ],
+    "answer": 2,
+    "explanation": "先确定这一组足够长，再以组后继为终点反转，避免回滚。 已经完成的前缀连接正确，待处理后缀仍保持原顺序。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "reformat-phone-number",
+  "number": 1694,
+  "title": "重新格式化电话号码",
+  "englishTitle": "Reformat Phone Number",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11694,
+  "description": "去掉号码中的空格和短横线，剩下至少两位数字。每组三位，末尾允许两位，若只剩四位则拆成两个两位组，用短横线连接。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 number = \"12-345 67\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先清洗字符，超过四位时再切前三位。",
+  "invariant": "每次取走三位后都不会剩下孤立的一位。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "number = \"12-345 67\"。先清洗字符，超过四位时再切前三位。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "每次取走三位后都不会剩下孤立的一位。从输入开始，先看第一轮要处理什么。先推算 len(s)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 \"123-45-67\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "number = \"12\" 时，答案为 \"12\"。只剩四位不要再按三位切。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先清洗字符，超过四位时再切前三位。"
+  ],
+  "pitfalls": [
+    "只剩四位不要再按三位切。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先清洗字符，超过四位时再切前三位。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func reformatPhoneNumber(number string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func reformatPhoneNumber(number string) string {\n\ttrace(\"开始：先清洗字符，超过四位时再切前三位。\", map[string]any{\"array\": strings.Split(number, \"\")})\n\tanswer := func() string {\n\t\ts := strings.NewReplacer(\" \", \"\", \"-\", \"\").Replace(number)\n\t\tparts := []string{}\n\t\tfor len(s) > 4 {\n\t\t\tparts = append(parts, s[:3])\n\t\t\ts = s[3:]\n\t\t\ttrace(fmt.Sprintf(\"len(s) = %v，parts = %v\", len(s), parts), map[string]any{\"variables\": map[string]any{\"len(s)\": len(s), \"parts\": parts}, \"array\": strings.Split(number, \"\")})\n\t\t}\n\t\tif len(s) == 4 {\n\t\t\tparts = append(parts, s[:2])\n\t\t\ts = s[2:]\n\t\t}\n\t\tparts = append(parts, s)\n\t\treturn strings.Join(parts, \"-\")\n\t}()\n\ttrace(\"完成：每次取走三位后都不会剩下孤立的一位。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "reformatPhoneNumber",
+  "parameters": [
+    {
+      "name": "number",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "number": "12-345 67"
+  },
+  "tests": [
+    {
+      "input": {
+        "number": "12-345 67"
+      },
+      "expected": "123-45-67",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "number": "12"
+      },
+      "expected": "12",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "number": "123"
+      },
+      "expected": "123",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "number": "1234"
+      },
+      "expected": "12-34",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "number": "1 234-56"
+      },
+      "expected": "123-456",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 len(s) 的值是多少？",
+    "options": [
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "每次取走三位后都不会剩下孤立的一位。这一步 parts = [\"123\"]，len(s) = 4。"
+  }
+}

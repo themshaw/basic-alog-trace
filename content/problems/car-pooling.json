@@ -1,0 +1,175 @@
+{
+  "id": "car-pooling",
+  "number": 1094,
+  "title": "拼车",
+  "englishTitle": "Car Pooling",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11094,
+  "description": "行程 [人数,上车站,下车站] 沿同一方向，站号 0 至 U=1000，上车站小于下车站。同站先下后上，车能否全程不超载？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 trips = [[2,1,5],[3,3,7]]，capacity = 4 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "按站点记录人数净变化，上车加人，下车减人，从小到大累加还原乘车人数。",
+  "invariant": "某站累计值包含在该站上车的乘客，排除在该站下车的乘客，刚好是驶离该站的载客量。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "trips = [[2,1,5],[3,3,7]]，capacity = 4。按站点记录人数净变化，上车加人，下车减人，从小到大累加还原乘车人数。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "某站累计值包含在该站上车的乘客，排除在该站下车的乘客，刚好是驶离该站的载客量。第 4 步结束时，j = 1，load = 2，x = 2。先推算 load，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 false。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "trips = [[2,1,5],[3,3,7]]，capacity = 5 时，答案为 true。下车变化直接写在下车站，不要延后一站。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "按站点记录人数净变化，上车加人，下车减人，从小到大累加还原乘车人数。"
+  ],
+  "pitfalls": [
+    "下车变化直接写在下车站，不要延后一站。"
+  ],
+  "complexity": {
+    "time": "O(n+U)",
+    "space": "O(U)",
+    "explanation": "按站点记录人数净变化，上车加人，下车减人，从小到大累加还原乘车人数。按这一路径，时间为 O(n+U)，辅助空间为 O(U)。"
+  },
+  "starterCode": "func carPooling(trips [][]int, capacity int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func carPooling(trips [][]int, capacity int) bool {\n\ttrace(\"开始：按站点记录人数净变化，上车加人，下车减人，从小到大累加还原乘车人数。\", map[string]any{\"matrix\": trips})\n\tanswer := func() bool {\n\t\tvar diff [1001]int\n\t\tfor _, t := range trips {\n\t\t\ta, b, c := t[0], t[1], t[2]\n\t\t\tdiff[b] += a\n\t\t\tdiff[c] -= a\n\t\t\ttrace(fmt.Sprintf(\"a = %v，b = %v，c = %v\", a, b, c), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b, \"c\": c}, \"matrix\": trips})\n\t\t}\n\t\tload := 0\n\t\tfor j := range diff {\n\t\t\tx := diff[j]\n\t\t\tif x == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tload += x\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，当前值 = %v，load = %v\", j, x, load), map[string]any{\"variables\": map[string]any{\"j\": j, \"x\": x, \"load\": load}, \"matrix\": trips})\n\t\t\tif load > capacity {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：某站累计值包含在该站上车的乘客，排除在该站下车的乘客，刚好是驶离该站的载客量。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "carPooling",
+  "parameters": [
+    {
+      "name": "trips",
+      "goType": "[][]int"
+    },
+    {
+      "name": "capacity",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "trips": [
+      [
+        2,
+        1,
+        5
+      ],
+      [
+        3,
+        3,
+        7
+      ]
+    ],
+    "capacity": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "trips": [
+          [
+            2,
+            1,
+            5
+          ],
+          [
+            3,
+            3,
+            7
+          ]
+        ],
+        "capacity": 4
+      },
+      "expected": false,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "trips": [
+          [
+            2,
+            1,
+            5
+          ],
+          [
+            3,
+            3,
+            7
+          ]
+        ],
+        "capacity": 5
+      },
+      "expected": true,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "trips": [
+          [
+            2,
+            1,
+            5
+          ],
+          [
+            3,
+            5,
+            7
+          ]
+        ],
+        "capacity": 3
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "trips": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "capacity": 1
+      },
+      "expected": true,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "trips": [
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "capacity": 1
+      },
+      "expected": false,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 load 的值是多少？",
+    "options": [
+      "6",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "某站累计值包含在该站上车的乘客，排除在该站下车的乘客，刚好是驶离该站的载客量。前一步 load = 2，这一步 j = 3，x = 3，load = 5。"
+  }
+}

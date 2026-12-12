@@ -1,0 +1,106 @@
+{
+  "id": "monotone-increasing-digits",
+  "number": 738,
+  "title": "单调递增的数字",
+  "englishTitle": "Monotone Increasing Digits",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1738,
+  "minutes": 30,
+  "description": "返回不大于n的最大整数，且从左到右每一位数字非递减。这里“单调递增”允许相等数字。",
+  "story": "一串数字从左到右不能下坡。某位太大时让它退一格，后面全部填9，就能尽量接近原数。",
+  "intuition": "从右往左找下降点，前一位减1可能继续向左传播；标记最早需要填9的位置。",
+  "invariant": "扫描到某位时，右侧需要调整的后缀已被记录，减小更高位后后缀可全部取9。",
+  "walkthrough": [
+    {
+      "title": "转成数字字符",
+      "text": "便于逐位比较。"
+    },
+    {
+      "title": "从右向左修复下降",
+      "text": "前位大于后位就前位减1并标记后缀。"
+    },
+    {
+      "title": "后缀统一填9",
+      "text": "得到约束下尽可能大的值。"
+    }
+  ],
+  "hints": [
+    "便于逐位比较。",
+    "从右往左找下降点，前一位减1可能继续向左传播；标记最早需要填9的位置。"
+  ],
+  "pitfalls": [
+    "只从左往右修复一次，会漏掉332变成329后仍有下降。",
+    "把后缀填成前位而非9，会丢失可获得的更大数字。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(log n)",
+    "explanation": "十进制位数为O(log n)，扫描和构造均线性于位数。"
+  },
+  "constraints": [
+    "0≤n≤1000000000"
+  ],
+  "functionName": "monotoneIncreasingDigits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func monotoneIncreasingDigits(n int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func monotoneIncreasingDigits(n int) int {\n\ttrace(\"开始：便于逐位比较。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := solve(n)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(n int) int {\n\tdigits := []byte(strconv.Itoa(n))\n\tmark := len(digits)\n\tfor i := len(digits) - 1; i > 0; i-- {\n\t\tif digits[i-1] > digits[i] {\n\t\t\tdigits[i-1]--\n\t\t\tmark = i\n\t\t}\n\t\ttrace(\"从右向左传播借位，记录可以最大化为9的后缀\", map[string]any{\"array\": strings.Split(string(digits), \"\"), \"active\": []int{i - 1, i}, \"variables\": map[string]any{\"填9起点\": mark}})\n\t}\n\tfor i := mark; i < len(digits); i++ {\n\t\tdigits[i] = '9'\n\t}\n\tvalue, _ := strconv.Atoi(string(digits))\n\treturn value\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 332
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 332
+      },
+      "expected": 299,
+      "name": "连锁借位"
+    },
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 9,
+      "name": "两位变一位"
+    },
+    {
+      "input": {
+        "n": 1234
+      },
+      "expected": 1234,
+      "name": "已满足"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 0,
+      "name": "零"
+    },
+    {
+      "input": {
+        "n": 1000
+      },
+      "expected": 999,
+      "name": "多位归九"
+    }
+  ],
+  "quiz": {
+    "question": "理解「单调递增的数字」时，哪条性质支撑这套解法？",
+    "options": [
+      "扫描到某位时，右侧需要调整的后缀已被记录，减小更高位后后缀可全部取9。",
+      "只从左往右修复一次，会漏掉332变成329后仍有下降。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "从右往左找下降点，前一位减1可能继续向左传播；标记最早需要填9的位置。 扫描到某位时，右侧需要调整的后缀已被记录，减小更高位后后缀可全部取9。"
+  }
+}

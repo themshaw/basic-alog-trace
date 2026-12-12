@@ -1,0 +1,128 @@
+{
+  "id": "h-index",
+  "number": 274,
+  "title": "H 指数",
+  "englishTitle": "H-Index",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1274,
+  "minutes": 30,
+  "description": "给出每篇论文的非负引用次数。返回最大h，使至少h篇论文分别有至少h次引用。",
+  "story": "找一个能同时满足“人数不少于h、每人分数不少于h”的门槛。",
+  "intuition": "h最多是论文数量n，把超过n的引用归入n桶，再从高门槛向下累加。",
+  "invariant": "累计total表示引用次数不少于当前h的论文数量。",
+  "walkthrough": [
+    {
+      "title": "按上限分桶",
+      "text": "把引用计数放到min(c,n)的桶。"
+    },
+    {
+      "title": "降序累计",
+      "text": "从n到0累加满足门槛的论文数。"
+    },
+    {
+      "title": "首次达标",
+      "text": "total>=h时该h就是最大值。"
+    }
+  ],
+  "pitfalls": [
+    "h不是最大引用次数，而是篇数和引用门槛的共同值。"
+  ],
+  "hints": [
+    "把引用计数放到min(c,n)的桶。",
+    "h最多是论文数量n，把超过n的引用归入n桶，再从高门槛向下累加。"
+  ],
+  "quiz": {
+    "question": "为什么超过n的引用都可归到n桶？",
+    "options": [
+      "这些论文不需要计数",
+      "引用次数不能超过n",
+      "h不可能超过论文总数n"
+    ],
+    "answer": 2,
+    "explanation": "h不可能超过论文总数n。累计total表示引用次数不少于当前h的论文数量。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "建立n+1桶并扫描一次，不依赖最大引用值。"
+  },
+  "constraints": [
+    "citations长度0到10000，每个引用次数0到1000000。"
+  ],
+  "functionName": "hIndex",
+  "parameters": [
+    {
+      "name": "citations",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func hIndex(citations []int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func hIndex(citations []int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": citations})\n\tanswer := func() int {\n\t\tn := len(citations)\n\t\tbucket := make([]int, n+1)\n\t\tfor _, c := range citations {\n\t\t\tbucket[min(c, n)]++\n\t\t}\n\t\ttotal := 0\n\t\tfor h := n; h >= 0; h-- {\n\t\t\ttotal += bucket[h]\n\n\t\t\ttrace(\"降低引用门槛，累计达标论文数\", map[string]any{\"array\": bucket, \"active\": []int{h}, \"variables\": map[string]any{\"threshold\": h, \"papers\": total}})\n\n\t\t\tif total >= h {\n\t\t\t\treturn h\n\t\t\t}\n\t\t}\n\t\treturn 0\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "citations": [
+      3,
+      0,
+      6,
+      1,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "name": "经典交叉门槛",
+      "input": {
+        "citations": [
+          3,
+          0,
+          6,
+          1,
+          5
+        ]
+      },
+      "expected": 3
+    },
+    {
+      "name": "只够一篇",
+      "input": {
+        "citations": [
+          1,
+          3,
+          1
+        ]
+      },
+      "expected": 1
+    },
+    {
+      "name": "无论文",
+      "input": {
+        "citations": []
+      },
+      "expected": 0
+    },
+    {
+      "name": "全部零",
+      "input": {
+        "citations": [
+          0,
+          0
+        ]
+      },
+      "expected": 0
+    },
+    {
+      "name": "引用超过篇数",
+      "input": {
+        "citations": [
+          100,
+          100,
+          100
+        ]
+      },
+      "expected": 3
+    }
+  ]
+}

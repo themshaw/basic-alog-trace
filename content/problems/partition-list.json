@@ -1,0 +1,158 @@
+{
+  "id": "partition-list",
+  "number": 86,
+  "title": "分隔链表",
+  "englishTitle": "Partition List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 586,
+  "minutes": 40,
+  "description": "小于x的节点排在前面，其余排在后面，两组内部保持原始相对顺序。",
+  "constraints": [
+    "小于x的节点排在前面，其余排在后面，两组内部保持原始相对顺序。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "两个检票口分别接收小号和大号，最后把两队首尾接起来。",
+  "intuition": "两个尾指针保证只追加不插队，从而稳定。",
+  "invariant": "两条临时链分别包含所有已扫描的小值节点和其余节点，顺序不变。",
+  "walkthrough": [
+    {
+      "title": "准备双链",
+      "text": "各用哨兵和尾指针。"
+    },
+    {
+      "title": "逐个追加",
+      "text": "保存next后断开旧Next，按值追加。"
+    },
+    {
+      "title": "接合",
+      "text": "小链尾接大链头，返回小链哨兵后继。"
+    }
+  ],
+  "hints": [
+    "各用哨兵和尾指针。",
+    "保存next后断开旧Next，按值追加。"
+  ],
+  "pitfalls": [
+    "直接头插会逆转组内顺序。",
+    "不切断旧Next可能留下错误环。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "节点原地重新连接，只增加两个哨兵。"
+  },
+  "functionName": "exercise86",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "x",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise86(head *ListNode, x int) *ListNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise86(head *ListNode, x int) *ListNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head, x)\n\ttrace(\"汇总结果\", map[string]any{\"result\": listView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode, x int) *ListNode {\n\ta, b := &ListNode{}, &ListNode{}\n\tat, bt := a, b\n\tfor head != nil {\n\t\tnext := head.Next\n\t\thead.Next = nil\n\t\tif head.Val < x {\n\t\t\tat.Next = head\n\t\t\tat = head\n\t\t} else {\n\t\t\tbt.Next = head\n\t\t\tbt = head\n\t\t}\n\t\thead = next\n\t\ttrace(\"按分界追加到两条稳定队列\", map[string]any{\"array\": listView(a.Next), \"auxiliary\": listView(b.Next), \"variables\": map[string]any{\"pivot\": x}})\n\t}\n\tat.Next = b.Next\n\treturn a.Next\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      4,
+      3,
+      2,
+      5,
+      2
+    ],
+    "x": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          4,
+          3,
+          2,
+          5,
+          2
+        ],
+        "x": 3
+      },
+      "expected": [
+        1,
+        2,
+        2,
+        4,
+        3,
+        5
+      ],
+      "name": "稳定分两组"
+    },
+    {
+      "input": {
+        "head": [],
+        "x": 2
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "head": [
+          3,
+          4
+        ],
+        "x": 2
+      },
+      "expected": [
+        3,
+        4
+      ],
+      "name": "全在大组"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ],
+        "x": 4
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "全在小组"
+    },
+    {
+      "input": {
+        "head": [
+          2,
+          1,
+          2
+        ],
+        "x": 2
+      },
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "name": "等于分界"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "两条临时链分别包含所有已扫描的小值节点和其余节点，顺序不变。",
+      "直接头插会逆转组内顺序。"
+    ],
+    "answer": 1,
+    "explanation": "两个尾指针保证只追加不插队，从而稳定。 两条临时链分别包含所有已扫描的小值节点和其余节点，顺序不变。"
+  }
+}

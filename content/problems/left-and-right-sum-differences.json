@@ -1,0 +1,152 @@
+{
+  "id": "left-and-right-sum-differences",
+  "number": 2574,
+  "title": "左右元素和的差值",
+  "englishTitle": "Left and Right Sum Differences",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12574,
+  "description": "对每个位置，返回它左侧之和与右侧之和的绝对差，均不包含自身。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [10,4,8,3] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "先求总和，扫描时从右侧扣除当前值，用完再加到左侧。",
+  "invariant": "计算差值的瞬间，左边只含过去，右边只含未来。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [10,4,8,3]。先求总和，扫描时从右侧扣除当前值，用完再加到左侧。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "计算差值的瞬间，左边只含过去，右边只含未来。第 3 步结束时，ans = [15,1]，i = 1，l = 10，r = 11。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [15,1,11,22]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1] 时，答案为 [0]。在计算之前不要把当前值放进左边。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "先求总和，扫描时从右侧扣除当前值，用完再加到左侧。"
+  ],
+  "pitfalls": [
+    "在计算之前不要把当前值放进左边。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先求总和，扫描时从右侧扣除当前值，用完再加到左侧。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func leftAndRightSumDifferences(nums []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func leftAndRightSumDifferences(nums []int) []int {\n\ttrace(\"开始：先求总和，扫描时从右侧扣除当前值，用完再加到左侧。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tl, r := 0, 0\n\t\tfor _, x := range nums {\n\t\t\tr += x\n\t\t}\n\t\tans := []int{}\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tr -= x\n\t\t\tans = append(ans, max(l-r, r-l))\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，右界 = %v\", i, l, r), map[string]any{\"variables\": map[string]any{\"i\": i, \"l\": l, \"r\": r, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t\tl += x\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：计算差值的瞬间，左边只含过去，右边只含未来。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "leftAndRightSumDifferences",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      10,
+      4,
+      8,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          10,
+          4,
+          8,
+          3
+        ]
+      },
+      "expected": [
+        15,
+        1,
+        11,
+        22
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          3
+        ]
+      },
+      "expected": [
+        3,
+        3
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4,
+          2
+        ]
+      },
+      "expected": [
+        6,
+        0,
+        6
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        9,
+        6,
+        1,
+        6
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 r 的值是多少？",
+    "options": [
+      "3",
+      "11",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "计算差值的瞬间，左边只含过去，右边只含未来。前一步 r = 11，这一步 ans = [15,1,11]，i = 2，l = 14，r = 3。"
+  }
+}

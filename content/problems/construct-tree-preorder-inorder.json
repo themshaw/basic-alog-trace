@@ -1,0 +1,181 @@
+{
+  "id": "construct-tree-preorder-inorder",
+  "number": 105,
+  "title": "从前序与中序构造二叉树",
+  "englishTitle": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 605,
+  "minutes": 40,
+  "description": "两份遍历来自同一棵二叉树且节点值互异，构造并返回树。前序是根、左、右；中序是左、根、右。",
+  "constraints": [
+    "两数组等长、值互异，保证是同一棵有效二叉树的遍历。"
+  ],
+  "story": "先从一份清单找到本部门负责人，再用另一份座位表把左组与右组分开。",
+  "intuition": "中序中根的位置决定子树节点范围，另一遍历给出每个范围的根。",
+  "invariant": "build(lo,hi)只创建中序半开区间[lo,hi)内的节点，遍历游标按根的顺序推进。",
+  "walkthrough": [
+    {
+      "title": "建立索引",
+      "text": "把中序值映射到下标，避免反复线性搜索。"
+    },
+    {
+      "title": "确定当前根",
+      "text": "从前序头部取根。"
+    },
+    {
+      "title": "按顺序递归",
+      "text": "前序先左后右。"
+    }
+  ],
+  "hints": [
+    "把中序值映射到下标，避免反复线性搜索。",
+    "从前序头部取根。"
+  ],
+  "pitfalls": [
+    "重复值会使中序定位不唯一，本题明确互异。",
+    "左右边界必须用中序下标。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "索引表O(n)，递归栈最坏O(n)。"
+  },
+  "functionName": "exercise105",
+  "parameters": [
+    {
+      "name": "preorder",
+      "goType": "[]int"
+    },
+    {
+      "name": "inorder",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise105(preorder []int, inorder []int) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise105(preorder []int, inorder []int) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": preorder})\n\tanswer := solve(preorder, inorder)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(preorder []int, inorder []int) *TreeNode {\n\twhere := map[int]int{}\n\tfor i, v := range inorder {\n\t\twhere[v] = i\n\t}\n\tnext := 0\n\tvar build func(int, int) *TreeNode\n\tbuild = func(lo, hi int) *TreeNode {\n\t\tif lo >= hi {\n\t\t\treturn nil\n\t\t}\n\t\tv := preorder[next]\n\t\tnext++\n\t\tmid := where[v]\n\t\tn := &TreeNode{Val: v}\n\t\ttrace(\"前序先确定根，中序切分左右范围\", map[string]any{\"array\": inorder, \"pointers\": map[string]int{\"rootIndex\": mid}, \"variables\": map[string]any{\"root\": v, \"left\": lo, \"right\": hi - 1}})\n\t\tn.Left = build(lo, mid)\n\t\tn.Right = build(mid+1, hi)\n\t\treturn n\n\t}\n\treturn build(0, len(inorder))\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "preorder": [
+      3,
+      9,
+      20,
+      15,
+      7
+    ],
+    "inorder": [
+      9,
+      3,
+      15,
+      20,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "preorder": [
+          3,
+          9,
+          20,
+          15,
+          7
+        ],
+        "inorder": [
+          9,
+          3,
+          15,
+          20,
+          7
+        ]
+      },
+      "expected": [
+        3,
+        9,
+        20,
+        null,
+        null,
+        15,
+        7
+      ],
+      "name": "左右子树"
+    },
+    {
+      "input": {
+        "preorder": [],
+        "inorder": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "preorder": [
+          1
+        ],
+        "inorder": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "preorder": [
+          1,
+          2,
+          3
+        ],
+        "inorder": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        null,
+        3
+      ],
+      "name": "左链"
+    },
+    {
+      "input": {
+        "preorder": [
+          1,
+          2,
+          3
+        ],
+        "inorder": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        null,
+        2,
+        null,
+        3
+      ],
+      "name": "右链"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "build(lo,hi)只创建中序半开区间[lo,hi)内的节点，遍历游标按根的顺序推进。",
+      "重复值会使中序定位不唯一，本题明确互异。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "中序中根的位置决定子树节点范围，另一遍历给出每个范围的根。 build(lo,hi)只创建中序半开区间[lo,hi)内的节点，遍历游标按根的顺序推进。"
+  }
+}

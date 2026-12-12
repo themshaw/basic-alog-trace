@@ -1,0 +1,134 @@
+{
+  "id": "search-insert",
+  "number": 35,
+  "title": "搜索插入位置",
+  "englishTitle": "Search Insert Position",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "order": 4,
+  "minutes": 15,
+  "description": "在严格递增数组中，返回 target 已有的下标；如果不存在，返回插入后仍保持递增的下标。结果可以等于数组长度。",
+  "constraints": [
+    "nums 严格递增，允许为空",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "给按身高排队的人找站位，要找第一位不比新人矮的人。",
+  "intuition": "把问题统一为找第一个大于等于 target 的位置，存在与插入就不必分开讨论。",
+  "invariant": "[0,left) 都小于 target；[right,n) 都大于等于 target。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 使用半开区间",
+      "text": "候选是 [left,right)，初始 right=n。"
+    },
+    {
+      "title": "第2步 · 收缩边界",
+      "text": "中点较小就丢弃它及左侧；否则中点仍可能是第一个，保留到右边界。"
+    },
+    {
+      "title": "第3步 · 读取位置",
+      "text": "left==right 时，两种区域的分界就是插入点。"
+    }
+  ],
+  "hints": [
+    "候选是 [left,right)，初始 right=n。",
+    "把问题统一为找第一个大于等于 target 的位置，存在与插入就不必分开讨论。"
+  ],
+  "pitfalls": [
+    "这里 right 是不包含的边界，不能套用闭区间的 right=mid-1。",
+    "答案 n 是合法插入位置，不能据此访问 nums[n]。"
+  ],
+  "quiz": {
+    "question": "所有元素都小于 target 时返回什么？",
+    "options": [
+      "len(nums)-1",
+      "len(nums)",
+      "-1"
+    ],
+    "answer": 1,
+    "explanation": "新元素需要追加到末尾，插入下标等于原长度。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "每轮缩小候选区间，边界数量固定。"
+  },
+  "functionName": "searchInsert",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func searchInsert(nums []int, target int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func searchInsert(nums []int, target int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tleft, right := 0, len(nums)\n\tfor left < right {\n\t\tmid := left + (right-left)/2\n\t\tif nums[mid] < target {\n\t\t\tleft = mid + 1\n\t\t} else {\n\t\t\tright = mid\n\t\t}\n\t\ttrace(\"保留第一个不小于目标的位置\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right, \"mid\": mid}, \"variables\": map[string]any{\"target\": target}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": left})\n\treturn left\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      4,
+      8
+    ],
+    "target": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          4,
+          8
+        ],
+        "target": 5
+      },
+      "expected": 2,
+      "name": "插在中间"
+    },
+    {
+      "input": {
+        "nums": [],
+        "target": 3
+      },
+      "expected": 0,
+      "name": "空数组"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          6
+        ],
+        "target": 9
+      },
+      "expected": 2,
+      "name": "追加"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          6
+        ],
+        "target": 1
+      },
+      "expected": 0,
+      "name": "最前"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          6
+        ],
+        "target": 6
+      },
+      "expected": 1,
+      "name": "已有值"
+    }
+  ]
+}

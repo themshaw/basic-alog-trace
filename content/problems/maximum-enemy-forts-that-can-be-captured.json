@@ -1,0 +1,137 @@
+{
+  "id": "maximum-enemy-forts-that-can-be-captured",
+  "number": 2511,
+  "title": "最多可以摧毁的敌人城堡数目",
+  "englishTitle": "Maximum Enemy Forts That Can Be Captured",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12511,
+  "description": "数组用 1 表示我方城堡，-1 表示空地，0 表示敌堡。可由我方城堡直达空地，途中只能经过敌堡。求最多摧毁数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 forts = [1,0,0,-1,0,1] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "只比较相邻两个非零位置，且符号必须相反。",
+  "invariant": "合法两端之间没有非零元素，恰是两个相邻的非零位置。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "forts = [1,0,0,-1,0,1]。只比较相邻两个非零位置，且符号必须相反。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "合法两端之间没有非零元素，恰是两个相邻的非零位置。第 2 步结束时，best = 0，i = 0，prev = -1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "forts = [-1,0,1] 时，答案为 1。允许向左走，所以先看到空地也可以。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "只比较相邻两个非零位置，且符号必须相反。"
+  ],
+  "pitfalls": [
+    "允许向左走，所以先看到空地也可以。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只比较相邻两个非零位置，且符号必须相反。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumEnemyFortsThatCanBeCaptured(forts []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumEnemyFortsThatCanBeCaptured(forts []int) int {\n\ttrace(\"开始：只比较相邻两个非零位置，且符号必须相反。\", map[string]any{\"array\": forts})\n\tanswer := func() int {\n\t\tprev, best := -1, 0\n\t\tfor i := range forts {\n\t\t\tx := forts[i]\n\t\t\tif x == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif prev >= 0 && forts[prev] != x {\n\t\t\t\tbest = max(best, i-prev-1)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，前一项 = %v，当前最优 = %v\", i, prev, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"prev\": prev, \"best\": best}, \"array\": forts, \"active\": []int{i}})\n\t\t\tprev = i\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：合法两端之间没有非零元素，恰是两个相邻的非零位置。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumEnemyFortsThatCanBeCaptured",
+  "parameters": [
+    {
+      "name": "forts",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "forts": [
+      1,
+      0,
+      0,
+      -1,
+      0,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "forts": [
+          1,
+          0,
+          0,
+          -1,
+          0,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "forts": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "forts": [
+          1,
+          0,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "forts": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "forts": [
+          1,
+          -1
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "合法两端之间没有非零元素，恰是两个相邻的非零位置。前一步 best = 0，这一步 i = 3，prev = 0，best = 2。"
+  }
+}

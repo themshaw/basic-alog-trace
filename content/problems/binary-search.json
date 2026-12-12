@@ -1,0 +1,140 @@
+{
+  "id": "binary-search",
+  "number": 704,
+  "title": "二分查找",
+  "englishTitle": "Binary Search",
+  "topic": "binary-search",
+  "difficulty": "easy",
+  "order": 1,
+  "minutes": 15,
+  "description": "在严格递增的整数数组中找 target，找到返回从 0 开始的下标，否则返回 -1。把目标与中间值比较，每次都要说明为什么能排除半边。",
+  "constraints": [
+    "nums 严格递增，可为空；长度不超过 10000",
+    "整数在 -1000000 到 1000000 之间",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "你在按号码排好的储物柜里找一张卡，不需要把每扇门都打开。",
+  "intuition": "中间号码太小，左半边只会更小；中间号码太大，右半边只会更大。被排除的位置没有一个可能是答案。",
+  "invariant": "若目标存在且尚未找到，它一定还在闭区间 [left, right] 内。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 圈定范围",
+      "text": "left=0，right=len(nums)-1，空区间表示无候选。"
+    },
+    {
+      "title": "第2步 · 比较中点",
+      "text": "mid=left+(right-left)/2；先判断相等。"
+    },
+    {
+      "title": "第3步 · 排除并收缩",
+      "text": "较小时 left=mid+1，较大时 right=mid-1；候选严格减少。"
+    }
+  ],
+  "hints": [
+    "left=0，right=len(nums)-1，空区间表示无候选。",
+    "中间号码太小，左半边只会更小；中间号码太大，右半边只会更大。被排除的位置没有一个可能是答案。"
+  ],
+  "pitfalls": [
+    "把 mid 留在边界内，可能导致死循环。",
+    "left<=right 才能检查最后一个候选；不要写成 left<right。"
+  ],
+  "quiz": {
+    "question": "中间值小于目标，为什么可以跳过 mid 及其左边？",
+    "options": [
+      "只能排除mid，左侧仍需逐个检查",
+      "有序性保证那里所有值都小于目标",
+      "因为目标落在右半边的概率更高"
+    ],
+    "answer": 1,
+    "explanation": "严格递增把一次比较扩大成一整段的排除依据。"
+  },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "每轮至少排除约一半候选；只存三个下标。"
+  },
+  "functionName": "binarySearch",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func binarySearch(nums []int, target int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func binarySearch(nums []int, target int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tleft, right := 0, len(nums)-1\n\tfor left <= right {\n\t\tmid := left + (right-left)/2\n\t\ttrace(fmt.Sprintf(\"检查中点 %d：值为 %d\", mid, nums[mid]), map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"mid\": mid, \"right\": right}, \"active\": []int{mid}, \"variables\": map[string]any{\"target\": target}})\n\t\tif nums[mid] == target {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": mid})\n\t\t\treturn mid\n\t\t}\n\t\tif nums[mid] < target {\n\t\t\tleft = mid + 1\n\t\t\ttrace(fmt.Sprintf(\"中点值%d小于目标%d：中点及左边只会更小，因此left移到%d\", nums[mid], target, left), map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right, \"mid\": mid}})\n\t\t} else {\n\t\t\tright = mid - 1\n\t\t\ttrace(fmt.Sprintf(\"中点值%d大于目标%d：中点及右边只会更大，因此right移到%d\", nums[mid], target, right), map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right, \"mid\": mid}})\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": -1})\n\treturn -1\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      5,
+      8,
+      12,
+      17
+    ],
+    "target": 12
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          5,
+          8,
+          12,
+          17
+        ],
+        "target": 12
+      },
+      "expected": 3,
+      "name": "命中右半边"
+    },
+    {
+      "input": {
+        "nums": [],
+        "target": 7
+      },
+      "expected": -1,
+      "name": "空数组"
+    },
+    {
+      "input": {
+        "nums": [
+          4
+        ],
+        "target": 4
+      },
+      "expected": 0,
+      "name": "单个命中"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          7
+        ],
+        "target": 5
+      },
+      "expected": -1,
+      "name": "落在间隙"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          7
+        ],
+        "target": 1
+      },
+      "expected": 0,
+      "name": "左端点"
+    }
+  ]
+}

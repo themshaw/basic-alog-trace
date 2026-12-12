@@ -1,0 +1,133 @@
+{
+  "id": "minimum-amount-of-time-to-fill-cups",
+  "number": 2335,
+  "title": "装满杯子需要的最短总时长",
+  "englishTitle": "Minimum Amount of Time to Fill Cups",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12335,
+  "description": "三种水各有非负整数杯需求，每秒最多接两杯且类型不能相同，求最少秒数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 amount = [1,4,2] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "比较最大单类需求和总量除以二向上取整。",
+  "invariant": "若一类占多数就每秒都接它，否则每次选剩余最多的两类即可实现均分。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "amount = [1,4,2]。比较最大单类需求和总量除以二向上取整。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "若一类占多数就每秒都接它，否则每次选剩余最多的两类即可实现均分。第 2 步结束时，i = 0，peak = 1，sum = 1。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "amount = [5,4,4] 时，答案为 7。总量为奇数时最后一杯也占一秒。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "比较最大单类需求和总量除以二向上取整。"
+  ],
+  "pitfalls": [
+    "总量为奇数时最后一杯也占一秒。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "比较最大单类需求和总量除以二向上取整。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumAmountOfTimeToFillCups(amount []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumAmountOfTimeToFillCups(amount []int) int {\n\ttrace(\"开始：比较最大单类需求和总量除以二向上取整。\", map[string]any{\"array\": amount})\n\tanswer := func() int {\n\t\tpeak, sum := 0, 0\n\t\tfor i := range amount {\n\t\t\tx := amount[i]\n\t\t\tpeak = max(peak, x)\n\t\t\tsum += x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，peak = %v，和 = %v\", i, peak, sum), map[string]any{\"variables\": map[string]any{\"i\": i, \"peak\": peak, \"sum\": sum}, \"array\": amount, \"active\": []int{i}})\n\t\t}\n\t\treturn max(peak, (sum+1)/2)\n\t}()\n\ttrace(\"完成：若一类占多数就每秒都接它，否则每次选剩余最多的两类即可实现均分。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumAmountOfTimeToFillCups",
+  "parameters": [
+    {
+      "name": "amount",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "amount": [
+      1,
+      4,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "amount": [
+          1,
+          4,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "amount": [
+          5,
+          4,
+          4
+        ]
+      },
+      "expected": 7,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "amount": [
+          5,
+          0,
+          0
+        ]
+      },
+      "expected": 5,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "amount": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "amount": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "1",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "若一类占多数就每秒都接它，否则每次选剩余最多的两类即可实现均分。前一步 sum = 1，这一步 i = 1，peak = 4，sum = 5。"
+  }
+}

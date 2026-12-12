@@ -1,0 +1,143 @@
+{
+  "id": "minimum-difference-between-highest-and-lowest-of-k-scores",
+  "number": 1984,
+  "title": "学生分数的最小差值",
+  "englishTitle": "Minimum Difference Between Highest and Lowest of K Scores",
+  "topic": "sliding-window",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11984,
+  "description": "任选 k 名学生，使其中最高分与最低分的差最小。返回最小差值，1≤k≤n。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [9,4,1,7]，k = 2 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "排序后枚举每个长度固定为 k 的连续窗口。",
+  "invariant": "任何包含 k 个分数的范围都至少包住一个这样的窗口。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [9,4,1,7]，k = 2。排序后枚举每个长度固定为 k 的连续窗口。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "任何包含 k 个分数的范围都至少包住一个这样的窗口。第 3 步结束时，best = 3，i = 2，l = 1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [10]，k = 1 时，答案为 0。第一个窗口右端下标是 k−1。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "排序后枚举每个长度固定为 k 的连续窗口。"
+  ],
+  "pitfalls": [
+    "第一个窗口右端下标是 k−1。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序后枚举每个长度固定为 k 的连续窗口。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimumDifferenceBetweenHighestAndLowestOfKScores(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumDifferenceBetweenHighestAndLowestOfKScores(nums []int, k int) int {\n\ttrace(\"开始：排序后枚举每个长度固定为 k 的连续窗口。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tsort.Ints(nums)\n\t\tbest := math.MaxInt\n\t\tfor i := k - 1; i < len(nums); i++ {\n\t\t\tl := i - k + 1\n\t\t\tbest = min(best, nums[i]-nums[l])\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，下标 i = %v，当前最优 = %v\", l, i, best), map[string]any{\"variables\": map[string]any{\"l\": l, \"i\": i, \"best\": best}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：任何包含 k 个分数的范围都至少包住一个这样的窗口。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumDifferenceBetweenHighestAndLowestOfKScores",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      9,
+      4,
+      1,
+      7
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          9,
+          4,
+          1,
+          7
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          10
+        ],
+        "k": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          5,
+          7
+        ],
+        "k": 2
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          10
+        ],
+        "k": 2
+      },
+      "expected": 9,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          1,
+          2,
+          6
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "任何包含 k 个分数的范围都至少包住一个这样的窗口。前一步 best = 3，这一步 i = 3，l = 2，best = 2。"
+  }
+}

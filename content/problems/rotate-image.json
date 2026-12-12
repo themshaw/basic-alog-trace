@@ -1,0 +1,197 @@
+{
+  "id": "rotate-image",
+  "number": 48,
+  "title": "旋转图像",
+  "englishTitle": "Rotate Image",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1048,
+  "minutes": 30,
+  "description": "将n×n矩阵顺时针旋转90度，修改并返回矩阵。位置(row,col)应变为(col,n-1-row)。空矩阵返回空矩阵。",
+  "story": "把透明方格纸先沿主对角线翻面，再把每一行左右翻过来。",
+  "intuition": "转置交换行列，逐行反转把上下方向转换为顺时针。",
+  "invariant": "转置完成后元素在(col,row)，反转后到(col,n-1-row)。",
+  "walkthrough": [
+    {
+      "title": "主对角线转置",
+      "text": "只交换上三角与下三角对应位置。"
+    },
+    {
+      "title": "逐行反转",
+      "text": "每行两端向中间交换。"
+    },
+    {
+      "title": "返回矩阵",
+      "text": "所有元素完成顺时针映射。"
+    }
+  ],
+  "pitfalls": [
+    "转置时交换整个矩阵会交换两次而恢复原状。"
+  ],
+  "hints": [
+    "只交换上三角与下三角对应位置。",
+    "转置交换行列，逐行反转把上下方向转换为顺时针。"
+  ],
+  "quiz": {
+    "question": "为什么转置只处理对角线一侧？",
+    "options": [
+      "每一对位置只应交换一次",
+      "对角线另一侧没有数据",
+      "矩阵下半部分不能修改"
+    ],
+    "answer": 0,
+    "explanation": "每一对位置只应交换一次。转置完成后元素在(col,row)，反转后到(col,n-1-row)。"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "每个格子参与常数次交换，原地操作。"
+  },
+  "constraints": [
+    "matrix是方阵，阶数0到100，元素绝对值不超过1000000。"
+  ],
+  "functionName": "rotateImage",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func rotateImage(matrix [][]int) [][]int {\n    // 先定义状态的含义，再写更新步骤。\n    return [][]int{}\n}",
+  "referenceCode": "func rotateImage(matrix [][]int) [][]int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"matrix\": matrix})\n\tanswer := func() [][]int {\n\t\tn := len(matrix)\n\t\tfor r := 0; r < n; r++ {\n\t\t\tfor c := r + 1; c < n; c++ {\n\t\t\t\tmatrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]\n\t\t\t}\n\n\t\t\ttrace(\"沿主对角线完成一行转置\", map[string]any{\"matrix\": matrix, \"variables\": map[string]any{\"row\": r}})\n\n\t\t}\n\t\tfor r := 0; r < n; r++ {\n\t\t\tfor l, h := 0, n-1; l < h; l, h = l+1, h-1 {\n\t\t\t\tmatrix[r][l], matrix[r][h] = matrix[r][h], matrix[r][l]\n\t\t\t}\n\n\t\t\ttrace(\"左右反转这一行，完成顺时针方向\", map[string]any{\"matrix\": matrix, \"variables\": map[string]any{\"row\": r}})\n\n\t\t}\n\t\treturn matrix\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "name": "三阶矩阵",
+      "input": {
+        "matrix": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      },
+      "expected": [
+        [
+          7,
+          4,
+          1
+        ],
+        [
+          8,
+          5,
+          2
+        ],
+        [
+          9,
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "二阶",
+      "input": {
+        "matrix": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "单元素",
+      "input": {
+        "matrix": [
+          [
+            9
+          ]
+        ]
+      },
+      "expected": [
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "name": "空矩阵",
+      "input": {
+        "matrix": []
+      },
+      "expected": []
+    },
+    {
+      "name": "负数和零",
+      "input": {
+        "matrix": [
+          [
+            0,
+            -1
+          ],
+          [
+            -2,
+            -3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          -2,
+          0
+        ],
+        [
+          -3,
+          -1
+        ]
+      ]
+    }
+  ]
+}

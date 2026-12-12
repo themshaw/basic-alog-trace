@@ -1,0 +1,110 @@
+{
+  "id": "split-a-string-in-balanced-strings",
+  "number": 1221,
+  "title": "分割平衡字符串",
+  "englishTitle": "Split a String in Balanced Strings",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11221,
+  "description": "串中仅有 L、R 且两者总数相同。将整串切成最多的非空连续段，每段内两种字符数量相等，返回段数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"RLRRLLRLRL\" 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "将两种字母分别看作加一和减一，每次累计差归零就断开。",
+  "invariant": "合法切分的所有边界都要求前缀差为零，任意两个相邻归零点之间也必然平衡。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"RLRRLLRLRL\"。将两种字母分别看作加一和减一，每次累计差归零就断开。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "合法切分的所有边界都要求前缀差为零，任意两个相邻归零点之间也必然平衡。第 6 步结束时，ans = 1，balance = -1，i = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 12 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"RLRRRLLRLL\" 时，答案为 2。开始位置的初始零不能当成一个空段。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "将两种字母分别看作加一和减一，每次累计差归零就断开。"
+  ],
+  "pitfalls": [
+    "开始位置的初始零不能当成一个空段。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "将两种字母分别看作加一和减一，每次累计差归零就断开。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func splitAStringInBalancedStrings(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func splitAStringInBalancedStrings(s string) int {\n\ttrace(\"开始：将两种字母分别看作加一和减一，每次累计差归零就断开。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tbalance, ans := 0, 0\n\t\tfor i := range s {\n\t\t\tif s[i] == 'L' {\n\t\t\t\tbalance++\n\t\t\t} else {\n\t\t\t\tbalance--\n\t\t\t}\n\t\t\tif balance == 0 {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，balance = %v，答案 = %v\", i, balance, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"balance\": balance, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：合法切分的所有边界都要求前缀差为零，任意两个相邻归零点之间也必然平衡。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "splitAStringInBalancedStrings",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "RLRRLLRLRL"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "RLRRLLRLRL"
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "RLRRRLLRLL"
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "LLLLRRRR"
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "LR"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "LRLR"
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "合法切分的所有边界都要求前缀差为零，任意两个相邻归零点之间也必然平衡。前一步 ans = 1，这一步 balance = 0，i = 5，ans = 2。"
+  }
+}

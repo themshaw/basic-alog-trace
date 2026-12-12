@@ -1,0 +1,147 @@
+{
+  "id": "trapping-rain-water",
+  "number": 42,
+  "title": "接雨水",
+  "englishTitle": "Trapping Rain Water",
+  "topic": "two-pointers",
+  "difficulty": "hard",
+  "order": 1042,
+  "minutes": 40,
+  "description": "给出宽度都为1的非负柱子高度，计算下雨后各柱子之间可以积存的总水量。",
+  "story": "每个凹槽能装多高的水，取决于左右最高挡板中较矮的一块。",
+  "intuition": "从两侧维护已知最高挡板，较低的一侧已经能确定水量。",
+  "invariant": "两指针外侧的积水已经结算，内部仍待更高挡板决定。",
+  "walkthrough": [
+    {
+      "title": "建立边界",
+      "text": "两端指针和各自最高墙从两侧推进。"
+    },
+    {
+      "title": "结算较低侧",
+      "text": "短侧最高墙减当前柱高就是该格水量。"
+    },
+    {
+      "title": "向内推进",
+      "text": "更新最高墙并持续累加。"
+    }
+  ],
+  "pitfalls": [
+    "这里是多格凹槽积水，与选两墙最大容器不是同一题。",
+    "水量不能为负，先更新侧边最高墙。"
+  ],
+  "hints": [
+    "两端指针和各自最高墙从两侧推进。",
+    "从两侧维护已知最高挡板，较低的一侧已经能确定水量。"
+  ],
+  "quiz": {
+    "question": "为什么较低的左最高墙可以结算左格？",
+    "options": [
+      "右侧已有不低于它的挡板，水位上限由左侧决定",
+      "右边柱子从来不重要",
+      "因为左边位置总更低"
+    ],
+    "answer": 0,
+    "explanation": "右侧已有不低于它的挡板，水位上限由左侧决定。两指针外侧的积水已经结算，内部仍待更高挡板决定。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每轮只推进一个端点，总共处理n格。"
+  },
+  "constraints": [
+    "height长度0到10000，柱高0到100000。"
+  ],
+  "functionName": "trappingRainWater",
+  "parameters": [
+    {
+      "name": "height",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func trappingRainWater(height []int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func trappingRainWater(height []int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": height})\n\tanswer := func() int {\n\t\tl, r := 0, len(height)-1\n\t\tleftMax, rightMax, total := 0, 0, 0\n\t\tfor l <= r {\n\t\t\tleftMax = max(leftMax, height[l])\n\t\t\trightMax = max(rightMax, height[r])\n\t\t\tadded := 0\n\t\t\tif leftMax <= rightMax {\n\t\t\t\tadded = leftMax - height[l]\n\t\t\t\ttotal += added\n\t\t\t\tl++\n\t\t\t} else {\n\t\t\t\tadded = rightMax - height[r]\n\t\t\t\ttotal += added\n\t\t\t\tr--\n\t\t\t}\n\n\t\t\ttrace(\"短侧挡板足够确定一格积水\", map[string]any{\"array\": height, \"pointers\": map[string]int{\"left\": l, \"right\": r}, \"variables\": map[string]any{\"leftMax\": leftMax, \"rightMax\": rightMax, \"added\": added, \"water\": total}})\n\n\t\t}\n\t\treturn total\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "height": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "name": "多凹槽",
+      "input": {
+        "height": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          0,
+          1,
+          3,
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 6
+    },
+    {
+      "name": "两侧挡板",
+      "input": {
+        "height": [
+          4,
+          2,
+          0,
+          3,
+          2,
+          5
+        ]
+      },
+      "expected": 9
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "height": []
+      },
+      "expected": 0
+    },
+    {
+      "name": "单调上升",
+      "input": {
+        "height": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0
+    },
+    {
+      "name": "一个凹槽",
+      "input": {
+        "height": [
+          3,
+          0,
+          3
+        ]
+      },
+      "expected": 3
+    }
+  ]
+}

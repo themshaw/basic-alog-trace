@@ -1,0 +1,105 @@
+{
+  "id": "number-of-one-bits",
+  "number": 191,
+  "title": "位1的个数",
+  "englishTitle": "Number of 1 Bits",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1191,
+  "minutes": 18,
+  "description": "统计一个无符号32位整数二进制表示中1的数量。输入输出用站内整数参数表示。",
+  "story": "每次熄灭最靠右的一盏亮灯，数熄灭多少次。",
+  "intuition": "n&(n-1)恰好清掉最低的一个1，其余高位保持。",
+  "invariant": "count是已清除的1数，n中剩下尚未计数的1。",
+  "walkthrough": [
+    {
+      "title": "读当前位串",
+      "text": "查看1所在的位置。"
+    },
+    {
+      "title": "清除最低1",
+      "text": "执行n=n&(n-1)。"
+    },
+    {
+      "title": "统计轮数",
+      "text": "直到n为0。"
+    }
+  ],
+  "pitfalls": [
+    "减1会翻转最低1右侧的0，但与原数AND后这些位全部变0。"
+  ],
+  "hints": [
+    "查看1所在的位置。",
+    "n&(n-1)恰好清掉最低的一个1，其余高位保持。"
+  ],
+  "quiz": {
+    "question": "n&(n-1)会清掉什么？",
+    "options": [
+      "所有1",
+      "最靠右的一个1",
+      "最高的一个1"
+    ],
+    "answer": 1,
+    "explanation": "最靠右的一个1。count是已清除的1数，n中剩下尚未计数的1。"
+  },
+  "complexity": {
+    "time": "O(k)，k为1的数量",
+    "space": "O(1)",
+    "explanation": "每轮清掉一个1，最多32轮。"
+  },
+  "constraints": [
+    "0 <= n <= 4294967295，参数类型int64。"
+  ],
+  "functionName": "numberOfOneBits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int64"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func numberOfOneBits(n int64) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func numberOfOneBits(n int64) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tcount := 0\n\t\tfor n != 0 {\n\t\t\tn = n & (n - 1)\n\t\t\tcount++\n\n\t\t\ttrace(\"清除最低一个1\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%032b\", n), \"\"), \"variables\": map[string]any{\"count\": count}})\n\n\t\t}\n\t\treturn count\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 11
+  },
+  "tests": [
+    {
+      "name": "1011",
+      "input": {
+        "n": 11
+      },
+      "expected": 3
+    },
+    {
+      "name": "单个1",
+      "input": {
+        "n": 128
+      },
+      "expected": 1
+    },
+    {
+      "name": "全零",
+      "input": {
+        "n": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "全一",
+      "input": {
+        "n": 4294967295
+      },
+      "expected": 32
+    },
+    {
+      "name": "首尾为1",
+      "input": {
+        "n": 2147483649
+      },
+      "expected": 2
+    }
+  ]
+}

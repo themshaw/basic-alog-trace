@@ -1,0 +1,169 @@
+{
+  "id": "range-sum-query",
+  "number": 303,
+  "title": "区域和检索：不可变数组",
+  "englishTitle": "Range Sum Query - Immutable",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "order": 63,
+  "minutes": 15,
+  "description": "对固定数组执行多次闭区间求和。每个查询为 [left,right]，返回对应区间和数组。本练习以批量函数表达原题对象接口。",
+  "constraints": [
+    "每个查询恰含两个下标，0<=left<=right<len(nums)",
+    "nums 可为空，此时 queries 必须为空",
+    "nums 的元素/节点数不超过 1000；queries 的总元素数不超过 1000，且最多 100 行"
+  ],
+  "story": "累计电表读数相减就能得到某段时间的用电量，不必把每天重新相加。",
+  "intuition": "prefix[k] 表示前 k 项之和，闭区间 [l,r] 的和是 prefix[r+1]-prefix[l]。",
+  "invariant": "前缀数组多一格，prefix[0]=0，统一处理从下标0开始的区间。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 构造前缀",
+      "text": "prefix[i+1]=prefix[i]+nums[i]。"
+    },
+    {
+      "title": "第2步 · 转换边界",
+      "text": "闭区间右端要加1。"
+    },
+    {
+      "title": "第3步 · 回答查询",
+      "text": "两个累计值相减得到区间和。"
+    }
+  ],
+  "hints": [
+    "prefix[i+1]=prefix[i]+nums[i]。",
+    "prefix[k] 表示前 k 项之和，闭区间 [l,r] 的和是 prefix[r+1]-prefix[l]。"
+  ],
+  "pitfalls": [
+    "prefix[r]-prefix[l] 会漏掉右端元素。",
+    "空前缀那一格让 l=0 无需额外分支。"
+  ],
+  "quiz": {
+    "question": "[l,r] 的正确公式是什么？",
+    "options": [
+      "prefix[r+1]-prefix[l]",
+      "prefix[r]-prefix[l]",
+      "prefix[r+1]-prefix[l+1]"
+    ],
+    "answer": 0,
+    "explanation": "prefix[k] 包含前k项，右端r必须包含在前r+1项中。"
+  },
+  "complexity": {
+    "time": "O(n+q)",
+    "space": "O(n+q)",
+    "explanation": "预处理 O(n)，每次查询 O(1)，结果含 q 项。"
+  },
+  "functionName": "rangeSumQuery",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "queries",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func rangeSumQuery(nums []int, queries [][]int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func rangeSumQuery(nums []int, queries [][]int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tprefix := make([]int, len(nums)+1)\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tprefix[i+1] = prefix[i] + x\n\t\ttrace(\"前缀下标表示已包含的元素个数\", map[string]any{\"array\": nums, \"auxiliary\": prefix, \"active\": []int{i}})\n\t}\n\tout := []int{}\n\tfor _, q := range queries {\n\t\tvalue := prefix[q[1]+1] - prefix[q[0]]\n\t\tout = append(out, value)\n\t\ttrace(\"右累计减左累计得到区间和\", map[string]any{\"array\": nums, \"auxiliary\": prefix, \"pointers\": map[string]int{\"left\": q[0], \"right\": q[1]}, \"variables\": map[string]any{\"sum\": value}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      -1,
+      4,
+      3
+    ],
+    "queries": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          -1,
+          4,
+          3
+        ],
+        "queries": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        5,
+        6,
+        4
+      ],
+      "name": "多种区间"
+    },
+    {
+      "input": {
+        "nums": [],
+        "queries": []
+      },
+      "expected": [],
+      "name": "空批次"
+    },
+    {
+      "input": {
+        "nums": [
+          7
+        ],
+        "queries": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        7
+      ],
+      "name": "单点"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          -3
+        ],
+        "queries": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        -5
+      ],
+      "name": "负和"
+    }
+  ]
+}

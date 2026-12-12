@@ -1,0 +1,115 @@
+{
+  "id": "repeated-dna-sequences",
+  "number": 187,
+  "title": "重复的 DNA 序列",
+  "englishTitle": "Repeated DNA Sequences",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10187,
+  "description": "给定仅由 A、C、G、T 组成的串，列出至少出现两次的十字符片段，每种只报一次，顺序不限。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"AAAAAAAAAAAA\" 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "窗口固定为十个字符，右移一步就更新该片段的频次。",
+  "invariant": "每个片段只有一次从出现一次变为出现两次，在此时登记即可。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"AAAAAAAAAAAA\"。窗口固定为十个字符，右移一步就更新该片段的频次。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个片段只有一次从出现一次变为出现两次，在此时登记即可。第 2 步结束时，i = 0，part = \"AAAAAAAAAA\"，seen[part] = 1。先推算 seen[part]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [\"AAAAAAAAAA\"]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"ACGT\" 时，答案为 []。两个合法片段可以重叠，不能每次跨过十个字符。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "窗口固定为十个字符，右移一步就更新该片段的频次。"
+  ],
+  "pitfalls": [
+    "两个合法片段可以重叠，不能每次跨过十个字符。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "窗口固定为十个字符，右移一步就更新该片段的频次。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findRepeatedDnaSequences(s string) []string {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findRepeatedDnaSequences(s string) []string {\n\ttrace(\"开始：窗口固定为十个字符，右移一步就更新该片段的频次。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() []string {\n\t\tseen := map[string]int{}\n\t\tans := []string{}\n\t\tfor i := 0; i+10 <= len(s); i++ {\n\t\t\tpart := s[i : i+10]\n\t\t\tseen[part]++\n\t\t\tif seen[part] == 2 {\n\t\t\t\tans = append(ans, part)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，part = %v，seen[part] = %v\", i, part, seen[part]), map[string]any{\"variables\": map[string]any{\"i\": i, \"part\": part, \"seen[part]\": seen[part]}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每个片段只有一次从出现一次变为出现两次，在此时登记即可。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findRepeatedDnaSequences",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "s": "AAAAAAAAAAAA"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "AAAAAAAAAAAA"
+      },
+      "expected": [
+        "AAAAAAAAAA"
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "ACGT"
+      },
+      "expected": [],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "AAAAAAAAAA"
+      },
+      "expected": [],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "ATATATATATATA"
+      },
+      "expected": [
+        "ATATATATAT",
+        "TATATATATA"
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "CCCCCCCCCGG"
+      },
+      "expected": [],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 seen[part] 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "每个片段只有一次从出现一次变为出现两次，在此时登记即可。前一步 seen[part] = 1，这一步 i = 1，part = \"AAAAAAAAAA\"，seen[part] = 2。"
+  }
+}

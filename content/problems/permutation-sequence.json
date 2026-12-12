@@ -1,0 +1,116 @@
+{
+  "id": "permutation-sequence",
+  "number": 60,
+  "title": "排列序列",
+  "englishTitle": "Permutation Sequence",
+  "topic": "backtracking",
+  "difficulty": "hard",
+  "order": 1060,
+  "minutes": 40,
+  "description": "数字1到n的全排列按字典序排序，返回从1开始编号的第k个排列，结果以字符串表示。",
+  "story": "排列像分层书柜：首位相同的排列放在同一格，每格恰有剩余位数的阶乘本书。",
+  "intuition": "用k除以块大小直接定位当前位，而不必真的枚举前k个排列。",
+  "invariant": "k始终是当前剩余数字排列中的零基排名。",
+  "walkthrough": [
+    {
+      "title": "转成零基排名",
+      "text": "k减1并预计算阶乘。"
+    },
+    {
+      "title": "定位当前数字",
+      "text": "k除以剩余位数阶乘得到候选下标。"
+    },
+    {
+      "title": "进入选中块",
+      "text": "移除该数字，k对块大小取余继续。"
+    }
+  ],
+  "hints": [
+    "k减1并预计算阶乘。",
+    "用k除以块大小直接定位当前位，而不必真的枚举前k个排列。"
+  ],
+  "pitfalls": [
+    "忘记把k减1，会在块边界选错数字。",
+    "选中数字后不从候选中移除会产生重复。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "每位定位O(1)，从数组移除元素O(n)。"
+  },
+  "constraints": [
+    "1≤n≤9；1≤k≤n!，排名从1开始"
+  ],
+  "functionName": "permutationSequence",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func permutationSequence(n int, k int) string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn \"\"\n}\n",
+  "referenceCode": "func permutationSequence(n int, k int) string {\n\ttrace(\"开始：k减1并预计算阶乘。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k}})\n\tanswer := solve(n, k)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(n, k int) string {\n\tfact := make([]int, n+1)\n\tfact[0] = 1\n\tnums := []int{}\n\tfor i := 1; i <= n; i++ {\n\t\tfact[i] = fact[i-1] * i\n\t\tnums = append(nums, i)\n\t}\n\tk--\n\tout := \"\"\n\tfor size := n; size > 0; size-- {\n\t\tblock := fact[size-1]\n\t\tidx := k / block\n\t\tout += strconv.Itoa(nums[idx])\n\t\tnums = append(nums[:idx], nums[idx+1:]...)\n\t\tk %= block\n\t\ttrace(\"按阶乘块大小直接定位下一个数字\", map[string]any{\"array\": nums, \"variables\": map[string]any{\"已选前缀\": out, \"块内排名\": k, \"块大小\": block}})\n\t}\n\treturn out\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "n": 3,
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3,
+        "k": 3
+      },
+      "expected": "213",
+      "name": "第三个排列"
+    },
+    {
+      "input": {
+        "n": 4,
+        "k": 9
+      },
+      "expected": "2314",
+      "name": "跨越首位块"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 1
+      },
+      "expected": "1",
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "n": 3,
+        "k": 1
+      },
+      "expected": "123",
+      "name": "第一个"
+    },
+    {
+      "input": {
+        "n": 3,
+        "k": 6
+      },
+      "expected": "321",
+      "name": "最后一个"
+    }
+  ],
+  "quiz": {
+    "question": "理解「排列序列」时，哪条性质支撑这套解法？",
+    "options": [
+      "k始终是当前剩余数字排列中的零基排名。",
+      "忘记把k减1，会在块边界选错数字。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "用k除以块大小直接定位当前位，而不必真的枚举前k个排列。 k始终是当前剩余数字排列中的零基排名。"
+  }
+}

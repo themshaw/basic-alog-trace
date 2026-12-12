@@ -1,0 +1,158 @@
+{
+  "id": "permutations-ii",
+  "number": 47,
+  "title": "全排列 II",
+  "englishTitle": "Permutations II",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 1047,
+  "minutes": 30,
+  "description": "数组可能包含重复数字，返回所有不同的全排列。每个下标恰好使用一次，输出不重复的数值排列。",
+  "story": "拿两张一模一样的牌交换位置，并不能产生新的牌面；同一层选择时只让第一张未用的重复牌出场。",
+  "intuition": "排序把相等值聚在一起；同层跳过前一个相等且尚未使用的元素，仍允许同一排列连续用多个副本。",
+  "invariant": "used记录当前路径选过的下标，同层相等值只启动一个等价分支。",
+  "walkthrough": [
+    {
+      "title": "排序并标记",
+      "text": "准备used与当前path。"
+    },
+    {
+      "title": "去掉等价起点",
+      "text": "当前值等于前值且前值未用时跳过。"
+    },
+    {
+      "title": "选择再撤回",
+      "text": "排列长度达到n时复制答案，否则继续搜索。"
+    }
+  ],
+  "hints": [
+    "准备used与当前path。",
+    "排序把相等值聚在一起；同层跳过前一个相等且尚未使用的元素，仍允许同一排列连续用多个副本。"
+  ],
+  "pitfalls": [
+    "全局跳过所有重复值，会丢失必须使用的副本。",
+    "只按数值设置used会混淆不同下标。"
+  ],
+  "complexity": {
+    "time": "O(n·n!)",
+    "space": "O(n)，不含答案",
+    "explanation": "最坏无重复时枚举n!条排列，每次复制n个数。"
+  },
+  "constraints": [
+    "0≤数组长度≤8；值在-10到10之间"
+  ],
+  "functionName": "permutationsIi",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unordered",
+  "starterCode": "func permutationsIi(nums []int) [][]int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func permutationsIi(nums []int) [][]int {\n\ttrace(\"开始：准备used与当前path。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) [][]int {\n\tsort.Ints(nums)\n\tout := [][]int{}\n\tused := make([]bool, len(nums))\n\tpath := []int{}\n\tvar dfs func()\n\tdfs = func() {\n\t\tif len(path) == len(nums) {\n\t\t\tout = append(out, append([]int{}, path...))\n\t\t\treturn\n\t\t}\n\t\tfor i := range nums {\n\t\t\tif used[i] || (i > 0 && nums[i] == nums[i-1] && !used[i-1]) {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tused[i] = true\n\t\t\tpath = append(path, nums[i])\n\t\t\ttrace(\"同层相同值只展开一个分支，选入当前数字\", map[string]any{\"array\": nums, \"path\": path, \"active\": []int{i}})\n\t\t\tdfs()\n\t\t\tpath = path[:len(path)-1]\n\t\t\tused[i] = false\n\t\t\ttrace(\"撤销选择，尝试同层下一个不同方案\", map[string]any{\"array\": nums, \"path\": path})\n\t\t}\n\t}\n\tdfs()\n\treturn out\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "name": "重复值去重"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2
+        ]
+      },
+      "expected": [
+        [
+          2,
+          2
+        ]
+      ],
+      "name": "完全相同"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [
+        []
+      ],
+      "name": "空排列"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "name": "无重复"
+    }
+  ],
+  "quiz": {
+    "question": "理解「全排列 II」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "used记录当前路径选过的下标，同层相等值只启动一个等价分支。",
+      "全局跳过所有重复值，会丢失必须使用的副本。"
+    ],
+    "answer": 1,
+    "explanation": "排序把相等值聚在一起；同层跳过前一个相等且尚未使用的元素，仍允许同一排列连续用多个副本。 used记录当前路径选过的下标，同层相等值只启动一个等价分支。"
+  }
+}

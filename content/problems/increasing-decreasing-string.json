@@ -1,0 +1,110 @@
+{
+  "id": "increasing-decreasing-string",
+  "number": 1370,
+  "title": "上升下降字符串",
+  "englishTitle": "Increasing Decreasing String",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11370,
+  "description": "给定小写字母串。反复将剩余字母严格递增地尽量取一轮，再严格递减地尽量取一轮，拼出结果。每一轮每种字母至多取一次。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"aaaabbbbcccc\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "用频率表存余量，每轮按对应方向扫描 26 个桶，非空桶各拿一个。",
+  "invariant": "按桶的次序取出能保证本轮字母严格有序，而桶的剩余计数留给后续轮次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"aaaabbbbcccc\"。用频率表存余量，每轮按对应方向扫描 26 个桶，非空桶各拿一个。"
+    },
+    {
+      "title": "停在第 7 步",
+      "text": "按桶的次序取出能保证本轮字母严格有序，而桶的剩余计数留给后续轮次。第 7 步结束时，dir = -1，len(out) = 6，p = 0。先推算 len(out)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 14 步，函数返回 \"abccbaabccba\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"rat\" 时，答案为 \"art\"。转向后可以再次取到刚才取过的字母。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "用频率表存余量，每轮按对应方向扫描 26 个桶，非空桶各拿一个。"
+  ],
+  "pitfalls": [
+    "转向后可以再次取到刚才取过的字母。"
+  ],
+  "complexity": {
+    "time": "O(26n)",
+    "space": "O(n)",
+    "explanation": "用频率表存余量，每轮按对应方向扫描 26 个桶，非空桶各拿一个。按这一路径，时间为 O(26n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func increasingDecreasingString(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func increasingDecreasingString(s string) string {\n\ttrace(\"开始：用频率表存余量，每轮按对应方向扫描 26 个桶，非空桶各拿一个。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tvar count [26]int\n\t\tfor _, x := range s {\n\t\t\tcount[x-'a']++\n\t\t}\n\t\tout := []byte{}\n\t\tfor len(out) < len(s) {\n\t\t\tfor _, dir := range []int{1, -1} {\n\t\t\t\tfor j := 0; j < 26; j++ {\n\t\t\t\t\tp := j\n\t\t\t\t\tif dir < 0 {\n\t\t\t\t\t\tp = 25 - j\n\t\t\t\t\t}\n\t\t\t\t\tif count[p] > 0 {\n\t\t\t\t\t\tcount[p]--\n\t\t\t\t\t\tout = append(out, 'a'+byte(p))\n\t\t\t\t\t\ttrace(fmt.Sprintf(\"p = %v，dir = %v，len(out) = %v\", p, dir, len(out)), map[string]any{\"variables\": map[string]any{\"p\": p, \"dir\": dir, \"len(out)\": len(out)}, \"array\": strings.Split(s, \"\")})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn string(out)\n\t}()\n\ttrace(\"完成：按桶的次序取出能保证本轮字母严格有序，而桶的剩余计数留给后续轮次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "increasingDecreasingString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "aaaabbbbcccc"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "aaaabbbbcccc"
+      },
+      "expected": "abccbaabccba",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "rat"
+      },
+      "expected": "art",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "gggg"
+      },
+      "expected": "gggg",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": "a",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "zzzza"
+      },
+      "expected": "azzzz",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 8 步。此时 len(out) 的值是多少？",
+    "options": [
+      "8",
+      "7",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "按桶的次序取出能保证本轮字母严格有序，而桶的剩余计数留给后续轮次。前一步 len(out) = 6，这一步 dir = 1，p = 0，len(out) = 7。"
+  }
+}

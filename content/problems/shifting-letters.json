@@ -1,0 +1,140 @@
+{
+  "id": "shifting-letters",
+  "number": 848,
+  "title": "字母移位",
+  "englishTitle": "Shifting Letters",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10848,
+  "description": "小写串 s 与非负数组 shifts 等长。第 i 次将 s 的前 i+1 个字符各向后移动 shifts[i] 位，z 后接 a。返回最终串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abc\"，shifts = [3,5,9] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "从右向左累加后缀偏移量，每个字符只移动一次。",
+  "invariant": "位置 i 只受右端点不小于 i 的那些修改影响。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abc\"，shifts = [3,5,9]。从右向左累加后缀偏移量，每个字符只移动一次。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "位置 i 只受右端点不小于 i 的那些修改影响。第 2 步结束时，i = 2，shift = 9，string(a[i]) = \"l\"。先推算 shift，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"rpl\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"aaa\"，shifts = [1,2,3] 时，答案为 \"gfd\"。每次累加就模 26，避免长偏移量溢出。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "从右向左累加后缀偏移量，每个字符只移动一次。"
+  ],
+  "pitfalls": [
+    "每次累加就模 26，避免长偏移量溢出。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "从右向左累加后缀偏移量，每个字符只移动一次。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func shiftingLetters(s string, shifts []int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func shiftingLetters(s string, shifts []int) string {\n\ttrace(\"开始：从右向左累加后缀偏移量，每个字符只移动一次。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\ta := []byte(s)\n\t\tshift := 0\n\t\tfor i := len(a) - 1; i >= 0; i-- {\n\t\t\tshift = (shift + shifts[i]) % 26\n\t\t\ta[i] = 'a' + byte((int(a[i]-'a')+shift)%26)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，shift = %v，string(a[i]) = %v\", i, shift, string(a[i])), map[string]any{\"variables\": map[string]any{\"i\": i, \"shift\": shift, \"string(a[i])\": string(a[i])}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn string(a)\n\t}()\n\ttrace(\"完成：位置 i 只受右端点不小于 i 的那些修改影响。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shiftingLetters",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "shifts",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abc",
+    "shifts": [
+      3,
+      5,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abc",
+        "shifts": [
+          3,
+          5,
+          9
+        ]
+      },
+      "expected": "rpl",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "aaa",
+        "shifts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": "gfd",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "z",
+        "shifts": [
+          1
+        ]
+      },
+      "expected": "a",
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "s": "ac",
+        "shifts": [
+          0,
+          0
+        ]
+      },
+      "expected": "ac",
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "s": "az",
+        "shifts": [
+          26,
+          26
+        ]
+      },
+      "expected": "az",
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 shift 的值是多少？",
+    "options": [
+      "15",
+      "14",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "位置 i 只受右端点不小于 i 的那些修改影响。前一步 shift = 9，这一步 i = 1，string(a[i]) = \"p\"，shift = 14。"
+  }
+}

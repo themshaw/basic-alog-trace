@@ -1,0 +1,109 @@
+{
+  "id": "rotated-digits",
+  "number": 788,
+  "title": "旋转数字",
+  "englishTitle": "Rotated Digits",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10788,
+  "description": "逐位旋转 180 度，位置不变。0、1、8 不变，2 与 5、6 与 9 互换，其余无效。求 1 到 n 中旋转后有效且不同的数有几个，n≤10000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 10 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "逐位标记是否改变以及是否合法。",
+  "invariant": "每一位都合法且至少有一位改变，整个数才满足条件。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 10。逐位标记是否改变以及是否合法。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "每一位都合法且至少有一位改变，整个数才满足条件。第 6 步结束时，ans = 2，change = true，ok = true，x = 5。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 12 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 0。只要含 3、4、7 中任一个，其他位再怎么变都无效。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "逐位标记是否改变以及是否合法。"
+  ],
+  "pitfalls": [
+    "只要含 3、4、7 中任一个，其他位再怎么变都无效。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1)",
+    "explanation": "逐位标记是否改变以及是否合法。按这一路径，时间为 O(n log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func rotatedDigits(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func rotatedDigits(n int) int {\n\ttrace(\"开始：逐位标记是否改变以及是否合法。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor x := 1; x <= n; x++ {\n\t\t\tok, change := true, false\n\t\t\tfor v := x; v > 0; v /= 10 {\n\t\t\t\tswitch v % 10 {\n\t\t\t\tcase 3, 4, 7:\n\t\t\t\t\tok = false\n\t\t\t\tcase 2, 5, 6, 9:\n\t\t\t\t\tchange = true\n\t\t\t\t}\n\t\t\t}\n\t\t\tif ok && change {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，条件成立 = %v，change = %v\", x, ok, change), map[string]any{\"variables\": map[string]any{\"x\": x, \"ok\": ok, \"change\": change, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每一位都合法且至少有一位改变，整个数才满足条件。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "rotatedDigits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 9
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 20
+      },
+      "expected": 9,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "每一位都合法且至少有一位改变，整个数才满足条件。前一步 ans = 2，这一步 change = true，ok = true，x = 6，ans = 3。"
+  }
+}

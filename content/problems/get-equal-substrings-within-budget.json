@@ -1,0 +1,127 @@
+{
+  "id": "get-equal-substrings-within-budget",
+  "number": 1208,
+  "title": "尽可能使字符串相等",
+  "englishTitle": "Get Equal Substrings Within Budget",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 2208,
+  "minutes": 30,
+  "description": "s和t等长。把s某个连续片段改为t对应片段，每个位置代价为两字符ASCII码差的绝对值，返回总代价不超过maxCost的最长片段长度。",
+  "story": "沿一条路修缮每段都有成本，用移动的预算框容纳尽量长的一段。",
+  "intuition": "每个位置成本非负，窗口超预算时只能缩左端；右端持续前进。",
+  "invariant": "收缩完成后当前窗口成本不超过预算。",
+  "walkthrough": [
+    {
+      "title": "算当前成本",
+      "text": "右端加入两字符差值。"
+    },
+    {
+      "title": "超支就收缩",
+      "text": "从左端扣除成本，直到预算允许。"
+    },
+    {
+      "title": "更新最长",
+      "text": "仅在合法窗口里比较长度。"
+    }
+  ],
+  "pitfalls": [
+    "字符差必须取绝对值。",
+    "需要while持续缩，而不是只缩一次。"
+  ],
+  "hints": [
+    "右端加入两字符差值。",
+    "每个位置成本非负，窗口超预算时只能缩左端；右端持续前进。"
+  ],
+  "quiz": {
+    "question": "为什么可以用滑动窗口？",
+    "options": [
+      "maxCost一定大于总成本",
+      "每个位置代价非负，移除左端不会增加成本",
+      "两串必须完全相同"
+    ],
+    "answer": 1,
+    "explanation": "每个位置代价非负，移除左端不会增加成本。收缩完成后当前窗口成本不超过预算。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "两端指针各前进至多n步。"
+  },
+  "constraints": [
+    "s、t长度相等且0到10000，只含小写英文字母。",
+    "0<=maxCost<=1000000。"
+  ],
+  "functionName": "getEqualSubstringsWithinBudget",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    },
+    {
+      "name": "maxCost",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func getEqualSubstringsWithinBudget(s string, t string, maxCost int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func getEqualSubstringsWithinBudget(s string, t string, maxCost int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tcost := func(i int) int {\n\t\t\td := int(s[i]) - int(t[i])\n\t\t\tif d < 0 {\n\t\t\t\td = -d\n\t\t\t}\n\t\t\treturn d\n\t\t}\n\t\tleft, sum, best := 0, 0, 0\n\t\tfor right := 0; right < len(s); right++ {\n\t\t\tsum += cost(right)\n\t\t\tfor sum > maxCost {\n\t\t\t\tsum -= cost(left)\n\t\t\t\tleft++\n\t\t\t}\n\t\t\tbest = max(best, right-left+1)\n\n\t\t\ttrace(\"在预算内维持最长可修改窗口\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"budget\": maxCost, \"best\": best}})\n\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "abcd",
+    "t": "bcdf",
+    "maxCost": 3
+  },
+  "tests": [
+    {
+      "name": "预算限制",
+      "input": {
+        "s": "abcd",
+        "t": "bcdf",
+        "maxCost": 3
+      },
+      "expected": 3
+    },
+    {
+      "name": "每格成本2",
+      "input": {
+        "s": "abcd",
+        "t": "cdef",
+        "maxCost": 3
+      },
+      "expected": 1
+    },
+    {
+      "name": "零预算保留相同位",
+      "input": {
+        "s": "abcd",
+        "t": "acde",
+        "maxCost": 0
+      },
+      "expected": 1
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": "",
+        "t": "",
+        "maxCost": 5
+      },
+      "expected": 0
+    },
+    {
+      "name": "无需修改",
+      "input": {
+        "s": "abc",
+        "t": "abc",
+        "maxCost": 0
+      },
+      "expected": 3
+    }
+  ]
+}

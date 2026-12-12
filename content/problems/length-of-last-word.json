@@ -1,0 +1,105 @@
+{
+  "id": "length-of-last-word",
+  "number": 58,
+  "title": "最后一个单词的长度",
+  "englishTitle": "Length of Last Word",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 1058,
+  "minutes": 18,
+  "description": "字符串由英文单词和空格组成。返回最后一个非空单词的长度；没有单词返回0。",
+  "story": "从一张写满单词的纸条右端看，先越过空白，再数最后一块文字。",
+  "intuition": "从末尾扫能直接找到最后一个词，不必拆分所有词。",
+  "invariant": "跳过尾部空格后，计数区间只含最后一个单词。",
+  "walkthrough": [
+    {
+      "title": "跳过尾空格",
+      "text": "右指针走到最后一个字母。"
+    },
+    {
+      "title": "反向计数",
+      "text": "直到空格或字符串开头。"
+    },
+    {
+      "title": "返回长度",
+      "text": "计数不含两侧空白。"
+    }
+  ],
+  "pitfalls": [
+    "不要把尾部空格当成长度为零的最后一个词。"
+  ],
+  "hints": [
+    "右指针走到最后一个字母。",
+    "从末尾扫能直接找到最后一个词，不必拆分所有词。"
+  ],
+  "quiz": {
+    "question": "为什么从右端开始？",
+    "options": [
+      "单词必须倒着读",
+      "第一个词一定最长",
+      "可以直接定位最后一个单词，忽略前面的词"
+    ],
+    "answer": 2,
+    "explanation": "可以直接定位最后一个单词，忽略前面的词。跳过尾部空格后，计数区间只含最后一个单词。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "最坏扫描整个串，只保存指针和计数。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "lengthOfLastWord",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func lengthOfLastWord(s string) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func lengthOfLastWord(s string) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\ti := len(s) - 1\n\t\tfor i >= 0 && s[i] == ' ' {\n\t\t\ti--\n\t\t}\n\t\tlength := 0\n\t\tfor i >= 0 && s[i] != ' ' {\n\t\t\tlength++\n\t\t\ti--\n\n\t\t\ttrace(\"向左计数最后一个单词\", map[string]any{\"array\": strings.Split(s, \"\"), \"variables\": map[string]any{\"position\": i, \"length\": length}})\n\n\t\t}\n\t\treturn length\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "Hello World"
+  },
+  "tests": [
+    {
+      "name": "普通句子",
+      "input": {
+        "s": "Hello World"
+      },
+      "expected": 5
+    },
+    {
+      "name": "尾空格",
+      "input": {
+        "s": "  fly me to the moon  "
+      },
+      "expected": 4
+    },
+    {
+      "name": "单字母",
+      "input": {
+        "s": "a"
+      },
+      "expected": 1
+    },
+    {
+      "name": "只有空格",
+      "input": {
+        "s": "   "
+      },
+      "expected": 0
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": ""
+      },
+      "expected": 0
+    }
+  ]
+}

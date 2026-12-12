@@ -1,0 +1,126 @@
+{
+  "id": "longest-increasing-subsequence",
+  "number": 300,
+  "title": "最长递增子序列",
+  "englishTitle": "Longest Increasing Subsequence",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 7,
+  "minutes": 35,
+  "description": "从数组中选出保持相对顺序、值严格递增的子序列，返回最长长度。元素不要求连续。\n\n题号参考：https://leetcode.com/problems/longest-increasing-subsequence/",
+  "constraints": [
+    "0 ≤ nums.length ≤ 1000；元素为整数，要求严格递增。"
+  ],
+  "story": "每位跑者回头寻找比自己矮的前辈，接在前辈最长的队列后面；每个人记住“以我收尾”的最长队列，而不是全局队列。",
+  "intuition": "dp[i] 表示以 nums[i] 为最后一项的最长严格递增子序列长度，初始为 1。 遍历 j<i，只有 nums[j]<nums[i] 才能把 dp[j]+1 接到当前项。 最长序列未必结束于数组末项，最后取所有 dp[i] 的最大值；空数组为 0。",
+  "invariant": "dp[i] 的所有候选都以 i 结尾，来自位置更早且数值更小的合法子序列。",
+  "walkthrough": [
+    {
+      "title": "状态必须以 i 收尾",
+      "text": "dp[i] 表示以 nums[i] 为最后一项的最长严格递增子序列长度，初始为 1。"
+    },
+    {
+      "title": "向前寻找可接点",
+      "text": "遍历 j<i，只有 nums[j]<nums[i] 才能把 dp[j]+1 接到当前项。"
+    },
+    {
+      "title": "答案看全部终点",
+      "text": "最长序列未必结束于数组末项，最后取所有 dp[i] 的最大值；空数组为 0。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示以 nums[i] 为最后一项的最长严格递增子序列长度，初始为 1。",
+    "遍历 j<i，只有 nums[j]<nums[i] 才能把 dp[j]+1 接到当前项。",
+    "dp[i] 的所有候选都以 i 结尾，来自位置更早且数值更小的合法子序列。"
+  ],
+  "pitfalls": [
+    "用 ≤ 会把相等元素当成严格递增。",
+    "只返回 dp[n-1] 会漏掉提前结束的最优子序列。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "每个终点检查之前所有位置，保存一个长度数组。"
+  },
+  "functionName": "longestIncreasingSubsequence",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func longestIncreasingSubsequence(nums []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func longestIncreasingSubsequence(nums []int) int {\n\ttrace(\"开始：dp[i] 表示以 nums[i] 为最后一项的最长严格递增子序列长度，初始为 1。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) int {\n\tdp := make([]int, len(nums))\n\tbest := 0\n\tfor i, v := range nums {\n\t\tdp[i] = 1\n\t\tfor j := 0; j < i; j++ {\n\t\t\tif nums[j] < v && dp[j]+1 > dp[i] {\n\t\t\t\tdp[i] = dp[j] + 1\n\t\t\t}\n\t\t}\n\t\tif dp[i] > best {\n\t\t\tbest = dp[i]\n\t\t}\n\t\ttrace(\"汇总所有能接到当前值之前的递增子序列\", map[string]any{\"array\": dp, \"auxiliary\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"best\": best}})\n\t}\n\treturn best\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      10,
+      9,
+      2,
+      5,
+      3,
+      7,
+      101,
+      18
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          10,
+          9,
+          2,
+          5,
+          3,
+          7,
+          101,
+          18
+        ]
+      },
+      "expected": 4,
+      "name": "可以跳过元素"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空序列"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "必须严格递增"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          4,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "严格递减"
+    }
+  ],
+  "quiz": {
+    "question": "nums=[2,2,2] 的严格递增子序列最长多长？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "相同值不能延长严格递增序列，必须使用 < 而不是 ≤。"
+  }
+}

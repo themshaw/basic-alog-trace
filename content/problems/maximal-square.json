@@ -1,0 +1,161 @@
+{
+  "id": "maximal-square",
+  "number": 221,
+  "title": "最大正方形",
+  "englishTitle": "Maximal Square",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1221,
+  "minutes": 30,
+  "description": "给定由0和1构成的矩阵，返回只包含1的最大正方形面积。注意返回面积而非边长。",
+  "story": "把每个1看作新铺的一块砖，它能扩成多大的方形取决于左、上、左上最薄弱的一侧。",
+  "intuition": "以当前格为右下角的正方形边长等于三个相邻方向最小边长加1。",
+  "invariant": "dp[i][j]是以原矩阵(i-1,j-1)为右下角的最大全1正方形边长。",
+  "walkthrough": [
+    {
+      "title": "补一圈零",
+      "text": "边界转移不需额外判断。"
+    },
+    {
+      "title": "遇1扩大",
+      "text": "取上、左、左上三个状态的最小值加1。"
+    },
+    {
+      "title": "把边长转成面积",
+      "text": "全局最大边长平方即答案。"
+    }
+  ],
+  "hints": [
+    "边界转移不需额外判断。",
+    "以当前格为右下角的正方形边长等于三个相邻方向最小边长加1。"
+  ],
+  "pitfalls": [
+    "三个方向取最大值会把缺角错误地补齐。",
+    "直接返回最大边长没有回答面积。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每个格子做一次三邻域转移。"
+  },
+  "constraints": [
+    "矩形0/1整数矩阵，行列各≤300"
+  ],
+  "functionName": "maximalSquare",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maximalSquare(matrix [][]int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func maximalSquare(matrix [][]int) int {\n\ttrace(\"开始：边界转移不需额外判断。\", map[string]any{\"matrix\": matrix})\n\tanswer := solve(matrix)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(matrix [][]int) int {\n\tif len(matrix) == 0 || len(matrix[0]) == 0 {\n\t\treturn 0\n\t}\n\tm, n := len(matrix), len(matrix[0])\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tbest := 0\n\tfor i := 1; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif matrix[i-1][j-1] == 1 {\n\t\t\t\tdp[i][j] = 1 + min(dp[i-1][j], min(dp[i][j-1], dp[i-1][j-1]))\n\t\t\t\tbest = max(best, dp[i][j])\n\t\t\t}\n\t\t\ttrace(\"由三个方向最小边长决定能扩大的正方形\", map[string]any{\"matrix\": dp, \"cell\": []int{i, j}, \"variables\": map[string]any{\"最大边长\": best, \"最大面积\": best * best}})\n\t\t}\n\t}\n\treturn best * best\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "右下正方形"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "全零"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单格"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "只有一行"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "完整两阶"
+    }
+  ],
+  "quiz": {
+    "question": "理解「最大正方形」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[i][j]是以原矩阵(i-1,j-1)为右下角的最大全1正方形边长。",
+      "三个方向取最大值会把缺角错误地补齐。"
+    ],
+    "answer": 1,
+    "explanation": "以当前格为右下角的正方形边长等于三个相邻方向最小边长加1。 dp[i][j]是以原矩阵(i-1,j-1)为右下角的最大全1正方形边长。"
+  }
+}

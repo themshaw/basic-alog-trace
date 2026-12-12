@@ -1,0 +1,156 @@
+{
+  "id": "maximum-points-you-can-obtain-from-cards",
+  "number": 1423,
+  "title": "可获得的最大点数",
+  "englishTitle": "Maximum Points You Can Obtain from Cards",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11423,
+  "description": "每次可从牌列左端或右端取一张牌，恰好取 k 张。求所得点数之和的最大值，1≤k≤牌数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 cardPoints = [1,2,3,4,5,6,1]，k = 3 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "从全部取左端 k 张开始，逐次退回最右一张已选左牌，换取右端下一张牌。",
+  "invariant": "取 k 张的结果只由取自左侧的张数决定，k+1 种分配逐一枚举就足够。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "cardPoints = [1,2,3,4,5,6,1]，k = 3。从全部取左端 k 张开始，逐次退回最右一张已选左牌，换取右端下一张牌。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "取 k 张的结果只由取自左侧的张数决定，k+1 种分配逐一枚举就足够。第 2 步结束时，ans = 6，j = 1，sum = 4。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 12。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "cardPoints = [2,2,2]，k = 2 时，答案为 4。全部取右边和全部取左边两种边界都要比较。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "从全部取左端 k 张开始，逐次退回最右一张已选左牌，换取右端下一张牌。"
+  ],
+  "pitfalls": [
+    "全部取右边和全部取左边两种边界都要比较。"
+  ],
+  "complexity": {
+    "time": "O(k)",
+    "space": "O(1)",
+    "explanation": "从全部取左端 k 张开始，逐次退回最右一张已选左牌，换取右端下一张牌。按这一路径，时间为 O(k)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumPointsYouCanObtainFromCards(cardPoints []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumPointsYouCanObtainFromCards(cardPoints []int, k int) int {\n\ttrace(\"开始：从全部取左端 k 张开始，逐次退回最右一张已选左牌，换取右端下一张牌。\", map[string]any{\"array\": cardPoints})\n\tanswer := func() int {\n\t\tsum := 0\n\t\tfor _, x := range cardPoints[:k] {\n\t\t\tsum += x\n\t\t}\n\t\tans := sum\n\t\tfor j := 1; j <= k; j++ {\n\t\t\tsum += cardPoints[len(cardPoints)-j] - cardPoints[k-j]\n\t\t\tans = max(ans, sum)\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，和 = %v，答案 = %v\", j, sum, ans), map[string]any{\"variables\": map[string]any{\"j\": j, \"sum\": sum, \"ans\": ans}, \"array\": cardPoints})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：取 k 张的结果只由取自左侧的张数决定，k+1 种分配逐一枚举就足够。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumPointsYouCanObtainFromCards",
+  "parameters": [
+    {
+      "name": "cardPoints",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "cardPoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      1
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "cardPoints": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1
+        ],
+        "k": 3
+      },
+      "expected": 12,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "cardPoints": [
+          2,
+          2,
+          2
+        ],
+        "k": 2
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "cardPoints": [
+          9,
+          7,
+          7,
+          9,
+          7,
+          7,
+          9
+        ],
+        "k": 7
+      },
+      "expected": 55,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "cardPoints": [
+          1,
+          100,
+          2
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "cardPoints": [
+          10,
+          1,
+          1,
+          10
+        ],
+        "k": 2
+      },
+      "expected": 20,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "4",
+      "9",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "取 k 张的结果只由取自左侧的张数决定，k+1 种分配逐一枚举就足够。前一步 sum = 4，这一步 ans = 8，j = 2，sum = 8。"
+  }
+}

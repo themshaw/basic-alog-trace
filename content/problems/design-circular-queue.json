@@ -1,0 +1,230 @@
+{
+  "id": "design-circular-queue",
+  "number": 622,
+  "title": "设计循环队列",
+  "englishTitle": "Design Circular Queue",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 1122,
+  "minutes": 40,
+  "description": "固定容量循环队列，enQueue成功1失败0，deQueue成功1失败0，Front/Rear返回值或空时-1，isEmpty/isFull返回1或0。values仅enQueue使用。",
+  "constraints": [
+    "capacity≥1；ops与values等长，操作名称大小写与题面一致。"
+  ],
+  "story": "跑道上的座位用完一圈可以回到开头，已经离开的人留下的座位能再次使用。",
+  "intuition": "head和size唯一确定已用区间，下一尾位置是(head+size)%capacity。",
+  "invariant": "0≤size≤capacity，逻辑第i个元素位于(head+i)%capacity。",
+  "walkthrough": [
+    {
+      "title": "记录容量与头",
+      "text": "用固定切片和size区分满与空。"
+    },
+    {
+      "title": "尾部入队",
+      "text": "未满时写head+size对应环形位置。"
+    },
+    {
+      "title": "头部出队",
+      "text": "非空时head前进一格并减少size。"
+    }
+  ],
+  "hints": [
+    "用固定切片和size区分满与空。",
+    "未满时写head+size对应环形位置。"
+  ],
+  "pitfalls": [
+    "仅用head==tail无法同时区分空与满。",
+    "尾元素下标是head+size-1而不是head+size。"
+  ],
+  "complexity": {
+    "time": "每操作 O(1)",
+    "space": "O(capacity)",
+    "explanation": "固定数组反复复用，无移位复制。"
+  },
+  "functionName": "exercise622",
+  "parameters": [
+    {
+      "name": "capacity",
+      "goType": "int"
+    },
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise622(capacity int, ops []string, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise622(capacity int, ops []string, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"variables\": map[string]any{\"capacity\": capacity, \"ops\": ops, \"values\": values}})\n\tanswer := solve(capacity, ops, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(capacity int, ops []string, values []int) []int {\n\ta := make([]int, capacity)\n\thead, size := 0, 0\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tanswer := 0\n\t\tswitch op {\n\t\tcase \"enQueue\":\n\t\t\tif size < capacity {\n\t\t\t\ta[(head+size)%capacity] = values[i]\n\t\t\t\tsize++\n\t\t\t\tanswer = 1\n\t\t\t}\n\t\tcase \"deQueue\":\n\t\t\tif size > 0 {\n\t\t\t\thead = (head + 1) % capacity\n\t\t\t\tsize--\n\t\t\t\tanswer = 1\n\t\t\t}\n\t\tcase \"Front\":\n\t\t\tanswer = -1\n\t\t\tif size > 0 {\n\t\t\t\tanswer = a[head]\n\t\t\t}\n\t\tcase \"Rear\":\n\t\t\tanswer = -1\n\t\t\tif size > 0 {\n\t\t\t\tanswer = a[(head+size-1)%capacity]\n\t\t\t}\n\t\tcase \"isEmpty\":\n\t\t\tif size == 0 {\n\t\t\t\tanswer = 1\n\t\t\t}\n\t\tcase \"isFull\":\n\t\t\tif size == capacity {\n\t\t\t\tanswer = 1\n\t\t\t}\n\t\t}\n\t\tout = append(out, answer)\n\t\ttrace(\"头位置与有效数量共同定义循环区间\", map[string]any{\"array\": a, \"pointers\": map[string]int{\"head\": head}, \"variables\": map[string]any{\"size\": size, \"capacity\": capacity}, \"result\": out})\n\t}\n\treturn out\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "capacity": 3,
+    "ops": [
+      "enQueue",
+      "enQueue",
+      "enQueue",
+      "enQueue",
+      "Rear",
+      "isFull",
+      "deQueue",
+      "enQueue",
+      "Rear"
+    ],
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "capacity": 3,
+        "ops": [
+          "enQueue",
+          "enQueue",
+          "enQueue",
+          "enQueue",
+          "Rear",
+          "isFull",
+          "deQueue",
+          "enQueue",
+          "Rear"
+        ],
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        1,
+        4
+      ],
+      "name": "绕回复用空位"
+    },
+    {
+      "input": {
+        "capacity": 1,
+        "ops": [
+          "isEmpty",
+          "Front",
+          "Rear"
+        ],
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        -1,
+        -1
+      ],
+      "name": "空队列"
+    },
+    {
+      "input": {
+        "capacity": 1,
+        "ops": [
+          "enQueue",
+          "deQueue",
+          "deQueue"
+        ],
+        "values": [
+          7,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        0
+      ],
+      "name": "重复出队"
+    },
+    {
+      "input": {
+        "capacity": 2,
+        "ops": [
+          "enQueue",
+          "enQueue",
+          "Front",
+          "Rear"
+        ],
+        "values": [
+          5,
+          6,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        5,
+        6
+      ],
+      "name": "首尾"
+    },
+    {
+      "input": {
+        "capacity": 2,
+        "ops": [
+          "enQueue",
+          "deQueue",
+          "enQueue",
+          "Front"
+        ],
+        "values": [
+          2,
+          0,
+          3,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "name": "首下标绕回"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "仅用head==tail无法同时区分空与满。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "0≤size≤capacity，逻辑第i个元素位于(head+i)%capacity。"
+    ],
+    "answer": 2,
+    "explanation": "head和size唯一确定已用区间，下一尾位置是(head+size)%capacity。 0≤size≤capacity，逻辑第i个元素位于(head+i)%capacity。"
+  }
+}

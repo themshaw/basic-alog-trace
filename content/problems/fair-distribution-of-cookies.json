@@ -1,0 +1,146 @@
+{
+  "id": "fair-distribution-of-cookies",
+  "number": 2305,
+  "title": "公平分发饼干",
+  "englishTitle": "Fair Distribution of Cookies",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12305,
+  "description": "将 2 至 8 袋饼干分给 k 个孩子，2≤k≤袋数，每袋正数且不能拆。求最小可能的最大个人总量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 cookies = [5,4,3]，k = 2 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "从第一袋起尝试交给每个孩子，回溯时撤销。",
+  "invariant": "正数累加只会让负载增大，已无法改善的分支可以停止。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "cookies = [5,4,3]，k = 2。从第一袋起尝试交给每个孩子，回溯时撤销。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "正数累加只会让负载增大，已无法改善的分支可以停止。第 4 步结束时，i = 2，j = 0，load = [12,0]。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "cookies = [8,15,10,20,8]，k = 2 时，答案为 31。空篮子彼此等价，只试一个。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "从第一袋起尝试交给每个孩子，回溯时撤销。"
+  ],
+  "pitfalls": [
+    "空篮子彼此等价，只试一个。"
+  ],
+  "complexity": {
+    "time": "O(kⁿ)",
+    "space": "O(n+k)",
+    "explanation": "从第一袋起尝试交给每个孩子，回溯时撤销。按这一路径，时间为 O(kⁿ)，辅助空间为 O(n+k)。"
+  },
+  "starterCode": "func fairDistributionOfCookies(cookies []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func fairDistributionOfCookies(cookies []int, k int) int {\n\ttrace(\"开始：从第一袋起尝试交给每个孩子，回溯时撤销。\", map[string]any{\"array\": cookies})\n\tanswer := func() int {\n\t\tload := make([]int, k)\n\t\tbest := math.MaxInt\n\t\tvar dfs func(int, int)\n\t\tdfs = func(i, peak int) {\n\t\t\tif peak >= best {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tif i == len(cookies) {\n\t\t\t\tbest = peak\n\t\t\t\treturn\n\t\t\t}\n\t\t\tfor j := range load {\n\t\t\t\tload[j] += cookies[i]\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，load = %v\", i, j, load), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"load\": load}, \"array\": cookies})\n\t\t\t\tdfs(i+1, max(peak, load[j]))\n\t\t\t\tload[j] -= cookies[i]\n\t\t\t\tif load[j] == 0 {\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tdfs(0, 0)\n\t\treturn best\n\t}()\n\ttrace(\"完成：正数累加只会让负载增大，已无法改善的分支可以停止。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "fairDistributionOfCookies",
+  "parameters": [
+    {
+      "name": "cookies",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "cookies": [
+      5,
+      4,
+      3
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "cookies": [
+          5,
+          4,
+          3
+        ],
+        "k": 2
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "cookies": [
+          8,
+          15,
+          10,
+          20,
+          8
+        ],
+        "k": 2
+      },
+      "expected": 31,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "cookies": [
+          1,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "cookies": [
+          2,
+          3,
+          4
+        ],
+        "k": 3
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "cookies": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "k": 2
+      },
+      "expected": 9,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 j 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "正数累加只会让负载增大，已无法改善的分支可以停止。前一步 j = 0，这一步 i = 2，load = [9,3]，j = 1。"
+  }
+}

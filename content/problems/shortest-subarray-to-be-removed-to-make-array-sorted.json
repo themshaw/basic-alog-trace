@@ -1,0 +1,143 @@
+{
+  "id": "shortest-subarray-to-be-removed-to-make-array-sorted",
+  "number": 1574,
+  "title": "删除最短的子数组使剩余数组有序",
+  "englishTitle": "Shortest Subarray to be Removed to Make Array Sorted",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11574,
+  "description": "从非空整数数组中删掉一段连续元素，使剩余部分非递减。求最短删除长度，可以不删。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [1,2,3,10,4,2,3,5] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "先找到最长有序后缀，再枚举有序前缀的末端，右指针找能接上的最早位置。",
+  "invariant": "前缀末值只增不减，已经被淘汰的后缀起点不会重新合法。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [1,2,3,10,4,2,3,5]。先找到最长有序后缀，再枚举有序前缀的末端，右指针找能接上的最早位置。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "前缀末值只增不减，已经被淘汰的后缀起点不会重新合法。第 2 步结束时，best = 4，i = 0，j = 5。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [5,4,3,2,1] 时，答案为 4。完全删除前缀和完全删除后缀也要考虑。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "先找到最长有序后缀，再枚举有序前缀的末端，右指针找能接上的最早位置。"
+  ],
+  "pitfalls": [
+    "完全删除前缀和完全删除后缀也要考虑。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "先找到最长有序后缀，再枚举有序前缀的末端，右指针找能接上的最早位置。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func shortestSubarrayToBeRemovedToMakeArraySorted(arr []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func shortestSubarrayToBeRemovedToMakeArraySorted(arr []int) int {\n\ttrace(\"开始：先找到最长有序后缀，再枚举有序前缀的末端，右指针找能接上的最早位置。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tn := len(arr)\n\t\tj := n - 1\n\t\tfor j > 0 && arr[j] >= arr[j-1] {\n\t\t\tj--\n\t\t}\n\t\tbest := j\n\t\tfor i := 0; i < n && (i == 0 || arr[i] >= arr[i-1]); i++ {\n\t\t\tfor j < n && arr[j] < arr[i] {\n\t\t\t\tj++\n\t\t\t}\n\t\t\tbest = min(best, max(0, j-i-1))\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前最优 = %v\", i, j, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"best\": best}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：前缀末值只增不减，已经被淘汰的后缀起点不会重新合法。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shortestSubarrayToBeRemovedToMakeArraySorted",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      1,
+      2,
+      3,
+      10,
+      4,
+      2,
+      3,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          10,
+          4,
+          2,
+          3,
+          5
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          5,
+          1,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "前缀末值只增不减，已经被淘汰的后缀起点不会重新合法。前一步 best = 4，这一步 i = 1，j = 5，best = 3。"
+  }
+}

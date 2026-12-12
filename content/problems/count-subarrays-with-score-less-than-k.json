@@ -1,0 +1,143 @@
+{
+  "id": "count-subarrays-with-score-less-than-k",
+  "number": 2302,
+  "title": "统计得分小于 K 的子数组数目",
+  "englishTitle": "Count Subarrays With Score Less Than K",
+  "topic": "sliding-window",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 12302,
+  "description": "正整数数组的一个非空连续段，得分是和乘长度。求得分严格小于正整数 k 的段数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,1,4,3,5]，k = 10 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "右端加入后，从左侧收缩到首次合法。",
+  "invariant": "合法窗口中的每个后缀都合法，个数恰好等于窗口长度。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,1,4,3,5]，k = 10。右端加入后，从左侧收缩到首次合法。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "合法窗口中的每个后缀都合法，个数恰好等于窗口长度。第 3 步结束时，ans = 3，i = 1，l = 0，sum = 3。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1]，k = 1 时，答案为 0。等于 k 也必须收缩。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "右端加入后，从左侧收缩到首次合法。"
+  ],
+  "pitfalls": [
+    "等于 k 也必须收缩。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "右端加入后，从左侧收缩到首次合法。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countSubarraysWithScoreLessThanK(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countSubarraysWithScoreLessThanK(nums []int, k int) int {\n\ttrace(\"开始：右端加入后，从左侧收缩到首次合法。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tl, sum, ans := 0, 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tsum += x\n\t\t\tfor sum*(i-l+1) >= k {\n\t\t\t\tsum -= nums[l]\n\t\t\t\tl++\n\t\t\t}\n\t\t\tans += i - l + 1\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，和 = %v\", i, l, sum), map[string]any{\"variables\": map[string]any{\"i\": i, \"l\": l, \"sum\": sum, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：合法窗口中的每个后缀都合法，个数恰好等于窗口长度。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countSubarraysWithScoreLessThanK",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      1,
+      4,
+      3,
+      5
+    ],
+    "k": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          4,
+          3,
+          5
+        ],
+        "k": 10
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ],
+        "k": 5
+      },
+      "expected": 3,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          3,
+          3
+        ],
+        "k": 12
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          9,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sum 的值是多少？",
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "合法窗口中的每个后缀都合法，个数恰好等于窗口长度。前一步 sum = 3，这一步 ans = 4，i = 2，l = 2，sum = 4。"
+  }
+}

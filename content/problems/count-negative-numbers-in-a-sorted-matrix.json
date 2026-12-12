@@ -1,0 +1,187 @@
+{
+  "id": "count-negative-numbers-in-a-sorted-matrix",
+  "number": 1351,
+  "title": "统计有序矩阵中的负数",
+  "englishTitle": "Count Negative Numbers in a Sorted Matrix",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11351,
+  "description": "m×n 整数矩阵每行每列都按非递增排序，求其中负数的个数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "从右上角沿着非负与负数的分界走。遇到负数结算本列剩余区域并左移，否则下移。",
+  "invariant": "当前值若为负，下方同列也全负；若非负，左侧同行也全非负，均可整段排除。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]。从右上角沿着非负与负数的分界走。遇到负数结算本列剩余区域并左移，否则下移。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "当前值若为负，下方同列也全负；若非负，左侧同行也全非负，均可整段排除。第 5 步结束时，ans = 4，i = 2，j = 2，x = -1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[3,2],[1,0]] 时，答案为 0。零不算负数，遇到它要走向下一行。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "从右上角沿着非负与负数的分界走。遇到负数结算本列剩余区域并左移，否则下移。"
+  ],
+  "pitfalls": [
+    "零不算负数，遇到它要走向下一行。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1)",
+    "explanation": "从右上角沿着非负与负数的分界走。遇到负数结算本列剩余区域并左移，否则下移。按这一路径，时间为 O(m+n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countNegativeNumbersInASortedMatrix(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNegativeNumbersInASortedMatrix(grid [][]int) int {\n\ttrace(\"开始：从右上角沿着非负与负数的分界走。遇到负数结算本列剩余区域并左移，否则下移。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i, j := 0, len(grid[0])-1; i < len(grid) && j >= 0; {\n\t\t\tx := grid[i][j]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前值 = %v\", i, j, x), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"x\": x, \"ans\": ans}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\tif x < 0 {\n\t\t\t\tans += len(grid) - i\n\t\t\t\tj--\n\t\t\t} else {\n\t\t\t\ti++\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：当前值若为负，下方同列也全负；若非负，左侧同行也全非负，均可整段排除。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNegativeNumbersInASortedMatrix",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        4,
+        3,
+        2,
+        -1
+      ],
+      [
+        3,
+        2,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2,
+        -3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            4,
+            3,
+            2,
+            -1
+          ],
+          [
+            3,
+            2,
+            1,
+            -1
+          ],
+          [
+            1,
+            1,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -3
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            -1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            -1
+          ],
+          [
+            -2,
+            -3
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "当前值若为负，下方同列也全负；若非负，左侧同行也全非负，均可整段排除。前一步 ans = 4，这一步 i = 2，j = 1，x = 1，ans = 6。"
+  }
+}

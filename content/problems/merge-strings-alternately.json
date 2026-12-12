@@ -1,0 +1,120 @@
+{
+  "id": "merge-strings-alternately",
+  "number": 1768,
+  "title": "交替合并字符串",
+  "englishTitle": "Merge Strings Alternately",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11768,
+  "description": "从第一个小写串开始交替取字符，一方用尽时追加另一方的剩余部分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word1 = \"abc\"，word2 = \"pqr\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "同一轮按顺序尝试读取两串的第 i 位。",
+  "invariant": "一轮结束后两边前 i+1 项能读的都已经追加。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word1 = \"abc\"，word2 = \"pqr\"。同一轮按顺序尝试读取两串的第 i 位。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "一轮结束后两边前 i+1 项能读的都已经追加。第 2 步结束时，out.String() = \"ap\"，pos = 0。先推算 pos，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 \"apbqcr\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word1 = \"a\"，word2 = \"bc\" 时，答案为 \"abc\"。循环要持续到两边都没有字符。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "同一轮按顺序尝试读取两串的第 i 位。"
+  ],
+  "pitfalls": [
+    "循环要持续到两边都没有字符。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(m+n)",
+    "explanation": "同一轮按顺序尝试读取两串的第 i 位。按这一路径，时间为 O(m+n)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func mergeStringsAlternately(word1 string, word2 string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func mergeStringsAlternately(word1 string, word2 string) string {\n\ttrace(\"开始：同一轮按顺序尝试读取两串的第 i 位。\", map[string]any{\"array\": strings.Split(word1, \"\")})\n\tanswer := func() string {\n\t\tvar out strings.Builder\n\t\tfor pos := 0; pos < len(word1) || pos < len(word2); pos++ {\n\t\t\tif pos < len(word1) {\n\t\t\t\tout.WriteByte(word1[pos])\n\t\t\t}\n\t\t\tif pos < len(word2) {\n\t\t\t\tout.WriteByte(word2[pos])\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"pos = %v，out.String() = %v\", pos, out.String()), map[string]any{\"variables\": map[string]any{\"pos\": pos, \"out.String()\": out.String()}, \"array\": strings.Split(word1, \"\")})\n\t\t}\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：一轮结束后两边前 i+1 项能读的都已经追加。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "mergeStringsAlternately",
+  "parameters": [
+    {
+      "name": "word1",
+      "goType": "string"
+    },
+    {
+      "name": "word2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word1": "abc",
+    "word2": "pqr"
+  },
+  "tests": [
+    {
+      "input": {
+        "word1": "abc",
+        "word2": "pqr"
+      },
+      "expected": "apbqcr",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word1": "a",
+        "word2": "bc"
+      },
+      "expected": "abc",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word1": "ab",
+        "word2": "x"
+      },
+      "expected": "axb",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "word1": "a",
+        "word2": "a"
+      },
+      "expected": "aa",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "word1": "abcd",
+        "word2": "pq"
+      },
+      "expected": "apbqcd",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 pos 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "一轮结束后两边前 i+1 项能读的都已经追加。前一步 pos = 0，这一步 out.String() = \"apbq\"，pos = 1。"
+  }
+}

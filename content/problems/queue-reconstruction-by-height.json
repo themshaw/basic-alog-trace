@@ -1,0 +1,228 @@
+{
+  "id": "queue-reconstruction-by-height",
+  "number": 406,
+  "title": "根据身高重建队列",
+  "englishTitle": "Queue Reconstruction by Height",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1406,
+  "minutes": 30,
+  "description": "每人用[身高h,前方身高至少h的人数k]表示，输入打乱且保证可构成合法队列。返回一个符合每人条件的队列。",
+  "story": "先让高个站好，后来的矮个即使插在他们前面，也不会改变高个眼中的人数。",
+  "intuition": "按身高降序、同高按k升序处理，当前队列全是至少同样高的人，因此直接插入下标k。",
+  "invariant": "已安置每个人的k条件已满足，后插入的更矮人不会影响他们的计数。",
+  "walkthrough": [
+    {
+      "title": "先排序",
+      "text": "高的先来，同高的k小先来。"
+    },
+    {
+      "title": "按k插入",
+      "text": "当前队伍中每个人都能计入当前人的前方人数。"
+    },
+    {
+      "title": "保持已满足条件",
+      "text": "较矮的人插入不会增加高个计数。"
+    }
+  ],
+  "hints": [
+    "高的先来，同高的k小先来。",
+    "按身高降序、同高按k升序处理，当前队列全是至少同样高的人，因此直接插入下标k。"
+  ],
+  "pitfalls": [
+    "按身高升序插入时，后来的高个会破坏已有人的k。",
+    "同高按k降序可能在队列长度不足时插入。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "排序O(n log n)，数组插入每次最坏移动O(n)项。"
+  },
+  "constraints": [
+    "0≤人数≤1000；每人[h,k]，h非负",
+    "保证输入存在合法队列，允许相同身高"
+  ],
+  "functionName": "queueReconstructionByHeight",
+  "parameters": [
+    {
+      "name": "people",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func queueReconstructionByHeight(people [][]int) [][]int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func queueReconstructionByHeight(people [][]int) [][]int {\n\ttrace(\"开始：高的先来，同高的k小先来。\", map[string]any{\"matrix\": people})\n\tanswer := solve(people)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(people [][]int) [][]int {\n\tsort.Slice(people, func(i, j int) bool {\n\t\tif people[i][0] == people[j][0] {\n\t\t\treturn people[i][1] < people[j][1]\n\t\t}\n\t\treturn people[i][0] > people[j][0]\n\t})\n\tout := [][]int{}\n\tfor _, p := range people {\n\t\tk := p[1]\n\t\tout = append(out, nil)\n\t\tcopy(out[k+1:], out[k:len(out)-1])\n\t\tout[k] = p\n\t\ttrace(\"当前队伍都至少一样高，直接插入下标k\", map[string]any{\"matrix\": out, \"cell\": []int{k, 0}, \"variables\": map[string]any{\"身高\": p[0], \"要求前方人数\": k}})\n\t}\n\treturn out\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "people": [
+      [
+        7,
+        0
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "people": [
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          5,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "name": "高个先站位"
+    },
+    {
+      "input": {
+        "people": [
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          5,
+          0
+        ]
+      ],
+      "name": "只有一人"
+    },
+    {
+      "input": {
+        "people": []
+      },
+      "expected": [],
+      "name": "空队列"
+    },
+    {
+      "input": {
+        "people": [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "name": "相同身高"
+    },
+    {
+      "input": {
+        "people": [
+          [
+            6,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "name": "矮个插在前面"
+    }
+  ],
+  "quiz": {
+    "question": "理解「根据身高重建队列」时，哪条性质支撑这套解法？",
+    "options": [
+      "按身高升序插入时，后来的高个会破坏已有人的k。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "已安置每个人的k条件已满足，后插入的更矮人不会影响他们的计数。"
+    ],
+    "answer": 2,
+    "explanation": "按身高降序、同高按k升序处理，当前队列全是至少同样高的人，因此直接插入下标k。 已安置每个人的k条件已满足，后插入的更矮人不会影响他们的计数。"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "count-sorted-vowel-strings",
+  "number": 1641,
+  "title": "统计字典序元音字符串的数目",
+  "englishTitle": "Count Sorted Vowel Strings",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11641,
+  "description": "统计长度 n 的非递减字符串数量，只能使用 a、e、i、o、u，1≤n≤50。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 3 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按最后一个元音分类，能接上当前元音的方案来自不比它大的结尾。",
+  "invariant": "每延长一位，五组计数变成原计数的前缀和。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 3。按最后一个元音分类，能接上当前元音的方案来自不比它大的结尾。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "每延长一位，五组计数变成原计数的前缀和。第 5 步结束时，dp[j] = 5，j = 4，size = 2。先推算 size，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 35。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 5。长度 1 时五组都只有一个方案。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按最后一个元音分类，能接上当前元音的方案来自不比它大的结尾。"
+  ],
+  "pitfalls": [
+    "长度 1 时五组都只有一个方案。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "按最后一个元音分类，能接上当前元音的方案来自不比它大的结尾。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countSortedVowelStrings(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countSortedVowelStrings(n int) int {\n\ttrace(\"开始：按最后一个元音分类，能接上当前元音的方案来自不比它大的结尾。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tdp := [5]int{1, 1, 1, 1, 1}\n\t\tfor size := 2; size <= n; size++ {\n\t\t\tfor j := 1; j < 5; j++ {\n\t\t\t\tdp[j] += dp[j-1]\n\t\t\t\ttrace(fmt.Sprintf(\"大小 = %v，下标 j = %v，dp[j] = %v\", size, j, dp[j]), map[string]any{\"variables\": map[string]any{\"size\": size, \"j\": j, \"dp[j]\": dp[j]}})\n\t\t\t}\n\t\t}\n\t\treturn dp[0] + dp[1] + dp[2] + dp[3] + dp[4]\n\t}()\n\ttrace(\"完成：每延长一位，五组计数变成原计数的前缀和。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countSortedVowelStrings",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 35,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 15,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 70,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 126,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 size 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "每延长一位，五组计数变成原计数的前缀和。前一步 size = 2，这一步 dp[j] = 3，j = 1，size = 3。"
+  }
+}

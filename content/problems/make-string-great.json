@@ -1,0 +1,100 @@
+{
+  "id": "make-string-great",
+  "number": 1544,
+  "title": "整理字符串",
+  "englishTitle": "Make The String Great",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 122,
+  "minutes": 15,
+  "description": "若两个相邻字符是同一个英文字母但大小写相反，就删除这两个字符。反复执行直到无法再删，返回结果。",
+  "constraints": [
+    "s 只含ASCII英文字母A-Z或a-z，可为空",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "同一字母的大写卡和小写卡碰在一起就成对消失，消失后可能让新的相反卡相邻。",
+  "intuition": "已处理前缀只需看栈顶。ASCII里同字母大小写编码相差32，但必须同时满足字母范围合同。",
+  "invariant": "栈中的前缀已经没有可消除对，新输入只可能与栈顶产生一对。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 判断相反大小写",
+      "text": "栈顶与当前字节差的绝对值为32。"
+    },
+    {
+      "title": "第2步 · 消除或保留",
+      "text": "相反则弹栈，否则压栈。"
+    },
+    {
+      "title": "第3步 · 继续连锁",
+      "text": "弹出后下一字符与新的栈顶继续比较。"
+    }
+  ],
+  "hints": [
+    "栈顶与当前字节差的绝对值为32。",
+    "已处理前缀只需看栈顶。ASCII里同字母大小写编码相差32，但必须同时满足字母范围合同。"
+  ],
+  "pitfalls": [
+    "相同大小写的aa不能删除。",
+    "差32判定依赖输入仅有ASCII英文字母。"
+  ],
+  "quiz": {
+    "question": "abBA 为什么最后为空？",
+    "options": [
+      "大写字母一律删除",
+      "先消bB，再让aA相邻并消除",
+      "所有重复字母无论位置都删除"
+    ],
+    "answer": 1,
+    "explanation": "每次只删除相邻的相反大小写对，栈处理消除后的新相邻关系。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个字符最多入栈、出栈各一次。"
+  },
+  "functionName": "makeStringGreat",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func makeStringGreat(s string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func makeStringGreat(s string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tstack := []byte{}\n\tfor i := 0; i < len(s); i++ {\n\t\topposite := false\n\t\tif len(stack) > 0 {\n\t\t\tdifference := int(stack[len(stack)-1]) - int(s[i])\n\t\t\topposite = difference == 32 || difference == -32\n\t\t}\n\t\tif opposite {\n\t\t\tstack = stack[:len(stack)-1]\n\t\t} else {\n\t\t\tstack = append(stack, s[i])\n\t\t}\n\t\ttrace(\"同字母相反大小写在栈顶相互消除\", map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"cancelled\": opposite}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": string(stack)})\n\treturn string(stack)\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "leEeetcode"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "leEeetcode"
+      },
+      "expected": "leetcode",
+      "name": "局部消除"
+    },
+    {
+      "input": {
+        "s": "abBA"
+      },
+      "expected": "",
+      "name": "连锁消除"
+    },
+    {
+      "input": {
+        "s": "aa"
+      },
+      "expected": "aa",
+      "name": "同大小写保留"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": "",
+      "name": "空"
+    }
+  ]
+}

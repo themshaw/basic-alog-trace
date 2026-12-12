@@ -1,0 +1,134 @@
+{
+  "id": "closest-prime-numbers-in-range",
+  "number": 2523,
+  "title": "范围内最接近的两个质数",
+  "englishTitle": "Closest Prime Numbers in Range",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12523,
+  "description": "给定 1≤left≤right≤一百万，找区间内差最小的一对不同质数，并列取较小一对。不足两个返回 [-1,-1]。R 为右端点。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 left = 10，right = 19 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "筛除合数，按顺序比较相邻质数。",
+  "invariant": "非相邻质数间至少还能插入一个质数，差不可能最小。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "left = 10，right = 19。筛除合数，按顺序比较相邻质数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "非相邻质数间至少还能插入一个质数，差不可能最小。第 3 步结束时，ans = [11,13]，i = 13，prev = 11。先推算 prev，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [11,13]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "left = 4，right = 6 时，答案为 [-1,-1]。差相等时保留先前答案。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "筛除合数，按顺序比较相邻质数。"
+  ],
+  "pitfalls": [
+    "差相等时保留先前答案。"
+  ],
+  "complexity": {
+    "time": "O(R log log R)",
+    "space": "O(R)",
+    "explanation": "筛除合数，按顺序比较相邻质数。按这一路径，时间为 O(R log log R)，辅助空间为 O(R)。"
+  },
+  "starterCode": "func closestPrimeNumbersInRange(left int, right int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func closestPrimeNumbersInRange(left int, right int) []int {\n\ttrace(\"开始：筛除合数，按顺序比较相邻质数。\", map[string]any{\"variables\": map[string]any{\"left\": left, \"right\": right}})\n\tanswer := func() []int {\n\t\tseen := make([]bool, right+1)\n\t\tprev, gap := -1, right+1\n\t\tans := []int{-1, -1}\n\t\tfor i := 2; i <= right; i++ {\n\t\t\tif seen[i] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tfor j := i * i; j <= right; j += i {\n\t\t\t\tseen[j] = true\n\t\t\t}\n\t\t\tif i < left {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif prev >= 0 && i-prev < gap {\n\t\t\t\tans = []int{prev, i}\n\t\t\t\tgap = i - prev\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，前一项 = %v，答案 = %v\", i, prev, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"prev\": prev, \"ans\": ans}})\n\t\t\tprev = i\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：非相邻质数间至少还能插入一个质数，差不可能最小。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "closestPrimeNumbersInRange",
+  "parameters": [
+    {
+      "name": "left",
+      "goType": "int"
+    },
+    {
+      "name": "right",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "left": 10,
+    "right": 19
+  },
+  "tests": [
+    {
+      "input": {
+        "left": 10,
+        "right": 19
+      },
+      "expected": [
+        11,
+        13
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "left": 4,
+        "right": 6
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "left": 1,
+        "right": 3
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "left": 8,
+        "right": 10
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "left": 3,
+        "right": 7
+      },
+      "expected": [
+        3,
+        5
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 prev 的值是多少？",
+    "options": [
+      "13",
+      "11",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "非相邻质数间至少还能插入一个质数，差不可能最小。前一步 prev = 11，这一步 ans = [11,13]，i = 17，prev = 13。"
+  }
+}

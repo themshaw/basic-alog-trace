@@ -1,0 +1,101 @@
+{
+  "id": "reverse-string",
+  "number": 344,
+  "title": "反转字符串",
+  "englishTitle": "Reverse String",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 45,
+  "minutes": 15,
+  "description": "返回字符串按字符反转后的结果。本练习将 Go rune（Unicode码点）作为字符，不按字节反转，也不合并组合字符。",
+  "constraints": [
+    "最多1000个Unicode码点，可为空；组合字形不作特殊分组",
+    "练习使用string输入输出，区别于原题字符数组原地签名",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "把一排卡片左右镜像，最左与最右互换后再处理里面。",
+  "intuition": "交换两端就能同时固定两个位置，指针在中间相遇时完成。",
+  "invariant": "left 左侧与 right 右侧已经处于最终位置，中间部分仍待反转。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 转为码点",
+      "text": "[]rune 避免拆坏 UTF-8 多字节编码。"
+    },
+    {
+      "title": "第2步 · 交换两端",
+      "text": "left<right 时互换，并向内移动。"
+    },
+    {
+      "title": "第3步 · 组合结果",
+      "text": "把 rune 数组转回字符串。"
+    }
+  ],
+  "hints": [
+    "[]rune 避免拆坏 UTF-8 多字节编码。",
+    "交换两端就能同时固定两个位置，指针在中间相遇时完成。"
+  ],
+  "pitfalls": [
+    "直接交换 UTF-8 字节会破坏中文编码。",
+    "rune 是码点，带组合符的视觉字形可能包含多个码点。"
+  ],
+  "quiz": {
+    "question": "为什么先转 []rune？",
+    "options": [
+      "为了删除空格",
+      "避免把中文的多字节编码拆开",
+      "为了让字符串按拼音排序"
+    ],
+    "answer": 1,
+    "explanation": "按码点交换可以保持每个Unicode码点的编码完整。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "n 为码点数；rune 转换需额外空间，双指针交换本身 O(1)。"
+  },
+  "functionName": "reverseString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func reverseString(s string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func reverseString(s string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\trunes := []rune(s)\n\tfor left, right := 0, len(runes)-1; left < right; left, right = left+1, right-1 {\n\t\trunes[left], runes[right] = runes[right], runes[left]\n\t\ttrace(\"交换两端字符并固定位置\", map[string]any{\"array\": strings.Split(string(runes), \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": string(runes)})\n\treturn string(runes)\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "算法Go"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "算法Go"
+      },
+      "expected": "oG法算",
+      "name": "中文码点"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": "",
+      "name": "空串"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": "a",
+      "name": "单字"
+    },
+    {
+      "input": {
+        "s": "abcd"
+      },
+      "expected": "dcba",
+      "name": "偶数长度"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "id": "largest-local-values-in-a-matrix",
+  "number": 2373,
+  "title": "矩阵中的局部最大值",
+  "englishTitle": "Largest Local Values in a Matrix",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12373,
+  "description": "给定边长至少 3 的方阵，按左上角坐标返回每个 3×3 区域内的最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,2,3,4],[1,8,2,1],[9,1,1,1],[1,2,3,4]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "让九格窗口逐列逐行滑动。",
+  "invariant": "每个输出坐标唯一对应一个合法窗口。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,2,3,4],[1,8,2,1],[9,1,1,1],[1,2,3,4]]。让九格窗口逐列逐行滑动。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每个输出坐标唯一对应一个合法窗口。第 3 步结束时，i = 0，j = 1，v = 8。先推算 v，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [[9,8],[9,8]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[1,1,1],[1,1,1],[1,1,1]] 时，答案为 [[1]]。靠右和靠下都要留出两格。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "让九格窗口逐列逐行滑动。"
+  ],
+  "pitfalls": [
+    "靠右和靠下都要留出两格。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "让九格窗口逐列逐行滑动。按这一路径，时间为 O(n²)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func largestLocalValuesInAMatrix(grid [][]int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func largestLocalValuesInAMatrix(grid [][]int) [][]int {\n\ttrace(\"开始：让九格窗口逐列逐行滑动。\", map[string]any{\"matrix\": grid})\n\tanswer := func() [][]int {\n\t\tn := len(grid) - 2\n\t\tout := make([][]int, n)\n\t\tfor i := range out {\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tv := grid[i][j]\n\t\t\t\tfor r := i; r < i+3; r++ {\n\t\t\t\t\tfor c := j; c < j+3; c++ {\n\t\t\t\t\t\tv = max(v, grid[r][c])\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tout[i] = append(out[i], v)\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前值 = %v\", i, j, v), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"v\": v}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：每个输出坐标唯一对应一个合法窗口。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "largestLocalValuesInAMatrix",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        8,
+        2,
+        1
+      ],
+      [
+        9,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            8,
+            2,
+            1
+          ],
+          [
+            9,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      },
+      "expected": [
+        [
+          9
+        ]
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            8,
+            8,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            8,
+            8
+          ]
+        ]
+      },
+      "expected": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          9
+        ]
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 v 的值是多少？",
+    "options": [
+      "9",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "每个输出坐标唯一对应一个合法窗口。前一步 v = 8，这一步 i = 1，j = 0，v = 9。"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "construct-string-from-binary-tree",
+  "number": 606,
+  "title": "根据二叉树创建字符串",
+  "englishTitle": "Construct String from Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10606,
+  "description": "用前序把二叉树写成 节点值(左子树)(右子树)，省略所有不影响还原的空括号。空树返回空串。h 为树高，L 为结果长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,2,3,4] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "递归写入当前节点，再根据是否存在左右子树决定要输出哪些括号。",
+  "invariant": "右子树存在而左子树为空时，空的第一对括号能标明接下来的节点在右边。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,2,3,4]。递归写入当前节点，再根据是否存在左右子树决定要输出哪些括号。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "右子树存在而左子树为空时，空的第一对括号能标明接下来的节点在右边。第 3 步结束时，out.String() = \"1(2\"，t.Val = 2。先推算 t.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 \"1(2(4))(3)\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1,2,3,null,4] 时，答案为 \"1(2()(4))(3)\"。叶子不需要括号，只有左孩子时也不必为右边保留空括号。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "递归写入当前节点，再根据是否存在左右子树决定要输出哪些括号。"
+  ],
+  "pitfalls": [
+    "叶子不需要括号，只有左孩子时也不必为右边保留空括号。"
+  ],
+  "complexity": {
+    "time": "O(n+L)",
+    "space": "O(h+L)",
+    "explanation": "递归写入当前节点，再根据是否存在左右子树决定要输出哪些括号。按这一路径，时间为 O(n+L)，辅助空间为 O(h+L)。"
+  },
+  "starterCode": "func tree2str(root *TreeNode) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func tree2str(root *TreeNode) string {\n\ttrace(\"开始：递归写入当前节点，再根据是否存在左右子树决定要输出哪些括号。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() string {\n\t\tvar out strings.Builder\n\t\tvar write func(*TreeNode)\n\t\twrite = func(t *TreeNode) {\n\t\t\tif t == nil {\n\t\t\t\treturn\n\t\t\t}\n\t\t\tout.WriteString(strconv.Itoa(t.Val))\n\t\t\ttrace(fmt.Sprintf(\"t.Val = %v，out.String() = %v\", t.Val, out.String()), map[string]any{\"variables\": map[string]any{\"t.Val\": t.Val, \"out.String()\": out.String()}, \"array\": encodeTree(root)})\n\t\t\tif t.Left != nil || t.Right != nil {\n\t\t\t\tout.WriteByte(40)\n\t\t\t\twrite(t.Left)\n\t\t\t\tout.WriteByte(41)\n\t\t\t}\n\t\t\tif t.Right != nil {\n\t\t\t\tout.WriteByte(40)\n\t\t\t\twrite(t.Right)\n\t\t\t\tout.WriteByte(41)\n\t\t\t}\n\t\t}\n\t\twrite(root)\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：右子树存在而左子树为空时，空的第一对括号能标明接下来的节点在右边。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "tree2str",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": "1(2(4))(3)",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          null,
+          4
+        ]
+      },
+      "expected": "1(2()(4))(3)",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          2
+        ]
+      },
+      "expected": "2",
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          -1,
+          null,
+          5
+        ]
+      },
+      "expected": "-1()(5)",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": "",
+      "name": "空输入 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 t.Val 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "右子树存在而左子树为空时，空的第一对括号能标明接下来的节点在右边。前一步 t.Val = 2，这一步 out.String() = \"1(2(4\"，t.Val = 4。"
+  }
+}

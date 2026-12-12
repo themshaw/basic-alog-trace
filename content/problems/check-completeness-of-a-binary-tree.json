@@ -1,0 +1,145 @@
+{
+  "id": "check-completeness-of-a-binary-tree",
+  "number": 958,
+  "title": "二叉树的完全性检验",
+  "englishTitle": "Check Completeness of a Binary Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10958,
+  "description": "判断二叉树是否完全。除最后一层外全满，末层所有节点必须连续靠左。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,2,3,4,5,6] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "按层从左到右入队，空孩子也进入队列，记录是否已经遇到空位。",
+  "invariant": "层序位置一旦出现空位，后面所有位置都应为空。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,2,3,4,5,6]。按层从左到右入队，空孩子也进入队列，记录是否已经遇到空位。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "层序位置一旦出现空位，后面所有位置都应为空。第 6 步结束时，gap = false，i = 4，len(q) = 11。先推算 len(q)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 15 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1,2,3,4,5,null,7] 时，答案为 false。只检查每个节点有无孤立右孩子还不够，也必须检查跨父节点的空隙。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "按层从左到右入队，空孩子也进入队列，记录是否已经遇到空位。"
+  ],
+  "pitfalls": [
+    "只检查每个节点有无孤立右孩子还不够，也必须检查跨父节点的空隙。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按层从左到右入队，空孩子也进入队列，记录是否已经遇到空位。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func checkCompletenessOfABinaryTree(root *TreeNode) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkCompletenessOfABinaryTree(root *TreeNode) bool {\n\ttrace(\"开始：按层从左到右入队，空孩子也进入队列，记录是否已经遇到空位。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() bool {\n\t\tq := []*TreeNode{root}\n\t\tgap := false\n\t\tfor i := 0; i < len(q); i++ {\n\t\t\tp := q[i]\n\t\t\tif p == nil {\n\t\t\t\tgap = true\n\t\t\t} else {\n\t\t\t\tif gap {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t\tq = append(q, p.Left, p.Right)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，gap = %v，len(q) = %v\", i, gap, len(q)), map[string]any{\"variables\": map[string]any{\"i\": i, \"gap\": gap, \"len(q)\": len(q)}, \"array\": encodeTree(root)})\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：层序位置一旦出现空位，后面所有位置都应为空。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkCompletenessOfABinaryTree",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          null,
+          7
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          null,
+          6
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 len(q) 的值是多少？",
+    "options": [
+      "11",
+      "14",
+      "13"
+    ],
+    "answer": 2,
+    "explanation": "层序位置一旦出现空位，后面所有位置都应为空。前一步 len(q) = 11，这一步 gap = false，i = 5，len(q) = 13。"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "rotate-list",
+  "number": 61,
+  "title": "旋转链表",
+  "englishTitle": "Rotate List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 561,
+  "minutes": 40,
+  "description": "把链表向右旋转k个位置，k非负。返回新的头节点。",
+  "constraints": [
+    "把链表向右旋转k个位置，k非负。返回新的头节点。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "把一串珠子暂时连成环，再换一个开口位置。",
+  "intuition": "向右转k步，相当于在第n-k个节点后断开；完整圈不改变顺序。",
+  "invariant": "成环后只需找到唯一的新尾并切断一次连接。",
+  "walkthrough": [
+    {
+      "title": "计数",
+      "text": "遍历得到长度n和旧尾。"
+    },
+    {
+      "title": "消去整圈",
+      "text": "k对n取余；余数为0直接返回。"
+    },
+    {
+      "title": "开环",
+      "text": "新尾在n-k-1次Next后，记录新头再断开。"
+    }
+  ],
+  "hints": [
+    "遍历得到长度n和旧尾。",
+    "k对n取余；余数为0直接返回。"
+  ],
+  "pitfalls": [
+    "忘记断开临时环会产生无限遍历。",
+    "空链不能先对长度取模。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "计数和寻找切点各一遍。"
+  },
+  "functionName": "exercise61",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise61(head *ListNode, k int) *ListNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise61(head *ListNode, k int) *ListNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head, k)\n\ttrace(\"汇总结果\", map[string]any{\"result\": listView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode, k int) *ListNode {\n\tif head == nil {\n\t\treturn nil\n\t}\n\tn := 1\n\ttail := head\n\tfor tail.Next != nil {\n\t\ttail = tail.Next\n\t\tn++\n\t}\n\tk %= n\n\ttrace(\"完整圈不改变顺序，只保留余数\", map[string]any{\"array\": listView(head), \"variables\": map[string]any{\"length\": n, \"shift\": k}})\n\tif k == 0 {\n\t\treturn head\n\t}\n\ttail.Next = head\n\tnewTail := head\n\tfor i := 0; i < n-k-1; i++ {\n\t\tnewTail = newTail.Next\n\t}\n\tnewHead := newTail.Next\n\tnewTail.Next = nil\n\ttrace(\"在新尾处断开环\", map[string]any{\"array\": listView(newHead)})\n\treturn newHead\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 2
+      },
+      "expected": [
+        4,
+        5,
+        1,
+        2,
+        3
+      ],
+      "name": "右移两格"
+    },
+    {
+      "input": {
+        "head": [],
+        "k": 4
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "head": [
+          8
+        ],
+        "k": 20
+      },
+      "expected": [
+        8
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ],
+        "k": 3
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "完整一圈"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ],
+        "k": 4
+      },
+      "expected": [
+        3,
+        1,
+        2
+      ],
+      "name": "超过长度"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忘记断开临时环会产生无限遍历。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "成环后只需找到唯一的新尾并切断一次连接。"
+    ],
+    "answer": 2,
+    "explanation": "向右转k步，相当于在第n-k个节点后断开；完整圈不改变顺序。 成环后只需找到唯一的新尾并切断一次连接。"
+  }
+}

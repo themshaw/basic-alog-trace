@@ -1,0 +1,186 @@
+{
+  "id": "word-ladder-ii",
+  "number": 126,
+  "title": "单词接龙 II",
+  "englishTitle": "Word Ladder II",
+  "topic": "graph",
+  "difficulty": "hard",
+  "order": 1126,
+  "minutes": 40,
+  "description": "返回单词接龙的所有最短转换序列。每步改一个字母，中间及终点必须在词典；每条序列内部必须按转换顺序排列。",
+  "story": "先用广搜画出最短路层级，再从终点沿所有合法前驱倒着收集路线。",
+  "intuition": "一个单词可以有多个同一最短层的前驱，不能首次访问后就抹掉其他等长来源。",
+  "invariant": "parents只保留距离恰好小1的前驱，因此回溯不会包含绕路或环。",
+  "walkthrough": [
+    {
+      "title": "BFS定最短距离",
+      "text": "首次发现时入队。"
+    },
+    {
+      "title": "合并等长前驱",
+      "text": "若另一来源也产生相同最短距离，就追加到parents。"
+    },
+    {
+      "title": "逆向还原",
+      "text": "从终点回到起点，反转路径后保存。"
+    }
+  ],
+  "hints": [
+    "首次发现时入队。",
+    "一个单词可以有多个同一最短层的前驱，不能首次访问后就抹掉其他等长来源。"
+  ],
+  "pitfalls": [
+    "只保存一个前驱会漏掉其他最短路径。",
+    "直接DFS枚举所有路径会探索大量不必要绕路。"
+  ],
+  "complexity": {
+    "time": "O(N·L²·26+答案总长度)",
+    "space": "O(NL+前驱边数+答案总长度)",
+    "explanation": "广搜构建最短路DAG，回溯仅枚举答案。"
+  },
+  "constraints": [
+    "小写英文词且等长，词长≤8",
+    "词典最多60词；输入的最短路径总字符数≤20000"
+  ],
+  "functionName": "wordLadderIi",
+  "parameters": [
+    {
+      "name": "beginWord",
+      "goType": "string"
+    },
+    {
+      "name": "endWord",
+      "goType": "string"
+    },
+    {
+      "name": "wordList",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[][]string",
+  "judgeMode": "unordered",
+  "starterCode": "func wordLadderIi(beginWord string, endWord string, wordList []string) [][]string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func wordLadderIi(beginWord string, endWord string, wordList []string) [][]string {\n\ttrace(\"开始：首次发现时入队。\", map[string]any{\"array\": strings.Split(beginWord, \"\")})\n\tanswer := solve(beginWord, endWord, wordList)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(beginWord, endWord string, wordList []string) [][]string {\n\tout := [][]string{}\n\tif beginWord == endWord {\n\t\treturn [][]string{{beginWord}}\n\t}\n\tdict := map[string]bool{}\n\tfor _, w := range wordList {\n\t\tdict[w] = true\n\t}\n\tif !dict[endWord] {\n\t\treturn out\n\t}\n\tdist := map[string]int{beginWord: 0}\n\tparents := map[string][]string{}\n\tq := []string{beginWord}\n\tfor head := 0; head < len(q); head++ {\n\t\tw := q[head]\n\t\tb := []byte(w)\n\t\tfor i := range b {\n\t\t\told := b[i]\n\t\t\tfor c := byte('a'); c <= 'z'; c++ {\n\t\t\t\tb[i] = c\n\t\t\t\tt := string(b)\n\t\t\t\tif !dict[t] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\td, seen := dist[t]\n\t\t\t\tif !seen {\n\t\t\t\t\tdist[t] = dist[w] + 1\n\t\t\t\t\tparents[t] = append(parents[t], w)\n\t\t\t\t\tq = append(q, t)\n\t\t\t\t} else if d == dist[w]+1 {\n\t\t\t\t\tparents[t] = append(parents[t], w)\n\t\t\t\t}\n\t\t\t}\n\t\t\tb[i] = old\n\t\t}\n\t\ttrace(\"保留所有来自上一最短层的前驱\", map[string]any{\"queue\": q[head:], \"variables\": map[string]any{\"当前单词\": w, \"最短边数\": dist[w]}})\n\t}\n\tif _, ok := dist[endWord]; !ok {\n\t\treturn out\n\t}\n\tpath := []string{}\n\tvar dfs func(string)\n\tdfs = func(w string) {\n\t\tpath = append(path, w)\n\t\tif w == beginWord {\n\t\t\tp := append([]string{}, path...)\n\t\t\tfor l, r := 0, len(p)-1; l < r; l, r = l+1, r-1 {\n\t\t\t\tp[l], p[r] = p[r], p[l]\n\t\t\t}\n\t\t\tout = append(out, p)\n\t\t} else {\n\t\t\tfor _, v := range parents[w] {\n\t\t\t\tdfs(v)\n\t\t\t}\n\t\t}\n\t\tpath = path[:len(path)-1]\n\t}\n\tdfs(endWord)\n\treturn out\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "beginWord": "hit",
+    "endWord": "cog",
+    "wordList": [
+      "hot",
+      "dot",
+      "dog",
+      "lot",
+      "log",
+      "cog"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log",
+          "cog"
+        ]
+      },
+      "expected": [
+        [
+          "hit",
+          "hot",
+          "dot",
+          "dog",
+          "cog"
+        ],
+        [
+          "hit",
+          "hot",
+          "lot",
+          "log",
+          "cog"
+        ]
+      ],
+      "name": "全部最短路线"
+    },
+    {
+      "input": {
+        "beginWord": "a",
+        "endWord": "c",
+        "wordList": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "name": "一步到达"
+    },
+    {
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot"
+        ]
+      },
+      "expected": [],
+      "name": "不能到达"
+    },
+    {
+      "input": {
+        "beginWord": "same",
+        "endWord": "same",
+        "wordList": []
+      },
+      "expected": [
+        [
+          "same"
+        ]
+      ],
+      "name": "起终点相同"
+    },
+    {
+      "input": {
+        "beginWord": "aa",
+        "endWord": "bb",
+        "wordList": [
+          "ab",
+          "ba",
+          "bb"
+        ]
+      },
+      "expected": [
+        [
+          "aa",
+          "ab",
+          "bb"
+        ],
+        [
+          "aa",
+          "ba",
+          "bb"
+        ]
+      ],
+      "name": "两位变化"
+    }
+  ],
+  "quiz": {
+    "question": "理解「单词接龙 II」时，哪条性质支撑这套解法？",
+    "options": [
+      "parents只保留距离恰好小1的前驱，因此回溯不会包含绕路或环。",
+      "只保存一个前驱会漏掉其他最短路径。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "一个单词可以有多个同一最短层的前驱，不能首次访问后就抹掉其他等长来源。 parents只保留距离恰好小1的前驱，因此回溯不会包含绕路或环。"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "count-the-number-of-consistent-strings",
+  "number": 1684,
+  "title": "统计一致字符串的数目",
+  "englishTitle": "Count the Number of Consistent Strings",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11684,
+  "description": "给定允许出现的小写字母串 allowed，统计 words 中每个字符都允许的单词数。L 是总输入长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 allowed = \"ab\"，words = [\"a\",\"cc\",\"bab\"] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "用 26 位表示允许字母和单词实际使用的字母。",
+  "invariant": "去掉允许的所有位后，剩下的位代表违规字母。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "allowed = \"ab\"，words = [\"a\",\"cc\",\"bab\"]。用 26 位表示允许字母和单词实际使用的字母。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "去掉允许的所有位后，剩下的位代表违规字母。第 3 步结束时，count = 1，mask = 3，pos = 1，used = 4。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "allowed = \"a\"，words = [\"aaa\"] 时，答案为 1。重复使用同一字母仍合法。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "用 26 位表示允许字母和单词实际使用的字母。"
+  ],
+  "pitfalls": [
+    "重复使用同一字母仍合法。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(1)",
+    "explanation": "用 26 位表示允许字母和单词实际使用的字母。按这一路径，时间为 O(L)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countTheNumberOfConsistentStrings(allowed string, words []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countTheNumberOfConsistentStrings(allowed string, words []string) int {\n\ttrace(\"开始：用 26 位表示允许字母和单词实际使用的字母。\", map[string]any{\"array\": strings.Split(allowed, \"\")})\n\tanswer := func() int {\n\t\tmask, count := 0, 0\n\t\tfor _, c := range allowed {\n\t\t\tmask |= 1 << (c - 97)\n\t\t}\n\t\tfor pos := range words {\n\t\t\tw := words[pos]\n\t\t\tused := 0\n\t\t\tfor _, c := range w {\n\t\t\t\tused |= 1 << (c - 97)\n\t\t\t}\n\t\t\tif used&^mask == 0 {\n\t\t\t\tcount++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"pos = %v，used = %v，位掩码 = %v\", pos, used, mask), map[string]any{\"variables\": map[string]any{\"pos\": pos, \"used\": used, \"mask\": mask, \"count\": count}, \"array\": strings.Split(allowed, \"\")})\n\t\t}\n\t\treturn count\n\t}()\n\ttrace(\"完成：去掉允许的所有位后，剩下的位代表违规字母。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countTheNumberOfConsistentStrings",
+  "parameters": [
+    {
+      "name": "allowed",
+      "goType": "string"
+    },
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "allowed": "ab",
+    "words": [
+      "a",
+      "cc",
+      "bab"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "allowed": "ab",
+        "words": [
+          "a",
+          "cc",
+          "bab"
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "allowed": "a",
+        "words": [
+          "aaa"
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "allowed": "x",
+        "words": [
+          "yx"
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "allowed": "abc",
+        "words": [
+          "a",
+          "ba",
+          "cbc"
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "allowed": "z",
+        "words": [
+          "z",
+          "a"
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 count 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "去掉允许的所有位后，剩下的位代表违规字母。前一步 count = 1，这一步 mask = 3，pos = 2，used = 3，count = 2。"
+  }
+}

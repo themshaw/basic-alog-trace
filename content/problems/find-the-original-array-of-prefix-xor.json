@@ -1,0 +1,153 @@
+{
+  "id": "find-the-original-array-of-prefix-xor",
+  "number": 2433,
+  "title": "找出前缀异或的原始数组",
+  "englishTitle": "Find The Original Array of Prefix Xor",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12433,
+  "description": "给出所有前缀的异或值，返回原数组。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 pref = [5,2,0,3,1] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "从右往左，把相邻前缀异或。",
+  "invariant": "公共前缀中的每个数出现两次，剩下的恰是当前项。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "pref = [5,2,0,3,1]。从右往左，把相邻前缀异或。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "公共前缀中的每个数出现两次，剩下的恰是当前项。第 3 步结束时，i = 3，pref[i] = 3。先推算 pref[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [5,7,2,3,2]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "pref = [13] 时，答案为 [13]。正序原地修改会覆盖下一步需要的前缀。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "从右往左，把相邻前缀异或。"
+  ],
+  "pitfalls": [
+    "正序原地修改会覆盖下一步需要的前缀。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从右往左，把相邻前缀异或。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheOriginalArrayOfPrefixXor(pref []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findTheOriginalArrayOfPrefixXor(pref []int) []int {\n\ttrace(\"开始：从右往左，把相邻前缀异或。\", map[string]any{\"array\": pref})\n\tanswer := func() []int {\n\t\tfor i := len(pref) - 1; i > 0; i-- {\n\t\t\tpref[i] ^= pref[i-1]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，pref[i] = %v\", i, pref[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"pref[i]\": pref[i]}, \"array\": pref, \"active\": []int{i}})\n\t\t}\n\t\treturn pref\n\t}()\n\ttrace(\"完成：公共前缀中的每个数出现两次，剩下的恰是当前项。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheOriginalArrayOfPrefixXor",
+  "parameters": [
+    {
+      "name": "pref",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "pref": [
+      5,
+      2,
+      0,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "pref": [
+          5,
+          2,
+          0,
+          3,
+          1
+        ]
+      },
+      "expected": [
+        5,
+        7,
+        2,
+        3,
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "pref": [
+          13
+        ]
+      },
+      "expected": [
+        13
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "pref": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "pref": [
+          0,
+          7,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        7,
+        7
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "pref": [
+          2,
+          6,
+          4
+        ]
+      },
+      "expected": [
+        2,
+        4,
+        2
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 pref[i] 的值是多少？",
+    "options": [
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "公共前缀中的每个数出现两次，剩下的恰是当前项。前一步 pref[i] = 3，这一步 i = 2，pref[i] = 2。"
+  }
+}

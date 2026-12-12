@@ -1,0 +1,143 @@
+{
+  "id": "convert-sorted-list-bst",
+  "number": 109,
+  "title": "有序链表转为平衡二叉搜索树",
+  "englishTitle": "Convert Sorted List to Binary Search Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 609,
+  "minutes": 40,
+  "description": "输入严格递增的单链表，构造高度平衡BST，接受任意合法形状。参考解法不先复制整条链表。",
+  "constraints": [
+    "链表无环、值严格递增；允许空链表。"
+  ],
+  "story": "先安排好左边需要几个座位，再按队伍顺序把人安置到左区、主席台和右区。",
+  "intuition": "按节点数量递归定义树形，中序建树时链表游标正好顺序前进。",
+  "invariant": "build(size)消耗接下来的size个链表节点，返回中序相同的平衡子树。",
+  "walkthrough": [
+    {
+      "title": "统计长度",
+      "text": "先知道总节点数，才能划分平衡规模。"
+    },
+    {
+      "title": "先建左侧",
+      "text": "递归消耗size/2个节点。"
+    },
+    {
+      "title": "使用当前值",
+      "text": "游标值作为根，前移一次后构造右侧。"
+    }
+  ],
+  "hints": [
+    "先知道总节点数，才能划分平衡规模。",
+    "递归消耗size/2个节点。"
+  ],
+  "pitfalls": [
+    "反复寻找每个子链中点会多出log n倍遍历。",
+    "根值必须在左子树完成后读取。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(log n)",
+    "explanation": "计数一遍、中序消费一遍；递归树保持平衡。"
+  },
+  "functionName": "exercise109",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise109(head *ListNode) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise109(head *ListNode) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode) *TreeNode {\n\tn := 0\n\tfor cur := head; cur != nil; cur = cur.Next {\n\t\tn++\n\t}\n\tcur := head\n\tvar build func(int) *TreeNode\n\tbuild = func(size int) *TreeNode {\n\t\tif size == 0 {\n\t\t\treturn nil\n\t\t}\n\t\tleft := build(size / 2)\n\t\tnode := &TreeNode{Val: cur.Val, Left: left}\n\t\tcur = cur.Next\n\t\ttrace(\"中序游标刚消费一个值作为根\", map[string]any{\"variables\": map[string]any{\"root\": node.Val, \"subtreeSize\": size}})\n\t\tnode.Right = build(size - size/2 - 1)\n\t\treturn node\n\t}\n\treturn build(n)\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "head": [
+      -10,
+      -3,
+      0,
+      5,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          -10,
+          -3,
+          0,
+          5,
+          9
+        ]
+      },
+      "expected": [
+        0,
+        -3,
+        9,
+        -10,
+        null,
+        5
+      ],
+      "name": "链表中序消费"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "head": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单值"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        1
+      ],
+      "name": "偶数"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "name": "三值"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "反复寻找每个子链中点会多出log n倍遍历。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "build(size)消耗接下来的size个链表节点，返回中序相同的平衡子树。"
+    ],
+    "answer": 2,
+    "explanation": "按节点数量递归定义树形，中序建树时链表游标正好顺序前进。 build(size)消耗接下来的size个链表节点，返回中序相同的平衡子树。"
+  }
+}

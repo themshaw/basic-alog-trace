@@ -1,0 +1,195 @@
+{
+  "id": "min-stack",
+  "number": 155,
+  "title": "最小栈",
+  "englishTitle": "Min Stack",
+  "topic": "design",
+  "difficulty": "medium",
+  "order": 655,
+  "minutes": 40,
+  "description": "按顺序执行push/pop/top/getMin。values与ops等长，只有push读取对应值；push和pop输出0，其余输出查询值。pop/top/getMin只在非空栈调用。",
+  "constraints": [
+    "ops与values等长；操作为push/pop/top/getMin，后三者保证非空。"
+  ],
+  "story": "每一层抽屉都贴一张便签，记录从底层到这里的最小值。",
+  "intuition": "把前缀最小值与每层值一起保存，弹出时最小值自动恢复到前一层。",
+  "invariant": "mins[i]始终等于从栈底到第i层所有值的最小值。",
+  "walkthrough": [
+    {
+      "title": "压入双记录",
+      "text": "新值入主栈，同时压入它和旧最小值的较小者。"
+    },
+    {
+      "title": "同步弹出",
+      "text": "两个栈同时移除顶层。"
+    },
+    {
+      "title": "常数查询",
+      "text": "top读值栈顶，getMin读最小值栈顶。"
+    }
+  ],
+  "hints": [
+    "新值入主栈，同时压入它和旧最小值的较小者。",
+    "两个栈同时移除顶层。"
+  ],
+  "pitfalls": [
+    "只保存一个全局最小值，删除它后无法恢复。",
+    "相等的最小值也要对应保存一层。"
+  ],
+  "complexity": {
+    "time": "每次 O(1)",
+    "space": "O(n)",
+    "explanation": "n为栈内最大元素数，两条同步栈。"
+  },
+  "functionName": "exercise155",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise155(ops []string, values []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise155(ops []string, values []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": ops})\n\tanswer := solve(ops, values)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(ops []string, values []int) []int {\n\ts, m := []int{}, []int{}\n\tout := []int{}\n\tfor i, op := range ops {\n\t\tv := 0\n\t\tswitch op {\n\t\tcase \"push\":\n\t\t\ts = append(s, values[i])\n\t\t\tlo := values[i]\n\t\t\tif len(m) > 0 && m[len(m)-1] < lo {\n\t\t\t\tlo = m[len(m)-1]\n\t\t\t}\n\t\t\tm = append(m, lo)\n\t\tcase \"pop\":\n\t\t\ts = s[:len(s)-1]\n\t\t\tm = m[:len(m)-1]\n\t\tcase \"top\":\n\t\t\tv = s[len(s)-1]\n\t\tcase \"getMin\":\n\t\t\tv = m[len(m)-1]\n\t\t}\n\t\tout = append(out, v)\n\t\ttrace(\"值栈与前缀最小栈同步维护\", map[string]any{\"stack\": s, \"auxiliary\": m, \"variables\": map[string]any{\"operation\": op}, \"result\": out})\n\t}\n\treturn out\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "ops": [
+      "push",
+      "push",
+      "push",
+      "getMin",
+      "pop",
+      "top",
+      "getMin"
+    ],
+    "values": [
+      -2,
+      0,
+      -3,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "push",
+          "getMin",
+          "pop",
+          "top",
+          "getMin"
+        ],
+        "values": [
+          -2,
+          0,
+          -3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        -3,
+        0,
+        0,
+        -2
+      ],
+      "name": "最小值随弹出回退"
+    },
+    {
+      "input": {
+        "ops": [],
+        "values": []
+      },
+      "expected": [],
+      "name": "无操作"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "top",
+          "getMin"
+        ],
+        "values": [
+          5,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        5,
+        5
+      ],
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "pop",
+          "getMin"
+        ],
+        "values": [
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "name": "重复最小值"
+    },
+    {
+      "input": {
+        "ops": [
+          "push",
+          "push",
+          "getMin"
+        ],
+        "values": [
+          1,
+          -5,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        -5
+      ],
+      "name": "新低值"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "mins[i]始终等于从栈底到第i层所有值的最小值。",
+      "只保存一个全局最小值，删除它后无法恢复。"
+    ],
+    "answer": 1,
+    "explanation": "把前缀最小值与每层值一起保存，弹出时最小值自动恢复到前一层。 mins[i]始终等于从栈底到第i层所有值的最小值。"
+  }
+}

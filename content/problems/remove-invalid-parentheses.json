@@ -1,0 +1,118 @@
+{
+  "id": "remove-invalid-parentheses",
+  "number": 301,
+  "title": "删除无效的括号",
+  "englishTitle": "Remove Invalid Parentheses",
+  "topic": "backtracking",
+  "difficulty": "hard",
+  "order": 1301,
+  "minutes": 40,
+  "description": "删除最少数量的圆括号，使剩余字符串括号合法，返回所有不同结果。字母必须保留。",
+  "story": "逐层尝试删除：第一层删0个，下一层删1个。首次找到合法串的层数，就是最少删除数。",
+  "intuition": "广度优先按删除次数分层，同一层全部检查后若存在答案就不再向更深层扩展。",
+  "invariant": "当前集合中的每个串都经过相同数量的删除，集合去重不丢失不同合法结果。",
+  "walkthrough": [
+    {
+      "title": "检查当前层",
+      "text": "用余额扫描判断括号是否合法。"
+    },
+    {
+      "title": "找到则收集",
+      "text": "当前层所有合法串都是最少删除解。"
+    },
+    {
+      "title": "否则继续删一处",
+      "text": "只删括号，字母保留，集合消除重复。"
+    }
+  ],
+  "hints": [
+    "用余额扫描判断括号是否合法。",
+    "广度优先按删除次数分层，同一层全部检查后若存在答案就不再向更深层扩展。"
+  ],
+  "pitfalls": [
+    "找到第一个合法串就返回，会漏掉同层其他答案。",
+    "允许删除字母违反题意。"
+  ],
+  "complexity": {
+    "time": "O(n²·2ⁿ)",
+    "space": "O(n·2ⁿ)",
+    "explanation": "最坏不同子串指数级，每个候选扫描与构造需要线性时间。"
+  },
+  "constraints": [
+    "0≤ASCII字符串长度≤20；只包含英文字母和圆括号"
+  ],
+  "functionName": "removeInvalidParentheses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "starterCode": "func removeInvalidParentheses(s string) []string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func removeInvalidParentheses(s string) []string {\n\ttrace(\"开始：用余额扫描判断括号是否合法。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) []string {\n\tvalid := func(t string) bool {\n\t\tbalance := 0\n\t\tfor _, c := range t {\n\t\t\tif c == '(' {\n\t\t\t\tbalance++\n\t\t\t} else if c == ')' {\n\t\t\t\tbalance--\n\t\t\t\tif balance < 0 {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn balance == 0\n\t}\n\tlevel := map[string]bool{s: true}\n\tdepth := 0\n\tfor {\n\t\tout := []string{}\n\t\tfor t := range level {\n\t\t\tif valid(t) {\n\t\t\t\tout = append(out, t)\n\t\t\t}\n\t\t}\n\t\ttrace(\"当前层的所有字符串都删除了相同数量的括号\", map[string]any{\"variables\": map[string]any{\"删除次数\": depth, \"候选数\": len(level), \"合法数\": len(out)}, \"path\": out})\n\t\tif len(out) > 0 {\n\t\t\tsort.Strings(out)\n\t\t\treturn out\n\t\t}\n\t\tnext := map[string]bool{}\n\t\tfor t := range level {\n\t\t\tfor i := range t {\n\t\t\t\tif t[i] == '(' || t[i] == ')' {\n\t\t\t\t\tnext[t[:i]+t[i+1:]] = true\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tlevel = next\n\t\tdepth++\n\t}\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "s": "()())()"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "()())()"
+      },
+      "expected": [
+        "(())()",
+        "()()()"
+      ],
+      "name": "删除一个右括号"
+    },
+    {
+      "input": {
+        "s": "(a)())()"
+      },
+      "expected": [
+        "(a())()",
+        "(a)()()"
+      ],
+      "name": "保留字母"
+    },
+    {
+      "input": {
+        "s": ")("
+      },
+      "expected": [
+        ""
+      ],
+      "name": "两个都删"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": [
+        "abc"
+      ],
+      "name": "无需删除"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": [
+        ""
+      ],
+      "name": "空串有效"
+    }
+  ],
+  "quiz": {
+    "question": "理解「删除无效的括号」时，哪条性质支撑这套解法？",
+    "options": [
+      "找到第一个合法串就返回，会漏掉同层其他答案。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "当前集合中的每个串都经过相同数量的删除，集合去重不丢失不同合法结果。"
+    ],
+    "answer": 2,
+    "explanation": "广度优先按删除次数分层，同一层全部检查后若存在答案就不再向更深层扩展。 当前集合中的每个串都经过相同数量的删除，集合去重不丢失不同合法结果。"
+  }
+}

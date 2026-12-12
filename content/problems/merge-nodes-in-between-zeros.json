@@ -1,0 +1,166 @@
+{
+  "id": "merge-nodes-in-between-zeros",
+  "number": 2181,
+  "title": "合并零之间的节点",
+  "englishTitle": "Merge Nodes in Between Zeros",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12181,
+  "description": "链表首尾均为 0，中间正数按 0 分段，没有相邻 0。将每段替换为一个求和后的节点，去掉所有分隔符。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 head = [0,3,1,0,4,5,2,0] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "跳过开头零，累加当前段，遇到结束零就生成一个结果节点。",
+  "invariant": "已经完成的段依次连接在哨兵之后，sum 只包含未结束的段。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "head = [0,3,1,0,4,5,2,0]。跳过开头零，累加当前段，遇到结束零就生成一个结果节点。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "已经完成的段依次连接在哨兵之后，sum 只包含未结束的段。第 4 步结束时，p.Val = 0，sum = 0，tail.Val = 4。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 [4,11]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "head = [0,1,0] 时，答案为 [1]。末尾零也要处理，它负责提交最后一段。空间不计返回链表。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "跳过开头零，累加当前段，遇到结束零就生成一个结果节点。"
+  ],
+  "pitfalls": [
+    "末尾零也要处理，它负责提交最后一段。空间不计返回链表。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "跳过开头零，累加当前段，遇到结束零就生成一个结果节点。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func mergeNodesInBetweenZeros(head *ListNode) *ListNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func mergeNodesInBetweenZeros(head *ListNode) *ListNode {\n\ttrace(\"开始：跳过开头零，累加当前段，遇到结束零就生成一个结果节点。\", map[string]any{\"array\": encodeList(head)})\n\tanswer := func() *ListNode {\n\t\tdummy := &ListNode{}\n\t\ttail := dummy\n\t\tsum := 0\n\t\tfor p := head.Next; p != nil; p = p.Next {\n\t\t\tif p.Val == 0 {\n\t\t\t\ttail.Next = &ListNode{Val: sum}\n\t\t\t\ttail = tail.Next\n\t\t\t\tsum = 0\n\t\t\t} else {\n\t\t\t\tsum += p.Val\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，和 = %v，tail.Val = %v\", p.Val, sum, tail.Val), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"sum\": sum, \"tail.Val\": tail.Val}, \"array\": encodeList(head)})\n\t\t}\n\t\treturn dummy.Next\n\t}()\n\ttrace(\"完成：已经完成的段依次连接在哨兵之后，sum 只包含未结束的段。\", map[string]any{\"result\": encodeList(answer), \"array\": encodeList(answer)})\n\treturn answer\n}",
+  "functionName": "mergeNodesInBetweenZeros",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "head": [
+      0,
+      3,
+      1,
+      0,
+      4,
+      5,
+      2,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          0,
+          3,
+          1,
+          0,
+          4,
+          5,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        4,
+        11
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "head": [
+          0,
+          1,
+          0
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "head": [
+          0,
+          1,
+          0,
+          3,
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        3,
+        4
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "head": [
+          0,
+          4,
+          4,
+          0
+        ]
+      },
+      "expected": [
+        8
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "head": [
+          0,
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        2,
+        2
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 sum 的值是多少？",
+    "options": [
+      "4",
+      "0",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "已经完成的段依次连接在哨兵之后，sum 只包含未结束的段。前一步 sum = 0，这一步 p.Val = 4，tail.Val = 4，sum = 4。"
+  }
+}

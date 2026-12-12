@@ -1,0 +1,157 @@
+{
+  "id": "non-overlapping-intervals",
+  "number": 435,
+  "title": "无重叠区间",
+  "englishTitle": "Non Overlapping Intervals",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 7,
+  "minutes": 35,
+  "description": "移除尽量少的区间，使剩余区间互不重叠。本题端点相接不算重叠，例如 [1,2] 和 [2,3] 可以同时保留。返回最少移除数量。\n\n题号参考：https://leetcode.com/problems/non-overlapping-intervals/",
+  "constraints": [
+    "0 ≤ intervals.length ≤ 10000；每个 [start,end] 满足 start<end。",
+    "相接端点不视为重叠。"
+  ],
+  "story": "会议室想安排尽量多场活动，每次先选最早结束的可选活动，给后面的活动留下最多时间；删掉的数量就是总数减可保留数。",
+  "intuition": "更早结束的区间不会比更晚结束者占用更多未来时间。 若起点≥上次保留终点，就保留并更新终点；否则跳过。 扫描后返回总区间数减保留数。",
+  "invariant": "在保留同样数量区间的方案中，当前选择的最后终点尽可能早，为后续留出最多空间。",
+  "walkthrough": [
+    {
+      "title": "按结束时间排序",
+      "text": "更早结束的区间不会比更晚结束者占用更多未来时间。"
+    },
+    {
+      "title": "尽可能保留下一场",
+      "text": "若起点≥上次保留终点，就保留并更新终点；否则跳过。"
+    },
+    {
+      "title": "由保留数换算删除数",
+      "text": "扫描后返回总区间数减保留数。"
+    }
+  ],
+  "hints": [
+    "更早结束的区间不会比更晚结束者占用更多未来时间。",
+    "若起点≥上次保留终点，就保留并更新终点；否则跳过。",
+    "在保留同样数量区间的方案中，当前选择的最后终点尽可能早，为后续留出最多空间。"
+  ],
+  "pitfalls": [
+    "按起点贪心保留可能先占住一个过长区间。",
+    "端点相等可以衔接，不能把它当成重叠。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1) 额外状态",
+    "explanation": "排序主导时间；除排序实现栈外只维护终点与计数。"
+  },
+  "functionName": "nonOverlappingIntervals",
+  "parameters": [
+    {
+      "name": "intervals",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func nonOverlappingIntervals(intervals [][]int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func nonOverlappingIntervals(intervals [][]int) int {\n\ttrace(\"开始：更早结束的区间不会比更晚结束者占用更多未来时间。\", map[string]any{\"matrix\": intervals})\n\tanswer := solve(intervals)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": intervals, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(intervals [][]int) int {\n\tsort.Slice(intervals, func(i, j int) bool { return intervals[i][1] < intervals[j][1] })\n\tkept := 0\n\tend := 0\n\tfor _, p := range intervals {\n\t\tif kept == 0 || p[0] >= end {\n\t\t\tkept++\n\t\t\tend = p[1]\n\t\t}\n\t\ttrace(\"优先保留更早结束且不冲突的区间\", map[string]any{\"matrix\": intervals, \"variables\": map[string]any{\"current\": p, \"lastEnd\": end, \"kept\": kept}})\n\t}\n\treturn len(intervals) - kept\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "intervals": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "留下三个短区间"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "重复区间"
+    },
+    {
+      "input": {
+        "intervals": []
+      },
+      "expected": 0,
+      "name": "没有区间"
+    },
+    {
+      "input": {
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "端点相接允许保留"
+    }
+  ],
+  "quiz": {
+    "question": "区间 [1,2] 与 [2,3] 需要移除几个才能无重叠？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "本题把端点相接视为可兼容，与合并闭区间题的边界定义不同。"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "binary-tree-level-order-traversal-ii",
+  "number": 107,
+  "title": "二叉树的层序遍历 II",
+  "englishTitle": "Binary Tree Level Order Traversal II",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10107,
+  "description": "将各层从最底层到根排列，每层内部仍按从左到右返回。w 是最宽层的大小。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,2,3,4] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "先正常逐层收集，再交换层数组两端的整行。",
+  "invariant": "反序只作用于层号，行内元素的次序完全不动。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,2,3,4]。先正常逐层收集，再交换层数组两端的整行。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "反序只作用于层号，行内元素的次序完全不动。第 2 步结束时，n = 1，row = [1]。先推算 n，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [[4],[2,3],[1]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [] 时，答案为 []。不能翻转所有节点组成的一维列表，那会颠倒兄弟顺序。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "先正常逐层收集，再交换层数组两端的整行。"
+  ],
+  "pitfalls": [
+    "不能翻转所有节点组成的一维列表，那会颠倒兄弟顺序。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(w)",
+    "explanation": "先正常逐层收集，再交换层数组两端的整行。按这一路径，时间为 O(n)，辅助空间为 O(w)。"
+  },
+  "starterCode": "func levelOrderBottom(root *TreeNode) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func levelOrderBottom(root *TreeNode) [][]int {\n\ttrace(\"开始：先正常逐层收集，再交换层数组两端的整行。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() [][]int {\n\t\tans := [][]int{}\n\t\tif root == nil {\n\t\t\treturn ans\n\t\t}\n\t\tq := []*TreeNode{root}\n\t\tfor len(q) > 0 {\n\t\t\tn := len(q)\n\t\t\trow := make([]int, n)\n\t\t\tfor i, t := range q {\n\t\t\t\trow[i] = t.Val\n\t\t\t\tif t.Left != nil {\n\t\t\t\t\tq = append(q, t.Left)\n\t\t\t\t}\n\t\t\t\tif t.Right != nil {\n\t\t\t\t\tq = append(q, t.Right)\n\t\t\t\t}\n\t\t\t}\n\t\t\tans = append(ans, row)\n\t\t\tq = q[n:]\n\t\t\ttrace(fmt.Sprintf(\"规模 = %v，row = %v\", n, row), map[string]any{\"variables\": map[string]any{\"n\": n, \"row\": row}, \"array\": encodeTree(root)})\n\t\t}\n\t\tfor i, j := 0, len(ans)-1; i < j; i, j = i+1, j-1 {\n\t\t\tans[i], ans[j] = ans[j], ans[i]\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：反序只作用于层号，行内元素的次序完全不动。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "levelOrderBottom",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        [
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          7
+        ]
+      },
+      "expected": [
+        [
+          7
+        ]
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": [
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          -1,
+          2
+        ]
+      },
+      "expected": [
+        [
+          -1,
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 n 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "反序只作用于层号，行内元素的次序完全不动。前一步 n = 1，这一步 row = [2,3]，n = 2。"
+  }
+}

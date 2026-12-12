@@ -1,0 +1,122 @@
+{
+  "id": "last-stone-weight",
+  "number": 1046,
+  "title": "最后一块石头的重量",
+  "englishTitle": "Last Stone Weight",
+  "topic": "heap",
+  "difficulty": "easy",
+  "order": 2,
+  "minutes": 20,
+  "description": "每次取最重的两块石头相撞。若相等，两块消失；否则留下重量差。返回最终重量，没有石头时返回 0。\n\n题号参考：https://leetcode.com/problems/last-stone-weight/",
+  "constraints": [
+    "1 ≤ stones.length ≤ 1000；每块重量为正整数。"
+  ],
+  "story": "竞技场每轮只能派出两个重量最大的选手。碰撞改变了剩余重量，下一轮必须重新看全场最重者，不能只沿原始排序向下走。",
+  "intuition": "Go 的小顶堆保存重量的相反数，最负值对应最大重量。 弹出两次得到 x≥y；x>y 时把差值 x-y 再放回。 堆不足两块时不再碰撞；堆空返回 0，否则取唯一剩余重量。",
+  "invariant": "每轮开始时，堆准确保存所有尚未碎掉的石头重量的相反数。",
+  "walkthrough": [
+    {
+      "title": "用负数模拟大顶堆",
+      "text": "Go 的小顶堆保存重量的相反数，最负值对应最大重量。"
+    },
+    {
+      "title": "取出最重两块",
+      "text": "弹出两次得到 x≥y；x>y 时把差值 x-y 再放回。"
+    },
+    {
+      "title": "结束条件",
+      "text": "堆不足两块时不再碰撞；堆空返回 0，否则取唯一剩余重量。"
+    }
+  ],
+  "hints": [
+    "Go 的小顶堆保存重量的相反数，最负值对应最大重量。",
+    "弹出两次得到 x≥y；x>y 时把差值 x-y 再放回。",
+    "每轮开始时，堆准确保存所有尚未碎掉的石头重量的相反数。"
+  ],
+  "pitfalls": [
+    "差值也要重新参与全局比较，不能固定下一对。",
+    "负数堆中取出的值必须恢复符号再相减。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "每轮至少减少一块石头，至多 n-1 轮堆操作。"
+  },
+  "functionName": "lastStoneWeight",
+  "parameters": [
+    {
+      "name": "stones",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func lastStoneWeight(stones []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func lastStoneWeight(stones []int) int {\n\ttrace(\"开始：Go 的小顶堆保存重量的相反数，最负值对应最大重量。\", map[string]any{\"array\": stones})\n\tanswer := solve(stones)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": stones, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(stones []int) int {\n\th := &intHeap{}\n\tfor _, v := range stones {\n\t\t*h = append(*h, -v)\n\t}\n\theap.Init(h)\n\tfor h.Len() > 1 {\n\t\tx := -heap.Pop(h).(int)\n\t\ty := -heap.Pop(h).(int)\n\t\tif x > y {\n\t\t\theap.Push(h, y-x)\n\t\t}\n\t\tleft := []int{}\n\t\tfor _, v := range *h {\n\t\t\tleft = append(left, -v)\n\t\t}\n\t\ttrace(\"两块最重石头相撞，差值重新入堆\", map[string]any{\"array\": left, \"variables\": map[string]any{\"heaviest\": x, \"second\": y, \"difference\": x - y}})\n\t}\n\tif h.Len() == 0 {\n\t\treturn 0\n\t}\n\treturn -(*h)[0]\n}\n\ntype intHeap []int\n\nfunc (h intHeap) Len() int           { return len(h) }\nfunc (h intHeap) Less(i, j int) bool { return h[i] < h[j] }\nfunc (h intHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *intHeap) Push(v any)        { *h = append(*h, v.(int)) }\nfunc (h *intHeap) Pop() any          { a := *h; v := a[len(a)-1]; *h = a[:len(a)-1]; return v }",
+  "visualization": "array",
+  "defaultInput": {
+    "stones": [
+      2,
+      7,
+      4,
+      1,
+      8,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "stones": [
+          2,
+          7,
+          4,
+          1,
+          8,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "多次碰撞"
+    },
+    {
+      "input": {
+        "stones": [
+          5
+        ]
+      },
+      "expected": 5,
+      "name": "一块石头"
+    },
+    {
+      "input": {
+        "stones": [
+          4,
+          4
+        ]
+      },
+      "expected": 0,
+      "name": "同重全碎"
+    },
+    {
+      "input": {
+        "stones": [
+          10,
+          3
+        ]
+      },
+      "expected": 7,
+      "name": "留下差值"
+    }
+  ],
+  "quiz": {
+    "question": "重量 8 与 3 相撞后，应将什么放回堆？",
+    "options": [
+      "11",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "留下较重石头与较轻石头的重量差，随后重新参与全局比较。"
+  }
+}

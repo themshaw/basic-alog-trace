@@ -1,0 +1,156 @@
+{
+  "id": "delete-greatest-value-in-each-row",
+  "number": 2500,
+  "title": "删除每行中的最大值",
+  "englishTitle": "Delete Greatest Value in Each Row",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12500,
+  "description": "正整数矩阵每次从每一行移除一个最大值，把本轮最大的删除值加到总分。求清空后的总分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,2,4],[3,3,1]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "将 m 行各自排序，按列统计最大值。",
+  "invariant": "每行第 k 大元素都在同一列，求和次序不影响结果。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,2,4],[3,3,1]]。将 m 行各自排序，按列统计最大值。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每行第 k 大元素都在同一列，求和次序不影响结果。第 2 步结束时，ans = 1，best = 1，j = 0。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[10]] 时，答案为 10。重复的最大值每轮只删一个。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "将 m 行各自排序，按列统计最大值。"
+  ],
+  "pitfalls": [
+    "重复的最大值每轮只删一个。"
+  ],
+  "complexity": {
+    "time": "O(mn log(n+1))",
+    "space": "O(log(n+1))",
+    "explanation": "将 m 行各自排序，按列统计最大值。按这一路径，时间为 O(mn log(n+1))，辅助空间为 O(log(n+1))。"
+  },
+  "starterCode": "func deleteGreatestValueInEachRow(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func deleteGreatestValueInEachRow(grid [][]int) int {\n\ttrace(\"开始：将 m 行各自排序，按列统计最大值。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\tfor _, row := range grid {\n\t\t\tsort.Ints(row)\n\t\t}\n\t\tans := 0\n\t\tfor j := range grid[0] {\n\t\t\tbest := 0\n\t\t\tfor _, row := range grid {\n\t\t\t\tbest = max(best, row[j])\n\t\t\t}\n\t\t\tans += best\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，当前最优 = %v，答案 = %v\", j, best, ans), map[string]any{\"variables\": map[string]any{\"j\": j, \"best\": best, \"ans\": ans}, \"matrix\": grid})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每行第 k 大元素都在同一列，求和次序不影响结果。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "deleteGreatestValueInEachRow",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            3,
+            1
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            10
+          ]
+        ]
+      },
+      "expected": 10,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "expected": 9,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "每行第 k 大元素都在同一列，求和次序不影响结果。前一步 best = 1，这一步 ans = 4，j = 1，best = 3。"
+  }
+}

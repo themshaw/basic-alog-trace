@@ -1,0 +1,146 @@
+{
+  "id": "remove-duplicates-sorted-list-ii",
+  "number": 82,
+  "title": "删除排序链表中的重复元素 II",
+  "englishTitle": "Remove Duplicates from Sorted List II",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 582,
+  "minutes": 40,
+  "description": "升序链表中只保留出现恰好一次的值；重复值的所有节点都删除。",
+  "constraints": [
+    "升序链表中只保留出现恰好一次的值；重复值的所有节点都删除。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "点名册里重名的整组都划掉，而不是只留一个代表。",
+  "intuition": "用前驱站在已确认唯一的节点上，扫描后续相等值的整段。",
+  "invariant": "pre之前全是唯一值，pre.Next是第一段尚未分类的数据。",
+  "walkthrough": [
+    {
+      "title": "比较相邻",
+      "text": "当前节点与后继相等，说明它属于重复段。"
+    },
+    {
+      "title": "跳过整段",
+      "text": "保存重复值并一直走到不同值。"
+    },
+    {
+      "title": "接回或推进",
+      "text": "重复段用pre.Next跳过；唯一节点则让pre前进。"
+    }
+  ],
+  "hints": [
+    "当前节点与后继相等，说明它属于重复段。",
+    "保存重复值并一直走到不同值。"
+  ],
+  "pitfalls": [
+    "只删除后继会保留一个本应删除的重复值。",
+    "首段也可能重复，需要哨兵。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个节点只检查一次。"
+  },
+  "functionName": "exercise82",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise82(head *ListNode) *ListNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise82(head *ListNode) *ListNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": listView(head)})\n\tanswer := solve(head)\n\ttrace(\"汇总结果\", map[string]any{\"result\": listView(answer)})\n\treturn answer\n}\nfunc solve(head *ListNode) *ListNode {\n\tdummy := &ListNode{Next: head}\n\tpre := dummy\n\tfor head != nil {\n\t\tif head.Next != nil && head.Val == head.Next.Val {\n\t\t\tv := head.Val\n\t\t\tfor head != nil && head.Val == v {\n\t\t\t\thead = head.Next\n\t\t\t}\n\t\t\tpre.Next = head\n\t\t} else {\n\t\t\tpre = head\n\t\t\thead = head.Next\n\t\t}\n\t\ttrace(\"当前值的一整段已分类\", map[string]any{\"array\": listView(dummy.Next)})\n\t}\n\treturn dummy.Next\n}\n\nfunc listView(head *ListNode) []int {\n\tout := []int{}\n\tfor head != nil {\n\t\tout = append(out, head.Val)\n\t\thead = head.Next\n\t}\n\treturn out\n}\nfunc chainIDs(head *ListNode) map[*ListNode]int {\n\tids := map[*ListNode]int{}\n\tfor n := head; n != nil; n = n.Next {\n\t\tif _, ok := ids[n]; ok {\n\t\t\tbreak\n\t\t}\n\t\tids[n] = len(ids)\n\t}\n\treturn ids\n}\nfunc chainState(ids map[*ListNode]int, marks map[string]*ListNode) map[string]any {\n\tnodes := make([]map[string]any, len(ids))\n\tedges := []map[string]any{}\n\tvars := map[string]any{}\n\tfor name, n := range marks {\n\t\tif id, ok := ids[n]; ok {\n\t\t\tvars[name] = strconv.Itoa(id)\n\t\t} else {\n\t\t\tvars[name] = \"nil\"\n\t\t}\n\t}\n\tfor node, id := range ids {\n\t\tstatus := \"\"\n\t\tfor _, n := range marks {\n\t\t\tif n == node {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t}\n\t\tnodes[id] = map[string]any{\"id\": strconv.Itoa(id), \"label\": strconv.Itoa(node.Val), \"status\": status}\n\t\tif next, ok := ids[node.Next]; ok {\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(id), \"to\": strconv.Itoa(next), \"active\": status == \"active\"})\n\t\t}\n\t}\n\tsort.Slice(edges, func(i, j int) bool { return edges[i][\"from\"].(string) < edges[j][\"from\"].(string) })\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": vars}\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "name": "删除完整重复段"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          1
+        ]
+      },
+      "expected": [],
+      "name": "全部重复"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "全部唯一"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "首尾重复"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "只删除后继会保留一个本应删除的重复值。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "pre之前全是唯一值，pre.Next是第一段尚未分类的数据。"
+    ],
+    "answer": 2,
+    "explanation": "用前驱站在已确认唯一的节点上，扫描后续相等值的整段。 pre之前全是唯一值，pre.Next是第一段尚未分类的数据。"
+  }
+}

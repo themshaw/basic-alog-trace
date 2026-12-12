@@ -1,0 +1,184 @@
+{
+  "id": "copy-list-random-pointer",
+  "number": 138,
+  "title": "复制带随机指针的链表",
+  "englishTitle": "Copy List with Random Pointer",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 638,
+  "minutes": 40,
+  "description": "values为节点值，random[i]为第i个节点随机引用的下标，-1表示空。创建全新节点并复制Next和Random，返回复制链表的[value,randomIndex]序列。本地序列化输出验证结构；对象不共享由参考解法的分配过程说明。",
+  "constraints": [
+    "values与random等长；每个random值为-1或合法下标。"
+  ],
+  "story": "复印一份带交叉注释的文件，注释必须指向新副本里的页码。",
+  "intuition": "先创建全部副本建立旧到新的映射，再补连接，前后引用都已可找到。",
+  "invariant": "每个原节点恰好对应一个独立新节点，所有新连接只指向副本节点。",
+  "walkthrough": [
+    {
+      "title": "创建原结构",
+      "text": "将数值及下标编码转成节点引用。"
+    },
+    {
+      "title": "分配副本",
+      "text": "先只复制值，保存旧节点到新节点的映射。"
+    },
+    {
+      "title": "复制连接",
+      "text": "通过映射重建Next和Random，再序列化新链。"
+    }
+  ],
+  "hints": [
+    "将数值及下标编码转成节点引用。",
+    "先只复制值，保存旧节点到新节点的映射。"
+  ],
+  "pitfalls": [
+    "Random指回原链表会造成浅拷贝。",
+    "以节点值作映射键会合并相同值的不同节点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "两次线性扫描，用映射保存n个节点对应关系。"
+  },
+  "functionName": "exercise138",
+  "parameters": [
+    {
+      "name": "values",
+      "goType": "[]int"
+    },
+    {
+      "name": "random",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise138(values []int, random []int) [][]int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise138(values []int, random []int) [][]int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": values})\n\tanswer := solve(values, random)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(values []int, random []int) [][]int {\n\tnodes := make([]*RNode, len(values))\n\tfor i, v := range values {\n\t\tnodes[i] = &RNode{Val: v}\n\t}\n\tfor i, node := range nodes {\n\t\tif i+1 < len(nodes) {\n\t\t\tnode.Next = nodes[i+1]\n\t\t}\n\t\tif random[i] >= 0 {\n\t\t\tnode.Random = nodes[random[i]]\n\t\t}\n\t}\n\tcopies := map[*RNode]*RNode{}\n\ttrace(\"旧节点的Next和Random都指向原链，先建立完整原结构\", randomCopyState(nodes, copies, nil))\n\tfor _, node := range nodes {\n\t\tcopies[node] = &RNode{Val: node.Val}\n\t\ttrace(\"分配一个新节点；映射边表示旧节点与副本的对应关系\", randomCopyState(nodes, copies, node))\n\t}\n\tfor _, node := range nodes {\n\t\tcopies[node].Next = copies[node.Next]\n\t\tcopies[node].Random = copies[node.Random]\n\t\ttrace(\"通过旧到新映射接回Next与Random，新连接只进入副本\", randomCopyState(nodes, copies, node))\n\t}\n\tids := map[*RNode]int{}\n\tfor i, node := range nodes {\n\t\tids[copies[node]] = i\n\t}\n\tout := [][]int{}\n\tfor _, node := range nodes {\n\t\tc := copies[node]\n\t\tr := -1\n\t\tif c.Random != nil {\n\t\t\tr = ids[c.Random]\n\t\t}\n\t\tout = append(out, []int{c.Val, r})\n\t}\n\treturn out\n}\n\ntype RNode struct {\n\tVal          int\n\tNext, Random *RNode\n}\n\nfunc randomCopyState(original []*RNode, copies map[*RNode]*RNode, current *RNode) map[string]any {\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tids := map[*RNode]string{}\n\tfor i, n := range original {\n\t\tids[n] = \"old:\" + strconv.Itoa(i)\n\t\tif c := copies[n]; c != nil {\n\t\t\tids[c] = \"new:\" + strconv.Itoa(i)\n\t\t}\n\t}\n\tfor pass := 0; pass < 2; pass++ {\n\t\tfor i, old := range original {\n\t\t\tn := old\n\t\t\tprefix := \"旧\"\n\t\t\tif pass == 1 {\n\t\t\t\tn = copies[old]\n\t\t\t\tprefix = \"新\"\n\t\t\t}\n\t\t\tif n == nil {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tstatus := \"\"\n\t\t\tif old == current {\n\t\t\t\tstatus = \"active\"\n\t\t\t}\n\t\t\tnodes = append(nodes, map[string]any{\"id\": ids[n], \"label\": prefix + strconv.Itoa(i) + \":\" + strconv.Itoa(n.Val), \"status\": status})\n\t\t\tif n.Next != nil {\n\t\t\t\tedges = append(edges, map[string]any{\"from\": ids[n], \"to\": ids[n.Next], \"label\": \"Next\", \"active\": old == current})\n\t\t\t}\n\t\t\tif n.Random != nil {\n\t\t\t\tedges = append(edges, map[string]any{\"from\": ids[n], \"to\": ids[n.Random], \"label\": \"Random\", \"active\": old == current})\n\t\t\t}\n\t\t\tif pass == 0 && copies[old] != nil {\n\t\t\t\tedges = append(edges, map[string]any{\"from\": ids[old], \"to\": ids[copies[old]], \"label\": \"映射\"})\n\t\t\t}\n\t\t}\n\t}\n\treturn map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"originalNodes\": len(original), \"copiedNodes\": len(copies), \"legend\": \"旧/新编号标识身份；Next为后继，Random为随机引用，映射仅表示副本关系\"}}\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "values": [
+      7,
+      3,
+      9
+    ],
+    "random": [
+      -1,
+      0,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "values": [
+          7,
+          3,
+          9
+        ],
+        "random": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "expected": [
+        [
+          7,
+          -1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "name": "交叉随机引用"
+    },
+    {
+      "input": {
+        "values": [],
+        "random": []
+      },
+      "expected": [],
+      "name": "空链"
+    },
+    {
+      "input": {
+        "values": [
+          2
+        ],
+        "random": [
+          0
+        ]
+      },
+      "expected": [
+        [
+          2,
+          0
+        ]
+      ],
+      "name": "自引用"
+    },
+    {
+      "input": {
+        "values": [
+          1,
+          1
+        ],
+        "random": [
+          1,
+          0
+        ]
+      },
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "name": "同值不同节点"
+    },
+    {
+      "input": {
+        "values": [
+          4,
+          5
+        ],
+        "random": [
+          -1,
+          -1
+        ]
+      },
+      "expected": [
+        [
+          4,
+          -1
+        ],
+        [
+          5,
+          -1
+        ]
+      ],
+      "name": "全无随机指针"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "每个原节点恰好对应一个独立新节点，所有新连接只指向副本节点。",
+      "Random指回原链表会造成浅拷贝。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "先创建全部副本建立旧到新的映射，再补连接，前后引用都已可找到。 每个原节点恰好对应一个独立新节点，所有新连接只指向副本节点。"
+  }
+}

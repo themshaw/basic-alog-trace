@@ -1,0 +1,119 @@
+{
+  "id": "xor-operation-in-an-array",
+  "number": 1486,
+  "title": "数组异或操作",
+  "englishTitle": "XOR Operation in an Array",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11486,
+  "description": "从 start 开始，每次增加 2，生成 n 个非负整数。无需返回数组，求这些整数全部按位异或的结果。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5，start = 0 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "按下标直接算出当前元素，再将它异或进累计结果。",
+  "invariant": "初值零不改变任何数，处理完下标 i 时，累计量已经包含了前 i+1 项。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5，start = 0。按下标直接算出当前元素，再将它异或进累计结果。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "初值零不改变任何数，处理完下标 i 时，累计量已经包含了前 i+1 项。第 3 步结束时，ans = 2，i = 1，x = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 8。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 4，start = 3 时，答案为 8。下标从零开始，最后一项是 start+2(n−1)。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "按下标直接算出当前元素，再将它异或进累计结果。"
+  ],
+  "pitfalls": [
+    "下标从零开始，最后一项是 start+2(n−1)。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "按下标直接算出当前元素，再将它异或进累计结果。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func xorOperationInAnArray(n int, start int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func xorOperationInAnArray(n int, start int) int {\n\ttrace(\"开始：按下标直接算出当前元素，再将它异或进累计结果。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"start\": start}})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := 0; i < n; i++ {\n\t\t\tx := start + 2*i\n\t\t\tans ^= x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，答案 = %v\", i, x, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：初值零不改变任何数，处理完下标 i 时，累计量已经包含了前 i+1 项。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "xorOperationInAnArray",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "start",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5,
+    "start": 0
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5,
+        "start": 0
+      },
+      "expected": 8,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 4,
+        "start": 3
+      },
+      "expected": 8,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1,
+        "start": 7
+      },
+      "expected": 7,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 2,
+        "start": 0
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "start": 1
+      },
+      "expected": 7,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "初值零不改变任何数，处理完下标 i 时，累计量已经包含了前 i+1 项。前一步 ans = 2，这一步 i = 2，x = 4，ans = 6。"
+  }
+}

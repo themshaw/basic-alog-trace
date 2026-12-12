@@ -1,0 +1,174 @@
+{
+  "id": "minimum-operations-to-make-all-array-elements-equal",
+  "number": 2602,
+  "title": "使数组元素全部相等的最少操作次数",
+  "englishTitle": "Minimum Operations to Make All Array Elements Equal",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12602,
+  "description": "每次可将一个数加一或减一。对 q 个目标独立求出全部元素变成目标的总操作次数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,1,6,8]，queries = [1,5] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "排序并求前缀和，二分出小于目标的部分，左右各算一次总距离。",
+  "invariant": "左侧所有差都是目标减原值，右侧恰好相反。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,1,6,8]，queries = [1,5]。排序并求前缀和，二分出小于目标的部分，左右各算一次总距离。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "左侧所有差都是目标减原值，右侧恰好相反。第 2 步结束时，j = 0，left = 0，right = 14，v = 1。先推算 right，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [14,10]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,9,6,3]，queries = [10] 时，答案为 [20]。各查询都从原数组出发。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "排序并求前缀和，二分出小于目标的部分，左右各算一次总距离。"
+  ],
+  "pitfalls": [
+    "各查询都从原数组出发。"
+  ],
+  "complexity": {
+    "time": "O((n+q) log(n+1))",
+    "space": "O(n)",
+    "explanation": "排序并求前缀和，二分出小于目标的部分，左右各算一次总距离。按这一路径，时间为 O((n+q) log(n+1))，辅助空间为 O(n)。"
+  },
+  "starterCode": "func minimumOperationsToMakeAllArrayElementsEqual(nums []int, queries []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func minimumOperationsToMakeAllArrayElementsEqual(nums []int, queries []int) []int {\n\ttrace(\"开始：排序并求前缀和，二分出小于目标的部分，左右各算一次总距离。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tsort.Ints(nums)\n\t\tn := len(nums)\n\t\tp := make([]int, n+1)\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tp[i+1] = p[i] + x\n\t\t}\n\t\tout := []int{}\n\t\tfor _, v := range queries {\n\t\t\tj := sort.SearchInts(nums, v)\n\t\t\tleft, right := v*j-p[j], p[n]-p[j]-v*(n-j)\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，下标 j = %v，左界 = %v\", v, j, left), map[string]any{\"variables\": map[string]any{\"v\": v, \"j\": j, \"left\": left, \"right\": right}, \"array\": nums})\n\t\t\tout = append(out, left+right)\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：左侧所有差都是目标减原值，右侧恰好相反。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumOperationsToMakeAllArrayElementsEqual",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "queries",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      1,
+      6,
+      8
+    ],
+    "queries": [
+      1,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          1,
+          6,
+          8
+        ],
+        "queries": [
+          1,
+          5
+        ]
+      },
+      "expected": [
+        14,
+        10
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          9,
+          6,
+          3
+        ],
+        "queries": [
+          10
+        ]
+      },
+      "expected": [
+        20
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "queries": [
+          1
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          7
+        ],
+        "queries": [
+          2,
+          7
+        ]
+      },
+      "expected": [
+        10,
+        0
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ],
+        "queries": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 right 的值是多少？",
+    "options": [
+      "14",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "左侧所有差都是目标减原值，右侧恰好相反。前一步 right = 14，这一步 j = 2，left = 6，v = 5，right = 4。"
+  }
+}

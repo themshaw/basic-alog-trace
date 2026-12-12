@@ -1,0 +1,148 @@
+{
+  "id": "number-of-recent-calls",
+  "number": 933,
+  "title": "最近的请求次数",
+  "englishTitle": "Number of Recent Calls",
+  "topic": "design",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10933,
+  "description": "依次对严格递增的毫秒时间戳调用 ping。以 times 批量输入，返回每次请求时闭区间 [t−3000,t] 内的请求次数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 times = [1,100,3001,3002] 开始。逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+  "intuition": "用左端下标代表最早有效请求，新请求到达时移除过期记录。",
+  "invariant": "时间只会前进，已经过期的请求永远不会重新有效，每个下标只会移出一次。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "times = [1,100,3001,3002]。用左端下标代表最早有效请求，新请求到达时移除过期记录。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "时间只会前进，已经过期的请求永远不会重新有效，每个下标只会移出一次。第 3 步结束时，ans[r] = 2，l = 0，r = 1。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [1,2,3,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "times = [1] 时，答案为 [1]。恰好比当前早 3000 毫秒的请求仍然有效。"
+    }
+  ],
+  "hints": [
+    "逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+    "用左端下标代表最早有效请求，新请求到达时移除过期记录。"
+  ],
+  "pitfalls": [
+    "恰好比当前早 3000 毫秒的请求仍然有效。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "用左端下标代表最早有效请求，新请求到达时移除过期记录。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfRecentCalls(times []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func numberOfRecentCalls(times []int) []int {\n\ttrace(\"开始：用左端下标代表最早有效请求，新请求到达时移除过期记录。\", map[string]any{\"array\": times})\n\tanswer := func() []int {\n\t\tl := 0\n\t\tans := make([]int, len(times))\n\t\tfor r := range times {\n\t\t\tt := times[r]\n\t\t\tfor times[l] < t-3000 {\n\t\t\t\tl++\n\t\t\t}\n\t\t\tans[r] = r - l + 1\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，ans[r] = %v\", l, r, ans[r]), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"ans[r]\": ans[r]}, \"array\": times})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：时间只会前进，已经过期的请求永远不会重新有效，每个下标只会移出一次。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfRecentCalls",
+  "parameters": [
+    {
+      "name": "times",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "times": [
+      1,
+      100,
+      3001,
+      3002
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "times": [
+          1,
+          100,
+          3001,
+          3002
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "times": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "times": [
+          1,
+          3001
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "times": [
+          1,
+          3002
+        ]
+      },
+      "expected": [
+        1,
+        1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "times": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 r 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "时间只会前进，已经过期的请求永远不会重新有效，每个下标只会移出一次。前一步 r = 1，这一步 ans[r] = 3，l = 0，r = 2。"
+  }
+}

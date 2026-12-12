@@ -1,0 +1,139 @@
+{
+  "id": "validate-binary-search-tree",
+  "number": 98,
+  "title": "验证二叉搜索树",
+  "englishTitle": "Validate Binary Search Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 598,
+  "minutes": 40,
+  "description": "判断每个节点左子树值均严格小于它、右子树值均严格大于它；整个树不允许重复。",
+  "constraints": [
+    "判断每个节点左子树值均严格小于它、右子树值均严格大于它；整个树不允许重复。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "每次进入房间都要继承祖先划定的上下界，不能只看门口两个孩子。",
+  "intuition": "用开区间把全部祖先约束传到子树，或者等价检查中序严格递增。",
+  "invariant": "访问节点时必须同时满足沿根路径继承的全部大小约束。",
+  "walkthrough": [
+    {
+      "title": "中序遍历",
+      "text": "先左子树，再当前值，再右子树。"
+    },
+    {
+      "title": "对照前值",
+      "text": "当前值必须严格大于上一个中序值。"
+    },
+    {
+      "title": "立即拒绝",
+      "text": "任一逆序或相等即可判false。"
+    }
+  ],
+  "hints": [
+    "先左子树，再当前值，再右子树。",
+    "当前值必须严格大于上一个中序值。"
+  ],
+  "pitfalls": [
+    "只比较直接孩子会漏掉跨层违规。",
+    "相等也不符合严格BST。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "中序访问全部节点，递归深度h。"
+  },
+  "functionName": "exercise98",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func exercise98(root *TreeNode) bool {\n // 先明确结构的不变量，再实现更新步骤。\n return false\n}",
+  "referenceCode": "func exercise98(root *TreeNode) bool {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode) bool {\n\tprev := 0\n\tseen := false\n\tvar dfs func(*TreeNode) bool\n\tdfs = func(n *TreeNode) bool {\n\t\tif n == nil {\n\t\t\treturn true\n\t\t}\n\t\tif !dfs(n.Left) {\n\t\t\treturn false\n\t\t}\n\t\tif seen && n.Val <= prev {\n\t\t\treturn false\n\t\t}\n\t\tprev = n.Val\n\t\tseen = true\n\t\ttrace(\"中序值必须比前一个更大\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"previous\": prev}})\n\t\treturn dfs(n.Right)\n\t}\n\treturn dfs(root)\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      5,
+      3,
+      7,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          3,
+          7,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "expected": true,
+      "name": "合法多层"
+    },
+    {
+      "input": {
+        "root": [
+          5,
+          1,
+          4,
+          null,
+          null,
+          3,
+          6
+        ]
+      },
+      "expected": false,
+      "name": "右子树跨层违规"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": true,
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          2,
+          3
+        ]
+      },
+      "expected": false,
+      "name": "不允许重复"
+    },
+    {
+      "input": {
+        "root": [
+          -1,
+          -2,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "负数"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "访问节点时必须同时满足沿根路径继承的全部大小约束。",
+      "只比较直接孩子会漏掉跨层违规。"
+    ],
+    "answer": 1,
+    "explanation": "用开区间把全部祖先约束传到子树，或者等价检查中序严格递增。 访问节点时必须同时满足沿根路径继承的全部大小约束。"
+  }
+}

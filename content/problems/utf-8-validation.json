@@ -1,0 +1,138 @@
+{
+  "id": "utf-8-validation",
+  "number": 393,
+  "title": "UTF-8 编码验证",
+  "englishTitle": "UTF-8 Validation",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10393,
+  "description": "判断字节数组能否按 UTF-8 的前缀结构分组。单字节以 0 开始，多字节首字节以二到四个 1 后跟 0 开始，续字节以 10 开始。仅检验结构。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 data = [197,130,1] 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "维护还需读取的续字节数。为零时解析首字节，否则只能接受续字节。",
+  "invariant": "计数回到零就表示一个字符的字节结构恰好完整。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "data = [197,130,1]。维护还需读取的续字节数。为零时解析首字节，否则只能接受续字节。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "计数回到零就表示一个字符的字节结构恰好完整。第 2 步结束时，need = 1，v = 197。先推算 need，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "data = [235,140,4] 时，答案为 false。末尾仍欠续字节不能通过。这里只看每个数的低八位。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "维护还需读取的续字节数。为零时解析首字节，否则只能接受续字节。"
+  ],
+  "pitfalls": [
+    "末尾仍欠续字节不能通过。这里只看每个数的低八位。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "维护还需读取的续字节数。为零时解析首字节，否则只能接受续字节。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func validUtf8(data []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func validUtf8(data []int) bool {\n\ttrace(\"开始：维护还需读取的续字节数。为零时解析首字节，否则只能接受续字节。\", map[string]any{\"array\": data})\n\tanswer := func() bool {\n\t\tneed := 0\n\t\tfor _, x := range data {\n\t\t\tv := x & 255\n\t\t\tif need > 0 {\n\t\t\t\tif v>>6 != 2 {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t\tneed--\n\t\t\t} else {\n\t\t\t\tswitch {\n\t\t\t\tcase v < 128:\n\t\t\t\tcase v>>5 == 6:\n\t\t\t\t\tneed = 1\n\t\t\t\tcase v>>4 == 14:\n\t\t\t\t\tneed = 2\n\t\t\t\tcase v>>3 == 30:\n\t\t\t\t\tneed = 3\n\t\t\t\tdefault:\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，need = %v\", v, need), map[string]any{\"variables\": map[string]any{\"v\": v, \"need\": need}, \"array\": data})\n\t\t}\n\t\treturn need == 0\n\t}()\n\ttrace(\"完成：计数回到零就表示一个字符的字节结构恰好完整。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "validUtf8",
+  "parameters": [
+    {
+      "name": "data",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "data": [
+      197,
+      130,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "data": [
+          197,
+          130,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "data": [
+          235,
+          140,
+          4
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "data": [
+          128
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "data": [
+          65
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "data": [
+          240,
+          128,
+          128
+        ]
+      },
+      "expected": false,
+      "name": "重复元素 · 5"
+    },
+    {
+      "input": {
+        "data": [
+          255
+        ]
+      },
+      "expected": false,
+      "name": "单项边界 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 need 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "计数回到零就表示一个字符的字节结构恰好完整。前一步 need = 1，这一步 v = 130，need = 0。"
+  }
+}

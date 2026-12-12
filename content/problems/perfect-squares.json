@@ -1,0 +1,100 @@
+{
+  "id": "perfect-squares",
+  "number": 279,
+  "title": "完全平方数",
+  "englishTitle": "Perfect Squares",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 10,
+  "minutes": 35,
+  "description": "用若干正完全平方数相加得到 n，求所需项数的最小值。同一个平方数可多次使用；n=0 返回 0。\n\n题号参考：https://leetcode.com/problems/perfect-squares/",
+  "constraints": [
+    "0 ≤ n ≤ 10000；动画建议 n≤30。"
+  ],
+  "story": "把平方数看作特殊面额硬币：1、4、9、16……。每个目标金额都询问最后用哪个平方数，选用量最少的来源。",
+  "intuition": "dp[a] 表示组成 a 的最少平方数数量；dp[0]=0，dp[a] 初始为 a，表示全用 1。 对于 j*j≤a，候选为 dp[a-j*j]+1。 所有来源都比 a 小，按 a 从 1 到 n 更新，最后返回 dp[n]。",
+  "invariant": "计算 a 时所有较小整数的最少平方项数已经确定。",
+  "walkthrough": [
+    {
+      "title": "定义最少项数",
+      "text": "dp[a] 表示组成 a 的最少平方数数量；dp[0]=0，dp[a] 初始为 a，表示全用 1。"
+    },
+    {
+      "title": "枚举最后一个平方",
+      "text": "对于 j*j≤a，候选为 dp[a-j*j]+1。"
+    },
+    {
+      "title": "目标递增求解",
+      "text": "所有来源都比 a 小，按 a 从 1 到 n 更新，最后返回 dp[n]。"
+    }
+  ],
+  "hints": [
+    "dp[a] 表示组成 a 的最少平方数数量；dp[0]=0，dp[a] 初始为 a，表示全用 1。",
+    "对于 j*j≤a，候选为 dp[a-j*j]+1。",
+    "计算 a 时所有较小整数的最少平方项数已经确定。"
+  ],
+  "pitfalls": [
+    "每次拿最大平方数并不保证最少项，例如 12。",
+    "平方数允许重复，不能把每个平方数限制只用一次。"
+  ],
+  "complexity": {
+    "time": "O(n√n)",
+    "space": "O(n)",
+    "explanation": "每个整数枚举不超过 √n 个平方数。"
+  },
+  "functionName": "perfectSquares",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func perfectSquares(n int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func perfectSquares(n int) int {\n\ttrace(\"开始：dp[a] 表示组成 a 的最少平方数数量；dp[0]=0，dp[a] 初始为 a，表示全用 1。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := solve(n)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"n\": n}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(n int) int {\n\tdp := make([]int, n+1)\n\tfor a := 1; a <= n; a++ {\n\t\tdp[a] = a\n\t\tfor j := 1; j*j <= a; j++ {\n\t\t\tv := dp[a-j*j] + 1\n\t\t\tif v < dp[a] {\n\t\t\t\tdp[a] = v\n\t\t\t}\n\t\t}\n\t\ttrace(\"枚举最后一个平方数，保留最少项数\", map[string]any{\"array\": dp, \"active\": []int{a}})\n\t}\n\treturn dp[n]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "n": 12
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 12
+      },
+      "expected": 3,
+      "name": "四加四加四"
+    },
+    {
+      "input": {
+        "n": 13
+      },
+      "expected": 2,
+      "name": "九加四"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "自身为平方"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 0,
+      "name": "零无需数字"
+    }
+  ],
+  "quiz": {
+    "question": "12 的最少平方数项数是多少？",
+    "options": [
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "4+4+4 有三项，比贪心的 9+1+1+1 更少。"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "odd-even-list",
+  "number": 328,
+  "title": "奇偶链表",
+  "englishTitle": "Odd Even Linked List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 100,
+  "minutes": 25,
+  "description": "按原来从1开始的位置，把奇数位置节点集中到前面、偶数位置节点放后面，两组内部保持原序。这里的奇偶指位置，不是节点值。",
+  "constraints": [
+    "无环链表，允许空；节点编号从1开始",
+    "head 的元素/节点数不超过 1000"
+  ],
+  "story": "按原站位分成奇数队和偶数队，两队各自保持顺序，最后让偶数队接在奇数队后。",
+  "intuition": "odd和even分别维护两条链的尾部，交替跳过另一组节点；保存evenHead用于最后拼接。",
+  "invariant": "已处理的奇数节点串与偶数节点串各自有序；odd、even是当前尾。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 处理空链",
+      "text": "无头直接返回。"
+    },
+    {
+      "title": "第2步 · 分离两队",
+      "text": "odd接even.Next，再让even接新的odd.Next。"
+    },
+    {
+      "title": "第3步 · 拼接队伍",
+      "text": "odd.Next=evenHead，把偶数队整体放后面。"
+    }
+  ],
+  "hints": [
+    "无头直接返回。",
+    "odd和even分别维护两条链的尾部，交替跳过另一组节点；保存evenHead用于最后拼接。"
+  ],
+  "pitfalls": [
+    "奇偶是原位置，不是Val%2。",
+    "必须预先保存偶数头，否则遍历完找不到拼接入口。"
+  ],
+  "quiz": {
+    "question": "[2,1,4,3] 按奇偶位置分组后是什么？",
+    "options": [
+      "[1,3,2,4]",
+      "[2,1,4,3]",
+      "[2,4,1,3]"
+    ],
+    "answer": 2,
+    "explanation": "原第1、3位为2、4，原第2、4位为1、3。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个节点只改常数次链接，无额外节点数组参与算法。"
+  },
+  "functionName": "oddEvenList",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func oddEvenList(head *ListNode) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func oddEvenList(head *ListNode) *ListNode {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(head)})\n\tif head == nil {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(head), \"result\": listValues(head)})\n\t\treturn head\n\t}\n\todd, even := head, head.Next\n\tevenHead := even\n\tfor even != nil && even.Next != nil {\n\t\todd.Next = even.Next\n\t\todd = odd.Next\n\t\teven.Next = odd.Next\n\t\teven = even.Next\n\t\ttrace(\"奇偶两条链各自接入下一个同组节点\", map[string]any{\"array\": listValues(head), \"auxiliary\": listValues(evenHead), \"variables\": map[string]any{\"oddTail\": odd.Val}})\n\t}\n\todd.Next = evenHead\n\ttrace(\"奇数链尾接回偶数链头\", map[string]any{\"array\": listValues(head)})\n\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(head), \"result\": listValues(head)})\n\treturn head\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": [
+        1,
+        3,
+        5,
+        2,
+        4
+      ],
+      "name": "奇数长度"
+    },
+    {
+      "input": {
+        "head": [
+          2,
+          1,
+          4,
+          3
+        ]
+      },
+      "expected": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "name": "按位置不按值"
+    },
+    {
+      "input": {
+        "head": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "head": [
+          7
+        ]
+      },
+      "expected": [
+        7
+      ],
+      "name": "单节点"
+    }
+  ]
+}

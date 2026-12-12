@@ -1,0 +1,150 @@
+{
+  "id": "k-diff-pairs-in-an-array",
+  "number": 532,
+  "title": "数组中的 k-diff 数对",
+  "englishTitle": "K-diff Pairs in an Array",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10532,
+  "description": "给整数数组和非负整数 k，统计绝对差为 k 的不同数值对个数。两项来自不同下标，但同值组合只算一次。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,1,4,1,5]，k = 2 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先统计频次。k 为正时只把当前值当较小端，查找加上 k 后的值。",
+  "invariant": "较小端唯一决定较大端，遍历不同值就不会重复统计同一对。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,1,4,1,5]，k = 2。先统计频次。k 为正时只把当前值当较小端，查找加上 k 后的值。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "较小端唯一决定较大端，遍历不同值就不会重复统计同一对。第 2 步结束时，ans = 1，x = 3。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3,4,5]，k = 1 时，答案为 4。k 等于零时同一个数至少出现两次才成对。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先统计频次。k 为正时只把当前值当较小端，查找加上 k 后的值。"
+  ],
+  "pitfalls": [
+    "k 等于零时同一个数至少出现两次才成对。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先统计频次。k 为正时只把当前值当较小端，查找加上 k 后的值。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findPairs(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findPairs(nums []int, k int) int {\n\ttrace(\"开始：先统计频次。k 为正时只把当前值当较小端，查找加上 k 后的值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tcnt := map[int]int{}\n\t\tfor _, x := range nums {\n\t\t\tcnt[x]++\n\t\t}\n\t\tans := 0\n\t\tfor _, x := range nums {\n\t\t\tif cnt[x] <= 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif k == 0 && cnt[x] >= 2 || k > 0 && cnt[x+k] != 0 {\n\t\t\t\tans++\n\t\t\t}\n\t\t\tcnt[x] = -1\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，答案 = %v\", x, ans), map[string]any{\"variables\": map[string]any{\"x\": x, \"ans\": ans}, \"array\": nums})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：较小端唯一决定较大端，遍历不同值就不会重复统计同一对。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findPairs",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      1,
+      4,
+      1,
+      5
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          1,
+          4,
+          1,
+          5
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          1,
+          5,
+          4
+        ],
+        "k": 0
+      },
+      "expected": 1,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "k": 0
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          -1,
+          1,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "较小端唯一决定较大端，遍历不同值就不会重复统计同一对。前一步 ans = 1，这一步 x = 1，ans = 2。"
+  }
+}

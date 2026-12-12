@@ -1,0 +1,109 @@
+{
+  "id": "integer-replacement",
+  "number": 397,
+  "title": "整数替换",
+  "englishTitle": "Integer Replacement",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10397,
+  "description": "将正的 32 位整数变成一。偶数只能除二，奇数可加一或减一，返回最少步骤。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 7 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "奇数末两位为 01 就减一，为 11 就加一，单独处理三。",
+  "invariant": "选择能产生四的倍数的方向，可以在接下来的操作中连续消去至少两个低位。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 7。奇数末两位为 01 就减一，为 11 就加一，单独处理三。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "选择能产生四的倍数的方向，可以在接下来的操作中连续消去至少两个低位。第 3 步结束时，n = 4，steps = 2。先推算 steps，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 8 时，答案为 3。三减一后再折半只需两步，比先变成四更快。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "奇数末两位为 01 就减一，为 11 就加一，单独处理三。"
+  ],
+  "pitfalls": [
+    "三减一后再折半只需两步，比先变成四更快。"
+  ],
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)",
+    "explanation": "奇数末两位为 01 就减一，为 11 就加一，单独处理三。按这一路径，时间为 O(log n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func integerReplacement(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func integerReplacement(n int) int {\n\ttrace(\"开始：奇数末两位为 01 就减一，为 11 就加一，单独处理三。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tsteps := 0\n\t\tfor n > 1 {\n\t\t\tif n%2 == 0 {\n\t\t\t\tn /= 2\n\t\t\t} else if n == 3 || n&3 == 1 {\n\t\t\t\tn--\n\t\t\t} else {\n\t\t\t\tn++\n\t\t\t}\n\t\t\tsteps++\n\t\t\ttrace(fmt.Sprintf(\"规模 = %v，步数 = %v\", n, steps), map[string]any{\"variables\": map[string]any{\"n\": n, \"steps\": steps}})\n\t\t}\n\t\treturn steps\n\t}()\n\ttrace(\"完成：选择能产生四的倍数的方向，可以在接下来的操作中连续消去至少两个低位。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "integerReplacement",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 7
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 7
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 8
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "n": 15
+      },
+      "expected": 5,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 steps 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "选择能产生四的倍数的方向，可以在接下来的操作中连续消去至少两个低位。前一步 steps = 2，这一步 n = 2，steps = 3。"
+  }
+}

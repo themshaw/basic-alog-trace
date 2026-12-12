@@ -1,0 +1,100 @@
+{
+  "id": "valid-palindrome",
+  "number": 125,
+  "title": "验证回文串",
+  "englishTitle": "Valid Palindrome",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "order": 46,
+  "minutes": 15,
+  "description": "只保留 ASCII 英文字母和数字，忽略字母大小写，判断是否左右读相同。其他 ASCII 标点和空格跳过。",
+  "constraints": [
+    "s 仅含 ASCII 字符，可为空；不接受非ASCII字母",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "检查一块招牌左右是否对称，标点和空格像装饰物可以略过。",
+  "intuition": "两端各找到下一个有效字符，再比较；一旦不相同，不必继续看中间。",
+  "invariant": "两端之外已确认镜像匹配；未处理内容位于 [left,right]。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 识别有效字符",
+      "text": "只接纳 a-z、A-Z、0-9。"
+    },
+    {
+      "title": "第2步 · 跳过装饰",
+      "text": "无效字节只移动对应一端。"
+    },
+    {
+      "title": "第3步 · 忽略大小写比较",
+      "text": "不同立即返回假，相同则两端内缩。"
+    }
+  ],
+  "hints": [
+    "只接纳 a-z、A-Z、0-9。",
+    "两端各找到下一个有效字符，再比较；一旦不相同，不必继续看中间。"
+  ],
+  "pitfalls": [
+    "数字也属于有效字符。",
+    "纯标点过滤后为空，应视为回文。"
+  ],
+  "quiz": {
+    "question": "\"0P\" 是回文吗？",
+    "options": [
+      "是，大小写可忽略一切差异",
+      "不是，0与p不同",
+      "是，数字被忽略"
+    ],
+    "answer": 1,
+    "explanation": "只忽略大小写和非字母数字字符，0仍参与比较。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个字节最多被指针经过一次。"
+  },
+  "functionName": "validPalindrome",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func validPalindrome(s string) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func validPalindrome(s string) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tvalid := func(c byte) bool { return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' }\n\tlower := func(c byte) byte {\n\t\tif c >= 'A' && c <= 'Z' {\n\t\t\treturn c + ('a' - 'A')\n\t\t}\n\t\treturn c\n\t}\n\tleft, right := 0, len(s)-1\n\tfor left < right {\n\t\tif !valid(s[left]) {\n\t\t\tleft++\n\t\t\tcontinue\n\t\t}\n\t\tif !valid(s[right]) {\n\t\t\tright--\n\t\t\tcontinue\n\t\t}\n\t\tsame := lower(s[left]) == lower(s[right])\n\t\ttrace(\"比较两端有效字母或数字\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"equal\": same}})\n\t\tif !same {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t\tleft++\n\t\tright--\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\treturn true\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "A man, a plan, a canal: Panama"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "A man, a plan, a canal: Panama"
+      },
+      "expected": true,
+      "name": "忽略标点大小写"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": true,
+      "name": "空"
+    },
+    {
+      "input": {
+        "s": "0P"
+      },
+      "expected": false,
+      "name": "数字有效"
+    },
+    {
+      "input": {
+        "s": "., "
+      },
+      "expected": true,
+      "name": "全装饰"
+    }
+  ]
+}

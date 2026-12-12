@@ -1,0 +1,137 @@
+{
+  "id": "asteroid-collision",
+  "number": 735,
+  "title": "行星碰撞",
+  "englishTitle": "Asteroid Collision",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 1235,
+  "minutes": 40,
+  "description": "绝对值是大小，正数向右、负数向左，速度相同。相遇时小者消失，相等都消失；返回最终序列。输入无0。",
+  "constraints": [
+    "绝对值是大小，正数向右、负数向左，速度相同。相遇时小者消失，相等都消失；返回最终序列。输入无0。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "一条轨道上只有右行星在左、左行星在右时才迎面相撞。",
+  "intuition": "已稳定前缀放栈中，新来的左行星可能连续撞掉多个右行星。",
+  "invariant": "栈内行星之间没有尚待发生的碰撞，只有新行星与栈顶可能冲突。",
+  "walkthrough": [
+    {
+      "title": "识别迎面",
+      "text": "仅当栈顶正且新值负时碰撞。"
+    },
+    {
+      "title": "比较体积",
+      "text": "小栈顶出栈继续；相等则两者消失；新值小则结束。"
+    },
+    {
+      "title": "幸存入栈",
+      "text": "新值仍存活时追加。"
+    }
+  ],
+  "hints": [
+    "仅当栈顶正且新值负时碰撞。",
+    "小栈顶出栈继续；相等则两者消失；新值小则结束。"
+  ],
+  "pitfalls": [
+    "负在左正在右不会相撞。",
+    "连续碰撞需要循环而非单次if。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每颗行星最多入栈出栈各一次。"
+  },
+  "functionName": "exercise735",
+  "parameters": [
+    {
+      "name": "asteroids",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise735(asteroids []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise735(asteroids []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": asteroids})\n\tanswer := solve(asteroids)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(asteroids []int) []int {\n\ts := []int{}\n\tfor _, a := range asteroids {\n\t\talive := true\n\t\tfor alive && a < 0 && len(s) > 0 && s[len(s)-1] > 0 {\n\t\t\ttop := s[len(s)-1]\n\t\t\tif top < -a {\n\t\t\t\ts = s[:len(s)-1]\n\t\t\t} else {\n\t\t\t\tif top == -a {\n\t\t\t\t\ts = s[:len(s)-1]\n\t\t\t\t}\n\t\t\t\talive = false\n\t\t\t}\n\t\t}\n\t\tif alive {\n\t\t\ts = append(s, a)\n\t\t}\n\t\ttrace(\"当前行星的所有迎面碰撞已处理\", map[string]any{\"stack\": s, \"variables\": map[string]any{\"incoming\": a, \"survived\": alive}})\n\t}\n\treturn s\n}\n",
+  "visualization": "stack",
+  "defaultInput": {
+    "asteroids": [
+      5,
+      10,
+      -5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "asteroids": [
+          5,
+          10,
+          -5
+        ]
+      },
+      "expected": [
+        5,
+        10
+      ],
+      "name": "右侧小星被消灭"
+    },
+    {
+      "input": {
+        "asteroids": [
+          8,
+          -8
+        ]
+      },
+      "expected": [],
+      "name": "相等同归"
+    },
+    {
+      "input": {
+        "asteroids": [
+          10,
+          2,
+          -5
+        ]
+      },
+      "expected": [
+        10
+      ],
+      "name": "连续碰撞"
+    },
+    {
+      "input": {
+        "asteroids": [
+          -2,
+          -1,
+          1,
+          2
+        ]
+      },
+      "expected": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "name": "相互远离"
+    },
+    {
+      "input": {
+        "asteroids": []
+      },
+      "expected": [],
+      "name": "空"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "栈内行星之间没有尚待发生的碰撞，只有新行星与栈顶可能冲突。",
+      "负在左正在右不会相撞。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "已稳定前缀放栈中，新来的左行星可能连续撞掉多个右行星。 栈内行星之间没有尚待发生的碰撞，只有新行星与栈顶可能冲突。"
+  }
+}

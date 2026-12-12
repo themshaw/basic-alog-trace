@@ -1,0 +1,132 @@
+{
+  "id": "number-of-longest-increasing-subsequence",
+  "number": 673,
+  "title": "最长递增子序列的个数",
+  "englishTitle": "Number of Longest Increasing Subsequence",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1673,
+  "minutes": 30,
+  "description": "求严格递增子序列中最长长度对应的方案数，不同下标选择算不同方案。空数组返回0。",
+  "story": "除了记录到达某个站点的最长路线，还要记录有多少条同样长的路线。",
+  "intuition": "每个结尾同时保存长度和数量：发现更长路线时替换数量，发现一样长时累加数量。",
+  "invariant": "length[i]是以i结尾的最长长度，count[i]恰好统计达到该长度的不同下标序列。",
+  "walkthrough": [
+    {
+      "title": "每个数独立成序列",
+      "text": "长度1、数量1。"
+    },
+    {
+      "title": "检查所有前驱",
+      "text": "只有nums[j]<nums[i]才能延长。"
+    },
+    {
+      "title": "汇总最长结尾",
+      "text": "把长度等于全局最长值的count相加。"
+    }
+  ],
+  "hints": [
+    "长度1、数量1。",
+    "每个结尾同时保存长度和数量：发现更长路线时替换数量，发现一样长时累加数量。"
+  ],
+  "pitfalls": [
+    "发现更长长度时只累加数量会混入较短方案。",
+    "使用小于等于会把重复值当严格递增。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "每个结尾检查之前所有元素，保存两条状态数组。"
+  },
+  "constraints": [
+    "0≤长度≤1000",
+    "答案保证在32位整数范围内"
+  ],
+  "functionName": "numberOfLongestIncreasingSubsequence",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func numberOfLongestIncreasingSubsequence(nums []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func numberOfLongestIncreasingSubsequence(nums []int) int {\n\ttrace(\"开始：长度1、数量1。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) int {\n\tn := len(nums)\n\tlength, count := make([]int, n), make([]int, n)\n\tbest, total := 0, 0\n\tfor i := 0; i < n; i++ {\n\t\tlength[i] = 1\n\t\tcount[i] = 1\n\t\tfor j := 0; j < i; j++ {\n\t\t\tif nums[j] < nums[i] {\n\t\t\t\tif length[j]+1 > length[i] {\n\t\t\t\t\tlength[i] = length[j] + 1\n\t\t\t\t\tcount[i] = count[j]\n\t\t\t\t} else if length[j]+1 == length[i] {\n\t\t\t\t\tcount[i] += count[j]\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif length[i] > best {\n\t\t\tbest = length[i]\n\t\t\ttotal = count[i]\n\t\t} else if length[i] == best {\n\t\t\ttotal += count[i]\n\t\t}\n\t\ttrace(\"最长长度改变时替换计数，相同长度才合并计数\", map[string]any{\"array\": nums, \"auxiliary\": length, \"active\": []int{i}, \"variables\": map[string]any{\"以此结尾方案数\": count[i], \"总方案数\": total}})\n\t}\n\treturn total\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      1,
+      3,
+      5,
+      4,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          3,
+          5,
+          4,
+          7
+        ]
+      },
+      "expected": 2,
+      "name": "两条最长路径"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "相等不能接"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "唯一最长"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空序列"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          1,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "从中间开始"
+    }
+  ],
+  "quiz": {
+    "question": "理解「最长递增子序列的个数」时，哪条性质支撑这套解法？",
+    "options": [
+      "发现更长长度时只累加数量会混入较短方案。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "length[i]是以i结尾的最长长度，count[i]恰好统计达到该长度的不同下标序列。"
+    ],
+    "answer": 2,
+    "explanation": "每个结尾同时保存长度和数量：发现更长路线时替换数量，发现一样长时累加数量。 length[i]是以i结尾的最长长度，count[i]恰好统计达到该长度的不同下标序列。"
+  }
+}

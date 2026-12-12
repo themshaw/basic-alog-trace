@@ -1,0 +1,175 @@
+{
+  "id": "path-sum-ii",
+  "number": 113,
+  "title": "路径总和 II",
+  "englishTitle": "Path Sum II",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 1113,
+  "minutes": 30,
+  "description": "找出所有从根节点到叶子节点且节点值之和等于targetSum的路径。输出每条路径的节点值，路径内部顺序必须从根到叶子。",
+  "story": "沿树的一条岔路记账，走到尽头再检查总金额；返回岔路口时撤回刚经过的节点。",
+  "intuition": "只有叶子才能完成一条根到叶路径；回溯路径在每条支路间共享，但保存答案时必须复制。",
+  "invariant": "path始终是从根到当前节点的路径，sum恰为这条路径的总和。",
+  "walkthrough": [
+    {
+      "title": "进入节点",
+      "text": "加入路径并累加节点值。"
+    },
+    {
+      "title": "到叶子核对",
+      "text": "两个孩子都为空且总和匹配时复制path。"
+    },
+    {
+      "title": "回退现场",
+      "text": "探索孩子后弹出当前节点，恢复父节点路径。"
+    }
+  ],
+  "hints": [
+    "加入路径并累加节点值。",
+    "只有叶子才能完成一条根到叶路径；回溯路径在每条支路间共享，但保存答案时必须复制。"
+  ],
+  "pitfalls": [
+    "达到目标就提前停止，可能接受非叶子路径。",
+    "直接保存共享切片会被后续回溯修改。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(h)，不含答案",
+    "explanation": "每节点访问一次，复制输出路径最坏合计O(n²)，递归深度h。"
+  },
+  "constraints": [
+    "节点数≤1000；节点值和目标可为负数，绝对值≤10000"
+  ],
+  "functionName": "pathSumIi",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "targetSum",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unordered",
+  "starterCode": "func pathSumIi(root *TreeNode, targetSum int) [][]int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func pathSumIi(root *TreeNode, targetSum int) [][]int {\n\ttrace(\"开始：加入路径并累加节点值。\", map[string]any{\"variables\": map[string]any{\"提示\": \"沿着树的父子关系计算\"}})\n\tanswer := solve(root, targetSum)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode, targetSum int) [][]int {\n\tout := [][]int{}\n\tpath := []int{}\n\tvar dfs func(*TreeNode, int)\n\tdfs = func(n *TreeNode, sum int) {\n\t\tif n == nil {\n\t\t\treturn\n\t\t}\n\t\tpath = append(path, n.Val)\n\t\tsum += n.Val\n\t\ttrace(\"进入一个节点，把它加入当前根到此处的路径\", map[string]any{\"path\": path, \"variables\": map[string]any{\"路径和\": sum, \"目标\": targetSum}})\n\t\tif n.Left == nil && n.Right == nil && sum == targetSum {\n\t\t\tout = append(out, append([]int{}, path...))\n\t\t}\n\t\tdfs(n.Left, sum)\n\t\tdfs(n.Right, sum)\n\t\tpath = path[:len(path)-1]\n\t\ttrace(\"离开分支，撤销当前节点，回到父节点\", map[string]any{\"path\": path})\n\t}\n\tdfs(root, 0)\n\treturn out\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "root": [
+      5,
+      4,
+      8,
+      11,
+      null,
+      13,
+      4,
+      7,
+      2,
+      null,
+      null,
+      5,
+      1
+    ],
+    "targetSum": 22
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          4,
+          8,
+          11,
+          null,
+          13,
+          4,
+          7,
+          2,
+          null,
+          null,
+          5,
+          1
+        ],
+        "targetSum": 22
+      },
+      "expected": [
+        [
+          5,
+          4,
+          11,
+          2
+        ],
+        [
+          5,
+          8,
+          4,
+          5
+        ]
+      ],
+      "name": "两条叶子路径"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ],
+        "targetSum": 3
+      },
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "name": "左叶子"
+    },
+    {
+      "input": {
+        "root": [],
+        "targetSum": 0
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "targetSum": 1
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "根即叶子"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2
+        ],
+        "targetSum": 1
+      },
+      "expected": [],
+      "name": "不能停在非叶子"
+    }
+  ],
+  "quiz": {
+    "question": "理解「路径总和 II」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "path始终是从根到当前节点的路径，sum恰为这条路径的总和。",
+      "达到目标就提前停止，可能接受非叶子路径。"
+    ],
+    "answer": 1,
+    "explanation": "只有叶子才能完成一条根到叶路径；回溯路径在每条支路间共享，但保存答案时必须复制。 path始终是从根到当前节点的路径，sum恰为这条路径的总和。"
+  }
+}

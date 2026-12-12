@@ -1,0 +1,146 @@
+{
+  "id": "array-intersection-counts",
+  "number": 350,
+  "title": "两个数组的交集 II",
+  "englishTitle": "Intersection of Two Arrays II",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 25,
+  "minutes": 15,
+  "description": "返回两个数组共有的元素，某个值保留的次数等于它在两边出现次数的较小值；输出顺序不限。",
+  "constraints": [
+    "允许空数组、负数、重复",
+    "nums1 的元素/节点数不超过 1000；nums2 的元素/节点数不超过 1000"
+  ],
+  "story": "两个仓库对库存，只有两边都能拿出一件时才能配成一套。",
+  "intuition": "第一边每个值的库存是多少，第二边就最多兑换多少次。",
+  "invariant": "count[x] 是 nums1 中还没有与 nums2 配对的 x 数量。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 建立库存",
+      "text": "统计 nums1 的每个数。"
+    },
+    {
+      "title": "第2步 · 逐个兑换",
+      "text": "nums2 当前值库存大于零才输出，并扣一。"
+    },
+    {
+      "title": "第3步 · 排序结果",
+      "text": "保留次数但统一顺序。"
+    }
+  ],
+  "hints": [
+    "统计 nums1 的每个数。",
+    "第一边每个值的库存是多少，第二边就最多兑换多少次。"
+  ],
+  "pitfalls": [
+    "集合会丢失数量，无法处理多次配对。",
+    "库存为零后不能继续输出。"
+  ],
+  "quiz": {
+    "question": "某值两边分别出现 3 次和 2 次，结果保留几次？",
+    "options": [
+      "1次",
+      "2次",
+      "3次"
+    ],
+    "answer": 1,
+    "explanation": "每次配对消耗两边各一个，只能配较少的一边那么多次。"
+  },
+  "complexity": {
+    "time": "O(n+m+k log k)",
+    "space": "O(n+k)",
+    "explanation": "计数表用于配对，最后排序 k 个结果。"
+  },
+  "functionName": "arrayIntersectionCounts",
+  "parameters": [
+    {
+      "name": "nums1",
+      "goType": "[]int"
+    },
+    {
+      "name": "nums2",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "starterCode": "func arrayIntersectionCounts(nums1 []int, nums2 []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func arrayIntersectionCounts(nums1 []int, nums2 []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums1})\n\tcounts := map[int]int{}\n\tfor _, x := range nums1 {\n\t\tcounts[x]++\n\t}\n\tresult := []int{}\n\tfor i := range nums2 {\n\t\tx := nums2[i]\n\n\t\tif counts[x] > 0 {\n\t\t\tresult = append(result, x)\n\t\t\tcounts[x]--\n\t\t}\n\t\ttrace(\"按剩余库存配对\", map[string]any{\"array\": nums2, \"active\": []int{i}, \"auxiliary\": result, \"variables\": map[string]any{\"stock\": counts}})\n\t}\n\tsort.Ints(result)\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": result})\n\treturn result\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums1": [
+      2,
+      2,
+      4
+    ],
+    "nums2": [
+      2,
+      2,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums1": [
+          2,
+          2,
+          4
+        ],
+        "nums2": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        2
+      ],
+      "name": "较小次数"
+    },
+    {
+      "input": {
+        "nums1": [],
+        "nums2": [
+          1
+        ]
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums1": [
+          1,
+          3
+        ],
+        "nums2": [
+          2
+        ]
+      },
+      "expected": [],
+      "name": "无共同"
+    },
+    {
+      "input": {
+        "nums1": [
+          -1,
+          -1,
+          0
+        ],
+        "nums2": [
+          -1,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        -1,
+        0
+      ],
+      "name": "混合次数"
+    }
+  ]
+}

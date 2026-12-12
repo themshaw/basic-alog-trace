@@ -1,0 +1,120 @@
+{
+  "id": "largest-merge-of-two-strings",
+  "number": 1754,
+  "title": "构造字典序最大的合并字符串",
+  "englishTitle": "Largest Merge Of Two Strings",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11754,
+  "description": "每次从两个小写串之一取走首字符接到末尾，直到取完。求字典序最大的结果。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word1 = \"cabaa\"，word2 = \"bcaaa\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "比较两个剩余后缀，优先取较大者的首字符。",
+  "invariant": "若首字符相同，在公共前缀内两边可互换选择，保留优先接近更大分歧字符的方案就不会吃亏。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word1 = \"cabaa\"，word2 = \"bcaaa\"。比较两个剩余后缀，优先取较大者的首字符。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "若首字符相同，在公共前缀内两边可互换选择，保留优先接近更大分歧字符的方案就不会吃亏。第 5 步结束时，len(word1) = 3，len(word2) = 3，out.String() = \"cbca\"。先推算 len(word1)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 \"cbcabaaaaa\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word1 = \"a\"，word2 = \"z\" 时，答案为 \"za\"。相同首字符不能固定从第一串取。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "比较两个剩余后缀，优先取较大者的首字符。"
+  ],
+  "pitfalls": [
+    "相同首字符不能固定从第一串取。"
+  ],
+  "complexity": {
+    "time": "O((m+n)²)",
+    "space": "O(m+n)",
+    "explanation": "比较两个剩余后缀，优先取较大者的首字符。按这一路径，时间为 O((m+n)²)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func largestMergeOfTwoStrings(word1 string, word2 string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func largestMergeOfTwoStrings(word1 string, word2 string) string {\n\ttrace(\"开始：比较两个剩余后缀，优先取较大者的首字符。\", map[string]any{\"array\": strings.Split(word1, \"\")})\n\tanswer := func() string {\n\t\tvar out strings.Builder\n\t\tfor len(word1) > 0 && len(word2) > 0 {\n\t\t\tif word1 >= word2 {\n\t\t\t\tout.WriteByte(word1[0])\n\t\t\t\tword1 = word1[1:]\n\t\t\t} else {\n\t\t\t\tout.WriteByte(word2[0])\n\t\t\t\tword2 = word2[1:]\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"len(word1) = %v，len(word2) = %v，out.String() = %v\", len(word1), len(word2), out.String()), map[string]any{\"variables\": map[string]any{\"len(word1)\": len(word1), \"len(word2)\": len(word2), \"out.String()\": out.String()}, \"array\": strings.Split(word1, \"\")})\n\t\t}\n\t\treturn out.String() + word1 + word2\n\t}()\n\ttrace(\"完成：若首字符相同，在公共前缀内两边可互换选择，保留优先接近更大分歧字符的方案就不会吃亏。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "largestMergeOfTwoStrings",
+  "parameters": [
+    {
+      "name": "word1",
+      "goType": "string"
+    },
+    {
+      "name": "word2",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word1": "cabaa",
+    "word2": "bcaaa"
+  },
+  "tests": [
+    {
+      "input": {
+        "word1": "cabaa",
+        "word2": "bcaaa"
+      },
+      "expected": "cbcabaaaaa",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word1": "a",
+        "word2": "z"
+      },
+      "expected": "za",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word1": "a",
+        "word2": "ab"
+      },
+      "expected": "aba",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "word1": "aa",
+        "word2": "aa"
+      },
+      "expected": "aaaa",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "word1": "bc",
+        "word2": "ad"
+      },
+      "expected": "bcad",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 len(word1) 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "若首字符相同，在公共前缀内两边可互换选择，保留优先接近更大分歧字符的方案就不会吃亏。前一步 len(word1) = 3，这一步 len(word2) = 3，out.String() = \"cbcab\"，len(word1) = 2。"
+  }
+}

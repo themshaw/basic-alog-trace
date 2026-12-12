@@ -1,0 +1,146 @@
+{
+  "id": "two-sum",
+  "number": 1,
+  "title": "两数之和",
+  "englishTitle": "Two Sum",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 21,
+  "minutes": 15,
+  "description": "找两个不同下标，使对应数相加等于 target。返回两个下标；本练习无解时返回空数组，保证至多一组解。",
+  "constraints": [
+    "数组长度可为 0；至多一组下标答案",
+    "同一元素不能重复使用",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "结账时要凑成指定金额，看到一张券，就查之前是否收过缺少的那张。",
+  "intuition": "当前数为 x，只需找 target-x。把已经见过的数记到下标表里，就不用逐个回头找。",
+  "invariant": "字典只包含当前位置之前的元素，因此命中时必定是两个不同下标。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 计算差额",
+      "text": "对当前位置算出 target-x。"
+    },
+    {
+      "title": "第2步 · 先查后存",
+      "text": "命中旧下标就返回；没命中再记录当前数。"
+    },
+    {
+      "title": "第3步 · 处理无解",
+      "text": "扫描结束仍没配对则返回空数组。"
+    }
+  ],
+  "hints": [
+    "对当前位置算出 target-x。",
+    "当前数为 x，只需找 target-x。把已经见过的数记到下标表里，就不用逐个回头找。"
+  ],
+  "pitfalls": [
+    "先把当前数放入字典，可能把自己当成搭档。",
+    "返回下标而不是两个数值。"
+  ],
+  "quiz": {
+    "question": "为什么必须先查差额再存当前数？",
+    "options": [
+      "为了避免相同数值出现在字典中",
+      "为了保证只进行一次哈希查询",
+      "避免同一个下标与自己配对"
+    ],
+    "answer": 2,
+    "explanation": "字典只放过去的元素，就自然满足两个下标不同。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "哈希查询平均 O(1)，最多保存 n 个数。"
+  },
+  "functionName": "twoSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "starterCode": "func twoSum(nums []int, target int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func twoSum(nums []int, target int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tseen := map[int]int{}\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tneed := target - x\n\t\tj, ok := seen[need]\n\t\ttrace(fmt.Sprintf(\"当前值%d，还缺%d；只查询此前元素，避免同一下标重复使用\", x, need), map[string]any{\"array\": nums, \"active\": []int{i}, \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"value\": x, \"need\": need, \"found\": ok, \"seen\": seen}})\n\t\tif ok {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": []int{j, i}})\n\t\t\treturn []int{j, i}\n\t\t}\n\t\tseen[x] = i\n\t\ttrace(fmt.Sprintf(\"当前没有搭档，将值%d及其下标%d存入表，留给后续元素查找\", x, i), map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"seen\": seen}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": []int{}})\n\treturn []int{}\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      4,
+      9,
+      2,
+      7
+    ],
+    "target": 11
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          9,
+          2,
+          7
+        ],
+        "target": 11
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "中间配对"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          5
+        ],
+        "target": 10
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "相同数不同下标"
+    },
+    {
+      "input": {
+        "nums": [],
+        "target": 3
+      },
+      "expected": [],
+      "name": "空数组"
+    },
+    {
+      "input": {
+        "nums": [
+          -4,
+          6,
+          8
+        ],
+        "target": 2
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "name": "负数配对"
+    },
+    {
+      "input": {
+        "nums": [
+          3
+        ],
+        "target": 6
+      },
+      "expected": [],
+      "name": "不能重复自己"
+    }
+  ]
+}

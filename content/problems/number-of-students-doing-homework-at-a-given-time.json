@@ -1,0 +1,163 @@
+{
+  "id": "number-of-students-doing-homework-at-a-given-time",
+  "number": 1450,
+  "title": "在既定时间做作业的学生人数",
+  "englishTitle": "Number of Students Doing Homework at a Given Time",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11450,
+  "description": "两个等长数组分别记录每位学生开始和结束做作业的时间，求 queryTime 正在做作业的人数。起止时刻均计入。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 startTime = [1,2,3]，endTime = [3,2,7]，queryTime = 4 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "逐人检查查询时刻是否落在自己的时间范围内，符合就累计。",
+  "invariant": "每名学生在当前时刻最多贡献一次，区间之间是否重叠不影响独立判断。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "startTime = [1,2,3]，endTime = [3,2,7]，queryTime = 4。逐人检查查询时刻是否落在自己的时间范围内，符合就累计。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每名学生在当前时刻最多贡献一次，区间之间是否重叠不影响独立判断。第 3 步结束时，ans = 0，endTime[i] = 2，i = 1，x = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "startTime = [4]，endTime = [4]，queryTime = 4 时，答案为 1。起止时刻相同也构成一个有效的闭区间。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "逐人检查查询时刻是否落在自己的时间范围内，符合就累计。"
+  ],
+  "pitfalls": [
+    "起止时刻相同也构成一个有效的闭区间。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "逐人检查查询时刻是否落在自己的时间范围内，符合就累计。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func numberOfStudentsDoingHomeworkAtAGivenTime(startTime []int, endTime []int, queryTime int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfStudentsDoingHomeworkAtAGivenTime(startTime []int, endTime []int, queryTime int) int {\n\ttrace(\"开始：逐人检查查询时刻是否落在自己的时间范围内，符合就累计。\", map[string]any{\"array\": startTime})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor i := range startTime {\n\t\t\tx := startTime[i]\n\t\t\tif x <= queryTime && queryTime <= endTime[i] {\n\t\t\t\tans++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，endTime[i] = %v\", i, x, endTime[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"endTime[i]\": endTime[i], \"ans\": ans}, \"array\": startTime, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每名学生在当前时刻最多贡献一次，区间之间是否重叠不影响独立判断。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfStudentsDoingHomeworkAtAGivenTime",
+  "parameters": [
+    {
+      "name": "startTime",
+      "goType": "[]int"
+    },
+    {
+      "name": "endTime",
+      "goType": "[]int"
+    },
+    {
+      "name": "queryTime",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "startTime": [
+      1,
+      2,
+      3
+    ],
+    "endTime": [
+      3,
+      2,
+      7
+    ],
+    "queryTime": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "startTime": [
+          1,
+          2,
+          3
+        ],
+        "endTime": [
+          3,
+          2,
+          7
+        ],
+        "queryTime": 4
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "startTime": [
+          4
+        ],
+        "endTime": [
+          4
+        ],
+        "queryTime": 4
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "startTime": [
+          1
+        ],
+        "endTime": [
+          2
+        ],
+        "queryTime": 3
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "startTime": [
+          1,
+          2
+        ],
+        "endTime": [
+          2,
+          3
+        ],
+        "queryTime": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "startTime": [
+          5
+        ],
+        "endTime": [
+          7
+        ],
+        "queryTime": 1
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "每名学生在当前时刻最多贡献一次，区间之间是否重叠不影响独立判断。前一步 ans = 0，这一步 endTime[i] = 7，i = 2，x = 3，ans = 1。"
+  }
+}

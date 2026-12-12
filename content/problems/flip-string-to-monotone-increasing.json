@@ -1,0 +1,110 @@
+{
+  "id": "flip-string-to-monotone-increasing",
+  "number": 926,
+  "title": "将字符串翻转到单调递增",
+  "englishTitle": "Flip String to Monotone Increasing",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10926,
+  "description": "每次可翻转二进制串中一个字符，最少操作几次才能使所有 0 都出现在所有 1 之前？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"00110\" 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "记录前面 1 的总数和此前最少翻转数，看到 0 再在两种方案中取小。",
+  "invariant": "保留当前 0 会迫使前面全变为 0；把它翻成 1 则能接在任何合法前缀后面。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"00110\"。记录前面 1 的总数和此前最少翻转数，看到 0 再在两种方案中取小。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "保留当前 0 会迫使前面全变为 0；把它翻成 1 则能接在任何合法前缀后面。第 5 步结束时，ans = 0，i = 3，ones = 2。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"010110\" 时，答案为 2。允许没有 0 或没有 1，不能强制两边都非空。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "记录前面 1 的总数和此前最少翻转数，看到 0 再在两种方案中取小。"
+  ],
+  "pitfalls": [
+    "允许没有 0 或没有 1，不能强制两边都非空。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "记录前面 1 的总数和此前最少翻转数，看到 0 再在两种方案中取小。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func flipStringToMonotoneIncreasing(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func flipStringToMonotoneIncreasing(s string) int {\n\ttrace(\"开始：记录前面 1 的总数和此前最少翻转数，看到 0 再在两种方案中取小。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tones, ans := 0, 0\n\t\tfor i := range s {\n\t\t\tif s[i] == '1' {\n\t\t\t\tones++\n\t\t\t} else {\n\t\t\t\tans = min(ans+1, ones)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，ones = %v，答案 = %v\", i, ones, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"ones\": ones, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：保留当前 0 会迫使前面全变为 0；把它翻成 1 则能接在任何合法前缀后面。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "flipStringToMonotoneIncreasing",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "00110"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "00110"
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "010110"
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "00011000"
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "1"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "s": "1010"
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "保留当前 0 会迫使前面全变为 0；把它翻成 1 则能接在任何合法前缀后面。前一步 ans = 0，这一步 i = 4，ones = 2，ans = 1。"
+  }
+}

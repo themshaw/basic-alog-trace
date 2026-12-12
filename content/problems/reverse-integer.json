@@ -1,0 +1,114 @@
+{
+  "id": "reverse-integer",
+  "number": 7,
+  "title": "整数反转",
+  "englishTitle": "Reverse Integer",
+  "topic": "math",
+  "difficulty": "medium",
+  "order": 1007,
+  "minutes": 30,
+  "description": "反转32位有符号整数的十进制数字，保留符号；反转结果超出[-2147483648,2147483647]时返回0。末尾零反转后自然消失。",
+  "story": "把一叠数字牌从末尾依次拿出，放到新数字的右侧。",
+  "intuition": "对10取余拿末位，除10删除末位；累积结果每步乘10。",
+  "invariant": "result是已取出低位按取出顺序形成的新整数。",
+  "walkthrough": [
+    {
+      "title": "分离末位",
+      "text": "用x%10取得当前带符号数字。"
+    },
+    {
+      "title": "拼接数字",
+      "text": "新结果等于旧结果乘10加末位。"
+    },
+    {
+      "title": "检查范围",
+      "text": "超过32位边界立即返回0。"
+    }
+  ],
+  "pitfalls": [
+    "负数不能只删掉负号而忘记恢复。",
+    "反转后可能溢出，不能返回截断值。"
+  ],
+  "hints": [
+    "用x%10取得当前带符号数字。",
+    "对10取余拿末位，除10删除末位；累积结果每步乘10。"
+  ],
+  "quiz": {
+    "question": "120反转为什么是21？",
+    "options": [
+      "所有零都必须删除",
+      "反转只取两位",
+      "数字表示不保留前导零"
+    ],
+    "answer": 2,
+    "explanation": "数字表示不保留前导零。result是已取出低位按取出顺序形成的新整数。"
+  },
+  "complexity": {
+    "time": "O(log |x|)",
+    "space": "O(1)",
+    "explanation": "每次删除一个十进制位，只保存累积值。"
+  },
+  "constraints": [
+    "x是32位有符号整数。",
+    "站内Go运行于64位机器，用int64中间量检查32位结果边界。"
+  ],
+  "functionName": "reverseInteger",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func reverseInteger(x int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func reverseInteger(x int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"x\": x}})\n\tanswer := func() int {\n\t\tresult := int64(0)\n\t\tfor x != 0 {\n\t\t\tdigit := x % 10\n\t\t\tx /= 10\n\t\t\tresult = result*10 + int64(digit)\n\n\t\t\ttrace(\"取出末位并追加到反转结果\", map[string]any{\"variables\": map[string]any{\"remaining\": x, \"digit\": digit, \"reversed\": result}})\n\n\t\t\tif result > 2147483647 || result < -2147483648 {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t}\n\t\treturn int(result)\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "x": 123
+  },
+  "tests": [
+    {
+      "name": "正数",
+      "input": {
+        "x": 123
+      },
+      "expected": 321
+    },
+    {
+      "name": "负数",
+      "input": {
+        "x": -123
+      },
+      "expected": -321
+    },
+    {
+      "name": "末尾零",
+      "input": {
+        "x": 120
+      },
+      "expected": 21
+    },
+    {
+      "name": "零",
+      "input": {
+        "x": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "反转溢出",
+      "input": {
+        "x": 1534236469
+      },
+      "expected": 0
+    },
+    {
+      "name": "最小负数",
+      "input": {
+        "x": -2147483648
+      },
+      "expected": 0
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "magnetic-force-between-two-balls",
+  "number": 1552,
+  "title": "两球之间的磁力",
+  "englishTitle": "Magnetic Force Between Two Balls",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11552,
+  "description": "在互异整数坐标 position 中放 m 个球，每处最多一个，2≤m≤坐标数。最大化任意两球间最小距离。R 为坐标跨度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 position = [7,1,2,3,4]，m = 3 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分间距下限，按坐标从小到大放球，能放时立刻放。",
+  "invariant": "越靠左放球，留给后面的空间越大。能达到某个间距时，更短的间距也能达到。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "position = [7,1,2,3,4]，m = 3。二分间距下限，按坐标从小到大放球，能放时立刻放。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "越靠左放球，留给后面的空间越大。能达到某个间距时，更短的间距也能达到。第 2 步结束时，count = 2，gap = 4，hi = 3，lo = 1。先推算 count，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "position = [1,2]，m = 2 时，答案为 1。左端保存可行值，取上中点才能在只剩两个候选时推进。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分间距下限，按坐标从小到大放球，能放时立刻放。"
+  ],
+  "pitfalls": [
+    "左端保存可行值，取上中点才能在只剩两个候选时推进。"
+  ],
+  "complexity": {
+    "time": "O(n log n + n log R)",
+    "space": "O(log n)",
+    "explanation": "二分间距下限，按坐标从小到大放球，能放时立刻放。按这一路径，时间为 O(n log n + n log R)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func magneticForceBetweenTwoBalls(position []int, m int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func magneticForceBetweenTwoBalls(position []int, m int) int {\n\ttrace(\"开始：二分间距下限，按坐标从小到大放球，能放时立刻放。\", map[string]any{\"array\": position})\n\tanswer := func() int {\n\t\tsort.Ints(position)\n\t\tlo, hi := 1, position[len(position)-1]-position[0]\n\t\tfor lo < hi {\n\t\t\tgap := (lo + hi + 1) / 2\n\t\t\tlast, count := position[0], 1\n\t\t\tfor _, x := range position[1:] {\n\t\t\t\tif x-last >= gap {\n\t\t\t\t\tcount++\n\t\t\t\t\tlast = x\n\t\t\t\t}\n\t\t\t}\n\t\t\tif count >= m {\n\t\t\t\tlo = gap\n\t\t\t} else {\n\t\t\t\thi = gap - 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"gap = %v，计数 = %v，lo = %v\", gap, count, lo), map[string]any{\"variables\": map[string]any{\"gap\": gap, \"count\": count, \"lo\": lo, \"hi\": hi}, \"array\": position})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：越靠左放球，留给后面的空间越大。能达到某个间距时，更短的间距也能达到。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "magneticForceBetweenTwoBalls",
+  "parameters": [
+    {
+      "name": "position",
+      "goType": "[]int"
+    },
+    {
+      "name": "m",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "position": [
+      7,
+      1,
+      2,
+      3,
+      4
+    ],
+    "m": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "position": [
+          7,
+          1,
+          2,
+          3,
+          4
+        ],
+        "m": 3
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "position": [
+          1,
+          2
+        ],
+        "m": 2
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "position": [
+          6,
+          2,
+          10
+        ],
+        "m": 2
+      },
+      "expected": 8,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "position": [
+          3,
+          6,
+          7
+        ],
+        "m": 3
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "position": [
+          1,
+          4,
+          8,
+          12
+        ],
+        "m": 3
+      },
+      "expected": 4,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 count 的值是多少？",
+    "options": [
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "越靠左放球，留给后面的空间越大。能达到某个间距时，更短的间距也能达到。前一步 count = 2，这一步 gap = 2，hi = 3，lo = 2，count = 3。"
+  }
+}

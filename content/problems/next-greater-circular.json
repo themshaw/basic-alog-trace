@@ -1,0 +1,126 @@
+{
+  "id": "next-greater-circular",
+  "number": 503,
+  "title": "下一个更大元素 II",
+  "englishTitle": "Next Greater Element II",
+  "topic": "stack",
+  "difficulty": "medium",
+  "order": 113,
+  "minutes": 25,
+  "description": "把数组视为环，越过末尾可回到开头。对每个位置返回向右绕行时遇到的第一个严格更大值，最多绕一圈；没有则-1。",
+  "constraints": [
+    "允许空数组和重复值；更大必须严格大于",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "在圆形看台寻找顺时针第一个比自己高的人，走到出口后还可从入口继续。",
+  "intuition": "把数组逻辑上扫描两遍，第二遍只回答第一遍留下的问题，不再重复入栈。",
+  "invariant": "栈存未找到答案的原下标，对应值从底到顶非递增。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 初始化缺省",
+      "text": "每个答案先设-1。"
+    },
+    {
+      "title": "第2步 · 逻辑绕一圈",
+      "text": "访问 nums[step%n]，总共2n步。"
+    },
+    {
+      "title": "第3步 · 只入栈一次",
+      "text": "第一遍压下标，第二遍仅弹出能回答的旧下标。"
+    }
+  ],
+  "hints": [
+    "每个答案先设-1。",
+    "把数组逻辑上扫描两遍，第二遍只回答第一遍留下的问题，不再重复入栈。"
+  ],
+  "pitfalls": [
+    "栈保存下标才能区别重复值。",
+    "相等不是更大，不能用<=条件弹栈。"
+  ],
+  "quiz": {
+    "question": "为什么第二遍不再入栈？",
+    "options": [
+      "环只允许访问n+1次",
+      "原来的n个位置已经登记，重复入栈没有新问题",
+      "第二遍值都更小"
+    ],
+    "answer": 1,
+    "explanation": "第二遍用于让原位置看到回绕后面的候选，不需要制造重复任务。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "扫描两遍，每个原下标只入栈一次。"
+  },
+  "functionName": "nextGreaterCircular",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func nextGreaterCircular(nums []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func nextGreaterCircular(nums []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tn := len(nums)\n\tout := make([]int, n)\n\tfor i := range out {\n\t\tout[i] = -1\n\t}\n\tstack := []int{}\n\tfor step := 0; step < 2*n; step++ {\n\t\ti := step % n\n\t\tfor len(stack) > 0 && nums[stack[len(stack)-1]] < nums[i] {\n\t\t\tj := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tout[j] = nums[i]\n\t\t\ttrace(\"当前值解答回绕路径上的等待位置\", map[string]any{\"array\": nums, \"stack\": stack, \"auxiliary\": out, \"pointers\": map[string]int{\"current\": i, \"answered\": j}, \"variables\": map[string]any{\"pass\": step/n + 1}})\n\t\t}\n\t\tif step < n {\n\t\t\tstack = append(stack, i)\n\t\t}\n\t\ttrace(\"维护尚未遇到严格更大值的下标\", map[string]any{\"array\": nums, \"stack\": stack, \"auxiliary\": out, \"pointers\": map[string]int{\"current\": i}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        2,
+        -1,
+        2
+      ],
+      "name": "回绕回答"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          3
+        ]
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "相等不算"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        -1,
+        3,
+        3
+      ],
+      "name": "下降环"
+    }
+  ]
+}

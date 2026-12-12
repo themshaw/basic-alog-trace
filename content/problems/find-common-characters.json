@@ -1,0 +1,142 @@
+{
+  "id": "find-common-characters",
+  "number": 1002,
+  "title": "查找共用字符",
+  "englishTitle": "Find Common Characters",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11002,
+  "description": "给定非空小写单词列表，返回所有单词共有的字符，每个字符按能同时取出的最大次数重复，顺序任意。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"bella\",\"label\",\"roller\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "分别统计每个单词的字母次数，对每个字母保留最小值。",
+  "invariant": "每个字母在最短缺的单词中能拿出几次，就只能共同取出几次。L 为总字符数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"bella\",\"label\",\"roller\"]。分别统计每个单词的字母次数，对每个字母保留最小值。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每个字母在最短缺的单词中能拿出几次，就只能共同取出几次。L 为总字符数。第 2 步结束时，common = [1,1,0,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,0,…，i = 0，w = \"bella\"。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [\"e\",\"l\",\"l\"]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"cool\",\"lock\",\"cook\"] 时，答案为 [\"c\",\"o\"]。只取集合交集会漏掉重复的公共字符。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "分别统计每个单词的字母次数，对每个字母保留最小值。"
+  ],
+  "pitfalls": [
+    "只取集合交集会漏掉重复的公共字符。"
+  ],
+  "complexity": {
+    "time": "O(L)",
+    "space": "O(1)",
+    "explanation": "分别统计每个单词的字母次数，对每个字母保留最小值。按这一路径，时间为 O(L)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findCommonCharacters(words []string) []string {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findCommonCharacters(words []string) []string {\n\ttrace(\"开始：分别统计每个单词的字母次数，对每个字母保留最小值。\", map[string]any{\"array\": words})\n\tanswer := func() []string {\n\t\tvar common [26]int\n\t\tfor i := range words {\n\t\t\tw := words[i]\n\t\t\tvar count [26]int\n\t\t\tfor _, c := range w {\n\t\t\t\tcount[c-'a']++\n\t\t\t}\n\t\t\tfor j, n := range count {\n\t\t\t\tif i == 0 || n < common[j] {\n\t\t\t\t\tcommon[j] = n\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，w = %v，common = %v\", i, w, common), map[string]any{\"variables\": map[string]any{\"i\": i, \"w\": w, \"common\": common}, \"array\": words, \"active\": []int{i}})\n\t\t}\n\t\tout := []string{}\n\t\tfor i, n := range common {\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tout = append(out, string('a'+rune(i)))\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：每个字母在最短缺的单词中能拿出几次，就只能共同取出几次。L 为总字符数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findCommonCharacters",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "words": [
+      "bella",
+      "label",
+      "roller"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "bella",
+          "label",
+          "roller"
+        ]
+      },
+      "expected": [
+        "e",
+        "l",
+        "l"
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "cool",
+          "lock",
+          "cook"
+        ]
+      },
+      "expected": [
+        "c",
+        "o"
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "abc",
+          "xyz"
+        ]
+      },
+      "expected": [],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "aa",
+          "a"
+        ]
+      },
+      "expected": [
+        "a"
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "ba"
+        ]
+      },
+      "expected": [
+        "a",
+        "b"
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 i 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "每个字母在最短缺的单词中能拿出几次，就只能共同取出几次。L 为总字符数。前一步 i = 0，这一步 common = [1,1,0,0,1,0,0,0,0,0,0,…，w = \"label\"，i = 1。"
+  }
+}

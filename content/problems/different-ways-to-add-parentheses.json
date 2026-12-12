@@ -1,0 +1,126 @@
+{
+  "id": "different-ways-to-add-parentheses",
+  "number": 241,
+  "title": "为运算表达式设计优先级",
+  "englishTitle": "Different Ways to Add Parentheses",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10241,
+  "description": "算式由非负整数与加、减、乘组成，n 为运算符数且不超过九。枚举所有完全加括号方式的结果。结果顺序不限，重复值要保留。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 expression = \"2-1-1\" 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "依次选每个运算符为最后执行的一步，递归算出它左右所有可能值并两两组合。",
+  "invariant": "每棵表达式树只有一个根运算符，每次划分完整覆盖同一根的所有组合。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "expression = \"2-1-1\"。依次选每个运算符为最后执行的一步，递归算出它左右所有可能值并两两组合。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每棵表达式树只有一个根运算符，每次划分完整覆盖同一根的所有组合。第 3 步结束时，v = 2，x = 2，y = 0。先推算 y，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [2,0]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "expression = \"12\" 时，答案为 [12]。一段不含运算符时应整体转为整数，不能把多位数逐位拆开。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "依次选每个运算符为最后执行的一步，递归算出它左右所有可能值并两两组合。"
+  ],
+  "pitfalls": [
+    "一段不含运算符时应整体转为整数，不能把多位数逐位拆开。"
+  ],
+  "complexity": {
+    "time": "O(4ⁿ)",
+    "space": "O(n·4ⁿ)",
+    "explanation": "依次选每个运算符为最后执行的一步，递归算出它左右所有可能值并两两组合。按这一路径，时间为 O(4ⁿ)，辅助空间为 O(n·4ⁿ)。"
+  },
+  "starterCode": "func diffWaysToCompute(expression string) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func diffWaysToCompute(expression string) []int {\n\ttrace(\"开始：依次选每个运算符为最后执行的一步，递归算出它左右所有可能值并两两组合。\", map[string]any{\"array\": strings.Split(expression, \"\")})\n\tanswer := func() []int {\n\t\tvar solve func(string) []int\n\t\tsolve = func(s string) []int {\n\t\t\tout := []int{}\n\t\t\tfor i, c := range s {\n\t\t\t\tif c >= 48 && c <= 57 {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tleft, right := solve(s[:i]), solve(s[i+1:])\n\t\t\t\tfor _, x := range left {\n\t\t\t\t\tfor _, y := range right {\n\t\t\t\t\t\tv := x * y\n\t\t\t\t\t\tif c == 43 {\n\t\t\t\t\t\t\tv = x + y\n\t\t\t\t\t\t} else if c == 45 {\n\t\t\t\t\t\t\tv = x - y\n\t\t\t\t\t\t}\n\t\t\t\t\t\tout = append(out, v)\n\t\t\t\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，y = %v，当前值 = %v\", x, y, v), map[string]any{\"variables\": map[string]any{\"x\": x, \"y\": y, \"v\": v}, \"array\": strings.Split(expression, \"\")})\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tif len(out) == 0 {\n\t\t\t\tn, _ := strconv.Atoi(s)\n\t\t\t\treturn []int{n}\n\t\t\t}\n\t\t\treturn out\n\t\t}\n\t\treturn solve(expression)\n\t}()\n\ttrace(\"完成：每棵表达式树只有一个根运算符，每次划分完整覆盖同一根的所有组合。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "diffWaysToCompute",
+  "parameters": [
+    {
+      "name": "expression",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "unordered",
+  "defaultInput": {
+    "expression": "2-1-1"
+  },
+  "tests": [
+    {
+      "input": {
+        "expression": "2-1-1"
+      },
+      "expected": [
+        0,
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "expression": "12"
+      },
+      "expected": [
+        12
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "expression": "2*3-4*5"
+      },
+      "expected": [
+        -34,
+        -14,
+        -10,
+        -10,
+        10
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "expression": "3+4+5"
+      },
+      "expected": [
+        12,
+        12
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "expression": "12*2"
+      },
+      "expected": [
+        24
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 y 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "每棵表达式树只有一个根运算符，每次划分完整覆盖同一根的所有组合。前一步 y = 0，这一步 v = 1，x = 2，y = 1。"
+  }
+}

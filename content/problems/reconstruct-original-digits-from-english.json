@@ -1,0 +1,110 @@
+{
+  "id": "reconstruct-original-digits-from-english",
+  "number": 423,
+  "title": "从英文中重建数字",
+  "englishTitle": "Reconstruct Original Digits from English",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10423,
+  "description": "小写串由若干个零到九的英文单词打乱字母得到。还原出所有数字并按升序拼成字符串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"owoztneoer\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "优先用 z、w、u、x、g 识别偶数，每确认一组就扣除整个单词的字母。",
+  "invariant": "每一步使用的提示字母只属于还没处理的一种数字，因此它的剩余频次就是该数字个数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"owoztneoer\"。优先用 z、w、u、x、g 识别偶数，每确认一组就扣除整个单词的字母。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "每一步使用的提示字母只属于还没处理的一种数字，因此它的剩余频次就是该数字个数。第 6 步结束时，d = 8，v = 0。先推算 d，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 12 步，函数返回 \"012\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"fviefuro\" 时，答案为 \"45\"。先扣完 zero、two、four，才能用 o 判断 one 的数量。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "优先用 z、w、u、x、g 识别偶数，每确认一组就扣除整个单词的字母。"
+  ],
+  "pitfalls": [
+    "先扣完 zero、two、four，才能用 o 判断 one 的数量。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "优先用 z、w、u、x、g 识别偶数，每确认一组就扣除整个单词的字母。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func originalDigits(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func originalDigits(s string) string {\n\ttrace(\"开始：优先用 z、w、u、x、g 识别偶数，每确认一组就扣除整个单词的字母。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\twords := []string{\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\"}\n\t\tvar cnt [128]int\n\t\tfor _, c := range s {\n\t\t\tcnt[c]++\n\t\t}\n\t\tvar a [10]int\n\t\tfor i, d := range []int{0, 2, 4, 6, 8, 3, 5, 7, 1, 9} {\n\t\t\tv := cnt[\"zwuxghfsoi\"[i]]\n\t\t\ta[d] = v\n\t\t\tfor _, c := range words[d] {\n\t\t\t\tcnt[c] -= v\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"d = %v，当前值 = %v\", d, v), map[string]any{\"variables\": map[string]any{\"d\": d, \"v\": v}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\tvar out strings.Builder\n\t\tfor d, n := range a {\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\tout.WriteByte(byte(d) + 48)\n\t\t\t}\n\t\t}\n\t\treturn out.String()\n\t}()\n\ttrace(\"完成：每一步使用的提示字母只属于还没处理的一种数字，因此它的剩余频次就是该数字个数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "originalDigits",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "owoztneoer"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "owoztneoer"
+      },
+      "expected": "012",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "fviefuro"
+      },
+      "expected": "45",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "oneone"
+      },
+      "expected": "11",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "nineeight"
+      },
+      "expected": "89",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "seventhreesix"
+      },
+      "expected": "367",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 d 的值是多少？",
+    "options": [
+      "3",
+      "8",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "每一步使用的提示字母只属于还没处理的一种数字，因此它的剩余频次就是该数字个数。前一步 d = 8，这一步 v = 0，d = 3。"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "valid-sudoku",
+  "number": 36,
+  "title": "有效的数独",
+  "englishTitle": "Valid Sudoku",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1036,
+  "minutes": 30,
+  "description": "board是9行字符串，每行9个字符；数字1到9表示已填数字，点表示空格。判断每行、每列、每个3×3宫中已填数字是否重复；不要求证明可以完成数独。",
+  "story": "同一个号码要同时通过行名单、列名单和小宫名单三道登记。",
+  "intuition": "为三种区域分别保存出现过的数字，任何名单重复就失败。",
+  "invariant": "处理过的数字在所属行、列、宫都只登记一次。",
+  "walkthrough": [
+    {
+      "title": "定位三个区域",
+      "text": "宫编号=(row/3)*3+col/3。"
+    },
+    {
+      "title": "检查重复",
+      "text": "任意区域已有这个数字则无效。"
+    },
+    {
+      "title": "登记当前数字",
+      "text": "三个记录同时置为已见。"
+    }
+  ],
+  "pitfalls": [
+    "局部合法不代表存在完整解。",
+    "点是空位，不应加入数字记录。"
+  ],
+  "hints": [
+    "宫编号=(row/3)*3+col/3。",
+    "为三种区域分别保存出现过的数字，任何名单重复就失败。"
+  ],
+  "quiz": {
+    "question": "第4行第5列的格子属于哪个宫（下标从0开始）？",
+    "options": [
+      "中间宫，编号4",
+      "左上宫，编号0",
+      "右下宫，编号8"
+    ],
+    "answer": 0,
+    "explanation": "中间宫，编号4。处理过的数字在所属行、列、宫都只登记一次。"
+  },
+  "complexity": {
+    "time": "O(81)",
+    "space": "O(1)",
+    "explanation": "棋盘固定81格，三组固定大小布尔表。"
+  },
+  "constraints": [
+    "board恰有9项，每项恰有9个字符。",
+    "每个字符是1到9或点。"
+  ],
+  "functionName": "validSudoku",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func validSudoku(board []string) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func validSudoku(board []string) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": board})\n\tanswer := func() bool {\n\t\trows, cols, boxes := [9][9]bool{}, [9][9]bool{}, [9][9]bool{}\n\t\tfor r := 0; r < 9; r++ {\n\t\t\tfor c := 0; c < 9; c++ {\n\t\t\t\tif board[r][c] == '.' {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tv := int(board[r][c] - '1')\n\t\t\t\tbox := (r/3)*3 + c/3\n\t\t\t\tif rows[r][v] || cols[c][v] || boxes[box][v] {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t\trows[r][v] = true\n\t\t\t\tcols[c][v] = true\n\t\t\t\tboxes[box][v] = true\n\n\t\t\t\ttrace(\"这个数字在行、列、小宫都未重复\", map[string]any{\"array\": board, \"active\": []int{r}, \"variables\": map[string]any{\"row\": r, \"column\": c, \"box\": box, \"digit\": v + 1}})\n\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "board": [
+      "123456789",
+      "456789123",
+      "789123456",
+      "234567891",
+      "567891234",
+      "891234567",
+      "345678912",
+      "678912345",
+      "912345678"
+    ]
+  },
+  "tests": [
+    {
+      "name": "完整合法棋盘",
+      "input": {
+        "board": [
+          "123456789",
+          "456789123",
+          "789123456",
+          "234567891",
+          "567891234",
+          "891234567",
+          "345678912",
+          "678912345",
+          "912345678"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "全空棋盘",
+      "input": {
+        "board": [
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          "........."
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "行重复",
+      "input": {
+        "board": [
+          "11.......",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          "........."
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "列重复",
+      "input": {
+        "board": [
+          "1........",
+          "1........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          "........."
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "同宫重复",
+      "input": {
+        "board": [
+          "1........",
+          ".1.......",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          "........."
+        ]
+      },
+      "expected": false
+    }
+  ]
+}

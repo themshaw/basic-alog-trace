@@ -1,0 +1,110 @@
+{
+  "id": "count-number-of-homogenous-substrings",
+  "number": 1759,
+  "title": "统计同构子字符串的数目",
+  "englishTitle": "Count Number of Homogenous Substrings",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11759,
+  "description": "求小写串中所有字符相同的非空连续子串数，按位置计数并对 1000000007 取模。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abbcccaa\" 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "维护当前字符已经连续出现的长度，每步将它加入答案。",
+  "invariant": "以当前字符结尾的合法子串一共有连续段长度种起点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abbcccaa\"。维护当前字符已经连续出现的长度，每步将它加入答案。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "以当前字符结尾的合法子串一共有连续段长度种起点。第 5 步结束时，ans = 5，i = 3，run = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 13。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"xy\" 时，答案为 2。换字符时长度重置为一，单字符也算。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "维护当前字符已经连续出现的长度，每步将它加入答案。"
+  ],
+  "pitfalls": [
+    "换字符时长度重置为一，单字符也算。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "维护当前字符已经连续出现的长度，每步将它加入答案。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countNumberOfHomogenousSubstrings(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNumberOfHomogenousSubstrings(s string) int {\n\ttrace(\"开始：维护当前字符已经连续出现的长度，每步将它加入答案。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\trun, ans := 0, 0\n\t\tfor i := range s {\n\t\t\tif i == 0 || s[i] != s[i-1] {\n\t\t\t\trun = 0\n\t\t\t}\n\t\t\trun++\n\t\t\tans = (ans + run) % 1000000007\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，run = %v，答案 = %v\", i, run, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"run\": run, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：以当前字符结尾的合法子串一共有连续段长度种起点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNumberOfHomogenousSubstrings",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abbcccaa"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abbcccaa"
+      },
+      "expected": 13,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "xy"
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "aaa"
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "aabb"
+      },
+      "expected": 6,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 ans 的值是多少？",
+    "options": [
+      "5",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "以当前字符结尾的合法子串一共有连续段长度种起点。前一步 ans = 5，这一步 i = 4，run = 2，ans = 7。"
+  }
+}

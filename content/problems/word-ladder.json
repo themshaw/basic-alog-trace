@@ -1,0 +1,158 @@
+{
+  "id": "word-ladder",
+  "number": 127,
+  "title": "单词接龙",
+  "englishTitle": "Word Ladder",
+  "topic": "graph",
+  "difficulty": "hard",
+  "order": 1127,
+  "minutes": 40,
+  "description": "每次只能改一个字母，变化后的单词必须在词典中。返回从beginWord到endWord最短转换序列的单词数量；无法到达返回0。相同起终点返回1。",
+  "story": "把每个单词看作城市，一次换字母就是一条长度相同的道路，先到的层数就是最短距离。",
+  "intuition": "无权图用BFS，入队时立即标记，避免同一个单词在同一层被反复加入。",
+  "invariant": "队列按距离非递减顺序处理，首次发现单词时其距离已经最短。",
+  "walkthrough": [
+    {
+      "title": "建立词典",
+      "text": "目标不在词典且不等于起点时无解。"
+    },
+    {
+      "title": "逐字尝试变化",
+      "text": "每个位置替换a到z，找到可进入且未访问的词。"
+    },
+    {
+      "title": "按层扩展",
+      "text": "目标首次入队的距离即最短序列长度。"
+    }
+  ],
+  "hints": [
+    "目标不在词典且不等于起点时无解。",
+    "无权图用BFS，入队时立即标记，避免同一个单词在同一层被反复加入。"
+  ],
+  "pitfalls": [
+    "深度优先首次找到的路径不一定最短。",
+    "返回边数而非单词个数会少1。"
+  ],
+  "complexity": {
+    "time": "O(N·L²·26)",
+    "space": "O(NL)",
+    "explanation": "每个词最多访问一次，枚举字母并构造长度L的新词。"
+  },
+  "constraints": [
+    "均为小写英文词且长度相同，1≤词长≤10",
+    "词典最多500个互异单词"
+  ],
+  "functionName": "wordLadder",
+  "parameters": [
+    {
+      "name": "beginWord",
+      "goType": "string"
+    },
+    {
+      "name": "endWord",
+      "goType": "string"
+    },
+    {
+      "name": "wordList",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func wordLadder(beginWord string, endWord string, wordList []string) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func wordLadder(beginWord string, endWord string, wordList []string) int {\n\ttrace(\"开始：目标不在词典且不等于起点时无解。\", map[string]any{\"array\": strings.Split(beginWord, \"\")})\n\tanswer := solve(beginWord, endWord, wordList)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(beginWord, endWord string, wordList []string) int {\n\tif beginWord == endWord {\n\t\treturn 1\n\t}\n\tdict := map[string]bool{}\n\tfor _, w := range wordList {\n\t\tdict[w] = true\n\t}\n\tif !dict[endWord] {\n\t\treturn 0\n\t}\n\tq := []string{beginWord}\n\tdistance := map[string]int{beginWord: 1}\n\tfor head := 0; head < len(q); head++ {\n\t\tword := q[head]\n\t\tb := []byte(word)\n\t\ttrace(\"按最短距离逐层扩展当前单词\", map[string]any{\"queue\": q[head:], \"variables\": map[string]any{\"当前单词\": word, \"序列长度\": distance[word]}})\n\t\tfor i := range b {\n\t\t\told := b[i]\n\t\t\tfor c := byte('a'); c <= 'z'; c++ {\n\t\t\t\tb[i] = c\n\t\t\t\tnext := string(b)\n\t\t\t\tif dict[next] && distance[next] == 0 {\n\t\t\t\t\tdistance[next] = distance[word] + 1\n\t\t\t\t\tif next == endWord {\n\t\t\t\t\t\treturn distance[next]\n\t\t\t\t\t}\n\t\t\t\t\tq = append(q, next)\n\t\t\t\t}\n\t\t\t}\n\t\t\tb[i] = old\n\t\t}\n\t}\n\treturn 0\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "beginWord": "hit",
+    "endWord": "cog",
+    "wordList": [
+      "hot",
+      "dot",
+      "dog",
+      "lot",
+      "log",
+      "cog"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log",
+          "cog"
+        ]
+      },
+      "expected": 5,
+      "name": "两条最短路线"
+    },
+    {
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot",
+          "dot",
+          "dog"
+        ]
+      },
+      "expected": 0,
+      "name": "目标缺失"
+    },
+    {
+      "input": {
+        "beginWord": "same",
+        "endWord": "same",
+        "wordList": []
+      },
+      "expected": 1,
+      "name": "起终点相同"
+    },
+    {
+      "input": {
+        "beginWord": "a",
+        "endWord": "c",
+        "wordList": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": 2,
+      "name": "一步变化"
+    },
+    {
+      "input": {
+        "beginWord": "red",
+        "endWord": "tax",
+        "wordList": [
+          "ted",
+          "tex",
+          "red",
+          "tax",
+          "tad",
+          "den",
+          "rex",
+          "pee"
+        ]
+      },
+      "expected": 4,
+      "name": "多分支"
+    }
+  ],
+  "quiz": {
+    "question": "理解「单词接龙」时，哪条性质支撑这套解法？",
+    "options": [
+      "深度优先首次找到的路径不一定最短。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "队列按距离非递减顺序处理，首次发现单词时其距离已经最短。"
+    ],
+    "answer": 2,
+    "explanation": "无权图用BFS，入队时立即标记，避免同一个单词在同一层被反复加入。 队列按距离非递减顺序处理，首次发现单词时其距离已经最短。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "determine-if-string-halves-are-alike",
+  "number": 1704,
+  "title": "判断字符串的两半是否相似",
+  "englishTitle": "Determine if String Halves Are Alike",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11704,
+  "description": "将偶数长度英文字母串平分，判断两半中元音 aeiou 的个数是否相同，忽略大小写。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"book\" 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "前半个元音记加一，后半记减一。",
+  "invariant": "最终差为零等价于两半元音总数相同。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"book\"。前半个元音记加一，后半记减一。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "最终差为零等价于两半元音总数相同。第 3 步结束时，diff = 1，i = 1。先推算 diff，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"textbook\" 时，答案为 false。两边的元音种类不必对应。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "前半个元音记加一，后半记减一。"
+  ],
+  "pitfalls": [
+    "两边的元音种类不必对应。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "前半个元音记加一，后半记减一。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func determineIfStringHalvesAreAlike(s string) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func determineIfStringHalvesAreAlike(s string) bool {\n\ttrace(\"开始：前半个元音记加一，后半记减一。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() bool {\n\t\tdiff := 0\n\t\tfor i, c := range s {\n\t\t\tif strings.ContainsRune(\"aeiouAEIOU\", c) {\n\t\t\t\tif i < len(s)/2 {\n\t\t\t\t\tdiff++\n\t\t\t\t} else {\n\t\t\t\t\tdiff--\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，diff = %v\", i, diff), map[string]any{\"variables\": map[string]any{\"i\": i, \"diff\": diff}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn diff == 0\n\t}()\n\ttrace(\"完成：最终差为零等价于两半元音总数相同。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "determineIfStringHalvesAreAlike",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "book"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "book"
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "textbook"
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "Aa"
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "xy"
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "aB"
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 diff 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "最终差为零等价于两半元音总数相同。前一步 diff = 1，这一步 i = 2，diff = 0。"
+  }
+}

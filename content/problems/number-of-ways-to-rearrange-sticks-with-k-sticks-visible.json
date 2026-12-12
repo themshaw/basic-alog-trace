@@ -1,0 +1,119 @@
+{
+  "id": "number-of-ways-to-rearrange-sticks-with-k-sticks-visible",
+  "number": 1866,
+  "title": "恰有 K 根木棍可以看到的排列数目",
+  "englishTitle": "Number of Ways to Rearrange Sticks With K Sticks Visible",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11866,
+  "description": "将长度 1 到 n 的木棍排列，从左看，严格高于左侧所有木棍者可见。求恰有 k 根可见的排列数，对 1000000007 取模。1≤k≤n。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 3，k = 2 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "向较短规模的排列插入当前最矮的木棍，区分放在开头或其余位置。",
+  "invariant": "开头会增加一根可见木棍，其余 size−1 个位置均不改变可见数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 3，k = 2。向较短规模的排列插入当前最矮的木棍，区分放在开头或其余位置。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "开头会增加一根可见木棍，其余 size−1 个位置均不改变可见数。第 2 步结束时，dp[k] = 0，size = 1。先推算 size，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，k = 1 时，答案为 1。滚动数组必须按可见数倒序更新，并及时清除空排列的贡献。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "向较短规模的排列插入当前最矮的木棍，区分放在开头或其余位置。"
+  ],
+  "pitfalls": [
+    "滚动数组必须按可见数倒序更新，并及时清除空排列的贡献。"
+  ],
+  "complexity": {
+    "time": "O(nk)",
+    "space": "O(k)",
+    "explanation": "向较短规模的排列插入当前最矮的木棍，区分放在开头或其余位置。按这一路径，时间为 O(nk)，辅助空间为 O(k)。"
+  },
+  "starterCode": "func numberOfWaysToRearrangeSticksWithKSticksVisible(n int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfWaysToRearrangeSticksWithKSticksVisible(n int, k int) int {\n\ttrace(\"开始：向较短规模的排列插入当前最矮的木棍，区分放在开头或其余位置。\", map[string]any{\"variables\": map[string]any{\"n\": n, \"k\": k}})\n\tanswer := func() int {\n\t\tdp := make([]int, k+1)\n\t\tdp[0] = 1\n\t\tfor size := 1; size <= n; size++ {\n\t\t\tfor j := min(size, k); j >= 1; j-- {\n\t\t\t\tdp[j] = (dp[j-1] + (size-1)*dp[j]) % 1000000007\n\t\t\t}\n\t\t\tdp[0] = 0\n\t\t\ttrace(fmt.Sprintf(\"大小 = %v，dp[k] = %v\", size, dp[k]), map[string]any{\"variables\": map[string]any{\"size\": size, \"dp[k]\": dp[k]}})\n\t\t}\n\t\treturn dp[k]\n\t}()\n\ttrace(\"完成：开头会增加一根可见木棍，其余 size−1 个位置均不改变可见数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfWaysToRearrangeSticksWithKSticksVisible",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 3,
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3,
+        "k": 2
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "k": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 4,
+        "k": 1
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 5,
+        "k": 5
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 4,
+        "k": 2
+      },
+      "expected": 11,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 size 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "开头会增加一根可见木棍，其余 size−1 个位置均不改变可见数。前一步 size = 1，这一步 dp[k] = 1，size = 2。"
+  }
+}

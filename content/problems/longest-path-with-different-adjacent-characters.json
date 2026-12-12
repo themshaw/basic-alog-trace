@@ -1,0 +1,150 @@
+{
+  "id": "longest-path-with-different-adjacent-characters",
+  "number": 2246,
+  "title": "相邻字符不同的最长路径",
+  "englishTitle": "Longest Path With Different Adjacent Characters",
+  "topic": "tree",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 12246,
+  "description": "以 0 为根的树由 parent 数组给出，根的父编号为 −1。小写串 s 标记节点。求相邻节点字母均不同的最长简单路径所含节点数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 parent = [-1,0,0,1,1,2]，s = \"abacbe\" 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "对子树递归，保留可接到当前节点的两条最长向下链。",
+  "invariant": "以当前节点为最高点的路径最多接两条子链，但向父节点只能交回一条。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "parent = [-1,0,0,1,1,2]，s = \"abacbe\"。对子树递归，保留可接到当前节点的两条最长向下链。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "以当前节点为最高点的路径最多接两条子链，但向父节点只能交回一条。第 3 步结束时，a = 0，b = 0，best = 1，u = 4。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "parent = [-1,0,0,0]，s = \"aabc\" 时，答案为 3。父子字母相同会阻断连接，仍要先查子树内部的最优路径。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "对子树递归，保留可接到当前节点的两条最长向下链。"
+  ],
+  "pitfalls": [
+    "父子字母相同会阻断连接，仍要先查子树内部的最优路径。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "对子树递归，保留可接到当前节点的两条最长向下链。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func longestPathWithDifferentAdjacentCharacters(parent []int, s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func longestPathWithDifferentAdjacentCharacters(parent []int, s string) int {\n\ttrace(\"开始：对子树递归，保留可接到当前节点的两条最长向下链。\", map[string]any{\"array\": parent})\n\tanswer := func() int {\n\t\tchildren := make([][]int, len(parent))\n\t\tfor i := 1; i < len(parent); i++ {\n\t\t\tp := parent[i]\n\t\t\tchildren[p] = append(children[p], i)\n\t\t}\n\t\tbest := 1\n\t\tvar dfs func(int) int\n\t\tdfs = func(u int) int {\n\t\t\ta, b := 0, 0\n\t\t\tfor _, v := range children[u] {\n\t\t\t\tsize := dfs(v)\n\t\t\t\tif s[u] == s[v] {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tif size > a {\n\t\t\t\t\ta, b = size, a\n\t\t\t\t} else if size > b {\n\t\t\t\t\tb = size\n\t\t\t\t}\n\t\t\t}\n\t\t\tbest = max(best, a+b+1)\n\t\t\ttrace(fmt.Sprintf(\"u = %v，a = %v，b = %v\", u, a, b), map[string]any{\"variables\": map[string]any{\"u\": u, \"a\": a, \"b\": b, \"best\": best}, \"array\": parent})\n\t\t\treturn a + 1\n\t\t}\n\t\tdfs(0)\n\t\treturn best\n\t}()\n\ttrace(\"完成：以当前节点为最高点的路径最多接两条子链，但向父节点只能交回一条。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestPathWithDifferentAdjacentCharacters",
+  "parameters": [
+    {
+      "name": "parent",
+      "goType": "[]int"
+    },
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "parent": [
+      -1,
+      0,
+      0,
+      1,
+      1,
+      2
+    ],
+    "s": "abacbe"
+  },
+  "tests": [
+    {
+      "input": {
+        "parent": [
+          -1,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "s": "abacbe"
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "parent": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "s": "aabc"
+      },
+      "expected": 3,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "parent": [
+          -1
+        ],
+        "s": "x"
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "parent": [
+          -1,
+          0,
+          1,
+          2
+        ],
+        "s": "abab"
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "parent": [
+          -1,
+          0,
+          1
+        ],
+        "s": "aaa"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "以当前节点为最高点的路径最多接两条子链，但向父节点只能交回一条。前一步 best = 1，这一步 a = 1，b = 0，u = 1，best = 2。"
+  }
+}

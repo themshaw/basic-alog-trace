@@ -1,0 +1,126 @@
+{
+  "id": "running-sum",
+  "number": 1480,
+  "title": "一维数组的动态和",
+  "englishTitle": "Running Sum of 1d Array",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "order": 61,
+  "minutes": 15,
+  "description": "返回数组，其中第 i 项等于原数组从0到i的所有数之和。",
+  "constraints": [
+    "允许空数组与负数；结果使用新数组",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "记每天累计售出的票数，今天总数只需在昨天累计上加今天的新票。",
+  "intuition": "相邻前缀只差一个元素，不需要每次从头重算。",
+  "invariant": "sum 等于已经扫描的全部元素之和，out[i] 记录截至 i 的累计值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 累计从零开始",
+      "text": "尚未读数时总和为0。"
+    },
+    {
+      "title": "第2步 · 加入当前项",
+      "text": "sum += nums[i]。"
+    },
+    {
+      "title": "第3步 · 记录快照",
+      "text": "将当前累计写进结果位置 i。"
+    }
+  ],
+  "hints": [
+    "尚未读数时总和为0。",
+    "相邻前缀只差一个元素，不需要每次从头重算。"
+  ],
+  "pitfalls": [
+    "用原数组值累加，不要把已经累计的结果再重复相加。",
+    "有负数时累计和可能下降，不保证递增。"
+  ],
+  "quiz": {
+    "question": "[-2,5,-1] 的最后一个动态和是多少？",
+    "options": [
+      "6",
+      "-1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "最后一项包含整个数组，-2+5-1=2。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每项处理一次，新结果保存 n 个累计值。"
+  },
+  "functionName": "runningSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func runningSum(nums []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func runningSum(nums []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tout := make([]int, len(nums))\n\tsum := 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tsum += x\n\t\tout[i] = sum\n\t\ttrace(\"当前项加入前缀累计\", map[string]any{\"array\": nums, \"auxiliary\": out, \"active\": []int{i}, \"variables\": map[string]any{\"sum\": sum}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      2,
+      4,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          4,
+          1
+        ]
+      },
+      "expected": [
+        2,
+        6,
+        7
+      ],
+      "name": "正常累计"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          5,
+          -1
+        ]
+      },
+      "expected": [
+        -2,
+        3,
+        2
+      ],
+      "name": "含负数"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0
+      ],
+      "name": "全零"
+    }
+  ]
+}

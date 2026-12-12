@@ -1,0 +1,124 @@
+{
+  "id": "nearby-duplicate",
+  "number": 219,
+  "title": "存在重复元素 II",
+  "englishTitle": "Contains Duplicate II",
+  "topic": "sliding-window",
+  "difficulty": "easy",
+  "order": 79,
+  "minutes": 15,
+  "description": "判断是否有两个不同下标 i、j 满足 nums[i]=nums[j] 且 |i-j|<=k。",
+  "constraints": [
+    "允许空数组、负数；k>=0",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "同一个编号在最近 k 次签到里再次出现就报警，更久以前的记录无需留在门口。",
+  "intuition": "窗口集合只保留当前位置之前最多 k 个数，查到相同值就保证距离合格。",
+  "invariant": "检查 i 前，集合包含下标 [max(0,i-k),i) 的值；此前未找到重复。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 淘汰过期",
+      "text": "移除距离超过k的旧位置。"
+    },
+    {
+      "title": "第2步 · 检查重复",
+      "text": "当前值若已在集合里则满足条件。"
+    },
+    {
+      "title": "第3步 · 加入当前",
+      "text": "为后续位置提供最近记录。"
+    }
+  ],
+  "hints": [
+    "移除距离超过k的旧位置。",
+    "窗口集合只保留当前位置之前最多 k 个数，查到相同值就保证距离合格。"
+  ],
+  "pitfalls": [
+    "k=0 时不允许两个不同位置匹配。",
+    "只查是否重复而不限制距离会误报。"
+  ],
+  "quiz": {
+    "question": "nums=[1,2,1], k=1 为什么返回假？",
+    "options": [
+      "相同值相隔2，超过允许距离",
+      "数组里没有重复",
+      "k必须大于数组长度"
+    ],
+    "answer": 0,
+    "explanation": "重复存在但距离不合格，题目两个条件都要满足。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(min(n,k+1))",
+    "explanation": "集合随窗口淘汰过期值，平均常数时间操作。"
+  },
+  "functionName": "nearbyDuplicate",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func nearbyDuplicate(nums []int, k int) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func nearbyDuplicate(nums []int, k int) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\twindow := map[int]bool{}\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tif i > k {\n\t\t\tdelete(window, nums[i-k-1])\n\t\t}\n\t\texists := window[x]\n\t\tleft := i - k\n\t\tif left < 0 {\n\t\t\tleft = 0\n\t\t}\n\t\ttrace(\"只检查最近k个位置的值\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": i}, \"variables\": map[string]any{\"duplicate\": exists, \"distanceLimit\": k}})\n\t\tif exists {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\t\t\treturn true\n\t\t}\n\t\twindow[x] = true\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\treturn false\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      1
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1
+        ],
+        "k": 2
+      },
+      "expected": true,
+      "name": "恰好距离"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          1
+        ],
+        "k": 1
+      },
+      "expected": false,
+      "name": "距离超限"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ],
+        "k": 0
+      },
+      "expected": false,
+      "name": "零距离"
+    },
+    {
+      "input": {
+        "nums": [],
+        "k": 3
+      },
+      "expected": false,
+      "name": "空"
+    }
+  ]
+}

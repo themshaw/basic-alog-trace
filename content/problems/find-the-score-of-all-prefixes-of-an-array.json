@@ -1,0 +1,153 @@
+{
+  "id": "find-the-score-of-all-prefixes-of-an-array",
+  "number": 2640,
+  "title": "一个数组所有前缀的分数",
+  "englishTitle": "Find the Score of All Prefixes of an Array",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12640,
+  "description": "正整数数组每项的贡献为自身加截至该项的最大值，依次返回所有非空前缀的贡献和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,3,7,5,10] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "同时维护前缀最大和累计贡献。",
+  "invariant": "当前最大值只影响当前及未来的贡献，不追溯修改之前各项。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,3,7,5,10]。同时维护前缀最大和累计贡献。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "当前最大值只影响当前及未来的贡献，不追溯修改之前各项。第 3 步结束时，i = 1，peak = 3，s = 10。先推算 s，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 [4,10,24,36,56]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1] 时，答案为 [2]。先更新最大值，再计算当前贡献。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "同时维护前缀最大和累计贡献。"
+  ],
+  "pitfalls": [
+    "先更新最大值，再计算当前贡献。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "同时维护前缀最大和累计贡献。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheScoreOfAllPrefixesOfAnArray(nums []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findTheScoreOfAllPrefixesOfAnArray(nums []int) []int {\n\ttrace(\"开始：同时维护前缀最大和累计贡献。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\ts, peak := 0, 0\n\t\tout := []int{}\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tpeak = max(x, peak)\n\t\t\ts += x + peak\n\t\t\tout = append(out, s)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，peak = %v，s = %v\", i, peak, s), map[string]any{\"variables\": map[string]any{\"i\": i, \"peak\": peak, \"s\": s}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：当前最大值只影响当前及未来的贡献，不追溯修改之前各项。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheScoreOfAllPrefixesOfAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      3,
+      7,
+      5,
+      10
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          3,
+          7,
+          5,
+          10
+        ]
+      },
+      "expected": [
+        4,
+        10,
+        24,
+        36,
+        56
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          3
+        ]
+      },
+      "expected": [
+        8,
+        15
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        6,
+        12,
+        18
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          5,
+          2
+        ]
+      },
+      "expected": [
+        2,
+        12,
+        19
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 s 的值是多少？",
+    "options": [
+      "24",
+      "10",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "当前最大值只影响当前及未来的贡献，不追溯修改之前各项。前一步 s = 10，这一步 i = 2，peak = 7，s = 24。"
+  }
+}

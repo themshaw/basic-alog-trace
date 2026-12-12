@@ -1,0 +1,156 @@
+{
+  "id": "merge-two-binary-trees",
+  "number": 617,
+  "title": "合并二叉树",
+  "englishTitle": "Merge Two Binary Trees",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 16,
+  "minutes": 20,
+  "description": "对齐两棵树的根，把重叠位置的值相加；只有一棵树存在的节点保留其值与子结构。返回合并后的新树。\n\n题号参考：https://leetcode.com/problems/merge-two-binary-trees/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。"
+  ],
+  "story": "把两张透明树形账单叠在一起，相同位置金额相加；某张纸空白的地方就按另一张纸的金额写。",
+  "intuition": "两个节点都为空时返回 nil。 不存在的一侧按 0 处理，创建一个新节点。 新节点的左孩子合并两侧左孩子，右孩子合并两侧右孩子，不修改原树。",
+  "invariant": "输出的每个位置都等于两棵输入树对应位置的值之和，缺失位置贡献 0。",
+  "walkthrough": [
+    {
+      "title": "共同空位结束",
+      "text": "两个节点都为空时返回 nil。"
+    },
+    {
+      "title": "当前值相加",
+      "text": "不存在的一侧按 0 处理，创建一个新节点。"
+    },
+    {
+      "title": "相同方向递归",
+      "text": "新节点的左孩子合并两侧左孩子，右孩子合并两侧右孩子，不修改原树。"
+    }
+  ],
+  "hints": [
+    "两个节点都为空时返回 nil。",
+    "不存在的一侧按 0 处理，创建一个新节点。",
+    "输出的每个位置都等于两棵输入树对应位置的值之和，缺失位置贡献 0。"
+  ],
+  "pitfalls": [
+    "只有一侧为空时不能直接停止并返回空。",
+    "左右交叉合并会改变节点的相对位置。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "每个存在的位置创建一个新节点；另外递归栈 O(h)。"
+  },
+  "functionName": "mergeTwoBinaryTrees",
+  "parameters": [
+    {
+      "name": "root1",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "root2",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func mergeTwoBinaryTrees(root1 *TreeNode, root2 *TreeNode) *TreeNode {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func mergeTwoBinaryTrees(root1 *TreeNode, root2 *TreeNode) *TreeNode {\n\ttrace(\"开始：两个节点都为空时返回 nil。\", map[string]any{\"array\": treeValues(root1)})\n\tanswer := solve(root1, root2)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root1), \"result\": treeValues(answer)})\n\treturn answer\n}\n\nfunc solve(root1, root2 *TreeNode) *TreeNode {\n\tif root1 == nil && root2 == nil {\n\t\treturn nil\n\t}\n\ta, b := 0, 0\n\tvar al, ar, bl, br *TreeNode\n\tif root1 != nil {\n\t\ta = root1.Val\n\t\tal = root1.Left\n\t\tar = root1.Right\n\t}\n\tif root2 != nil {\n\t\tb = root2.Val\n\t\tbl = root2.Left\n\t\tbr = root2.Right\n\t}\n\tnode := &TreeNode{Val: a + b}\n\ttrace(\"对应位置相加，再合并左右孩子\", map[string]any{\"array\": treeValues(root1), \"auxiliary\": treeValues(root2), \"variables\": map[string]any{\"first\": a, \"second\": b, \"sum\": node.Val}})\n\tnode.Left = solve(al, bl)\n\tnode.Right = solve(ar, br)\n\treturn node\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root1": [
+      1,
+      3,
+      2,
+      5
+    ],
+    "root2": [
+      2,
+      1,
+      3,
+      null,
+      4,
+      null,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root1": [
+          1,
+          3,
+          2,
+          5
+        ],
+        "root2": [
+          2,
+          1,
+          3,
+          null,
+          4,
+          null,
+          7
+        ]
+      },
+      "expected": [
+        3,
+        4,
+        5,
+        5,
+        4,
+        null,
+        7
+      ],
+      "name": "对应节点求和"
+    },
+    {
+      "input": {
+        "root1": [],
+        "root2": []
+      },
+      "expected": [],
+      "name": "都是空树"
+    },
+    {
+      "input": {
+        "root1": [],
+        "root2": [
+          4,
+          2
+        ]
+      },
+      "expected": [
+        4,
+        2
+      ],
+      "name": "只有第二棵树"
+    },
+    {
+      "input": {
+        "root1": [
+          1
+        ],
+        "root2": [
+          2
+        ]
+      },
+      "expected": [
+        3
+      ],
+      "name": "只有根相加"
+    }
+  ],
+  "quiz": {
+    "question": "同一位置第一棵树为空、第二棵树值为 7，合并值是多少？",
+    "options": [
+      "0",
+      "应删除该位置",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "缺失一侧贡献 0，另一侧结构仍需保留。"
+  }
+}

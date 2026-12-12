@@ -1,0 +1,149 @@
+{
+  "id": "assign-cookies",
+  "number": 455,
+  "title": "分发饼干",
+  "englishTitle": "Assign Cookies",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "order": 1455,
+  "minutes": 20,
+  "description": "g是孩子的最低满足尺寸，s是饼干尺寸，每个孩子最多一块，每块最多给一个孩子，求最多能满足多少个孩子。",
+  "story": "先照顾要求最小的孩子，用刚好够用的最小饼干，把大饼干留给要求更高的人。",
+  "intuition": "排序后扫描饼干，当前饼干若满足最小未满足需求就配对，不满足则跳过。",
+  "invariant": "已经使用的饼干满足了尽可能多的最小需求，未使用大饼干保留给后续孩子。",
+  "walkthrough": [
+    {
+      "title": "两边排序",
+      "text": "需求与尺寸都从小到大。"
+    },
+    {
+      "title": "对照最小未满足需求",
+      "text": "太小的饼干不能帮助任何剩余孩子。"
+    },
+    {
+      "title": "满足则前进",
+      "text": "分配一块后移动孩子指针。"
+    }
+  ],
+  "hints": [
+    "需求与尺寸都从小到大。",
+    "排序后扫描饼干，当前饼干若满足最小未满足需求就配对，不满足则跳过。"
+  ],
+  "pitfalls": [
+    "把最大饼干先给最小需求，可能浪费尺寸。",
+    "一块饼干不能重复满足多个孩子。"
+  ],
+  "complexity": {
+    "time": "O(G log G+S log S)",
+    "space": "O(log G+log S)",
+    "explanation": "排序占用递归栈，随后双序列线性扫描。"
+  },
+  "constraints": [
+    "需求与饼干数量各≤10000；所有尺寸为正整数"
+  ],
+  "functionName": "assignCookies",
+  "parameters": [
+    {
+      "name": "g",
+      "goType": "[]int"
+    },
+    {
+      "name": "s",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func assignCookies(g []int, s []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func assignCookies(g []int, s []int) int {\n\ttrace(\"开始：需求与尺寸都从小到大。\", map[string]any{\"array\": g})\n\tanswer := solve(g, s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(g, s []int) int {\n\tsort.Ints(g)\n\tsort.Ints(s)\n\tchild := 0\n\tfor _, cookie := range s {\n\t\tif child < len(g) && cookie >= g[child] {\n\t\t\tchild++\n\t\t}\n\t\ttrace(\"尽量用最小可用饼干满足最小尚未满足的需求\", map[string]any{\"array\": g, \"auxiliary\": s, \"variables\": map[string]any{\"当前饼干\": cookie, \"满足人数\": child}})\n\t}\n\treturn child\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "g": [
+      1,
+      2,
+      3
+    ],
+    "s": [
+      1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "g": [
+          1,
+          2,
+          3
+        ],
+        "s": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "只能满足一个"
+    },
+    {
+      "input": {
+        "g": [
+          1,
+          2
+        ],
+        "s": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "足够饼干"
+    },
+    {
+      "input": {
+        "g": [],
+        "s": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "没有孩子"
+    },
+    {
+      "input": {
+        "g": [
+          1
+        ],
+        "s": []
+      },
+      "expected": 0,
+      "name": "没有饼干"
+    },
+    {
+      "input": {
+        "g": [
+          2,
+          2,
+          3
+        ],
+        "s": [
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "重复需求"
+    }
+  ],
+  "quiz": {
+    "question": "理解「分发饼干」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "已经使用的饼干满足了尽可能多的最小需求，未使用大饼干保留给后续孩子。",
+      "把最大饼干先给最小需求，可能浪费尺寸。"
+    ],
+    "answer": 1,
+    "explanation": "排序后扫描饼干，当前饼干若满足最小未满足需求就配对，不满足则跳过。 已经使用的饼干满足了尽可能多的最小需求，未使用大饼干保留给后续孩子。"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "path-sum-iii",
+  "number": 437,
+  "title": "路径总和 III",
+  "englishTitle": "Path Sum III",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10437,
+  "description": "统计二叉树中和为 targetSum 的非空向下路径数。路径可以从任意节点开始，只能沿父到子前进。h 为树高。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [10,5,-3,3,2,null,11,3,-2,null,1]，targetSum = 8 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "深度优先遍历并记录当前祖先链上的前缀和频次，查询当前前缀减目标的出现次数。",
+  "invariant": "每个符合条件的祖先前缀唯一对应一条以当前节点结尾的合格路径。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [10,5,-3,3,2,null,11,3,-2,null,1]，targetSum = 8。深度优先遍历并记录当前祖先链上的前缀和频次，查询当前前缀减目标的出现次数。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "每个符合条件的祖先前缀唯一对应一条以当前节点结尾的合格路径。第 5 步结束时，ans = 0，sum = 21，t.Val = 3。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = []，targetSum = 0 时，答案为 0。先查再登记以排除空路径。离开节点时撤销计数，避免跨兄弟分支拼接。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "深度优先遍历并记录当前祖先链上的前缀和频次，查询当前前缀减目标的出现次数。"
+  ],
+  "pitfalls": [
+    "先查再登记以排除空路径。离开节点时撤销计数，避免跨兄弟分支拼接。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "深度优先遍历并记录当前祖先链上的前缀和频次，查询当前前缀减目标的出现次数。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func pathSum(root *TreeNode, targetSum int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func pathSum(root *TreeNode, targetSum int) int {\n\ttrace(\"开始：深度优先遍历并记录当前祖先链上的前缀和频次，查询当前前缀减目标的出现次数。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() int {\n\t\tcnt := map[int]int{0: 1}\n\t\tvar dfs func(*TreeNode, int) int\n\t\tdfs = func(t *TreeNode, sum int) int {\n\t\t\tif t == nil {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tsum += t.Val\n\t\t\tans := cnt[sum-targetSum]\n\t\t\ttrace(fmt.Sprintf(\"t.Val = %v，和 = %v，答案 = %v\", t.Val, sum, ans), map[string]any{\"variables\": map[string]any{\"t.Val\": t.Val, \"sum\": sum, \"ans\": ans}, \"array\": encodeTree(root)})\n\t\t\tcnt[sum]++\n\t\t\tans += dfs(t.Left, sum) + dfs(t.Right, sum)\n\t\t\tcnt[sum]--\n\t\t\tif cnt[sum] == 0 {\n\t\t\t\tdelete(cnt, sum)\n\t\t\t}\n\t\t\treturn ans\n\t\t}\n\t\treturn dfs(root, 0)\n\t}()\n\ttrace(\"完成：每个符合条件的祖先前缀唯一对应一条以当前节点结尾的合格路径。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "pathSum",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "targetSum",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      10,
+      5,
+      -3,
+      3,
+      2,
+      null,
+      11,
+      3,
+      -2,
+      null,
+      1
+    ],
+    "targetSum": 8
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          10,
+          5,
+          -3,
+          3,
+          2,
+          null,
+          11,
+          3,
+          -2,
+          null,
+          1
+        ],
+        "targetSum": 8
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [],
+        "targetSum": 0
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          0
+        ],
+        "targetSum": 0
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          0,
+          0
+        ],
+        "targetSum": 0
+      },
+      "expected": 5,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          -1,
+          -1
+        ],
+        "targetSum": 0
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 sum 的值是多少？",
+    "options": [
+      "17",
+      "16",
+      "21"
+    ],
+    "answer": 1,
+    "explanation": "每个符合条件的祖先前缀唯一对应一条以当前节点结尾的合格路径。前一步 sum = 21，这一步 ans = 0，t.Val = -2，sum = 16。"
+  }
+}

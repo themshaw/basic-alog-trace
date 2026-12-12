@@ -1,0 +1,134 @@
+{
+  "id": "binary-tree-maximum-path-sum",
+  "number": 124,
+  "title": "二叉树中的最大路径和",
+  "englishTitle": "Binary Tree Maximum Path Sum",
+  "topic": "tree",
+  "difficulty": "hard",
+  "order": 624,
+  "minutes": 55,
+  "description": "路径至少包含一个节点，可从任意节点开始结束，每条边最多经过一次。求所有路径节点值之和最大值，树非空。",
+  "constraints": [
+    "树非空，节点值范围-1000至1000，节点数≤1000。"
+  ],
+  "story": "每个路口向上只能递交一条支线，但在路口结算时可以把左右两条好路接起来。",
+  "intuition": "向父节点返回单边收益；全局答案允许在当前节点汇合左右两边，负收益舍弃。",
+  "invariant": "dfs返回以当前节点为一端、可向父延伸的最大单支路径和。",
+  "walkthrough": [
+    {
+      "title": "获取两侧收益",
+      "text": "递归左右子树并把负值截为0。"
+    },
+    {
+      "title": "结算拐点",
+      "text": "当前值加左右收益更新全局最优。"
+    },
+    {
+      "title": "只返回一侧",
+      "text": "向父节点返回当前值加较大的一边。"
+    }
+  ],
+  "hints": [
+    "递归左右子树并把负值截为0。",
+    "当前值加左右收益更新全局最优。"
+  ],
+  "pitfalls": [
+    "向父返回左右之和会让路径分叉。",
+    "把全局最优初始化为0会错过全负树。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "每节点处理一次，递归栈深度h。"
+  },
+  "functionName": "exercise124",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise124(root *TreeNode) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise124(root *TreeNode) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode) int {\n\tbest := -int(^uint(0) >> 1)\n\tvar dfs func(*TreeNode) int\n\tdfs = func(n *TreeNode) int {\n\t\tif n == nil {\n\t\t\treturn 0\n\t\t}\n\t\ta, b := max(0, dfs(n.Left)), max(0, dfs(n.Right))\n\t\tbest = max(best, n.Val+a+b)\n\t\ttrace(\"当前节点结算双侧路径，向上只交单侧\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"node\": n.Val, \"leftGain\": a, \"rightGain\": b, \"best\": best}})\n\t\treturn n.Val + max(a, b)\n\t}\n\tdfs(root)\n\treturn best\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      -10,
+      9,
+      20,
+      null,
+      null,
+      15,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          -10,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      },
+      "expected": 42,
+      "name": "最优不经过根"
+    },
+    {
+      "input": {
+        "root": [
+          -3
+        ]
+      },
+      "expected": -3,
+      "name": "全负单点"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 6,
+      "name": "跨左右"
+    },
+    {
+      "input": {
+        "root": [
+          -2,
+          -1
+        ]
+      },
+      "expected": -1,
+      "name": "选择较少负数"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          -1
+        ]
+      },
+      "expected": 2,
+      "name": "丢弃负贡献"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "向父返回左右之和会让路径分叉。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "dfs返回以当前节点为一端、可向父延伸的最大单支路径和。"
+    ],
+    "answer": 2,
+    "explanation": "向父节点返回单边收益；全局答案允许在当前节点汇合左右两边，负收益舍弃。 dfs返回以当前节点为一端、可向父延伸的最大单支路径和。"
+  }
+}

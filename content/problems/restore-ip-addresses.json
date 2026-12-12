@@ -1,0 +1,119 @@
+{
+  "id": "restore-ip-addresses",
+  "number": 93,
+  "title": "复原 IP 地址",
+  "englishTitle": "Restore IP Addresses",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 1093,
+  "minutes": 30,
+  "description": "在纯数字字符串中加入三个点，还原全部合法IPv4地址。每段0到255，除单独的0外不允许前导零，必须使用全部字符。",
+  "story": "把一串数字剪成四节，每次只试1到3位，剪完还要确认余下长度能填满剩余节数。",
+  "intuition": "每层决定一个地址段，数值、前导零和剩余长度能尽早排除不可能分支。",
+  "invariant": "parts始终由合法地址段组成，pos表示尚未使用字符的起点。",
+  "walkthrough": [
+    {
+      "title": "长度剪枝",
+      "text": "剩余字符数必须在剩余段数到三倍段数之间。"
+    },
+    {
+      "title": "枚举当前段",
+      "text": "最多三位，检查前导零与255上界。"
+    },
+    {
+      "title": "四段验收",
+      "text": "必须同时到达字符串结尾才保存。"
+    }
+  ],
+  "hints": [
+    "剩余字符数必须在剩余段数到三倍段数之间。",
+    "每层决定一个地址段，数值、前导零和剩余长度能尽早排除不可能分支。"
+  ],
+  "pitfalls": [
+    "把01当作合法段会接受前导零。",
+    "已经四段却没用完字符不能返回。"
+  ],
+  "complexity": {
+    "time": "O(3⁴)",
+    "space": "O(4)，不含答案",
+    "explanation": "最多四层，每层至多三种段长。"
+  },
+  "constraints": [
+    "s只含十进制数字，长度0到20"
+  ],
+  "functionName": "restoreIpAddresses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "unordered",
+  "starterCode": "func restoreIpAddresses(s string) []string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func restoreIpAddresses(s string) []string {\n\ttrace(\"开始：剩余字符数必须在剩余段数到三倍段数之间。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s string) []string {\n\tout, parts := []string{}, []string{}\n\tvar dfs func(int)\n\tdfs = func(pos int) {\n\t\tremaining := 4 - len(parts)\n\t\tif len(s)-pos < remaining || len(s)-pos > 3*remaining {\n\t\t\treturn\n\t\t}\n\t\tif remaining == 0 {\n\t\t\tout = append(out, strings.Join(parts, \".\"))\n\t\t\treturn\n\t\t}\n\t\tv := 0\n\t\tfor end := pos; end < len(s) && end < pos+3; end++ {\n\t\t\tif end > pos && s[pos] == '0' {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tv = v*10 + int(s[end]-'0')\n\t\t\tif v > 255 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tparts = append(parts, s[pos:end+1])\n\t\t\ttrace(\"当前段合法，继续切分剩余字符\", map[string]any{\"array\": strings.Split(s, \"\"), \"path\": parts, \"pointers\": map[string]int{\"当前位置\": end}})\n\t\t\tdfs(end + 1)\n\t\t\tparts = parts[:len(parts)-1]\n\t\t}\n\t}\n\tdfs(0)\n\treturn out\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "s": "25525511135"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "25525511135"
+      },
+      "expected": [
+        "255.255.11.135",
+        "255.255.111.35"
+      ],
+      "name": "两种切分"
+    },
+    {
+      "input": {
+        "s": "0000"
+      },
+      "expected": [
+        "0.0.0.0"
+      ],
+      "name": "允许单个零"
+    },
+    {
+      "input": {
+        "s": "1111"
+      },
+      "expected": [
+        "1.1.1.1"
+      ],
+      "name": "最短地址"
+    },
+    {
+      "input": {
+        "s": "101023"
+      },
+      "expected": [
+        "1.0.10.23",
+        "1.0.102.3",
+        "10.1.0.23",
+        "10.10.2.3",
+        "101.0.2.3"
+      ],
+      "name": "多种分段"
+    },
+    {
+      "input": {
+        "s": "123"
+      },
+      "expected": [],
+      "name": "太短"
+    }
+  ],
+  "quiz": {
+    "question": "理解「复原 IP 地址」时，哪条性质支撑这套解法？",
+    "options": [
+      "parts始终由合法地址段组成，pos表示尚未使用字符的起点。",
+      "把01当作合法段会接受前导零。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "每层决定一个地址段，数值、前导零和剩余长度能尽早排除不可能分支。 parts始终由合法地址段组成，pos表示尚未使用字符的起点。"
+  }
+}

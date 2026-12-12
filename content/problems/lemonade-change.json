@@ -1,0 +1,125 @@
+{
+  "id": "lemonade-change",
+  "number": 860,
+  "title": "柠檬水找零",
+  "englishTitle": "Lemonade Change",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "order": 4,
+  "minutes": 20,
+  "description": "每杯柠檬水价格 5 元，顾客按顺序支付 5、10 或 20 元。起初没有零钱，判断是否能立即给每位顾客正确找零，不可向后面顾客借钱。\n\n题号参考：https://leetcode.com/problems/lemonade-change/",
+  "constraints": [
+    "0 ≤ bills.length ≤ 10000；每张只可能是 5、10、20。"
+  ],
+  "story": "五元钞票是最灵活的零钱。给二十元找十五时，优先用一张十元和一张五元，保留更多五元应对之后只需找五元的顾客。",
+  "intuition": "维护五元和十元张数；二十元不能用于后续找零，不必储存。 收五元直接增加；收十元必须先有一张五元，再减五元、加十元。 优先给十元+五元，否则给三张五元；两种都不行就失败。",
+  "invariant": "处理每位顾客之前，计数恰好等于此前交易留下的可用五元和十元数量。",
+  "walkthrough": [
+    {
+      "title": "只记录可用零钱",
+      "text": "维护五元和十元张数；二十元不能用于后续找零，不必储存。"
+    },
+    {
+      "title": "处理五元与十元",
+      "text": "收五元直接增加；收十元必须先有一张五元，再减五元、加十元。"
+    },
+    {
+      "title": "二十元优先大面额",
+      "text": "优先给十元+五元，否则给三张五元；两种都不行就失败。"
+    }
+  ],
+  "hints": [
+    "维护五元和十元张数；二十元不能用于后续找零，不必储存。",
+    "收五元直接增加；收十元必须先有一张五元，再减五元、加十元。",
+    "处理每位顾客之前，计数恰好等于此前交易留下的可用五元和十元数量。"
+  ],
+  "pitfalls": [
+    "只检查全部顾客的总金额不够，找零必须满足到达顺序。",
+    "有十元时仍优先花三张五元，会消耗最灵活的零钱。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每位顾客只做常数次计数更新。"
+  },
+  "functionName": "lemonadeChange",
+  "parameters": [
+    {
+      "name": "bills",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func lemonadeChange(bills []int) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func lemonadeChange(bills []int) bool {\n\ttrace(\"开始：维护五元和十元张数；二十元不能用于后续找零，不必储存。\", map[string]any{\"array\": bills})\n\tanswer := solve(bills)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": bills, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(bills []int) bool {\n\tfive, ten := 0, 0\n\tfor _, bill := range bills {\n\t\tswitch bill {\n\t\tcase 5:\n\t\t\tfive++\n\t\tcase 10:\n\t\t\tif five == 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tfive--\n\t\t\tten++\n\t\tcase 20:\n\t\t\tif ten > 0 && five > 0 {\n\t\t\t\tten--\n\t\t\t\tfive--\n\t\t\t} else if five >= 3 {\n\t\t\t\tfive -= 3\n\t\t\t} else {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\ttrace(\"完成当前顾客找零，更新可用小面额\", map[string]any{\"array\": bills, \"variables\": map[string]any{\"bill\": bill, \"five\": five, \"ten\": ten}})\n\t}\n\treturn true\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "bills": [
+      5,
+      5,
+      5,
+      10,
+      20
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "bills": [
+          5,
+          5,
+          5,
+          10,
+          20
+        ]
+      },
+      "expected": true,
+      "name": "能逐次找零"
+    },
+    {
+      "input": {
+        "bills": [
+          5,
+          5,
+          10,
+          10,
+          20
+        ]
+      },
+      "expected": false,
+      "name": "缺少五元"
+    },
+    {
+      "input": {
+        "bills": [
+          10
+        ]
+      },
+      "expected": false,
+      "name": "初始没有零钱"
+    },
+    {
+      "input": {
+        "bills": [
+          5,
+          5,
+          10,
+          20
+        ]
+      },
+      "expected": true,
+      "name": "优先十元加五元"
+    }
+  ],
+  "quiz": {
+    "question": "收 20 元时现有一张 10 元和三张 5 元，优先怎样找零？",
+    "options": [
+      "5+5+5",
+      "20 元无法找零",
+      "10+5"
+    ],
+    "answer": 2,
+    "explanation": "优先保留灵活的五元钞票，帮助后续付十元的顾客。"
+  }
+}

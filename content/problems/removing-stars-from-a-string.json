@@ -1,0 +1,110 @@
+{
+  "id": "removing-stars-from-a-string",
+  "number": 2390,
+  "title": "从字符串中移除星号",
+  "englishTitle": "Removing Stars From a String",
+  "topic": "stack",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12390,
+  "description": "每个星号删除自己和左边最近的尚存小写字母，输入保证有字母可删。求最后的串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"leet**cod*e\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "普通字母压栈，遇星号弹栈。",
+  "invariant": "栈内顺序正是处理完当前前缀后保留下来的顺序。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"leet**cod*e\"。普通字母压栈，遇星号弹栈。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "栈内顺序正是处理完当前前缀后保留下来的顺序。第 6 步结束时，i = 4，string(st) = \"lee\"。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 13 步，函数返回 \"lecoe\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"erase*****\" 时，答案为 \"\"。连续多个星号必须逐次删除。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "普通字母压栈，遇星号弹栈。"
+  ],
+  "pitfalls": [
+    "连续多个星号必须逐次删除。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "普通字母压栈，遇星号弹栈。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func removingStarsFromAString(s string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func removingStarsFromAString(s string) string {\n\ttrace(\"开始：普通字母压栈，遇星号弹栈。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tst := []byte{}\n\t\tfor i := range s {\n\t\t\tif s[i] == 42 {\n\t\t\t\tst = st[:len(st)-1]\n\t\t\t} else {\n\t\t\t\tst = append(st, s[i])\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，string(st) = %v\", i, string(st)), map[string]any{\"variables\": map[string]any{\"i\": i, \"string(st)\": string(st)}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn string(st)\n\t}()\n\ttrace(\"完成：栈内顺序正是处理完当前前缀后保留下来的顺序。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "removingStarsFromAString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "leet**cod*e"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "leet**cod*e"
+      },
+      "expected": "lecoe",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "erase*****"
+      },
+      "expected": "",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "ab"
+      },
+      "expected": "ab",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "a*b"
+      },
+      "expected": "b",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "aab**"
+      },
+      "expected": "a",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 i 的值是多少？",
+    "options": [
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "栈内顺序正是处理完当前前缀后保留下来的顺序。前一步 i = 4，这一步 string(st) = \"le\"，i = 5。"
+  }
+}

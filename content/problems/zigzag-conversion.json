@@ -1,0 +1,116 @@
+{
+  "id": "zigzag-conversion",
+  "number": 6,
+  "title": "Z 字形变换",
+  "englishTitle": "Zigzag Conversion",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1006,
+  "minutes": 30,
+  "description": "把 s 的字符按从上到下、再斜向上往返写入 numRows 行，最后逐行拼接。numRows 至少为1。",
+  "story": "电梯每到顶楼或底楼就反向，乘客的名字按当前楼层记下。",
+  "intuition": "每个字符只需知道当前行和移动方向，不必真的铺出空白矩阵。",
+  "invariant": "row 始终是下一个字符应写入的行。",
+  "walkthrough": [
+    {
+      "title": "准备行",
+      "text": "为每一行保存已写入字符。"
+    },
+    {
+      "title": "往返移动",
+      "text": "顶端改为向下，底端改为向上。"
+    },
+    {
+      "title": "逐行读取",
+      "text": "连接每行内容得到结果。"
+    }
+  ],
+  "pitfalls": [
+    "一行时必须直接返回，否则方向更新越界。"
+  ],
+  "hints": [
+    "为每一行保存已写入字符。",
+    "每个字符只需知道当前行和移动方向，不必真的铺出空白矩阵。"
+  ],
+  "quiz": {
+    "question": "为什么不用保存空白格？",
+    "options": [
+      "输出只依赖每行字符的顺序",
+      "斜线没有任何字符",
+      "所有字符最终在同一行"
+    ],
+    "answer": 0,
+    "explanation": "输出只依赖每行字符的顺序。row 始终是下一个字符应写入的行。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n+r)",
+    "explanation": "每个字符写入一次，保存每行字符；r是行数。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。",
+    "numRows为int数值，具体合法范围见题目描述。"
+  ],
+  "functionName": "zigzagConversion",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "numRows",
+      "goType": "int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func zigzagConversion(s string, numRows int) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func zigzagConversion(s string, numRows int) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tif numRows <= 1 || numRows >= len(s) {\n\t\t\ttrace(\"无需往返，输入顺序不变\", map[string]any{\"variables\": map[string]any{\"rows\": numRows}})\n\t\t\treturn s\n\t\t}\n\t\trows := make([]string, numRows)\n\t\trow, dir := 0, 1\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\trows[row] += string(s[i])\n\n\t\t\ttrace(\"把当前字符写入所在行\", map[string]any{\"array\": strings.Split(s, \"\"), \"active\": []int{i}, \"auxiliary\": rows, \"variables\": map[string]any{\"row\": row, \"direction\": dir}})\n\n\t\t\tif row == 0 {\n\t\t\t\tdir = 1\n\t\t\t}\n\t\t\tif row == numRows-1 {\n\t\t\t\tdir = -1\n\t\t\t}\n\t\t\trow += dir\n\t\t}\n\t\treturn strings.Join(rows, \"\")\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "PAYPALISHIRING",
+    "numRows": 3
+  },
+  "tests": [
+    {
+      "name": "三行往返",
+      "input": {
+        "s": "PAYPALISHIRING",
+        "numRows": 3
+      },
+      "expected": "PAHNAPLSIIGYIR"
+    },
+    {
+      "name": "两行",
+      "input": {
+        "s": "ABCD",
+        "numRows": 2
+      },
+      "expected": "ACBD"
+    },
+    {
+      "name": "一行",
+      "input": {
+        "s": "HELLO",
+        "numRows": 1
+      },
+      "expected": "HELLO"
+    },
+    {
+      "name": "行数更多",
+      "input": {
+        "s": "AB",
+        "numRows": 5
+      },
+      "expected": "AB"
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": "",
+        "numRows": 3
+      },
+      "expected": ""
+    }
+  ]
+}

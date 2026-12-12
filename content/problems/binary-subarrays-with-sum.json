@@ -1,0 +1,143 @@
+{
+  "id": "binary-subarrays-with-sum",
+  "number": 930,
+  "title": "和相同的二元子数组",
+  "englishTitle": "Binary Subarrays With Sum",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "order": 1930,
+  "minutes": 30,
+  "description": "nums只含0或1，统计和恰好为goal的非空连续子数组个数。不同起止位置分别计数。",
+  "story": "两张累计账单的差是区间收入；相同累计值可能出现多次，每次都对应一个不同起点。",
+  "intuition": "当前前缀和sum若要形成goal，需要之前出现过sum-goal；频次决定新增答案数。",
+  "invariant": "seen只包含当前元素之前的前缀和，避免把空区间当答案。",
+  "walkthrough": [
+    {
+      "title": "登记空前缀",
+      "text": "seen[0]=1支持从下标0开始。"
+    },
+    {
+      "title": "查询历史差值",
+      "text": "答案增加seen[sum-goal]。"
+    },
+    {
+      "title": "再登记当前和",
+      "text": "查询必须在登记之前。"
+    }
+  ],
+  "pitfalls": [
+    "goal为0时，连续零会产生多个不同区间。",
+    "先登记再查询会把长度0区间计入。"
+  ],
+  "hints": [
+    "seen[0]=1支持从下标0开始。",
+    "当前前缀和sum若要形成goal，需要之前出现过sum-goal；频次决定新增答案数。"
+  ],
+  "quiz": {
+    "question": "为什么seen保存次数而不是是否出现？",
+    "options": [
+      "不同前缀位置可以形成不同的合法子数组",
+      "为了排序前缀和",
+      "每个和只能出现一次"
+    ],
+    "answer": 0,
+    "explanation": "不同前缀位置可以形成不同的合法子数组。seen只包含当前元素之前的前缀和，避免把空区间当答案。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每项查询和登记一次，前缀和最多n+1种。"
+  },
+  "constraints": [
+    "nums长度0到10000且只含0和1。",
+    "0<=goal<=len(nums)。"
+  ],
+  "functionName": "binarySubarraysWithSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "goal",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func binarySubarraysWithSum(nums []int, goal int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func binarySubarraysWithSum(nums []int, goal int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tseen := map[int]int{0: 1}\n\t\tsum, total := 0, 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tsum += x\n\t\t\tadded := seen[sum-goal]\n\t\t\ttotal += added\n\t\t\tseen[sum]++\n\n\t\t\ttrace(\"用前缀差匹配所有合法起点\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"sum\": sum, \"needed\": sum - goal, \"added\": added, \"total\": total}})\n\n\t\t}\n\t\treturn total\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "goal": 2
+  },
+  "tests": [
+    {
+      "name": "多个起点",
+      "input": {
+        "nums": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "goal": 2
+      },
+      "expected": 4
+    },
+    {
+      "name": "全零区间",
+      "input": {
+        "nums": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "goal": 0
+      },
+      "expected": 15
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": [],
+        "goal": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "连续两项",
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ],
+        "goal": 2
+      },
+      "expected": 2
+    },
+    {
+      "name": "两侧零扩展",
+      "input": {
+        "nums": [
+          0,
+          1,
+          0
+        ],
+        "goal": 1
+      },
+      "expected": 4
+    }
+  ]
+}

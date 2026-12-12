@@ -1,0 +1,134 @@
+{
+  "id": "count-nice-pairs-in-an-array",
+  "number": 1814,
+  "title": "统计一个数组中好对子的数目",
+  "englishTitle": "Count Nice Pairs in an Array",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11814,
+  "description": "非负整数数组中统计 i<j 且 nums[i]+rev(nums[j])=nums[j]+rev(nums[i]) 的对数，对 1000000007 取模。rev 翻转十进制数位，M 为最大值加二。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [42,11,1,97] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "移项后按原数减翻转值分组。",
+  "invariant": "相同差的任意两个下标都能配成好对子。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [42,11,1,97]。移项后按原数减翻转值分组。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "相同差的任意两个下标都能配成好对子。第 3 步结束时，ans = 0，diff = 0，i = 1，rev = 11。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [13,10,35,24,76] 时，答案为 4。翻转 10 得 1，差允许是负数。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "移项后按原数减翻转值分组。"
+  ],
+  "pitfalls": [
+    "翻转 10 得 1，差允许是负数。"
+  ],
+  "complexity": {
+    "time": "O(n log M)",
+    "space": "O(n)",
+    "explanation": "移项后按原数减翻转值分组。按这一路径，时间为 O(n log M)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func countNicePairsInAnArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNicePairsInAnArray(nums []int) int {\n\ttrace(\"开始：移项后按原数减翻转值分组。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tfreq := map[int]int{}\n\t\tans := 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\trev := 0\n\t\t\tfor y := x; y > 0; y /= 10 {\n\t\t\t\trev = rev*10 + y%10\n\t\t\t}\n\t\t\tdiff := x - rev\n\t\t\tans = (ans + freq[diff]) % 1000000007\n\t\t\tfreq[diff]++\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，rev = %v，diff = %v\", i, rev, diff), map[string]any{\"variables\": map[string]any{\"i\": i, \"rev\": rev, \"diff\": diff, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：相同差的任意两个下标都能配成好对子。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNicePairsInAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      42,
+      11,
+      1,
+      97
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          42,
+          11,
+          1,
+          97
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          13,
+          10,
+          35,
+          24,
+          76
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          10,
+          21
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "相同差的任意两个下标都能配成好对子。前一步 ans = 0，这一步 diff = 0，i = 2，rev = 1，ans = 1。"
+  }
+}

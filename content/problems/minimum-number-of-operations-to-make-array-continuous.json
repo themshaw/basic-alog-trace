@@ -1,0 +1,136 @@
+{
+  "id": "minimum-number-of-operations-to-make-array-continuous",
+  "number": 2009,
+  "title": "使数组连续的最少操作数",
+  "englishTitle": "Minimum Number of Operations to Make Array Continuous",
+  "topic": "sliding-window",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 12009,
+  "description": "一次可把一个元素换成任意整数。求使非空数组所有数互异且最大最小差为 n−1 的最少次数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,3,5,6] 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "排序去重后，寻找跨度小于 n 的最长区间。",
+  "invariant": "一个长度 n 的整数段最多能原样保留其中每种值的一份，剩余位置都可以补齐缺数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,3,5,6]。排序去重后，寻找跨度小于 n 的最长区间。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "一个长度 n 的整数段最多能原样保留其中每种值的一份，剩余位置都可以补齐缺数。第 3 步结束时，best = 2，l = 0，r = 1，x = 2。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [4,2,5,3] 时，答案为 0。去重后仍要用原始长度限制跨度和计算替换次数。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "排序去重后，寻找跨度小于 n 的最长区间。"
+  ],
+  "pitfalls": [
+    "去重后仍要用原始长度限制跨度和计算替换次数。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "排序去重后，寻找跨度小于 n 的最长区间。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimumNumberOfOperationsToMakeArrayContinuous(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumNumberOfOperationsToMakeArrayContinuous(nums []int) int {\n\ttrace(\"开始：排序去重后，寻找跨度小于 n 的最长区间。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tn := len(nums)\n\t\tsort.Ints(nums)\n\t\tu := nums[:0]\n\t\tfor _, x := range nums {\n\t\t\tif len(u) == 0 || x != u[len(u)-1] {\n\t\t\t\tu = append(u, x)\n\t\t\t}\n\t\t}\n\t\tl, best := 0, 0\n\t\tfor r, x := range u {\n\t\t\tfor x-u[l] >= n {\n\t\t\t\tl++\n\t\t\t}\n\t\t\tbest = max(best, r-l+1)\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，当前值 = %v\", l, r, x), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"x\": x, \"best\": best}, \"array\": nums})\n\t\t}\n\t\treturn n - best\n\t}()\n\ttrace(\"完成：一个长度 n 的整数段最多能原样保留其中每种值的一份，剩余位置都可以补齐缺数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumNumberOfOperationsToMakeArrayContinuous",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          2,
+          5,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          10,
+          100
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          7
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 best 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "一个长度 n 的整数段最多能原样保留其中每种值的一份，剩余位置都可以补齐缺数。前一步 best = 2，这一步 l = 0，r = 2，x = 3，best = 3。"
+  }
+}

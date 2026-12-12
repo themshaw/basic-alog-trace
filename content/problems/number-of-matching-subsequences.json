@@ -1,0 +1,144 @@
+{
+  "id": "number-of-matching-subsequences",
+  "number": 792,
+  "title": "匹配子序列的单词数",
+  "englishTitle": "Number of Matching Subsequences",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10792,
+  "description": "给定小写字母串 s 和单词列表 words，统计其中多少个词能从 s 按原顺序删除若干字符得到。重复词分别计数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abcde\"，words = [\"a\",\"bb\",\"acd\",\"ace\"] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "预先按字母存下标，每读取一个目标字符就二分找上个位置之后的第一个匹配。",
+  "invariant": "每步都挑最早可行的位置，留给后缀的空间最多。L 表示各单词的总长度。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abcde\"，words = [\"a\",\"bb\",\"acd\",\"ace\"]。预先按字母存下标，每读取一个目标字符就二分找上个位置之后的第一个匹配。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "每步都挑最早可行的位置，留给后缀的空间最多。L 表示各单词的总长度。第 5 步结束时，j = 1，last = 2，w = \"acd\"。先推算 last，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"a\"，words = [\"aa\"] 时，答案为 0。必须严格晚于上一个位置，不能重复利用同一字符。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "预先按字母存下标，每读取一个目标字符就二分找上个位置之后的第一个匹配。"
+  ],
+  "pitfalls": [
+    "必须严格晚于上一个位置，不能重复利用同一字符。"
+  ],
+  "complexity": {
+    "time": "O(n+L log n)",
+    "space": "O(n)",
+    "explanation": "预先按字母存下标，每读取一个目标字符就二分找上个位置之后的第一个匹配。按这一路径，时间为 O(n+L log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfMatchingSubsequences(s string, words []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfMatchingSubsequences(s string, words []string) int {\n\ttrace(\"开始：预先按字母存下标，每读取一个目标字符就二分找上个位置之后的第一个匹配。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tvar pos [26][]int\n\t\tfor i := range s {\n\t\t\tc := s[i] - 'a'\n\t\t\tpos[c] = append(pos[c], i)\n\t\t}\n\t\tans := 0\n\t\tfor _, w := range words {\n\t\t\tlast := -1\n\t\t\tok := true\n\t\t\tfor j := range w {\n\t\t\t\ta := pos[w[j]-'a']\n\t\t\t\tk := sort.SearchInts(a, last+1)\n\t\t\t\tif k == len(a) {\n\t\t\t\t\tok = false\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tlast = a[k]\n\t\t\t\ttrace(fmt.Sprintf(\"w = %v，下标 j = %v，last = %v\", w, j, last), map[string]any{\"variables\": map[string]any{\"w\": w, \"j\": j, \"last\": last}, \"array\": strings.Split(s, \"\")})\n\t\t\t}\n\t\t\tif ok {\n\t\t\t\tans++\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每步都挑最早可行的位置，留给后缀的空间最多。L 表示各单词的总长度。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfMatchingSubsequences",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abcde",
+    "words": [
+      "a",
+      "bb",
+      "acd",
+      "ace"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abcde",
+        "words": [
+          "a",
+          "bb",
+          "acd",
+          "ace"
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "a",
+        "words": [
+          "aa"
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "a",
+        "words": [
+          "a",
+          "a"
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "s": "aaa",
+        "words": [
+          "a",
+          "aa",
+          "aaa",
+          "aaaa"
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "words": [
+          "cba",
+          "ca",
+          "ba"
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 last 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "每步都挑最早可行的位置，留给后缀的空间最多。L 表示各单词的总长度。前一步 last = 2，这一步 j = 2，w = \"acd\"，last = 3。"
+  }
+}

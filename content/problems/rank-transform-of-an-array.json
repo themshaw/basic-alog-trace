@@ -1,0 +1,144 @@
+{
+  "id": "rank-transform-of-an-array",
+  "number": 1331,
+  "title": "数组序号转换",
+  "englishTitle": "Rank Transform of an Array",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11331,
+  "description": "按从小到大的顺序给不同整数从 1 开始连续编号，相同值使用相同编号，按原顺序返回每项编号。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [40,10,20,30] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "排序副本，第一次看见新数字时才分配下一个编号，再映射回原数组。",
+  "invariant": "给不同值分配的编号恰好是比它小的不同数值个数加一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [40,10,20,30]。排序副本，第一次看见新数字时才分配下一个编号，再映射回原数组。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "给不同值分配的编号恰好是比它小的不同数值个数加一。第 3 步结束时，i = 1，rank[x] = 1，x = 10。先推算 rank[x]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [4,1,2,3]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [100,100,100] 时，答案为 [1,1,1]。遇到重复值不推进编号，不要用排序后的下标直接充当序号。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "排序副本，第一次看见新数字时才分配下一个编号，再映射回原数组。"
+  ],
+  "pitfalls": [
+    "遇到重复值不推进编号，不要用排序后的下标直接充当序号。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "排序副本，第一次看见新数字时才分配下一个编号，再映射回原数组。按这一路径，时间为 O(n log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func rankTransformOfAnArray(arr []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func rankTransformOfAnArray(arr []int) []int {\n\ttrace(\"开始：排序副本，第一次看见新数字时才分配下一个编号，再映射回原数组。\", map[string]any{\"array\": arr})\n\tanswer := func() []int {\n\t\ta := append([]int(nil), arr...)\n\t\tsort.Ints(a)\n\t\trank := map[int]int{}\n\t\tfor _, x := range a {\n\t\t\tif rank[x] == 0 {\n\t\t\t\trank[x] = len(rank) + 1\n\t\t\t}\n\t\t}\n\t\tfor i := range arr {\n\t\t\tx := arr[i]\n\t\t\tarr[i] = rank[x]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，rank[x] = %v\", i, x, rank[x]), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"rank[x]\": rank[x]}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn arr\n\t}()\n\ttrace(\"完成：给不同值分配的编号恰好是比它小的不同数值个数加一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "rankTransformOfAnArray",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      40,
+      10,
+      20,
+      30
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          40,
+          10,
+          20,
+          30
+        ]
+      },
+      "expected": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          100,
+          100,
+          100
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": []
+      },
+      "expected": [],
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          -1,
+          7,
+          -1
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          7
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 rank[x] 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "给不同值分配的编号恰好是比它小的不同数值个数加一。前一步 rank[x] = 1，这一步 i = 2，x = 20，rank[x] = 2。"
+  }
+}

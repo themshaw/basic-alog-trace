@@ -1,0 +1,183 @@
+{
+  "id": "find-k-closest-elements",
+  "number": 658,
+  "title": "找到 K 个最接近的元素",
+  "englishTitle": "Find K Closest Elements",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 1658,
+  "minutes": 30,
+  "description": "从非递减数组arr中选出最接近x的k个元素，按递增顺序返回。距离相等优先较小值，0<=k<=数组长度。",
+  "story": "在排好队的数轴上放一个固定宽度框，最合适的k个数总能形成连续一段。",
+  "intuition": "二分窗口左端，对比将要丢弃的左值与将要加入的右值哪个更远。",
+  "invariant": "最优窗口左端始终位于[l,r]之间。",
+  "walkthrough": [
+    {
+      "title": "确定窗口范围",
+      "text": "左端可以从0到n-k。"
+    },
+    {
+      "title": "比较两端损失",
+      "text": "x-arr[mid]大于arr[mid+k]-x则窗口右移。"
+    },
+    {
+      "title": "返回连续窗口",
+      "text": "相等时保留左边，满足小值优先。"
+    }
+  ],
+  "pitfalls": [
+    "比较相等时不能右移，否则破坏较小值优先。"
+  ],
+  "hints": [
+    "左端可以从0到n-k。",
+    "二分窗口左端，对比将要丢弃的左值与将要加入的右值哪个更远。"
+  ],
+  "quiz": {
+    "question": "两边距离相同时为什么保留左窗口？",
+    "options": [
+      "左窗口总更短",
+      "右侧数组元素不能选择",
+      "左窗口包含更小的值，符合平局规则"
+    ],
+    "answer": 2,
+    "explanation": "左窗口包含更小的值，符合平局规则。最优窗口左端始终位于[l,r]之间。"
+  },
+  "complexity": {
+    "time": "O(log(n-k+1)+k)",
+    "space": "O(1)，不计输出",
+    "explanation": "二分左端位置，返回k项切片。"
+  },
+  "constraints": [
+    "arr非递减，长度0到10000；0<=k<=len(arr)。",
+    "arr元素及x绝对值不超过1000000。"
+  ],
+  "functionName": "findKClosestElements",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    },
+    {
+      "name": "x",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func findKClosestElements(arr []int, k int, x int) []int {\n    // 先定义状态的含义，再写更新步骤。\n    return []int{}\n}",
+  "referenceCode": "func findKClosestElements(arr []int, k int, x int) []int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": arr})\n\tanswer := func() []int {\n\t\tl, r := 0, len(arr)-k\n\t\tfor l < r {\n\t\t\tmid := l + (r-l)/2\n\n\t\t\ttrace(\"比较左端与下一右端，寻找最优固定窗口\", map[string]any{\"array\": arr, \"variables\": map[string]any{\"startLeft\": l, \"startRight\": r, \"candidate\": mid, \"k\": k, \"target\": x}})\n\n\t\t\tif x-arr[mid] > arr[mid+k]-x {\n\t\t\t\tl = mid + 1\n\t\t\t} else {\n\t\t\t\tr = mid\n\t\t\t}\n\t\t}\n\n\t\ttrace(\"取确定的连续窗口\", map[string]any{\"array\": arr, \"variables\": map[string]any{\"start\": l, \"k\": k}})\n\n\t\treturn arr[l : l+k]\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "arr": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "k": 4,
+    "x": 3
+  },
+  "tests": [
+    {
+      "name": "平局选小值",
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 4,
+        "x": 3
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "目标在左侧",
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 4,
+        "x": -1
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "目标在右侧",
+      "input": {
+        "arr": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "k": 2,
+        "x": 9
+      },
+      "expected": [
+        4,
+        5
+      ]
+    },
+    {
+      "name": "重复值",
+      "input": {
+        "arr": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "k": 2,
+        "x": 1
+      },
+      "expected": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "取零个",
+      "input": {
+        "arr": [
+          1,
+          2
+        ],
+        "k": 0,
+        "x": 1
+      },
+      "expected": []
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "arr": [],
+        "k": 0,
+        "x": 3
+      },
+      "expected": []
+    }
+  ]
+}

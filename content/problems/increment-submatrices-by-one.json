@@ -1,0 +1,214 @@
+{
+  "id": "increment-submatrices-by-one",
+  "number": 2536,
+  "title": "子矩阵元素加一",
+  "englishTitle": "Increment Submatrices by One",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12536,
+  "description": "初始为 n 阶零矩阵，每条指令用左上和右下坐标指定闭矩形加一，返回所有 q 次操作后的矩阵。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 2，queries = [[0,0,1,1],[0,1,0,1]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "四角记录差分，再做二维前缀和。",
+  "invariant": "左上开始贡献，右侧和下方分别抵消，右下重复抵消需要补回。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 2，queries = [[0,0,1,1],[0,1,0,1]]。四角记录差分，再做二维前缀和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "左上开始贡献，右侧和下方分别抵消，右下重复抵消需要补回。第 2 步结束时，a = 0，b = 0，c = 2，e = 2。先推算 c，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [[1,2],[1,1]]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1，queries = [[0,0,0,0]] 时，答案为 [[1]]。边界多开一行一列来放停止标记。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "四角记录差分，再做二维前缀和。"
+  ],
+  "pitfalls": [
+    "边界多开一行一列来放停止标记。"
+  ],
+  "complexity": {
+    "time": "O(n²+q)",
+    "space": "O(n²)",
+    "explanation": "四角记录差分，再做二维前缀和。按这一路径，时间为 O(n²+q)，辅助空间为 O(n²)。"
+  },
+  "starterCode": "func incrementSubmatricesByOne(n int, queries [][]int) [][]int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func incrementSubmatricesByOne(n int, queries [][]int) [][]int {\n\ttrace(\"开始：四角记录差分，再做二维前缀和。\", map[string]any{\"matrix\": queries})\n\tanswer := func() [][]int {\n\t\td := make([][]int, n+1)\n\t\tfor i := range d {\n\t\t\td[i] = make([]int, n+1)\n\t\t}\n\t\tfor _, p := range queries {\n\t\t\ta, b, c, e := p[0], p[1], p[2]+1, p[3]+1\n\t\t\td[a][b]++\n\t\t\td[c][b]--\n\t\t\td[a][e]--\n\t\t\td[c][e]++\n\t\t\ttrace(fmt.Sprintf(\"a = %v，b = %v，c = %v\", a, b, c), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b, \"c\": c, \"e\": e}, \"matrix\": queries})\n\t\t}\n\t\tfor i := 0; i < n; i++ {\n\t\t\ts := 0\n\t\t\tfor j := 0; j < n; j++ {\n\t\t\t\ts += d[i][j]\n\t\t\t\td[i][j] = s\n\t\t\t\tif i > 0 {\n\t\t\t\t\td[i][j] += d[i-1][j]\n\t\t\t\t}\n\t\t\t}\n\t\t\td[i] = d[i][:n]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，d[i] = %v\", i, d[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"d[i]\": d[i]}, \"matrix\": queries})\n\t\t}\n\t\treturn d[:n]\n\t}()\n\ttrace(\"完成：左上开始贡献，右侧和下方分别抵消，右下重复抵消需要补回。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "incrementSubmatricesByOne",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "queries",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 2,
+    "queries": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 2,
+        "queries": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1,
+        "queries": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "queries": [
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "n": 2,
+        "queries": [
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "n": 1,
+        "queries": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          2
+        ]
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 c 的值是多少？",
+    "options": [
+      "2",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "左上开始贡献，右侧和下方分别抵消，右下重复抵消需要补回。前一步 c = 2，这一步 a = 0，b = 1，e = 2，c = 1。"
+  }
+}

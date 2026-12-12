@@ -1,0 +1,167 @@
+{
+  "id": "prime-in-diagonal",
+  "number": 2614,
+  "title": "对角线上的质数",
+  "englishTitle": "Prime In Diagonal",
+  "topic": "math",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12614,
+  "description": "求 n 阶正整数方阵的两条对角线上的最大质数，没有则返回 0。U 是元素上界。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [[1,2,3],[5,6,7],[9,10,11]] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "每行只看两个位置，对比现有答案大的候选试除。",
+  "invariant": "合数必有一个不大于平方根且至少为二的因子。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [[1,2,3],[5,6,7],[9,10,11]]。每行只看两个位置，对比现有答案大的候选试除。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "合数必有一个不大于平方根且至少为二的因子。第 5 步结束时，best = 3，i = 1，j = 1。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 8 步，函数返回 11。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [[1]] 时，答案为 0。一不是质数，平方根本身也要检查。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "每行只看两个位置，对比现有答案大的候选试除。"
+  ],
+  "pitfalls": [
+    "一不是质数，平方根本身也要检查。"
+  ],
+  "complexity": {
+    "time": "O(n√U)",
+    "space": "O(1)",
+    "explanation": "每行只看两个位置，对比现有答案大的候选试除。按这一路径，时间为 O(n√U)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func primeInDiagonal(nums [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func primeInDiagonal(nums [][]int) int {\n\ttrace(\"开始：每行只看两个位置，对比现有答案大的候选试除。\", map[string]any{\"matrix\": nums})\n\tanswer := func() int {\n\t\tbest := 0\n\t\tfor i := range nums {\n\t\t\trow := nums[i]\n\t\t\tfor _, j := range []int{i, len(nums) - 1 - i} {\n\t\t\t\tv := row[j]\n\t\t\t\tok := v >= 2 && v > best\n\t\t\t\tfor d := 2; ok && d*d <= v; d++ {\n\t\t\t\t\tif v%d == 0 {\n\t\t\t\t\t\tok = false\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tif ok {\n\t\t\t\t\tbest = v\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前最优 = %v\", i, j, best), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"best\": best}, \"matrix\": nums, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：合数必有一个不大于平方根且至少为二的因子。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "primeInDiagonal",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        9,
+        10,
+        11
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            5,
+            6,
+            7
+          ],
+          [
+            9,
+            10,
+            11
+          ]
+        ]
+      },
+      "expected": 11,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          [
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          [
+            9,
+            4
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          [
+            4,
+            13
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      },
+      "expected": 13,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 best 的值是多少？",
+    "options": [
+      "3",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "合数必有一个不大于平方根且至少为二的因子。前一步 best = 3，这一步 i = 2，j = 2，best = 11。"
+  }
+}

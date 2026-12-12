@@ -1,0 +1,118 @@
+{
+  "id": "candy",
+  "number": 135,
+  "title": "分发糖果",
+  "englishTitle": "Candy",
+  "topic": "greedy",
+  "difficulty": "hard",
+  "order": 10,
+  "minutes": 35,
+  "description": "每个孩子至少一颗糖。若一个孩子评分高于相邻孩子，他的糖必须更多；同分没有数量比较要求。求最少糖果总数。\n\n题号参考：https://leetcode.com/problems/candy/",
+  "constraints": [
+    "1 ≤ ratings.length ≤ 10000；评分为非负整数。"
+  ],
+  "story": "先让每个孩子满足左邻居规则，再从右边回头补足右邻居规则。已经给够的糖不能收回，否则会破坏前一遍的承诺。",
+  "intuition": "candies[i]=1，确保最低要求。 若评分比左邻居高，糖数设为左邻居加一，得到所有左侧约束的最小值。 若评分比右邻居高，至少要右邻居加一；与现有糖数取最大值，最后求和。",
+  "invariant": "第一遍后所有左邻约束成立；第二遍只增加必要糖果，同时维护已处理的右邻约束。",
+  "walkthrough": [
+    {
+      "title": "先每人一颗",
+      "text": "candies[i]=1，确保最低要求。"
+    },
+    {
+      "title": "从左到右补足",
+      "text": "若评分比左邻居高，糖数设为左邻居加一，得到所有左侧约束的最小值。"
+    },
+    {
+      "title": "从右到左取更大值",
+      "text": "若评分比右邻居高，至少要右邻居加一；与现有糖数取最大值，最后求和。"
+    }
+  ],
+  "hints": [
+    "candies[i]=1，确保最低要求。",
+    "若评分比左邻居高，糖数设为左邻居加一，得到所有左侧约束的最小值。",
+    "第一遍后所有左邻约束成立；第二遍只增加必要糖果，同时维护已处理的右邻约束。"
+  ],
+  "pitfalls": [
+    "同分也强制更多会多发糖。",
+    "第二遍直接覆盖而不取最大值，会破坏此前满足的左邻关系。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "两次扫描和一次求和，保存每个孩子的最少糖数。"
+  },
+  "functionName": "candy",
+  "parameters": [
+    {
+      "name": "ratings",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func candy(ratings []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func candy(ratings []int) int {\n\ttrace(\"开始：candies[i]=1，确保最低要求。\", map[string]any{\"array\": ratings})\n\tanswer := solve(ratings)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": ratings, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(ratings []int) int {\n\tcandy := make([]int, len(ratings))\n\tfor i := range candy {\n\t\tcandy[i] = 1\n\t}\n\tfor i := 1; i < len(ratings); i++ {\n\t\tif ratings[i] > ratings[i-1] {\n\t\t\tcandy[i] = candy[i-1] + 1\n\t\t}\n\t\ttrace(\"从左向右满足比左邻评分高的约束\", map[string]any{\"array\": ratings, \"auxiliary\": candy, \"active\": []int{i}})\n\t}\n\tfor i := len(ratings) - 2; i >= 0; i-- {\n\t\tif ratings[i] > ratings[i+1] && candy[i] <= candy[i+1] {\n\t\t\tcandy[i] = candy[i+1] + 1\n\t\t}\n\t\ttrace(\"从右向左补足右邻约束，同时保留已有糖数\", map[string]any{\"array\": ratings, \"auxiliary\": candy, \"active\": []int{i}})\n\t}\n\tsum := 0\n\tfor _, v := range candy {\n\t\tsum += v\n\t}\n\treturn sum\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "ratings": [
+      1,
+      0,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ratings": [
+          1,
+          0,
+          2
+        ]
+      },
+      "expected": 5,
+      "name": "中间最低"
+    },
+    {
+      "input": {
+        "ratings": [
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "同分无需更多"
+    },
+    {
+      "input": {
+        "ratings": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "至少一颗"
+    },
+    {
+      "input": {
+        "ratings": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": 6,
+      "name": "下降链从右检查"
+    }
+  ],
+  "quiz": {
+    "question": "评分 [1,2,2] 最少分几颗糖？",
+    "options": [
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "可以分 [1,2,1]，同分的后两位没有严格比较要求。"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "longest-palindrome-by-concatenating-two-letter-words",
+  "number": 2131,
+  "title": "连接两字母单词得到的最长回文串",
+  "englishTitle": "Longest Palindrome by Concatenating Two Letter Words",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12131,
+  "description": "每个小写单词恰好两个字母，选取其中部分并任意排列拼接，求能组成的最长回文串长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 words = [\"lc\",\"cl\",\"gg\"] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "遇到一个单词，就查找未匹配的反序单词，可配对就放到两侧。",
+  "invariant": "回文两侧的双字母块必须互为反序，所以同一类型的配对越多越好。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "words = [\"lc\",\"cl\",\"gg\"]。遇到一个单词，就查找未匹配的反序单词，可配对就放到两侧。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "回文两侧的双字母块必须互为反序，所以同一类型的配对越多越好。第 2 步结束时，i = 0，length = 0，rev = \"cl\"，w = \"lc\"。先推算 length，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "words = [\"ab\",\"ty\",\"yt\",\"lc\",\"cl\",\"ab\"] 时，答案为 8。只可额外在正中放一个两个字母相同的剩余单词。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "遇到一个单词，就查找未匹配的反序单词，可配对就放到两侧。"
+  ],
+  "pitfalls": [
+    "只可额外在正中放一个两个字母相同的剩余单词。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "遇到一个单词，就查找未匹配的反序单词，可配对就放到两侧。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func longestPalindromeByConcatenatingTwoLetterWords(words []string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func longestPalindromeByConcatenatingTwoLetterWords(words []string) int {\n\ttrace(\"开始：遇到一个单词，就查找未匹配的反序单词，可配对就放到两侧。\", map[string]any{\"array\": words})\n\tanswer := func() int {\n\t\tfreq := map[string]int{}\n\t\tlength := 0\n\t\tfor i := range words {\n\t\t\tw := words[i]\n\t\t\trev := w[1:] + w[:1]\n\t\t\tif freq[rev] > 0 {\n\t\t\t\tfreq[rev]--\n\t\t\t\tlength += 4\n\t\t\t} else {\n\t\t\t\tfreq[w]++\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，w = %v，rev = %v\", i, w, rev), map[string]any{\"variables\": map[string]any{\"i\": i, \"w\": w, \"rev\": rev, \"length\": length}, \"array\": words, \"active\": []int{i}})\n\t\t}\n\t\tfor w, c := range freq {\n\t\t\tif w[0] == w[1] && c > 0 {\n\t\t\t\treturn length + 2\n\t\t\t}\n\t\t}\n\t\treturn length\n\t}()\n\ttrace(\"完成：回文两侧的双字母块必须互为反序，所以同一类型的配对越多越好。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "longestPalindromeByConcatenatingTwoLetterWords",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "words": [
+      "lc",
+      "cl",
+      "gg"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "lc",
+          "cl",
+          "gg"
+        ]
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "words": [
+          "ab",
+          "ty",
+          "yt",
+          "lc",
+          "cl",
+          "ab"
+        ]
+      },
+      "expected": 8,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "words": [
+          "cc",
+          "ll",
+          "xx"
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "words": [
+          "ab"
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "words": [
+          "aa",
+          "aa",
+          "aa"
+        ]
+      },
+      "expected": 6,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 length 的值是多少？",
+    "options": [
+      "0",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "回文两侧的双字母块必须互为反序，所以同一类型的配对越多越好。前一步 length = 0，这一步 i = 1，rev = \"lc\"，w = \"cl\"，length = 4。"
+  }
+}

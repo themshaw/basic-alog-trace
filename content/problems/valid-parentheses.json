@@ -1,0 +1,107 @@
+{
+  "id": "valid-parentheses",
+  "number": 20,
+  "title": "有效的括号",
+  "englishTitle": "Valid Parentheses",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 111,
+  "minutes": 15,
+  "description": "字符串只含 ()[]{}，判断括号是否按类型正确配对且嵌套顺序合法。空字符串有效。",
+  "constraints": [
+    "仅包含六种ASCII括号字符，可为空",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "打开的盒子一层套一层，关盒时必须先关最后打开的那一个。",
+  "intuition": "左括号是未完成的任务；右括号只能匹配栈顶，也就是最近未关闭的左括号。",
+  "invariant": "栈从底到顶保存已扫描前缀中尚未匹配的左括号，栈顶必须最先关闭。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 遇左括号入栈",
+      "text": "记录一个新的未完成任务。"
+    },
+    {
+      "title": "第2步 · 遇右括号核对",
+      "text": "空栈或栈顶类型不对立即失败，匹配则弹出。"
+    },
+    {
+      "title": "第3步 · 检查剩余",
+      "text": "文本结束时栈必须为空。"
+    }
+  ],
+  "hints": [
+    "记录一个新的未完成任务。",
+    "左括号是未完成的任务；右括号只能匹配栈顶，也就是最近未关闭的左括号。"
+  ],
+  "pitfalls": [
+    "只比较左右括号总数会漏掉([)]这种交叉。",
+    "访问栈顶前先检查非空。"
+  ],
+  "quiz": {
+    "question": "([)] 为什么无效？",
+    "options": [
+      "不能混用多种括号",
+      "右圆括号遇到的栈顶是左方括号",
+      "左右括号总数不同"
+    ],
+    "answer": 1,
+    "explanation": "嵌套要求后打开先关闭；计数正确仍可能次序错误。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个括号入栈、出栈至多各一次。"
+  },
+  "functionName": "validParentheses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func validParentheses(s string) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func validParentheses(s string) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tstack := []byte{}\n\tmatching := map[byte]byte{')': '(', ']': '[', '}': '{'}\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c == '(' || c == '[' || c == '{' {\n\t\t\tstack = append(stack, c)\n\t\t\ttrace(fmt.Sprintf(\"遇到左括号%s：打开新层并压栈，之后必须优先关闭它\", string(c)), map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"current\": i}})\n\t\t} else {\n\t\t\tok := len(stack) > 0 && stack[len(stack)-1] == matching[c]\n\t\t\ttrace(fmt.Sprintf(\"遇到右括号%s：要求栈顶为%s，实际匹配=%t\", string(c), string(matching[c]), ok), map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"matchesTop\": ok}})\n\t\t\tif !ok {\n\t\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\ttrace(\"匹配成功，弹出已经关闭的一层\", map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"current\": i}})\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": len(stack) == 0})\n\treturn len(stack) == 0\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "{[()]}"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "{[()]}"
+      },
+      "expected": true,
+      "name": "完整嵌套"
+    },
+    {
+      "input": {
+        "s": "([)]"
+      },
+      "expected": false,
+      "name": "交叉错误"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": true,
+      "name": "空"
+    },
+    {
+      "input": {
+        "s": "]"
+      },
+      "expected": false,
+      "name": "先关闭"
+    },
+    {
+      "input": {
+        "s": "(("
+      },
+      "expected": false,
+      "name": "未关闭"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "factorial-trailing-zeroes",
+  "number": 172,
+  "title": "阶乘后的零",
+  "englishTitle": "Factorial Trailing Zeroes",
+  "topic": "math",
+  "difficulty": "medium",
+  "order": 1172,
+  "minutes": 30,
+  "description": "返回n!十进制末尾连续零的个数，不实际计算阶乘。0!为1，末尾零数为0。",
+  "story": "每个尾零来自一对2和5，偶数提供的2远多于5，关键是收集多少个5。",
+  "intuition": "所有5的倍数贡献一个5，25的倍数再贡献一个，125再贡献一个。",
+  "invariant": "sum累计了已经数过层级的因子5数量。",
+  "walkthrough": [
+    {
+      "title": "数第一层5",
+      "text": "加上n/5。"
+    },
+    {
+      "title": "继续数重复因子",
+      "text": "令n除5，继续统计下一层。"
+    },
+    {
+      "title": "累加结束",
+      "text": "商为0表示没有更多5。"
+    }
+  ],
+  "pitfalls": [
+    "25含两个因子5，不能只数5的倍数。"
+  ],
+  "hints": [
+    "加上n/5。",
+    "所有5的倍数贡献一个5，25的倍数再贡献一个，125再贡献一个。"
+  ],
+  "quiz": {
+    "question": "25为什么额外贡献一个尾零因子？",
+    "options": [
+      "25本身以0结尾",
+      "每个奇数都贡献一个5",
+      "25=5×5，含两个5"
+    ],
+    "answer": 2,
+    "explanation": "25=5×5，含两个5。sum累计了已经数过层级的因子5数量。"
+  },
+  "complexity": {
+    "time": "O(log₅ n)",
+    "space": "O(1)",
+    "explanation": "连续除5，每次统计一种因子层级。"
+  },
+  "constraints": [
+    "0 <= n <= 1000000000。"
+  ],
+  "functionName": "factorialTrailingZeroes",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func factorialTrailingZeroes(n int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func factorialTrailingZeroes(n int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tsum := 0\n\t\tfor n > 0 {\n\t\t\tn /= 5\n\t\t\tsum += n\n\n\t\t\ttrace(\"再统计一层因子5\", map[string]any{\"variables\": map[string]any{\"thisLayer\": n, \"zeros\": sum}})\n\n\t\t}\n\t\treturn sum\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 25
+  },
+  "tests": [
+    {
+      "name": "包含平方因子",
+      "input": {
+        "n": 25
+      },
+      "expected": 6
+    },
+    {
+      "name": "首个尾零",
+      "input": {
+        "n": 5
+      },
+      "expected": 1
+    },
+    {
+      "name": "零阶乘",
+      "input": {
+        "n": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "没有5",
+      "input": {
+        "n": 4
+      },
+      "expected": 0
+    },
+    {
+      "name": "多层统计",
+      "input": {
+        "n": 100
+      },
+      "expected": 24
+    }
+  ]
+}

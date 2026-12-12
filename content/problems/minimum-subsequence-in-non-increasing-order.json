@@ -1,0 +1,150 @@
+{
+  "id": "minimum-subsequence-in-non-increasing-order",
+  "number": 1403,
+  "title": "非递增顺序的最小子序列",
+  "englishTitle": "Minimum Subsequence in Non-Increasing Order",
+  "topic": "greedy",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11403,
+  "description": "从正整数数组选择一些元素，要求其和严格大于剩余元素之和。优先最少元素，若有并列取和最大者。将结果降序返回。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [4,3,10,9,8] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "先对数组降序排序，再取第一个让已选总和过半的前缀。",
+  "invariant": "取同样多个元素时，最大的若干项之和是上界，因此这个前缀既最短又具有最大总和。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [4,3,10,9,8]。先对数组降序排序，再取第一个让已选总和过半的前缀。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "取同样多个元素时，最大的若干项之和是上界，因此这个前缀既最短又具有最大总和。第 2 步结束时，i = 0，sum = 10，total = 34，x = 10。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [10,9]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [4,4,7,6,7] 时，答案为 [7,7,6]。刚好一半仍不满足，必须严格超过。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "先对数组降序排序，再取第一个让已选总和过半的前缀。"
+  ],
+  "pitfalls": [
+    "刚好一半仍不满足，必须严格超过。"
+  ],
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(log n)",
+    "explanation": "先对数组降序排序，再取第一个让已选总和过半的前缀。按这一路径，时间为 O(n log n)，辅助空间为 O(log n)。"
+  },
+  "starterCode": "func minimumSubsequenceInNonIncreasingOrder(nums []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func minimumSubsequenceInNonIncreasingOrder(nums []int) []int {\n\ttrace(\"开始：先对数组降序排序，再取第一个让已选总和过半的前缀。\", map[string]any{\"array\": nums})\n\tanswer := func() []int {\n\t\tsort.Sort(sort.Reverse(sort.IntSlice(nums)))\n\t\ttotal := 0\n\t\tfor _, x := range nums {\n\t\t\ttotal += x\n\t\t}\n\t\tsum := 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tsum += x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，和 = %v\", i, x, sum), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"sum\": sum, \"total\": total}, \"array\": nums, \"active\": []int{i}})\n\t\t\tif 2*sum > total {\n\t\t\t\treturn nums[:i+1]\n\t\t\t}\n\t\t}\n\t\treturn nums\n\t}()\n\ttrace(\"完成：取同样多个元素时，最大的若干项之和是上界，因此这个前缀既最短又具有最大总和。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumSubsequenceInNonIncreasingOrder",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      4,
+      3,
+      10,
+      9,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          3,
+          10,
+          9,
+          8
+        ]
+      },
+      "expected": [
+        10,
+        9
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          7,
+          6,
+          7
+        ]
+      },
+      "expected": [
+        7,
+        7,
+        6
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          9,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        9
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 sum 的值是多少？",
+    "options": [
+      "20",
+      "19",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "取同样多个元素时，最大的若干项之和是上界，因此这个前缀既最短又具有最大总和。前一步 sum = 10，这一步 i = 1，total = 34，x = 9，sum = 19。"
+  }
+}

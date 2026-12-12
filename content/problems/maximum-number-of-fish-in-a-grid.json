@@ -1,0 +1,185 @@
+{
+  "id": "maximum-number-of-fish-in-a-grid",
+  "number": 2658,
+  "title": "网格图中鱼的最大数目",
+  "englishTitle": "Maximum Number of Fish in a Grid",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12658,
+  "description": "非负网格的零是陆地，正数是鱼量。可任选水格开始，沿四方向在水中移动，每格只收一次，最多得多少鱼？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[0,2,1,0],[4,0,0,3],[1,0,0,4],[0,3,2,0]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "遍历所有水域，深搜时先清空当前格，再累加四邻。",
+  "invariant": "同一连通块的水格都能到达，标零防止重复收取。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[0,2,1,0],[4,0,0,3],[1,0,0,4],[0,3,2,0]]。遍历所有水域，深搜时先清空当前格，再累加四邻。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "同一连通块的水格都能到达，标零防止重复收取。第 5 步结束时，i = 2，j = 0，v = 1。先推算 v，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 10 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[0]] 时，答案为 0。即使可以重复经过某格，也不能重复取鱼。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "遍历所有水域，深搜时先清空当前格，再累加四邻。"
+  ],
+  "pitfalls": [
+    "即使可以重复经过某格，也不能重复取鱼。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "遍历所有水域，深搜时先清空当前格，再累加四邻。按这一路径，时间为 O(mn)，辅助空间为 O(mn)。"
+  },
+  "starterCode": "func maximumNumberOfFishInAGrid(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumNumberOfFishInAGrid(grid [][]int) int {\n\ttrace(\"开始：遍历所有水域，深搜时先清空当前格，再累加四邻。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\tvar dfs func(int, int) int\n\t\tdfs = func(i, j int) int {\n\t\t\tif i < 0 || j < 0 || i >= len(grid) || j >= len(grid[0]) || grid[i][j] == 0 {\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tv := grid[i][j]\n\t\t\tgrid[i][j] = 0\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前值 = %v\", i, j, v), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"v\": v}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\treturn v + dfs(i-1, j) + dfs(i+1, j) + dfs(i, j-1) + dfs(i, j+1)\n\t\t}\n\t\tans := 0\n\t\tfor i := range grid {\n\t\t\tfor j := range grid[i] {\n\t\t\t\tans = max(ans, dfs(i, j))\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：同一连通块的水格都能到达，标零防止重复收取。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumNumberOfFishInAGrid",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        3,
+        2,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            2,
+            0
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            5
+          ]
+        ]
+      },
+      "expected": 5,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": 10,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 v 的值是多少？",
+    "options": [
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "同一连通块的水格都能到达，标零防止重复收取。前一步 v = 1，这一步 i = 1，j = 3，v = 3。"
+  }
+}

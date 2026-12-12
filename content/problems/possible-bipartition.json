@@ -1,0 +1,176 @@
+{
+  "id": "possible-bipartition",
+  "number": 886,
+  "title": "可能的二分法",
+  "englishTitle": "Possible Bipartition",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10886,
+  "description": "编号 1 至 n 的人有 m 对互相不喜欢的关系。能否分成两组，让每一对都分属不同组？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 4，dislikes = [[1,2],[1,3],[2,4]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "按无向边建图，遍历每个连通分量，为相邻点涂相反颜色。",
+  "invariant": "一旦起点颜色确定，沿路径的颜色就交替确定；相邻同色说明约束矛盾。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 4，dislikes = [[1,2],[1,3],[2,4]]。按无向边建图，遍历每个连通分量，为相邻点涂相反颜色。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "一旦起点颜色确定，沿路径的颜色就交替确定；相邻同色说明约束矛盾。第 3 步结束时，color[v] = -1，len(q) = 3，v = 2。先推算 len(q)，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 3，dislikes = [[1,2],[1,3],[2,3]] 时，答案为 false。图可能不连通，不能只从编号 1 出发。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "按无向边建图，遍历每个连通分量，为相邻点涂相反颜色。"
+  ],
+  "pitfalls": [
+    "图可能不连通，不能只从编号 1 出发。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n+m)",
+    "explanation": "按无向边建图，遍历每个连通分量，为相邻点涂相反颜色。按这一路径，时间为 O(n+m)，辅助空间为 O(n+m)。"
+  },
+  "starterCode": "func possibleBipartition(n int, dislikes [][]int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func possibleBipartition(n int, dislikes [][]int) bool {\n\ttrace(\"开始：按无向边建图，遍历每个连通分量，为相邻点涂相反颜色。\", map[string]any{\"matrix\": dislikes})\n\tanswer := func() bool {\n\t\tadj := make([][]int, n+1)\n\t\tfor _, e := range dislikes {\n\t\t\tx, y := e[0], e[1]\n\t\t\tadj[x] = append(adj[x], y)\n\t\t\tadj[y] = append(adj[y], x)\n\t\t}\n\t\tcolor := make([]int, n+1)\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tif color[i] != 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tcolor[i] = 1\n\t\t\tq := []int{i}\n\t\t\tfor h := 0; h < len(q); h++ {\n\t\t\t\tv := q[h]\n\t\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，color[v] = %v，len(q) = %v\", v, color[v], len(q)), map[string]any{\"variables\": map[string]any{\"v\": v, \"color[v]\": color[v], \"len(q)\": len(q)}, \"matrix\": dislikes})\n\t\t\t\tfor _, u := range adj[v] {\n\t\t\t\t\tif color[u] == color[v] {\n\t\t\t\t\t\treturn false\n\t\t\t\t\t}\n\t\t\t\t\tif color[u] == 0 {\n\t\t\t\t\t\tcolor[u] = -color[v]\n\t\t\t\t\t\tq = append(q, u)\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：一旦起点颜色确定，沿路径的颜色就交替确定；相邻同色说明约束矛盾。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "possibleBipartition",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "dislikes",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 4,
+    "dislikes": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 4,
+        "dislikes": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 3,
+        "dislikes": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1,
+        "dislikes": []
+      },
+      "expected": true,
+      "name": "空输入 · 3"
+    },
+    {
+      "input": {
+        "n": 4,
+        "dislikes": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "dislikes": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 len(q) 的值是多少？",
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "一旦起点颜色确定，沿路径的颜色就交替确定；相邻同色说明约束矛盾。前一步 len(q) = 3，这一步 color[v] = -1，v = 3，len(q) = 4。"
+  }
+}

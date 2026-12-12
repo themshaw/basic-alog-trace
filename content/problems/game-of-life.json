@@ -1,0 +1,188 @@
+{
+  "id": "game-of-life",
+  "number": 289,
+  "title": "生命游戏",
+  "englishTitle": "Game of Life",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1289,
+  "minutes": 30,
+  "description": "按生命游戏规则同时更新一次矩阵：活细胞周围有2或3个活邻居则存活；死细胞恰有3个活邻居则复活；其余变死。每格仅0或1。",
+  "story": "所有房间同一时刻投票更新状态，不能让已经公布的新状态影响邻居的旧票。",
+  "intuition": "用最低位保存旧状态，第二位暂存新状态，最后统一右移提交。",
+  "invariant": "计算任何邻居时只读取最低位，因此始终读取同一代。",
+  "walkthrough": [
+    {
+      "title": "统计八邻居",
+      "text": "越界位置视为死。"
+    },
+    {
+      "title": "暂存下一代",
+      "text": "满足规则时把第二位置1。"
+    },
+    {
+      "title": "同时提交",
+      "text": "全部格子右移一位。"
+    }
+  ],
+  "pitfalls": [
+    "直接覆盖0和1会让后面的格子看到新旧混合状态。"
+  ],
+  "hints": [
+    "越界位置视为死。",
+    "用最低位保存旧状态，第二位暂存新状态，最后统一右移提交。"
+  ],
+  "quiz": {
+    "question": "为什么用第二位存新状态？",
+    "options": [
+      "为了把细胞数翻倍",
+      "规则只允许数到2",
+      "保留最低位旧状态，确保所有格子同时更新"
+    ],
+    "answer": 2,
+    "explanation": "保留最低位旧状态，确保所有格子同时更新。计算任何邻居时只读取最低位，因此始终读取同一代。"
+  },
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "每格只看固定八邻居，原矩阵两位同时存放新旧状态。"
+  },
+  "constraints": [
+    "board是0/1矩形矩阵，最多100×100，可为空。",
+    "动画中临时值2表示死转活，3表示活且下一代仍活；最终仅0或1。"
+  ],
+  "functionName": "gameOfLife",
+  "parameters": [
+    {
+      "name": "board",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func gameOfLife(board [][]int) [][]int {\n    // 先定义状态的含义，再写更新步骤。\n    return [][]int{}\n}",
+  "referenceCode": "func gameOfLife(board [][]int) [][]int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"matrix\": board})\n\tanswer := func() [][]int {\n\t\tif len(board) == 0 || len(board[0]) == 0 {\n\t\t\ttrace(\"没有细胞需要更新\", map[string]any{\"matrix\": board})\n\t\t\treturn board\n\t\t}\n\t\tm, n := len(board), len(board[0])\n\t\tfor r := 0; r < m; r++ {\n\t\t\tfor c := 0; c < n; c++ {\n\t\t\t\tneighbors := 0\n\t\t\t\tfor dr := -1; dr <= 1; dr++ {\n\t\t\t\t\tfor dc := -1; dc <= 1; dc++ {\n\t\t\t\t\t\trr, cc := r+dr, c+dc\n\t\t\t\t\t\tif (dr != 0 || dc != 0) && rr >= 0 && rr < m && cc >= 0 && cc < n {\n\t\t\t\t\t\t\tneighbors += board[rr][cc] & 1\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tif neighbors == 3 || (board[r][c]&1 == 1 && neighbors == 2) {\n\t\t\t\t\tboard[r][c] |= 2\n\t\t\t\t}\n\n\t\t\t\ttrace(\"最低位仍是旧状态，第二位保存下一代\", map[string]any{\"matrix\": board, \"cell\": []int{r, c}, \"variables\": map[string]any{\"liveNeighbors\": neighbors}})\n\n\t\t\t}\n\t\t}\n\t\tfor r := 0; r < m; r++ {\n\t\t\tfor c := 0; c < n; c++ {\n\t\t\t\tboard[r][c] >>= 1\n\t\t\t}\n\t\t}\n\t\treturn board\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "board": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "name": "振荡器",
+      "input": {
+        "board": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "稳定方块",
+      "input": {
+        "board": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "孤立细胞",
+      "input": {
+        "board": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "死细胞",
+      "input": {
+        "board": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "空棋盘",
+      "input": {
+        "board": []
+      },
+      "expected": []
+    }
+  ]
+}

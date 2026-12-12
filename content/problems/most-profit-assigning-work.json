@@ -1,0 +1,183 @@
+{
+  "id": "most-profit-assigning-work",
+  "number": 826,
+  "title": "安排工作以达到最大收益",
+  "englishTitle": "Most Profit Assigning Work",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10826,
+  "description": "等长数组 difficulty 和 profit 给出每份工作的难度和收益，每位工人最多做一份不超过自己能力的工作。工作可重复分配，求最大总收益。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 difficulty = [2,4,6]，profit = [10,20,30]，worker = [4,5,6] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "按难度和能力排序，依次把当前工人可做的工作纳入候选。",
+  "invariant": "工人能力非递减，已扫过的工作永远可选，只需维护其中收益最大值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "difficulty = [2,4,6]，profit = [10,20,30]，worker = [4,5,6]。按难度和能力排序，依次把当前工人可做的工作纳入候选。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "工人能力非递减，已扫过的工作永远可选，只需维护其中收益最大值。第 2 步结束时，ans = 20，best = 20，j = 2，x = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 70。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "difficulty = [9]，profit = [8]，worker = [8] 时，答案为 0。可重复分配，某个工人选中后不需要移除工作。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "按难度和能力排序，依次把当前工人可做的工作纳入候选。"
+  ],
+  "pitfalls": [
+    "可重复分配，某个工人选中后不需要移除工作。"
+  ],
+  "complexity": {
+    "time": "O((n+m) log(n+m))",
+    "space": "O(n+log m)",
+    "explanation": "按难度和能力排序，依次把当前工人可做的工作纳入候选。按这一路径，时间为 O((n+m) log(n+m))，辅助空间为 O(n+log m)。"
+  },
+  "starterCode": "func mostProfitAssigningWork(difficulty []int, profit []int, worker []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func mostProfitAssigningWork(difficulty []int, profit []int, worker []int) int {\n\ttrace(\"开始：按难度和能力排序，依次把当前工人可做的工作纳入候选。\", map[string]any{\"array\": difficulty})\n\tanswer := func() int {\n\t\tjobs := make([][2]int, len(profit))\n\t\tfor i := range profit {\n\t\t\tv := profit[i]\n\t\t\tjobs[i] = [2]int{difficulty[i], v}\n\t\t}\n\t\tsort.Slice(jobs, func(i, j int) bool { return jobs[i][0] < jobs[j][0] })\n\t\tsort.Ints(worker)\n\t\tj, best, ans := 0, 0, 0\n\t\tfor _, x := range worker {\n\t\t\tfor j < len(jobs) && jobs[j][0] <= x {\n\t\t\t\tbest = max(best, jobs[j][1])\n\t\t\t\tj++\n\t\t\t}\n\t\t\tans += best\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，下标 j = %v，当前最优 = %v\", x, j, best), map[string]any{\"variables\": map[string]any{\"x\": x, \"j\": j, \"best\": best, \"ans\": ans}, \"array\": difficulty})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：工人能力非递减，已扫过的工作永远可选，只需维护其中收益最大值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "mostProfitAssigningWork",
+  "parameters": [
+    {
+      "name": "difficulty",
+      "goType": "[]int"
+    },
+    {
+      "name": "profit",
+      "goType": "[]int"
+    },
+    {
+      "name": "worker",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "difficulty": [
+      2,
+      4,
+      6
+    ],
+    "profit": [
+      10,
+      20,
+      30
+    ],
+    "worker": [
+      4,
+      5,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "difficulty": [
+          2,
+          4,
+          6
+        ],
+        "profit": [
+          10,
+          20,
+          30
+        ],
+        "worker": [
+          4,
+          5,
+          6
+        ]
+      },
+      "expected": 70,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "difficulty": [
+          9
+        ],
+        "profit": [
+          8
+        ],
+        "worker": [
+          8
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "difficulty": [
+          1
+        ],
+        "profit": [
+          5
+        ],
+        "worker": [
+          1,
+          1
+        ]
+      },
+      "expected": 10,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "difficulty": [
+          2,
+          2
+        ],
+        "profit": [
+          5,
+          7
+        ],
+        "worker": [
+          3
+        ]
+      },
+      "expected": 7,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "difficulty": [
+          1,
+          3
+        ],
+        "profit": [
+          10,
+          2
+        ],
+        "worker": [
+          4,
+          3
+        ]
+      },
+      "expected": 20,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "20",
+      "41",
+      "40"
+    ],
+    "answer": 2,
+    "explanation": "工人能力非递减，已扫过的工作永远可选，只需维护其中收益最大值。前一步 ans = 20，这一步 best = 20，j = 2，x = 5，ans = 40。"
+  }
+}

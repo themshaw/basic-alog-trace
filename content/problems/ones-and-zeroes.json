@@ -1,0 +1,150 @@
+{
+  "id": "ones-and-zeroes",
+  "number": 474,
+  "title": "一和零",
+  "englishTitle": "Ones and Zeroes",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1474,
+  "minutes": 30,
+  "description": "每个字符串由0和1组成，每个最多选一次。最多可使用m个0和n个1，返回最多能选多少个字符串。",
+  "story": "背包同时限制两种资源：零和一。每张卡片需要占用各自数量的资源。",
+  "intuition": "这是二维容量的0/1背包；更新时两个容量都逆序，避免同一字符串被重复选择。",
+  "invariant": "处理前k个字符串后，dp[z][o]是零容量z、一容量o内最多选取的字符串数。",
+  "walkthrough": [
+    {
+      "title": "统计成本",
+      "text": "数出当前串里0和1的数量。"
+    },
+    {
+      "title": "倒序遍历两种容量",
+      "text": "确保转移来源没有使用当前串。"
+    },
+    {
+      "title": "比较选与不选",
+      "text": "dp[z-zero][o-one]+1与原状态取大。"
+    }
+  ],
+  "hints": [
+    "数出当前串里0和1的数量。",
+    "这是二维容量的0/1背包；更新时两个容量都逆序，避免同一字符串被重复选择。"
+  ],
+  "pitfalls": [
+    "正序更新容量会重复使用同一字符串。",
+    "只限制总长度无法分别保证0和1的预算。"
+  ],
+  "complexity": {
+    "time": "O(L+数量·m·n)",
+    "space": "O(mn)",
+    "explanation": "L为字符总量，统计后每件物品更新二维容量。"
+  },
+  "constraints": [
+    "字符串只含0/1且非空，数量≤200",
+    "0≤m,n≤100"
+  ],
+  "functionName": "onesAndZeroes",
+  "parameters": [
+    {
+      "name": "strs",
+      "goType": "[]string"
+    },
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func onesAndZeroes(strs []string, m int, n int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func onesAndZeroes(strs []string, m int, n int) int {\n\ttrace(\"开始：数出当前串里0和1的数量。\", map[string]any{\"array\": strs})\n\tanswer := solve(strs, m, n)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(strs []string, m, n int) int {\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tfor _, s := range strs {\n\t\tz := strings.Count(s, \"0\")\n\t\to := len(s) - z\n\t\tfor a := m; a >= z; a-- {\n\t\t\tfor b := n; b >= o; b-- {\n\t\t\t\tdp[a][b] = max(dp[a][b], dp[a-z][b-o]+1)\n\t\t\t}\n\t\t}\n\t\ttrace(\"两个预算都倒序更新，当前卡片最多使用一次\", map[string]any{\"matrix\": dp, \"variables\": map[string]any{\"当前卡片\": s, \"需要零\": z, \"需要一\": o}})\n\t}\n\treturn dp[m][n]\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "strs": [
+      "10",
+      "0001",
+      "111001",
+      "1",
+      "0"
+    ],
+    "m": 5,
+    "n": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "strs": [
+          "10",
+          "0001",
+          "111001",
+          "1",
+          "0"
+        ],
+        "m": 5,
+        "n": 3
+      },
+      "expected": 4,
+      "name": "双容量选择"
+    },
+    {
+      "input": {
+        "strs": [
+          "10",
+          "0",
+          "1"
+        ],
+        "m": 1,
+        "n": 1
+      },
+      "expected": 2,
+      "name": "选择两个单字符"
+    },
+    {
+      "input": {
+        "strs": [],
+        "m": 3,
+        "n": 3
+      },
+      "expected": 0,
+      "name": "没有物品"
+    },
+    {
+      "input": {
+        "strs": [
+          "00",
+          "11"
+        ],
+        "m": 1,
+        "n": 1
+      },
+      "expected": 0,
+      "name": "都超容量"
+    },
+    {
+      "input": {
+        "strs": [
+          "0",
+          "0",
+          "1"
+        ],
+        "m": 2,
+        "n": 1
+      },
+      "expected": 3,
+      "name": "全部能装"
+    }
+  ],
+  "quiz": {
+    "question": "理解「一和零」时，哪条性质支撑这套解法？",
+    "options": [
+      "处理前k个字符串后，dp[z][o]是零容量z、一容量o内最多选取的字符串数。",
+      "正序更新容量会重复使用同一字符串。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件"
+    ],
+    "answer": 0,
+    "explanation": "这是二维容量的0/1背包；更新时两个容量都逆序，避免同一字符串被重复选择。 处理前k个字符串后，dp[z][o]是零容量z、一容量o内最多选取的字符串数。"
+  }
+}

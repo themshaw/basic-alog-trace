@@ -1,0 +1,191 @@
+{
+  "id": "check-if-matrix-is-x-matrix",
+  "number": 2319,
+  "title": "判断矩阵是否是一个 X 矩阵",
+  "englishTitle": "Check if Matrix Is X-Matrix",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12319,
+  "description": "判断非空方阵两条对角线上的元素是否全部非零，其他元素是否全为零。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,0,2],[0,3,0],[4,0,5]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "比较坐标应有的状态和元素实际状态。",
+  "invariant": "主对角线行列号相同，副对角线两者之和为 n−1。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,0,2],[0,3,0],[4,0,5]]。比较坐标应有的状态和元素实际状态。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "主对角线行列号相同，副对角线两者之和为 n−1。第 5 步结束时，diag = false，i = 1，j = 0。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[1,0],[2,3]] 时，答案为 false。奇数阶中心同时位于两条线，只需一次检查。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "比较坐标应有的状态和元素实际状态。"
+  ],
+  "pitfalls": [
+    "奇数阶中心同时位于两条线，只需一次检查。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "比较坐标应有的状态和元素实际状态。按这一路径，时间为 O(n²)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfMatrixIsXMatrix(grid [][]int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfMatrixIsXMatrix(grid [][]int) bool {\n\ttrace(\"开始：比较坐标应有的状态和元素实际状态。\", map[string]any{\"matrix\": grid})\n\tanswer := func() bool {\n\t\tn := len(grid)\n\t\tfor i := range grid {\n\t\t\trow := grid[i]\n\t\t\tfor j, x := range row {\n\t\t\t\tdiag := i == j || i+j == n-1\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，diag = %v\", i, j, diag), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"diag\": diag}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t\tif diag != (x != 0) {\n\t\t\t\t\treturn false\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：主对角线行列号相同，副对角线两者之和为 n−1。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfMatrixIsXMatrix",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        4,
+        0,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            4,
+            0,
+            5
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            3
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 j 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "主对角线行列号相同，副对角线两者之和为 n−1。前一步 j = 0，这一步 diag = true，i = 1，j = 1。"
+  }
+}

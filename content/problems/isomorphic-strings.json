@@ -1,0 +1,116 @@
+{
+  "id": "isomorphic-strings",
+  "number": 205,
+  "title": "同构字符串",
+  "englishTitle": "Isomorphic Strings",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 1205,
+  "minutes": 18,
+  "description": "判断能否把 s 的每种字符一致替换成 t 中一种字符，使两串相同。不同字符不能映射到同一个字符，长度不同返回false。",
+  "story": "给每个学生换一个代号：同一人始终同一代号，不同人不能共用代号。",
+  "intuition": "维护两个方向的映射，既保证一致，也保证一对一。",
+  "invariant": "已扫描字符对在两个映射中互为对应。",
+  "walkthrough": [
+    {
+      "title": "核对长度",
+      "text": "长度不等无法逐位替换。"
+    },
+    {
+      "title": "检查双向关系",
+      "text": "任一方向与已有映射冲突就失败。"
+    },
+    {
+      "title": "登记新关系",
+      "text": "未冲突时保存两种方向。"
+    }
+  ],
+  "pitfalls": [
+    "只检查s到t会把ab到aa误判为真。"
+  ],
+  "hints": [
+    "长度不等无法逐位替换。",
+    "维护两个方向的映射，既保证一致，也保证一对一。"
+  ],
+  "quiz": {
+    "question": "为什么需要反向映射？",
+    "options": [
+      "为了排序字符串",
+      "为了支持不同长度",
+      "防止两个不同源字符映射到同一个目标字符"
+    ],
+    "answer": 2,
+    "explanation": "防止两个不同源字符映射到同一个目标字符。已扫描字符对在两个映射中互为对应。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "ASCII字符种类最多256，双向表大小有固定上限。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。",
+    "t为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "isomorphicStrings",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func isomorphicStrings(s string, t string) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func isomorphicStrings(s string, t string) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() bool {\n\t\tif len(s) != len(t) {\n\t\t\ttrace(\"长度不一致无法一一对应\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t\ta, b := map[byte]byte{}, map[byte]byte{}\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\tx, y := s[i], t[i]\n\t\t\tif v, ok := a[x]; ok && v != y {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tif v, ok := b[y]; ok && v != x {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\ta[x] = y\n\t\t\tb[y] = x\n\n\t\t\ttrace(\"登记无冲突的双向字符映射\", map[string]any{\"array\": strings.Split(s, \"\"), \"active\": []int{i}, \"variables\": map[string]any{\"source\": string(x), \"target\": string(y), \"pairs\": len(a)}})\n\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "egg",
+    "t": "add"
+  },
+  "tests": [
+    {
+      "name": "重复一致",
+      "input": {
+        "s": "egg",
+        "t": "add"
+      },
+      "expected": true
+    },
+    {
+      "name": "同源冲突",
+      "input": {
+        "s": "foo",
+        "t": "bar"
+      },
+      "expected": false
+    },
+    {
+      "name": "多个映射",
+      "input": {
+        "s": "paper",
+        "t": "title"
+      },
+      "expected": true
+    },
+    {
+      "name": "反向冲突",
+      "input": {
+        "s": "ab",
+        "t": "aa"
+      },
+      "expected": false
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": "",
+        "t": ""
+      },
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "max-sum-of-a-pair-with-equal-sum-of-digits",
+  "number": 2342,
+  "title": "数位和相等数对的最大和",
+  "englishTitle": "Max Sum of a Pair With Equal Sum of Digits",
+  "topic": "array",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12342,
+  "description": "正整数数组中选两个不同下标，要求数位和相同，求最大的元素和。没有则返回 -1。U 为最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [18,43,36,13,7] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "用数位和分桶，每个桶只留此前最大值。",
+  "invariant": "新数作为数对右端点时，桶中最大值就是最佳左端点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [18,43,36,13,7]。用数位和分桶，每个桶只留此前最大值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "新数作为数对右端点时，桶中最大值就是最佳左端点。第 3 步结束时，ans = -1，i = 1，s = 7。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 54。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [10,12,19,14] 时，答案为 -1。先比较再更新，防止把同一个位置加两次。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "用数位和分桶，每个桶只留此前最大值。"
+  ],
+  "pitfalls": [
+    "先比较再更新，防止把同一个位置加两次。"
+  ],
+  "complexity": {
+    "time": "O(n log U)",
+    "space": "O(n)",
+    "explanation": "用数位和分桶，每个桶只留此前最大值。按这一路径，时间为 O(n log U)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func maxSumOfAPairWithEqualSumOfDigits(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maxSumOfAPairWithEqualSumOfDigits(nums []int) int {\n\ttrace(\"开始：用数位和分桶，每个桶只留此前最大值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tseen := map[int]int{}\n\t\tans := -1\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\ts := 0\n\t\t\tfor y := x; y > 0; y /= 10 {\n\t\t\t\ts += y % 10\n\t\t\t}\n\t\t\tif seen[s] > 0 {\n\t\t\t\tans = max(ans, seen[s]+x)\n\t\t\t}\n\t\t\tseen[s] = max(x, seen[s])\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，s = %v，答案 = %v\", i, s, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"s\": s, \"ans\": ans}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：新数作为数对右端点时，桶中最大值就是最佳左端点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maxSumOfAPairWithEqualSumOfDigits",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      18,
+      43,
+      36,
+      13,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          18,
+          43,
+          36,
+          13,
+          7
+        ]
+      },
+      "expected": 54,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          10,
+          12,
+          19,
+          14
+        ]
+      },
+      "expected": -1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          10,
+          100
+        ]
+      },
+      "expected": 110,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          8,
+          8
+        ]
+      },
+      "expected": 16,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": -1,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 ans 的值是多少？",
+    "options": [
+      "55",
+      "54",
+      "-1"
+    ],
+    "answer": 1,
+    "explanation": "新数作为数对右端点时，桶中最大值就是最佳左端点。前一步 ans = -1，这一步 i = 2，s = 9，ans = 54。"
+  }
+}

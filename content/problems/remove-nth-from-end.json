@@ -1,0 +1,140 @@
+{
+  "id": "remove-nth-from-end",
+  "number": 19,
+  "title": "删除链表的倒数第 N 个结点",
+  "englishTitle": "Remove Nth Node From End of List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 96,
+  "minutes": 25,
+  "description": "删除链表倒数第 n 个节点并返回头。n=1表示删除尾节点。",
+  "constraints": [
+    "链表非空无环；1<=n<=链表长度",
+    "head 的元素/节点数不超过 1000"
+  ],
+  "story": "让前面的人先走 n 步，之后两人保持间距；前人到尾时，后人就在待删节点前面。",
+  "intuition": "需要找到的是待删节点的前驱。哨兵加快慢指针固定间隔，让删除头也能统一。",
+  "invariant": "fast 与 slow 之间始终相距 n 个节点；fast 到尾时 slow 在待删节点之前。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 哨兵起步",
+      "text": "两指针都指向dummy。"
+    },
+    {
+      "title": "第2步 · 拉开间距",
+      "text": "fast先走n步；随后在fast.Next存在时一起走。"
+    },
+    {
+      "title": "第3步 · 绕过目标",
+      "text": "slow.Next=slow.Next.Next，返回dummy.Next。"
+    }
+  ],
+  "hints": [
+    "两指针都指向dummy。",
+    "需要找到的是待删节点的前驱。哨兵加快慢指针固定间隔，让删除头也能统一。"
+  ],
+  "pitfalls": [
+    "要停在前驱，不能把slow停在目标本身。",
+    "n等于长度会删除头，需要哨兵。"
+  ],
+  "quiz": {
+    "question": "为什么 fast 停在尾节点而不是尾后时删除 slow.Next？",
+    "options": [
+      "此时 slow 一定是头",
+      "尾节点值用于匹配目标",
+      "此时 slow 正好是目标前驱"
+    ],
+    "answer": 2,
+    "explanation": "初始n步间距加上哨兵，使末尾位置对应倒数第n项的前驱。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "指针总移动次数线性，使用常数辅助节点。"
+  },
+  "functionName": "removeNthFromEnd",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func removeNthFromEnd(head *ListNode, n int) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func removeNthFromEnd(head *ListNode, n int) *ListNode {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(head)})\n\tdummy := &ListNode{Next: head}\n\tslow, fast := dummy, dummy\n\tfastIndex := -1\n\tslowIndex := -1\n\tfor i := 0; i < n; i++ {\n\t\tfast = fast.Next\n\t\tfastIndex++\n\t\ttrace(\"快指针先拉开n步间隔\", map[string]any{\"array\": listValues(dummy.Next), \"pointers\": map[string]int{\"slow\": slowIndex, \"fast\": fastIndex}, \"variables\": map[string]any{\"gap\": i + 1}})\n\t}\n\tfor fast.Next != nil {\n\t\tslow = slow.Next\n\t\tfast = fast.Next\n\t\tslowIndex++\n\t\tfastIndex++\n\t\ttrace(\"保持间隔同步推进\", map[string]any{\"array\": listValues(dummy.Next), \"pointers\": map[string]int{\"slow\": slowIndex, \"fast\": fastIndex}, \"variables\": map[string]any{\"gap\": n}})\n\t}\n\tslow.Next = slow.Next.Next\n\ttrace(\"慢指针绕过待删除的后继\", map[string]any{\"array\": listValues(dummy.Next)})\n\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(dummy.Next), \"result\": listValues(dummy.Next)})\n\treturn dummy.Next\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "n": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n": 2
+      },
+      "expected": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "name": "倒数第二"
+    },
+    {
+      "input": {
+        "head": [
+          1
+        ],
+        "n": 1
+      },
+      "expected": [],
+      "name": "删除唯一节点"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ],
+        "n": 3
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "删除头"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ],
+        "n": 1
+      },
+      "expected": [
+        1
+      ],
+      "name": "删除尾"
+    }
+  ]
+}

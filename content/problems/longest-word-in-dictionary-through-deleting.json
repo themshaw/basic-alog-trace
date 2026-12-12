@@ -1,0 +1,142 @@
+{
+  "id": "longest-word-in-dictionary-through-deleting",
+  "number": 524,
+  "title": "通过删除字母匹配到字典里最长单词",
+  "englishTitle": "Longest Word in Dictionary through Deleting",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10524,
+  "description": "给小写串 s 和 m 个词组成的词典，从 s 删字符得到词典中的最长单词。等长取字典序最小者，无匹配返回空串。n 为串长，L 是词典总长。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abpcplea\"，dictionary = [\"ale\",\"apple\",\"monkey\",\"plea\"] 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "对每个词从左到右扫描原串，遇到当前需要的字母就消费它。",
+  "invariant": "总用尽可能早的位置匹配当前字母，能给余下字母留下最多空间。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abpcplea\"，dictionary = [\"ale\",\"apple\",\"monkey\",\"plea\"]。对每个词从左到右扫描原串，遇到当前需要的字母就消费它。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "总用尽可能早的位置匹配当前字母，能给余下字母留下最多空间。第 3 步结束时，best = \"apple\"，j = 5，w = \"apple\"。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 \"apple\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"abpcplea\"，dictionary = [\"b\",\"a\",\"c\"] 时，答案为 \"a\"。词典本身未排序，相同长度下要显式比较字典序。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "对每个词从左到右扫描原串，遇到当前需要的字母就消费它。"
+  ],
+  "pitfalls": [
+    "词典本身未排序，相同长度下要显式比较字典序。"
+  ],
+  "complexity": {
+    "time": "O(mn+L)",
+    "space": "O(1)",
+    "explanation": "对每个词从左到右扫描原串，遇到当前需要的字母就消费它。按这一路径，时间为 O(mn+L)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findLongestWord(s string, dictionary []string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func findLongestWord(s string, dictionary []string) string {\n\ttrace(\"开始：对每个词从左到右扫描原串，遇到当前需要的字母就消费它。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tbest := \"\"\n\t\tfor _, w := range dictionary {\n\t\t\tj := 0\n\t\t\tfor i := 0; i < len(s) && j < len(w); i++ {\n\t\t\t\tif w[j] == s[i] {\n\t\t\t\t\tj++\n\t\t\t\t}\n\t\t\t}\n\t\t\tif j == len(w) && (j > len(best) || j == len(best) && w < best) {\n\t\t\t\tbest = w\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"w = %v，下标 j = %v，当前最优 = %v\", w, j, best), map[string]any{\"variables\": map[string]any{\"w\": w, \"j\": j, \"best\": best}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：总用尽可能早的位置匹配当前字母，能给余下字母留下最多空间。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findLongestWord",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "dictionary",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abpcplea",
+    "dictionary": [
+      "ale",
+      "apple",
+      "monkey",
+      "plea"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abpcplea",
+        "dictionary": [
+          "ale",
+          "apple",
+          "monkey",
+          "plea"
+        ]
+      },
+      "expected": "apple",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "abpcplea",
+        "dictionary": [
+          "b",
+          "a",
+          "c"
+        ]
+      },
+      "expected": "a",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "ab",
+        "dictionary": [
+          "ba"
+        ]
+      },
+      "expected": "",
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "s": "aaa",
+        "dictionary": [
+          "aa",
+          "aaa"
+        ]
+      },
+      "expected": "aaa",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "dictionary": [
+          "ac",
+          "ab"
+        ]
+      },
+      "expected": "ab",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 j 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "总用尽可能早的位置匹配当前字母，能给余下字母留下最多空间。前一步 j = 5，这一步 best = \"apple\"，w = \"monkey\"，j = 0。"
+  }
+}

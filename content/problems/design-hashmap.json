@@ -1,0 +1,211 @@
+{
+  "id": "design-hashmap",
+  "number": 706,
+  "title": "设计哈希映射",
+  "englishTitle": "Design HashMap",
+  "topic": "design",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10706,
+  "description": "不用内置哈希表。按等长 ops、keys、values 从空映射开始，put 设置键值，remove 删除，get 查值。键和值介于零与一百万，非 put 的值忽略。仅返回 get 结果，缺失为 −1。q 为操作数，U 为键空间大小。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 ops = [\"put\",\"get\",\"put\",\"get\"]，keys = [1,1,1,1]，values = [2,0,7,0] 开始。逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+  "intuition": "用整数表直接定位每个键，把真实值加一再存入，以零代表缺失。",
+  "invariant": "表中非零数减一后还原真实值，读取零减一恰好得到缺失标记。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "ops = [\"put\",\"get\",\"put\",\"get\"]，keys = [1,1,1,1]，values = [2,0,7,0]。用整数表直接定位每个键，把真实值加一再存入，以零代表缺失。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "表中非零数减一后还原真实值，读取零减一恰好得到缺失标记。第 3 步结束时，a[k]-1 = 2，i = 1，k = 1，op = \"get\"。先推算 a[k]-1，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [2,7]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "ops = [\"get\"]，keys = [9]，values = [0] 时，答案为 [-1]。零本身是合法值，不能直接把未初始化表项当作真实值。"
+    }
+  ],
+  "hints": [
+    "逐次记下操作前后的状态，找出每次需要一起更新的记录。",
+    "用整数表直接定位每个键，把真实值加一再存入，以零代表缺失。"
+  ],
+  "pitfalls": [
+    "零本身是合法值，不能直接把未初始化表项当作真实值。"
+  ],
+  "complexity": {
+    "time": "O(q+U)",
+    "space": "O(U)",
+    "explanation": "用整数表直接定位每个键，把真实值加一再存入，以零代表缺失。按这一路径，时间为 O(q+U)，辅助空间为 O(U)。"
+  },
+  "starterCode": "func runHashMap(ops []string, keys []int, values []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func runHashMap(ops []string, keys []int, values []int) []int {\n\ttrace(\"开始：用整数表直接定位每个键，把真实值加一再存入，以零代表缺失。\", map[string]any{\"array\": ops})\n\tanswer := func() []int {\n\t\ta := make([]int, 1000001)\n\t\tout := []int{}\n\t\tfor i := range ops {\n\t\t\top := ops[i]\n\t\t\tk := keys[i]\n\t\t\tswitch op {\n\t\t\tcase \"put\":\n\t\t\t\ta[k] = values[i] + 1\n\t\t\tcase \"get\":\n\t\t\t\tout = append(out, a[k]-1)\n\t\t\tcase \"remove\":\n\t\t\t\ta[k] = 0\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，op = %v，k = %v\", i, op, k), map[string]any{\"variables\": map[string]any{\"i\": i, \"op\": op, \"k\": k, \"a[k]-1\": a[k] - 1}, \"array\": ops, \"active\": []int{i}})\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：表中非零数减一后还原真实值，读取零减一恰好得到缺失标记。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "runHashMap",
+  "parameters": [
+    {
+      "name": "ops",
+      "goType": "[]string"
+    },
+    {
+      "name": "keys",
+      "goType": "[]int"
+    },
+    {
+      "name": "values",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "ops": [
+      "put",
+      "get",
+      "put",
+      "get"
+    ],
+    "keys": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "values": [
+      2,
+      0,
+      7,
+      0
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "ops": [
+          "put",
+          "get",
+          "put",
+          "get"
+        ],
+        "keys": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "values": [
+          2,
+          0,
+          7,
+          0
+        ]
+      },
+      "expected": [
+        2,
+        7
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "ops": [
+          "get"
+        ],
+        "keys": [
+          9
+        ],
+        "values": [
+          0
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "ops": [
+          "put",
+          "get"
+        ],
+        "keys": [
+          0,
+          0
+        ],
+        "values": [
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "ops": [
+          "put",
+          "remove",
+          "get"
+        ],
+        "keys": [
+          2,
+          2,
+          2
+        ],
+        "values": [
+          3,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "ops": [
+          "put",
+          "get",
+          "get"
+        ],
+        "keys": [
+          1000000,
+          1,
+          1000000
+        ],
+        "values": [
+          4,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        -1,
+        4
+      ],
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 a[k]-1 的值是多少？",
+    "options": [
+      "2",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "表中非零数减一后还原真实值，读取零减一恰好得到缺失标记。前一步 a[k]-1 = 2，这一步 i = 2，k = 1，op = \"put\"，a[k]-1 = 7。"
+  }
+}

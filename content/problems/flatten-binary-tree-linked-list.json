@@ -1,0 +1,154 @@
+{
+  "id": "flatten-binary-tree-linked-list",
+  "number": 114,
+  "title": "二叉树展开为链表",
+  "englishTitle": "Flatten Binary Tree to Linked List",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 614,
+  "minutes": 40,
+  "description": "原地把树展开成沿Right连接的链，所有Left为nil，顺序等于原树前序遍历。返回原根。",
+  "constraints": [
+    "原地把树展开成沿Right连接的链，所有Left为nil，顺序等于原树前序遍历。返回原根。",
+    "输入结构规模≤1000，动画建议≤15；整数结果在Go int范围内。"
+  ],
+  "story": "把文件夹的子目录整体展开到主目录后面，再接回原来的兄弟目录。",
+  "intuition": "当前左子树必须排在当前右子树前；把原右子树挂到左子树最右节点，再整体搬到右侧。",
+  "invariant": "已处理节点的Left为空，其Right链前缀符合前序顺序。",
+  "walkthrough": [
+    {
+      "title": "寻找接点",
+      "text": "有左子树时找到左子树的最右节点。"
+    },
+    {
+      "title": "保住右支",
+      "text": "将原右子树接在该节点Right上。"
+    },
+    {
+      "title": "搬移左支",
+      "text": "左子树变为当前Right，Left置空，继续沿Right。"
+    }
+  ],
+  "hints": [
+    "有左子树时找到左子树的最右节点。",
+    "将原右子树接在该节点Right上。"
+  ],
+  "pitfalls": [
+    "先覆盖Right会丢失原右子树。",
+    "展开顺序是前序，不是中序。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "重连后的每条边只被常数次经过，不使用递归栈。"
+  },
+  "functionName": "exercise114",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "starterCode": "func exercise114(root *TreeNode) *TreeNode {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise114(root *TreeNode) *TreeNode {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": treeView(answer)})\n\treturn answer\n}\nfunc solve(root *TreeNode) *TreeNode {\n\tfor cur := root; cur != nil; cur = cur.Right {\n\t\tif cur.Left != nil {\n\t\t\ttail := cur.Left\n\t\t\tfor tail.Right != nil {\n\t\t\t\ttail = tail.Right\n\t\t\t}\n\t\t\ttail.Right = cur.Right\n\t\t\tcur.Right = cur.Left\n\t\t\tcur.Left = nil\n\t\t}\n\t\ttrace(\"当前左支已插入前序右链\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"current\": cur.Val}})\n\t}\n\treturn root\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      5,
+      3,
+      4,
+      null,
+      6
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          5,
+          3,
+          4,
+          null,
+          6
+        ]
+      },
+      "expected": [
+        1,
+        null,
+        2,
+        null,
+        3,
+        null,
+        4,
+        null,
+        5,
+        null,
+        6
+      ],
+      "name": "前序展开"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        null,
+        2
+      ],
+      "name": "左子树"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        null,
+        2
+      ],
+      "name": "已经右链"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "已处理节点的Left为空，其Right链前缀符合前序顺序。",
+      "先覆盖Right会丢失原右子树。",
+      "忽略输入结构，从头重复扫描所有已处理元素"
+    ],
+    "answer": 0,
+    "explanation": "当前左子树必须排在当前右子树前；把原右子树挂到左子树最右节点，再整体搬到右侧。 已处理节点的Left为空，其Right链前缀符合前序顺序。"
+  }
+}

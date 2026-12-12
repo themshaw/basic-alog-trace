@@ -1,0 +1,154 @@
+{
+  "id": "add-two-numbers",
+  "number": 2,
+  "title": "两数相加",
+  "englishTitle": "Add Two Numbers",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "order": 98,
+  "minutes": 25,
+  "description": "两条非空链表分别按低位到高位存放两个非负整数的十进制数字，返回同样倒序存放的和。",
+  "constraints": [
+    "每个节点值在0..9；除数字0外，最高位非0",
+    "输入非空且无环，节点数可不同",
+    "l1 的元素/节点数不超过 1000；l2 的元素/节点数不超过 1000"
+  ],
+  "story": "像竖式加法一样从个位向高位处理，链表的头刚好就是个位。",
+  "intuition": "每位相加再加进位，个位用sum%10，送往高位的进位用sum/10。",
+  "invariant": "结果已构造的低位完全正确；carry 是传入下一位的进位。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 读取当前位",
+      "text": "某条链已经结束就按0处理。"
+    },
+    {
+      "title": "第2步 · 拆开和",
+      "text": "创建值为sum%10的新节点，carry=sum/10。"
+    },
+    {
+      "title": "第3步 · 直到进位消失",
+      "text": "两链都空但carry仍在时还要生成一位。"
+    }
+  ],
+  "hints": [
+    "某条链已经结束就按0处理。",
+    "每位相加再加进位，个位用sum%10，送往高位的进位用sum/10。"
+  ],
+  "pitfalls": [
+    "不能把整条链先转int，长数字会溢出。",
+    "循环必须考虑最后剩余的进位。"
+  ],
+  "quiz": {
+    "question": "9+9 的本位与进位分别是什么？",
+    "options": [
+      "本位1，进位8",
+      "本位8，进位1",
+      "本位18，进位0"
+    ],
+    "answer": 1,
+    "explanation": "18=1×10+8，链表本位只能存0到9。"
+  },
+  "complexity": {
+    "time": "O(max(m,n))",
+    "space": "O(max(m,n))",
+    "explanation": "按位处理一次，为结果创建新节点；辅助进位为常数。"
+  },
+  "functionName": "addTwoNumbers",
+  "parameters": [
+    {
+      "name": "l1",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "l2",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func addTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func addTwoNumbers(l1 *ListNode, l2 *ListNode) *ListNode {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(l1)})\n\tdummy := &ListNode{}\n\ttail := dummy\n\tcarry := 0\n\tfor l1 != nil || l2 != nil || carry != 0 {\n\t\tsum := carry\n\t\tif l1 != nil {\n\t\t\tsum += l1.Val\n\t\t\tl1 = l1.Next\n\t\t}\n\t\tif l2 != nil {\n\t\t\tsum += l2.Val\n\t\t\tl2 = l2.Next\n\t\t}\n\t\ttail.Next = &ListNode{Val: sum % 10}\n\t\ttail = tail.Next\n\t\tcarry = sum / 10\n\t\ttrace(\"写入当前低位，把进位传到下一位\", map[string]any{\"array\": listValues(dummy.Next), \"variables\": map[string]any{\"sum\": sum, \"digit\": sum % 10, \"carry\": carry, \"remainingLeft\": listValues(l1), \"remainingRight\": listValues(l2)}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(dummy.Next), \"result\": listValues(dummy.Next)})\n\treturn dummy.Next\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "l1": [
+      2,
+      4,
+      3
+    ],
+    "l2": [
+      5,
+      6,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "l1": [
+          2,
+          4,
+          3
+        ],
+        "l2": [
+          5,
+          6,
+          4
+        ]
+      },
+      "expected": [
+        7,
+        0,
+        8
+      ],
+      "name": "342加465"
+    },
+    {
+      "input": {
+        "l1": [
+          0
+        ],
+        "l2": [
+          0
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "双零"
+    },
+    {
+      "input": {
+        "l1": [
+          9,
+          9
+        ],
+        "l2": [
+          1
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "name": "连续进位"
+    },
+    {
+      "input": {
+        "l1": [
+          1
+        ],
+        "l2": [
+          9,
+          9
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "name": "长度不同"
+    }
+  ]
+}

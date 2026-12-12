@@ -1,0 +1,110 @@
+{
+  "id": "number-of-wonderful-substrings",
+  "number": 1915,
+  "title": "最美子字符串的数目",
+  "englishTitle": "Number of Wonderful Substrings",
+  "topic": "bit",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11915,
+  "description": "只含 a 到 j 的字符串，统计最多一种字母出现奇数次的非空连续子串数量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word = \"aba\" 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "用十位整数保存各字母前缀次数的奇偶性。",
+  "invariant": "两端掩码相同或仅差一位时，中间的子串符合要求。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word = \"aba\"。用十位整数保存各字母前缀次数的奇偶性。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "两端掩码相同或仅差一位时，中间的子串符合要求。第 2 步结束时，ans = 1，i = 0，mask = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word = \"aabb\" 时，答案为 9。空前缀掩码 0 一开始就有一次，当前位置要在查询后登记。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "用十位整数保存各字母前缀次数的奇偶性。"
+  ],
+  "pitfalls": [
+    "空前缀掩码 0 一开始就有一次，当前位置要在查询后登记。"
+  ],
+  "complexity": {
+    "time": "O(10n)",
+    "space": "O(1024)",
+    "explanation": "用十位整数保存各字母前缀次数的奇偶性。按这一路径，时间为 O(10n)，辅助空间为 O(1024)。"
+  },
+  "starterCode": "func numberOfWonderfulSubstrings(word string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfWonderfulSubstrings(word string) int {\n\ttrace(\"开始：用十位整数保存各字母前缀次数的奇偶性。\", map[string]any{\"array\": strings.Split(word, \"\")})\n\tanswer := func() int {\n\t\tfreq := [1024]int{1}\n\t\tmask, ans := 0, 0\n\t\tfor i := 0; i < len(word); i++ {\n\t\t\tc := rune(word[i])\n\t\t\tmask ^= 1 << (c - 97)\n\t\t\tans += freq[mask]\n\t\t\tfor j := 0; j < 10; j++ {\n\t\t\t\tans += freq[mask^(1<<j)]\n\t\t\t}\n\t\t\tfreq[mask]++\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，位掩码 = %v，答案 = %v\", i, mask, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"mask\": mask, \"ans\": ans}, \"array\": strings.Split(word, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：两端掩码相同或仅差一位时，中间的子串符合要求。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfWonderfulSubstrings",
+  "parameters": [
+    {
+      "name": "word",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word": "aba"
+  },
+  "tests": [
+    {
+      "input": {
+        "word": "aba"
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word": "aabb"
+      },
+      "expected": 9,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word": "he"
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "word": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "word": "aaaa"
+      },
+      "expected": 10,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "两端掩码相同或仅差一位时，中间的子串符合要求。前一步 ans = 1，这一步 i = 1，mask = 3，ans = 2。"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "plus-one",
+  "number": 66,
+  "title": "加一",
+  "englishTitle": "Plus One",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 31,
+  "minutes": 15,
+  "description": "数组从高位到低位存放一个非负整数的十进制数字，返回该整数加一后的数字数组。",
+  "constraints": [
+    "digits 非空，各项在0..9；除单个0外无前导零",
+    "digits 的元素/节点数不超过 1000"
+  ],
+  "story": "里程表转动最后一位，9 变成 0 并推动左边一位。",
+  "intuition": "加一从最低位开始；一旦某位不是 9，进位就结束，左边不需要改变。",
+  "invariant": "已处理的低位已经正确；若继续向左说明仍携带一个进位。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 从右往左",
+      "text": "检查最低尚未处理位。"
+    },
+    {
+      "title": "第2步 · 结束或进位",
+      "text": "小于9则加一返回，等于9则清零继续。"
+    },
+    {
+      "title": "第3步 · 增加位数",
+      "text": "所有位都进位时，在前面加一个1。"
+    }
+  ],
+  "hints": [
+    "检查最低尚未处理位。",
+    "加一从最低位开始；一旦某位不是 9，进位就结束，左边不需要改变。"
+  ],
+  "pitfalls": [
+    "从左往右处理会把高位变化方向弄反。",
+    "全9输入会增加一位，需要额外处理。"
+  ],
+  "quiz": {
+    "question": "999 加一为什么需要新位置？",
+    "options": [
+      "原三位全变0，最高位还有进位1",
+      "因为每次加一都增加长度",
+      "因为0不能出现在结果里"
+    ],
+    "answer": 0,
+    "explanation": "逐位进位越过原最高位，结果成为1000。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) 或 O(n)",
+    "explanation": "通常原地修改；全9时为新增最高位分配结果。"
+  },
+  "functionName": "plusOne",
+  "parameters": [
+    {
+      "name": "digits",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func plusOne(digits []int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func plusOne(digits []int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": digits})\n\tfor i := len(digits) - 1; i >= 0; i-- {\n\t\tif digits[i] < 9 {\n\t\t\tdigits[i]++\n\t\t\ttrace(\"当前位接住进位，左侧无需再改\", map[string]any{\"array\": digits, \"active\": []int{i}})\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": digits})\n\t\t\treturn digits\n\t\t}\n\t\tdigits[i] = 0\n\t\ttrace(\"9变0，进位继续向左\", map[string]any{\"array\": digits, \"active\": []int{i}, \"variables\": map[string]any{\"carry\": 1}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": append([]int{1}, digits...)})\n\treturn append([]int{1}, digits...)\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "digits": [
+      1,
+      2,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "digits": [
+          1,
+          2,
+          9
+        ]
+      },
+      "expected": [
+        1,
+        3,
+        0
+      ],
+      "name": "局部进位"
+    },
+    {
+      "input": {
+        "digits": [
+          9,
+          9
+        ]
+      },
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "name": "全进位"
+    },
+    {
+      "input": {
+        "digits": [
+          0
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "零"
+    },
+    {
+      "input": {
+        "digits": [
+          4,
+          2
+        ]
+      },
+      "expected": [
+        4,
+        3
+      ],
+      "name": "无需进位"
+    }
+  ]
+}

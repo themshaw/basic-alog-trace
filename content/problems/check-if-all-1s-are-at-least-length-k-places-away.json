@@ -1,0 +1,150 @@
+{
+  "id": "check-if-all-1s-are-at-least-length-k-places-away",
+  "number": 1437,
+  "title": "是否所有 1 都至少相隔 k 个元素",
+  "englishTitle": "Check If All 1's Are at Least Length K Places Away",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11437,
+  "description": "二值数组中是否任意两个 1 之间都至少隔着 k 个元素？k 非负。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,0,0,1,0,0,1]，k = 2 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "只记住最后一个 1 的下标，遇到新的 1 就检查中间长度。",
+  "invariant": "对于当前 1，之前最近的那个 1 是间距最小的候选，检查它就足够了。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,0,0,1,0,0,1]，k = 2。只记住最后一个 1 的下标，遇到新的 1 就检查中间长度。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "对于当前 1，之前最近的那个 1 是间距最小的候选，检查它就足够了。第 2 步结束时，i = 0，ok = true，prev = -1。先推算 prev，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,0,0,1,0,1]，k = 2 时，答案为 false。间隔的元素个数等于下标差减一，零个或一个 1 均合法。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "只记住最后一个 1 的下标，遇到新的 1 就检查中间长度。"
+  ],
+  "pitfalls": [
+    "间隔的元素个数等于下标差减一，零个或一个 1 均合法。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只记住最后一个 1 的下标，遇到新的 1 就检查中间长度。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func checkIfAll1sAreAtLeastLengthKPlacesAway(nums []int, k int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func checkIfAll1sAreAtLeastLengthKPlacesAway(nums []int, k int) bool {\n\ttrace(\"开始：只记住最后一个 1 的下标，遇到新的 1 就检查中间长度。\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\tprev := -1\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif x == 0 {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tok := prev < 0 || i-prev-1 >= k\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，前一项 = %v，条件成立 = %v\", i, prev, ok), map[string]any{\"variables\": map[string]any{\"i\": i, \"prev\": prev, \"ok\": ok}, \"array\": nums, \"active\": []int{i}})\n\t\t\tif !ok {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tprev = i\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：对于当前 1，之前最近的那个 1 是间距最小的候选，检查它就足够了。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "checkIfAll1sAreAtLeastLengthKPlacesAway",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "k": 2
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "k": 2
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ],
+        "k": 0
+      },
+      "expected": true,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ],
+        "k": 2
+      },
+      "expected": true,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": true,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 prev 的值是多少？",
+    "options": [
+      "0",
+      "-1",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "对于当前 1，之前最近的那个 1 是间距最小的候选，检查它就足够了。前一步 prev = -1，这一步 i = 3，ok = true，prev = 0。"
+  }
+}

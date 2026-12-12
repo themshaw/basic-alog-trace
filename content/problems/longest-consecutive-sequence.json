@@ -1,0 +1,139 @@
+{
+  "id": "longest-consecutive-sequence",
+  "number": 128,
+  "title": "最长连续序列",
+  "englishTitle": "Longest Consecutive Sequence",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1128,
+  "minutes": 30,
+  "description": "返回数组中可组成的最长连续整数序列长度，不要求在原数组中连续出现。重复元素不增加长度，要求平均线性时间。",
+  "story": "把散落的门牌放进集合，只从没有前一号邻居的街头开始往后走。",
+  "intuition": "只有x-1不存在时才从x展开，避免从连续段内部反复遍历。",
+  "invariant": "每个连续段只有最小值能触发展开，因此每个不同值只被扫描常数次。",
+  "walkthrough": [
+    {
+      "title": "建立集合",
+      "text": "去掉重复值并支持快速查询。"
+    },
+    {
+      "title": "识别段首",
+      "text": "没有前驱x-1才开始扩展。"
+    },
+    {
+      "title": "向后连续计数",
+      "text": "找到首个缺失值，更新最长长度。"
+    }
+  ],
+  "pitfalls": [
+    "如果从每个数都展开，长连续段会导致平方复杂度。"
+  ],
+  "hints": [
+    "去掉重复值并支持快速查询。",
+    "只有x-1不存在时才从x展开，避免从连续段内部反复遍历。"
+  ],
+  "quiz": {
+    "question": "为什么只从没有前驱的数开始？",
+    "options": [
+      "集合只能查询最小值",
+      "每个连续段只遍历一次",
+      "段首一定出现在数组第一个位置"
+    ],
+    "answer": 1,
+    "explanation": "每个连续段只遍历一次。每个连续段只有最小值能触发展开，因此每个不同值只被扫描常数次。"
+  },
+  "complexity": {
+    "time": "平均O(n)",
+    "space": "O(n)",
+    "explanation": "集合查询平均常数，每个连续段只从唯一段首展开。"
+  },
+  "constraints": [
+    "nums长度0到10000，元素绝对值不超过1000000。"
+  ],
+  "functionName": "longestConsecutiveSequence",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func longestConsecutiveSequence(nums []int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func longestConsecutiveSequence(nums []int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tset := map[int]bool{}\n\t\tfor _, v := range nums {\n\t\t\tset[v] = true\n\t\t}\n\t\tbest := 0\n\t\tstarts := map[int]bool{}\n\t\tfor _, x := range nums {\n\t\t\tif starts[x] || set[x-1] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tstarts[x] = true\n\t\t\tlength := 0\n\t\t\tfor set[x+length] {\n\t\t\t\tlength++\n\t\t\t}\n\t\t\tbest = max(best, length)\n\n\t\t\ttrace(\"从没有前驱的段首扩展完整连续段\", map[string]any{\"array\": nums, \"variables\": map[string]any{\"start\": x, \"length\": length, \"best\": best}})\n\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "name": "散乱连续段",
+      "input": {
+        "nums": [
+          100,
+          4,
+          200,
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": 4
+    },
+    {
+      "name": "含重复",
+      "input": {
+        "nums": [
+          0,
+          3,
+          7,
+          2,
+          5,
+          8,
+          4,
+          6,
+          0,
+          1
+        ]
+      },
+      "expected": 9
+    },
+    {
+      "name": "空数组",
+      "input": {
+        "nums": []
+      },
+      "expected": 0
+    },
+    {
+      "name": "全重复",
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 1
+    },
+    {
+      "name": "负数连续",
+      "input": {
+        "nums": [
+          -2,
+          -1,
+          0,
+          5
+        ]
+      },
+      "expected": 3
+    }
+  ]
+}

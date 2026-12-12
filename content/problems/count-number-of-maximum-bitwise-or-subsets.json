@@ -1,0 +1,130 @@
+{
+  "id": "count-number-of-maximum-bitwise-or-subsets",
+  "number": 2044,
+  "title": "统计按位或能得到最大值的子集数目",
+  "englishTitle": "Count Number of Maximum Bitwise-OR Subsets",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12044,
+  "description": "至多 16 个正整数，统计按位或达到全局最大值的非空子集数，按下标区分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,1] 开始。做完一次尝试后，要撤销什么才能尝试另一种选择？",
+  "intuition": "先求所有数按位或，再递归枚举每项选与不选。",
+  "invariant": "加入元素只能把位设为 1，全集的按位或一定是最大值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,1]。先求所有数按位或，再递归枚举每项选与不选。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "加入元素只能把位设为 1，全集的按位或一定是最大值。第 2 步结束时，pos = 1，skip = 0，take = 0，v = 0。先推算 take，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,2,2] 时，答案为 7。遇到相同数值时不能去重，每个位置有独立的选择。"
+    }
+  ],
+  "hints": [
+    "做完一次尝试后，要撤销什么才能尝试另一种选择？",
+    "先求所有数按位或，再递归枚举每项选与不选。"
+  ],
+  "pitfalls": [
+    "遇到相同数值时不能去重，每个位置有独立的选择。"
+  ],
+  "complexity": {
+    "time": "O(2^n)",
+    "space": "O(n)",
+    "explanation": "先求所有数按位或，再递归枚举每项选与不选。按这一路径，时间为 O(2^n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func countNumberOfMaximumBitwiseOrSubsets(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNumberOfMaximumBitwiseOrSubsets(nums []int) int {\n\ttrace(\"开始：先求所有数按位或，再递归枚举每项选与不选。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\ttarget := 0\n\t\tfor _, x := range nums {\n\t\t\ttarget |= x\n\t\t}\n\t\tvar visit func(int, int) int\n\t\tvisit = func(pos, v int) int {\n\t\t\tif pos == len(nums) {\n\t\t\t\tif v == target {\n\t\t\t\t\treturn 1\n\t\t\t\t}\n\t\t\t\treturn 0\n\t\t\t}\n\t\t\tskip := visit(pos+1, v)\n\t\t\ttake := visit(pos+1, v|nums[pos])\n\t\t\ttrace(fmt.Sprintf(\"pos = %v，当前值 = %v，skip = %v\", pos, v, skip), map[string]any{\"variables\": map[string]any{\"pos\": pos, \"v\": v, \"skip\": skip, \"take\": take}, \"array\": nums})\n\t\t\treturn skip + take\n\t\t}\n\t\treturn visit(0, 0)\n\t}()\n\ttrace(\"完成：加入元素只能把位设为 1，全集的按位或一定是最大值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNumberOfMaximumBitwiseOrSubsets",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 7,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          1,
+          5
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          4
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 take 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "加入元素只能把位设为 1，全集的按位或一定是最大值。前一步 take = 0，这一步 pos = 1，skip = 1，v = 3，take = 1。"
+  }
+}

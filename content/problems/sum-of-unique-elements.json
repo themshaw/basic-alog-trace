@@ -1,0 +1,133 @@
+{
+  "id": "sum-of-unique-elements",
+  "number": 1748,
+  "title": "唯一元素的和",
+  "englishTitle": "Sum of Unique Elements",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11748,
+  "description": "求数组里恰好出现一次的元素之和。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,3,2] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先计数，再只纳入频次为一的值。",
+  "invariant": "重复值即使出现三次也没有贡献。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,3,2]。先计数，再只纳入频次为一的值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "重复值即使出现三次也没有贡献。第 3 步结束时，freq[x] = 2，i = 1，sum = 1，x = 2。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,1] 时，答案为 0。不能直接对去重后的集合求和。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先计数，再只纳入频次为一的值。"
+  ],
+  "pitfalls": [
+    "不能直接对去重后的集合求和。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先计数，再只纳入频次为一的值。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func sumOfUniqueElements(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func sumOfUniqueElements(nums []int) int {\n\ttrace(\"开始：先计数，再只纳入频次为一的值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tfreq := map[int]int{}\n\t\tfor _, x := range nums {\n\t\t\tfreq[x]++\n\t\t}\n\t\tsum := 0\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tif freq[x] == 1 {\n\t\t\t\tsum += x\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，freq[x] = %v\", i, x, freq[x]), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"freq[x]\": freq[x], \"sum\": sum}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn sum\n\t}()\n\ttrace(\"完成：重复值即使出现三次也没有贡献。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "sumOfUniqueElements",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          8
+        ]
+      },
+      "expected": 8,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sum 的值是多少？",
+    "options": [
+      "5",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "重复值即使出现三次也没有贡献。前一步 sum = 1，这一步 freq[x] = 1，i = 2，x = 3，sum = 4。"
+  }
+}

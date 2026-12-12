@@ -1,0 +1,119 @@
+{
+  "id": "house-robber",
+  "number": 198,
+  "title": "打家劫舍",
+  "englishTitle": "House Robber",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 3,
+  "minutes": 35,
+  "description": "一排房屋各存有非负金额。不能选择相邻两间，求最多能取得的总金额。允许一间都不选。\n\n题号参考：https://leetcode.com/problems/house-robber/",
+  "constraints": [
+    "0 ≤ nums.length ≤ 1000；每间金额 0..10000。"
+  ],
+  "story": "沿街安排取款计划。走到一间房时只考虑两种决定：跳过，沿用前面的最好计划；选择，就必须放弃紧邻前一间。",
+  "intuition": "dp[i] 表示前 i 间房的最大金额，dp[0]=0；第一间有 dp[1]=nums[0]。 第 i 间不选得到 dp[i-1]；选得到 dp[i-2]+nums[i-1]，取较大值。 按 i 递增填表，空数组返回 0；最终 dp[n] 覆盖全街。",
+  "invariant": "dp[i] 始终是只使用前 i 间房、满足不相邻限制的最优金额。",
+  "walkthrough": [
+    {
+      "title": "定义前缀最优值",
+      "text": "dp[i] 表示前 i 间房的最大金额，dp[0]=0；第一间有 dp[1]=nums[0]。"
+    },
+    {
+      "title": "比较选或不选",
+      "text": "第 i 间不选得到 dp[i-1]；选得到 dp[i-2]+nums[i-1]，取较大值。"
+    },
+    {
+      "title": "从短前缀扩展",
+      "text": "按 i 递增填表，空数组返回 0；最终 dp[n] 覆盖全街。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示前 i 间房的最大金额，dp[0]=0；第一间有 dp[1]=nums[0]。",
+    "第 i 间不选得到 dp[i-1]；选得到 dp[i-2]+nums[i-1]，取较大值。",
+    "dp[i] 始终是只使用前 i 间房、满足不相邻限制的最优金额。"
+  ],
+  "pitfalls": [
+    "选当前房时不能加 dp[i-1]，那里可能已经选了相邻房。",
+    "最大单间金额不一定等于最优总金额。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每间房比较两个状态；整张表用于观察，可压缩为两个变量。"
+  },
+  "functionName": "houseRobber",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func houseRobber(nums []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func houseRobber(nums []int) int {\n\ttrace(\"开始：dp[i] 表示前 i 间房的最大金额，dp[0]=0；第一间有 dp[1]=nums[0]。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) int {\n\tdp := make([]int, len(nums)+1)\n\tfor i := 1; i <= len(nums); i++ {\n\t\tskip := dp[i-1]\n\t\ttake := nums[i-1]\n\t\tif i >= 2 {\n\t\t\ttake += dp[i-2]\n\t\t}\n\t\tdp[i] = skip\n\t\tif take > skip {\n\t\t\tdp[i] = take\n\t\t}\n\t\ttrace(\"比较不选本间与选本间并跳过相邻房\", map[string]any{\"array\": dp, \"active\": []int{i}, \"variables\": map[string]any{\"skip\": skip, \"take\": take}})\n\t}\n\treturn dp[len(nums)]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      2,
+      7,
+      9,
+      3,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          7,
+          9,
+          3,
+          1
+        ]
+      },
+      "expected": 12,
+      "name": "选择隔开的房屋"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "没有房屋"
+    },
+    {
+      "input": {
+        "nums": [
+          8
+        ]
+      },
+      "expected": 8,
+      "name": "只有一间"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": 4,
+      "name": "不能只挑局部较大值"
+    }
+  ],
+  "quiz": {
+    "question": "已知前两间最优 5、前三间最优 6，第四间有 8，新的最优是多少？",
+    "options": [
+      "13",
+      "14",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "选第四间要接前两间的最优 5，得 13；不选则是 6。"
+  }
+}

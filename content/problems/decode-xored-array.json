@@ -1,0 +1,156 @@
+{
+  "id": "decode-xored-array",
+  "number": 1720,
+  "title": "解码异或后的数组",
+  "englishTitle": "Decode XORed Array",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11720,
+  "description": "encoded 存储原数组每两个相邻值的异或结果，已知首项 first，恢复整个数组。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 encoded = [1,2,3]，first = 1 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "从已知首项向后逐个解出邻居。",
+  "invariant": "相同数字异或两次会抵消，故已知一端即可反推另一端。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "encoded = [1,2,3]，first = 1。从已知首项向后逐个解出邻居。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "相同数字异或两次会抵消，故已知一端即可反推另一端。第 2 步结束时，ans[i+1] = 0，i = 0，x = 1。先推算 ans[i+1]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [1,0,2,1]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "encoded = [0]，first = 5 时，答案为 [5,5]。原数组比编码多一个元素。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "从已知首项向后逐个解出邻居。"
+  ],
+  "pitfalls": [
+    "原数组比编码多一个元素。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从已知首项向后逐个解出邻居。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func decodeXoredArray(encoded []int, first int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func decodeXoredArray(encoded []int, first int) []int {\n\ttrace(\"开始：从已知首项向后逐个解出邻居。\", map[string]any{\"array\": encoded})\n\tanswer := func() []int {\n\t\tans := make([]int, len(encoded)+1)\n\t\tans[0] = first\n\t\tfor i := range encoded {\n\t\t\tx := encoded[i]\n\t\t\tans[i+1] = ans[i] ^ x\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，ans[i+1] = %v\", i, x, ans[i+1]), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"ans[i+1]\": ans[i+1]}, \"array\": encoded, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：相同数字异或两次会抵消，故已知一端即可反推另一端。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "decodeXoredArray",
+  "parameters": [
+    {
+      "name": "encoded",
+      "goType": "[]int"
+    },
+    {
+      "name": "first",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "encoded": [
+      1,
+      2,
+      3
+    ],
+    "first": 1
+  },
+  "tests": [
+    {
+      "input": {
+        "encoded": [
+          1,
+          2,
+          3
+        ],
+        "first": 1
+      },
+      "expected": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "encoded": [
+          0
+        ],
+        "first": 5
+      },
+      "expected": [
+        5,
+        5
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "encoded": [
+          2
+        ],
+        "first": 3
+      },
+      "expected": [
+        3,
+        1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "encoded": [
+          1,
+          1
+        ],
+        "first": 0
+      },
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "encoded": [
+          7,
+          4
+        ],
+        "first": 2
+      },
+      "expected": [
+        2,
+        5,
+        1
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans[i+1] 的值是多少？",
+    "options": [
+      "0",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "相同数字异或两次会抵消，故已知一端即可反推另一端。前一步 ans[i+1] = 0，这一步 i = 1，x = 2，ans[i+1] = 2。"
+  }
+}

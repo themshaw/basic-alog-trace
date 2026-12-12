@@ -1,0 +1,110 @@
+{
+  "id": "minimum-penalty-for-a-shop",
+  "number": 2483,
+  "title": "商店的最少代价",
+  "englishTitle": "Minimum Penalty for a Shop",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12483,
+  "description": "每小时 Y 表示有顾客，N 表示无人。开门无人或关门有人各罚一分。返回罚分最小的最早关门时间，允许从不开或全天开。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 customers = \"YYNY\" 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "从零点关闭开始，逐个小时延后，计算相对罚分。",
+  "invariant": "每多开一小时，Y 会减少一分，N 会增加一分。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "customers = \"YYNY\"。从零点关闭开始，逐个小时延后，计算相对罚分。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每多开一小时，Y 会减少一分，N 会增加一分。第 2 步结束时，ans = 1，delta = -1，i = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 2。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "customers = \"NN\" 时，答案为 0。并列时保留原来较早的时刻。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "从零点关闭开始，逐个小时延后，计算相对罚分。"
+  ],
+  "pitfalls": [
+    "并列时保留原来较早的时刻。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从零点关闭开始，逐个小时延后，计算相对罚分。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumPenaltyForAShop(customers string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumPenaltyForAShop(customers string) int {\n\ttrace(\"开始：从零点关闭开始，逐个小时延后，计算相对罚分。\", map[string]any{\"array\": strings.Split(customers, \"\")})\n\tanswer := func() int {\n\t\tdelta, best, ans := 0, 0, 0\n\t\tfor i := range customers {\n\t\t\tif customers[i] == 89 {\n\t\t\t\tdelta--\n\t\t\t} else {\n\t\t\t\tdelta++\n\t\t\t}\n\t\t\tif delta < best {\n\t\t\t\tbest = delta\n\t\t\t\tans = i + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，delta = %v，答案 = %v\", i, delta, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"delta\": delta, \"ans\": ans}, \"array\": strings.Split(customers, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每多开一小时，Y 会减少一分，N 会增加一分。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumPenaltyForAShop",
+  "parameters": [
+    {
+      "name": "customers",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "customers": "YYNY"
+  },
+  "tests": [
+    {
+      "input": {
+        "customers": "YYNY"
+      },
+      "expected": 2,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "customers": "NN"
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "customers": "YYY"
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "customers": "NY"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "customers": "YNY"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "每多开一小时，Y 会减少一分，N 会增加一分。前一步 ans = 1，这一步 delta = -2，i = 1，ans = 2。"
+  }
+}

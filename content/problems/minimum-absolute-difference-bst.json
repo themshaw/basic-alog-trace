@@ -1,0 +1,136 @@
+{
+  "id": "minimum-absolute-difference-bst",
+  "number": 530,
+  "title": "二叉搜索树的最小绝对差",
+  "englishTitle": "Minimum Absolute Difference in BST",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 1030,
+  "minutes": 25,
+  "description": "BST至少有两个互异节点，求任意两个值绝对差的最小值。",
+  "constraints": [
+    "严格BST，至少两个节点；值范围-100000至100000。"
+  ],
+  "story": "排好队的数里，距离最近的一对必然相邻，不必比较每两个人。",
+  "intuition": "中序产生有序序列，最小差只需和前一个值比较。",
+  "invariant": "best是已访问中序前缀内所有相邻差的最小值。",
+  "walkthrough": [
+    {
+      "title": "有序访问",
+      "text": "中序遍历得到递增顺序。"
+    },
+    {
+      "title": "保留前值",
+      "text": "跳过首节点差值计算。"
+    },
+    {
+      "title": "更新最小",
+      "text": "当前值减前值，与best取较小。"
+    }
+  ],
+  "hints": [
+    "中序遍历得到递增顺序。",
+    "跳过首节点差值计算。"
+  ],
+  "pitfalls": [
+    "不能仅比较父子，最近值可能跨子树。",
+    "初始化前值为0却不区分首节点会错。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "每节点一次，栈随树高。"
+  },
+  "functionName": "exercise530",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise530(root *TreeNode) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise530(root *TreeNode) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode) int {\n\tprev := 0\n\tseen := false\n\tbest := int(^uint(0) >> 1)\n\tvar dfs func(*TreeNode)\n\tdfs = func(n *TreeNode) {\n\t\tif n == nil {\n\t\t\treturn\n\t\t}\n\t\tdfs(n.Left)\n\t\tif seen {\n\t\t\tbest = min(best, n.Val-prev)\n\t\t}\n\t\tprev = n.Val\n\t\tseen = true\n\t\ttrace(\"只需比较中序相邻值\", map[string]any{\"array\": treeView(root), \"variables\": map[string]any{\"current\": prev, \"best\": best}})\n\t\tdfs(n.Right)\n\t}\n\tdfs(root)\n\treturn best\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      4,
+      2,
+      6,
+      1,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          4,
+          2,
+          6,
+          1,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "邻近值"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "两个"
+    },
+    {
+      "input": {
+        "root": [
+          10,
+          5,
+          20
+        ]
+      },
+      "expected": 5,
+      "name": "左侧近"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          null,
+          100
+        ]
+      },
+      "expected": 100,
+      "name": "大间隔"
+    },
+    {
+      "input": {
+        "root": [
+          5,
+          1,
+          9,
+          null,
+          4
+        ]
+      },
+      "expected": 1,
+      "name": "跨子树边界"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "best是已访问中序前缀内所有相邻差的最小值。",
+      "不能仅比较父子，最近值可能跨子树。"
+    ],
+    "answer": 1,
+    "explanation": "中序产生有序序列，最小差只需和前一个值比较。 best是已访问中序前缀内所有相邻差的最小值。"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "longest-palindromic-substring",
+  "number": 5,
+  "title": "最长回文子串",
+  "englishTitle": "Longest Palindromic Substring",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1005,
+  "minutes": 30,
+  "description": "返回 s 中最长的连续回文子串。回文从两端读相同；允许返回任意一个最长答案，空串返回空串。",
+  "story": "把镜子放在一排字母中间，向左右看能配对多远。",
+  "intuition": "每个回文都有一个字符中心或两个字符之间的中心，枚举中心再向外扩。",
+  "invariant": "扩张区间内部始终是回文，遇到第一对不同字符即可停止。",
+  "walkthrough": [
+    {
+      "title": "枚举中心",
+      "text": "同时尝试奇数和偶数长度的中心。"
+    },
+    {
+      "title": "向外配对",
+      "text": "左右字符相等就扩张，记录更长区间。"
+    },
+    {
+      "title": "截取答案",
+      "text": "用起点和长度返回原串片段。"
+    }
+  ],
+  "pitfalls": [
+    "只尝试单字符中心会漏掉 abba。",
+    "返回的是连续子串，不是可以跳过字符的子序列。"
+  ],
+  "hints": [
+    "同时尝试奇数和偶数长度的中心。",
+    "每个回文都有一个字符中心或两个字符之间的中心，枚举中心再向外扩。"
+  ],
+  "quiz": {
+    "question": "为什么每个位置要扩张两次？",
+    "options": [
+      "因为每个字符必须使用两次",
+      "回文可能有一个中心字符，也可能以字符间隙为中心",
+      "为了避免下标越界"
+    ],
+    "answer": 1,
+    "explanation": "回文可能有一个中心字符，也可能以字符间隙为中心。扩张区间内部始终是回文，遇到第一对不同字符即可停止。"
+  },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "共有2n个中心，每个中心最多扩张n步，只记录边界。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "longestPalindromicSubstring",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func longestPalindromicSubstring(s string) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func longestPalindromicSubstring(s string) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tstart, best := 0, 0\n\t\texpand := func(l, r int) {\n\t\t\tfor l >= 0 && r < len(s) && s[l] == s[r] {\n\t\t\t\tl--\n\t\t\t\tr++\n\t\t\t}\n\t\t\tlength := r - l - 1\n\t\t\tif length > best {\n\t\t\t\tstart, best = l+1, length\n\t\t\t}\n\n\t\t\ttrace(\"中心向外配对，保留目前最长回文\", map[string]any{\"array\": strings.Split(s, \"\"), \"pointers\": map[string]int{\"left\": l + 1, \"right\": r - 1}, \"variables\": map[string]any{\"best\": best, \"start\": start}})\n\n\t\t}\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\texpand(i, i)\n\t\t\texpand(i, i+1)\n\t\t}\n\t\treturn s[start : start+best]\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "babad"
+  },
+  "tests": [
+    {
+      "name": "奇数中心与并列答案",
+      "input": {
+        "s": "babad"
+      },
+      "expected": "bab"
+    },
+    {
+      "name": "偶数中心",
+      "input": {
+        "s": "cbbd"
+      },
+      "expected": "bb"
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": ""
+      },
+      "expected": ""
+    },
+    {
+      "name": "单字符",
+      "input": {
+        "s": "a"
+      },
+      "expected": "a"
+    },
+    {
+      "name": "全相同",
+      "input": {
+        "s": "aaaa"
+      },
+      "expected": "aaaa"
+    },
+    {
+      "name": "多个长度一答案",
+      "input": {
+        "s": "abc"
+      },
+      "expected": "a"
+    }
+  ]
+}

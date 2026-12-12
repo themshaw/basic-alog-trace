@@ -1,0 +1,208 @@
+{
+  "id": "reconstruct-itinerary",
+  "number": 332,
+  "title": "重新安排行程",
+  "englishTitle": "Reconstruct Itinerary",
+  "topic": "graph",
+  "difficulty": "hard",
+  "order": 1332,
+  "minutes": 40,
+  "description": "从JFK出发，恰好使用每张有向机票一次。输入保证存在完整行程，返回字典序最小的机场序列；重复机票视为不同票。",
+  "story": "先一路走到无路可走，再把这段放在最终行程尾部；有分支的机场会在回溯时把小环拼回主路线。",
+  "intuition": "这是有向欧拉路径。按字典序消费边，后序加入机场再整体反转，可避开过早走进终点的陷阱。",
+  "invariant": "每张机票只从邻接表弹出一次；节点在没有剩余出边时进入逆序答案。",
+  "walkthrough": [
+    {
+      "title": "邻接表倒序排序",
+      "text": "从尾部弹出即得到最小目标机场。"
+    },
+    {
+      "title": "递归用尽出边",
+      "text": "重复票也分别消费。"
+    },
+    {
+      "title": "后序拼接并反转",
+      "text": "无出边后记录机场，最后反转整个序列。"
+    }
+  ],
+  "hints": [
+    "从尾部弹出即得到最小目标机场。",
+    "这是有向欧拉路径。按字典序消费边，后序加入机场再整体反转，可避开过早走进终点的陷阱。"
+  ],
+  "pitfalls": [
+    "每次走字典序最小边并立即输出，可能提前卡在终点。",
+    "把机票存成集合会丢失重复边。"
+  ],
+  "complexity": {
+    "time": "O(E log E)",
+    "space": "O(E)",
+    "explanation": "排序邻接表，随后每张机票只处理一次。"
+  },
+  "constraints": [
+    "机票数≤300，机场名为非空ASCII大写串",
+    "保证所有机票可从JFK组成一条使用每票一次的完整行程"
+  ],
+  "functionName": "reconstructItinerary",
+  "parameters": [
+    {
+      "name": "tickets",
+      "goType": "[][]string"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "starterCode": "func reconstructItinerary(tickets [][]string) []string {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func reconstructItinerary(tickets [][]string) []string {\n\ttrace(\"开始：从尾部弹出即得到最小目标机场。\", map[string]any{\"matrix\": tickets})\n\tanswer := solve(tickets)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(tickets [][]string) []string {\n\tg := map[string][]string{}\n\tfor _, e := range tickets {\n\t\tg[e[0]] = append(g[e[0]], e[1])\n\t}\n\tfor v := range g {\n\t\tsort.Sort(sort.Reverse(sort.StringSlice(g[v])))\n\t}\n\treverse := []string{}\n\tvar visit func(string)\n\tvisit = func(v string) {\n\t\tfor len(g[v]) > 0 {\n\t\t\tlast := len(g[v]) - 1\n\t\t\tto := g[v][last]\n\t\t\tg[v] = g[v][:last]\n\t\t\ttrace(\"消费一张机票；等后续路径走完再拼接当前机场\", map[string]any{\"variables\": map[string]any{\"从\": v, \"到\": to}, \"path\": reverse})\n\t\t\tvisit(to)\n\t\t}\n\t\treverse = append(reverse, v)\n\t}\n\tvisit(\"JFK\")\n\tfor l, r := 0, len(reverse)-1; l < r; l, r = l+1, r-1 {\n\t\treverse[l], reverse[r] = reverse[r], reverse[l]\n\t}\n\treturn reverse\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "tickets": [
+      [
+        "MUC",
+        "LHR"
+      ],
+      [
+        "JFK",
+        "MUC"
+      ],
+      [
+        "SFO",
+        "SJC"
+      ],
+      [
+        "LHR",
+        "SFO"
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "tickets": [
+          [
+            "MUC",
+            "LHR"
+          ],
+          [
+            "JFK",
+            "MUC"
+          ],
+          [
+            "SFO",
+            "SJC"
+          ],
+          [
+            "LHR",
+            "SFO"
+          ]
+        ]
+      },
+      "expected": [
+        "JFK",
+        "MUC",
+        "LHR",
+        "SFO",
+        "SJC"
+      ],
+      "name": "单一路径"
+    },
+    {
+      "input": {
+        "tickets": [
+          [
+            "JFK",
+            "KUL"
+          ],
+          [
+            "JFK",
+            "NRT"
+          ],
+          [
+            "NRT",
+            "JFK"
+          ]
+        ]
+      },
+      "expected": [
+        "JFK",
+        "NRT",
+        "JFK",
+        "KUL"
+      ],
+      "name": "不能贪心走入死路"
+    },
+    {
+      "input": {
+        "tickets": []
+      },
+      "expected": [
+        "JFK"
+      ],
+      "name": "没有航班"
+    },
+    {
+      "input": {
+        "tickets": [
+          [
+            "JFK",
+            "A"
+          ],
+          [
+            "A",
+            "JFK"
+          ],
+          [
+            "JFK",
+            "A"
+          ]
+        ]
+      },
+      "expected": [
+        "JFK",
+        "A",
+        "JFK",
+        "A"
+      ],
+      "name": "重复票都要用"
+    },
+    {
+      "input": {
+        "tickets": [
+          [
+            "JFK",
+            "B"
+          ],
+          [
+            "JFK",
+            "A"
+          ],
+          [
+            "A",
+            "JFK"
+          ],
+          [
+            "B",
+            "JFK"
+          ]
+        ]
+      },
+      "expected": [
+        "JFK",
+        "A",
+        "JFK",
+        "B",
+        "JFK"
+      ],
+      "name": "字典序最小"
+    }
+  ],
+  "quiz": {
+    "question": "理解「重新安排行程」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "每张机票只从邻接表弹出一次；节点在没有剩余出边时进入逆序答案。",
+      "每次走字典序最小边并立即输出，可能提前卡在终点。"
+    ],
+    "answer": 1,
+    "explanation": "这是有向欧拉路径。按字典序消费边，后序加入机场再整体反转，可避开过早走进终点的陷阱。 每张机票只从邻接表弹出一次；节点在没有剩余出边时进入逆序答案。"
+  }
+}

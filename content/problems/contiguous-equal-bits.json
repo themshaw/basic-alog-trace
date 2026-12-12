@@ -1,0 +1,120 @@
+{
+  "id": "contiguous-equal-bits",
+  "number": 525,
+  "title": "连续数组：零和一等量",
+  "englishTitle": "Contiguous Array",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "order": 66,
+  "minutes": 25,
+  "description": "在只含0和1的数组中，找0与1个数相等的最长连续子数组，返回长度。",
+  "constraints": [
+    "nums 只含0与1，可为空",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "把0看成欠一票、1看成得一票，两段累计净票相同，之间就刚好平衡。",
+  "intuition": "把0映射成-1后，目标变成最长和为0的区间；相同前缀和之间的差就是零。",
+  "invariant": "first 保存每个平衡值第一次出现的位置，用最早起点拉长后续区间。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 设置空前缀",
+      "text": "平衡值0在下标-1出现。"
+    },
+    {
+      "title": "第2步 · 更新平衡",
+      "text": "1加一，0减一。"
+    },
+    {
+      "title": "第3步 · 寻找最长",
+      "text": "再次出现同一平衡值就计算距离，否则保存首次位置。"
+    }
+  ],
+  "hints": [
+    "平衡值0在下标-1出现。",
+    "把0映射成-1后，目标变成最长和为0的区间；相同前缀和之间的差就是零。"
+  ],
+  "pitfalls": [
+    "只统计整个数组的0、1数量会漏掉内部最长区间。",
+    "重复平衡值不能覆盖最早位置。"
+  ],
+  "quiz": {
+    "question": "为什么记录第一次出现的平衡值位置？",
+    "options": [
+      "同一终点配最早起点才能得到最长区间",
+      "第一次一定是答案终点",
+      "后来位置对应的和不同"
+    ],
+    "answer": 0,
+    "explanation": "两次平衡值相同都合法，最远的一对长度最大。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "平衡值逐项变化，哈希表存最早下标。"
+  },
+  "functionName": "contiguousEqualBits",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func contiguousEqualBits(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func contiguousEqualBits(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tfirst := map[int]int{0: -1}\n\tbalance, best := 0, 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tif x == 1 {\n\t\t\tbalance++\n\t\t} else {\n\t\t\tbalance--\n\t\t}\n\t\tif j, ok := first[balance]; ok {\n\t\t\tif i-j > best {\n\t\t\t\tbest = i - j\n\t\t\t}\n\t\t} else {\n\t\t\tfirst[balance] = i\n\t\t}\n\t\ttrace(\"相同净票值之间零和一等量\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"balance\": balance, \"earliest\": first[balance], \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "expected": 4,
+      "name": "最长前段"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "无平衡段"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": 4,
+      "name": "整段平衡"
+    }
+  ]
+}

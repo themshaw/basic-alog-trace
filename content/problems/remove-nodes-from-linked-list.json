@@ -1,0 +1,149 @@
+{
+  "id": "remove-nodes-from-linked-list",
+  "number": 2487,
+  "title": "从链表中移除节点",
+  "englishTitle": "Remove Nodes From Linked List",
+  "topic": "linked-list",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12487,
+  "description": "删除单链表中右边存在更大值的节点，返回剩下的链表。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "链表按从头到尾的顺序输入节点值。"
+  ],
+  "story": "从 head = [5,2,13,3,8] 开始。请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+  "intuition": "递归处理后缀，再决定当前节点能不能留下。",
+  "invariant": "已经处理的后缀单调不增，其头部就是右侧最大值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "head = [5,2,13,3,8]。递归处理后缀，再决定当前节点能不能留下。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "已经处理的后缀单调不增，其头部就是右侧最大值。第 3 步结束时，drop = true，p.Val = 3。先推算 p.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 [13,8]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "head = [1,1] 时，答案为 [1,1]。相等节点都保留。"
+    }
+  ],
+  "hints": [
+    "请给每个节点标上编号，即使两个值相同，也要区分它们的位置。",
+    "递归处理后缀，再决定当前节点能不能留下。"
+  ],
+  "pitfalls": [
+    "相等节点都保留。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "递归处理后缀，再决定当前节点能不能留下。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func removeNodesFromLinkedList(head *ListNode) *ListNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func removeNodesFromLinkedList(head *ListNode) *ListNode {\n\ttrace(\"开始：递归处理后缀，再决定当前节点能不能留下。\", map[string]any{\"array\": encodeList(head)})\n\tanswer := func() *ListNode {\n\t\tvar keep func(*ListNode) *ListNode\n\t\tkeep = func(p *ListNode) *ListNode {\n\t\t\tif p == nil {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\tp.Next = keep(p.Next)\n\t\t\tdrop := p.Next != nil && p.Val < p.Next.Val\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，drop = %v\", p.Val, drop), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"drop\": drop}, \"array\": encodeList(head)})\n\t\t\tif drop {\n\t\t\t\treturn p.Next\n\t\t\t}\n\t\t\treturn p\n\t\t}\n\t\treturn keep(head)\n\t}()\n\ttrace(\"完成：已经处理的后缀单调不增，其头部就是右侧最大值。\", map[string]any{\"result\": encodeList(answer), \"array\": encodeList(answer)})\n\treturn answer\n}",
+  "functionName": "removeNodesFromLinkedList",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "head": [
+      5,
+      2,
+      13,
+      3,
+      8
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          5,
+          2,
+          13,
+          3,
+          8
+        ]
+      },
+      "expected": [
+        13,
+        8
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "head": [
+          2
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "head": [
+          3,
+          2,
+          1
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        3
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 p.Val 的值是多少？",
+    "options": [
+      "13",
+      "3",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "已经处理的后缀单调不增，其头部就是右侧最大值。前一步 p.Val = 3，这一步 drop = false，p.Val = 13。"
+  }
+}

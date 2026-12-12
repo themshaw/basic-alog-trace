@@ -1,0 +1,135 @@
+{
+  "id": "minimum-limit-of-balls-in-a-bag",
+  "number": 1760,
+  "title": "袋子里最少数目的球",
+  "englishTitle": "Minimum Limit of Balls in a Bag",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11760,
+  "description": "每袋有正整数个球，一步可把一袋拆成两个非空袋。给定操作次数上限，求最终最大袋容量的最小可能值。M 为原最大容量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [9]，maxOperations = 2 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分容量上限，计算所有袋达到上限所需的最少拆分次数。",
+  "invariant": "每次拆分增加一袋。容量为 cap 时，x 个球至少需要向上取整的 x 除以 cap 袋。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [9]，maxOperations = 2。二分容量上限，计算所有袋达到上限所需的最少拆分次数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "每次拆分增加一袋。容量为 cap 时，x 个球至少需要向上取整的 x 除以 cap 袋。第 2 步结束时，hi = 5，lo = 1，mid = 5，need = 1。先推算 need，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,4,8,2]，maxOperations = 4 时，答案为 2。恰好整除时拆分次数比袋数少一。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分容量上限，计算所有袋达到上限所需的最少拆分次数。"
+  ],
+  "pitfalls": [
+    "恰好整除时拆分次数比袋数少一。"
+  ],
+  "complexity": {
+    "time": "O(n log M)",
+    "space": "O(1)",
+    "explanation": "二分容量上限，计算所有袋达到上限所需的最少拆分次数。按这一路径，时间为 O(n log M)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumLimitOfBallsInABag(nums []int, maxOperations int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumLimitOfBallsInABag(nums []int, maxOperations int) int {\n\ttrace(\"开始：二分容量上限，计算所有袋达到上限所需的最少拆分次数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tlo, hi := 1, 1\n\t\tfor _, x := range nums {\n\t\t\thi = max(hi, x)\n\t\t}\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi) / 2\n\t\t\tneed := 0\n\t\t\tfor _, x := range nums {\n\t\t\t\tneed += (x - 1) / mid\n\t\t\t}\n\t\t\tif need <= maxOperations {\n\t\t\t\thi = mid\n\t\t\t} else {\n\t\t\t\tlo = mid + 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，need = %v，lo = %v\", mid, need, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"need\": need, \"lo\": lo, \"hi\": hi}, \"array\": nums})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：每次拆分增加一袋。容量为 cap 时，x 个球至少需要向上取整的 x 除以 cap 袋。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumLimitOfBallsInABag",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "maxOperations",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      9
+    ],
+    "maxOperations": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          9
+        ],
+        "maxOperations": 2
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          4,
+          8,
+          2
+        ],
+        "maxOperations": 4
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "maxOperations": 9
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          7,
+          17
+        ],
+        "maxOperations": 2
+      },
+      "expected": 7,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          10
+        ],
+        "maxOperations": 1
+      },
+      "expected": 5,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 need 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "每次拆分增加一袋。容量为 cap 时，x 个球至少需要向上取整的 x 除以 cap 袋。前一步 need = 1，这一步 hi = 3，lo = 1，mid = 3，need = 2。"
+  }
+}

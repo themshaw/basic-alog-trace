@@ -1,0 +1,116 @@
+{
+  "id": "wildcard-matching",
+  "number": 44,
+  "title": "通配符匹配",
+  "englishTitle": "Wildcard Matching",
+  "topic": "dp",
+  "difficulty": "hard",
+  "order": 1044,
+  "minutes": 40,
+  "description": "判断模式是否完整匹配字符串。问号匹配一个字符，星号独立匹配任意长度字符串，包含空串。",
+  "story": "把星号想成可伸缩的橡皮段：可以长度为0，也能继续吞下更多字符。",
+  "intuition": "星号与正则题不同，它不依附前一个元素；转移来自跳过星号或让星号继续匹配一个字符。",
+  "invariant": "dp[i][j]表示两个前缀完全匹配，星号转移来自左格或上格。",
+  "walkthrough": [
+    {
+      "title": "空串初始化",
+      "text": "只有连续星号能够匹配空字符串。"
+    },
+    {
+      "title": "普通字符和问号",
+      "text": "匹配一个字符后看左上角。"
+    },
+    {
+      "title": "星号伸缩",
+      "text": "跳过星号或用它匹配当前字符。"
+    }
+  ],
+  "hints": [
+    "只有连续星号能够匹配空字符串。",
+    "星号与正则题不同，它不依附前一个元素；转移来自跳过星号或让星号继续匹配一个字符。"
+  ],
+  "pitfalls": [
+    "把星号理解成重复前一个字符，会套用错误规则。",
+    "问号不能匹配空字符串。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "所有前缀组合只计算一次。"
+  },
+  "constraints": [
+    "s为ASCII，p包含字母、?、*，长度各≤300"
+  ],
+  "functionName": "wildcardMatching",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "p",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func wildcardMatching(s string, p string) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func wildcardMatching(s string, p string) bool {\n\ttrace(\"开始：只有连续星号能够匹配空字符串。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := solve(s, p)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(s, p string) bool {\n\tm, n := len(s), len(p)\n\tdp := make([][]int, m+1)\n\tfor i := range dp {\n\t\tdp[i] = make([]int, n+1)\n\t}\n\tdp[0][0] = 1\n\tfor i := 0; i <= m; i++ {\n\t\tfor j := 1; j <= n; j++ {\n\t\t\tif p[j-1] == '*' {\n\t\t\t\tdp[i][j] = dp[i][j-1]\n\t\t\t\tif i > 0 && dp[i-1][j] == 1 {\n\t\t\t\t\tdp[i][j] = 1\n\t\t\t\t}\n\t\t\t} else if i > 0 && (p[j-1] == '?' || p[j-1] == s[i-1]) {\n\t\t\t\tdp[i][j] = dp[i-1][j-1]\n\t\t\t}\n\t\t\ttrace(\"星号可以空用，也可以继续覆盖当前字符\", map[string]any{\"matrix\": dp, \"cell\": []int{i, j}})\n\t\t}\n\t}\n\treturn dp[m][n] == 1\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": "adceb",
+    "p": "*a*b"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "adceb",
+        "p": "*a*b"
+      },
+      "expected": true,
+      "name": "星号匹配整段"
+    },
+    {
+      "input": {
+        "s": "aa",
+        "p": "a"
+      },
+      "expected": false,
+      "name": "完整匹配"
+    },
+    {
+      "input": {
+        "s": "cb",
+        "p": "?a"
+      },
+      "expected": false,
+      "name": "问号一字符"
+    },
+    {
+      "input": {
+        "s": "",
+        "p": "*"
+      },
+      "expected": true,
+      "name": "空串可被星号匹配"
+    },
+    {
+      "input": {
+        "s": "acdcb",
+        "p": "a*c?b"
+      },
+      "expected": false,
+      "name": "顺序不满足"
+    }
+  ],
+  "quiz": {
+    "question": "理解「通配符匹配」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "dp[i][j]表示两个前缀完全匹配，星号转移来自左格或上格。",
+      "把星号理解成重复前一个字符，会套用错误规则。"
+    ],
+    "answer": 1,
+    "explanation": "星号与正则题不同，它不依附前一个元素；转移来自跳过星号或让星号继续匹配一个字符。 dp[i][j]表示两个前缀完全匹配，星号转移来自左格或上格。"
+  }
+}

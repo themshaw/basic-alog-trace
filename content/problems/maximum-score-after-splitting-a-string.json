@@ -1,0 +1,110 @@
+{
+  "id": "maximum-score-after-splitting-a-string",
+  "number": 1422,
+  "title": "分割字符串的最大得分",
+  "englishTitle": "Maximum Score After Splitting a String",
+  "topic": "prefix-sum",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11422,
+  "description": "长度至少二的二进制串切成左右两个非空部分。得分是左边的 0 数加右边的 1 数，求最大得分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"011101\" 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "从所有 1 都在右侧开始，逐个把字符移到左侧，更新两边合计得分。",
+  "invariant": "跨过一个 0 会多一分，跨过一个 1 会少一分，其余字符贡献不变。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"011101\"。从所有 1 都在右侧开始，逐个把字符移到左侧，更新两边合计得分。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "跨过一个 0 会多一分，跨过一个 1 会少一分，其余字符贡献不变。第 3 步结束时，ans = 5，i = 1，score = 4。先推算 score，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 5。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"00111\" 时，答案为 5。初始位置和最后一位之后都会使一边为空，不能计分。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "从所有 1 都在右侧开始，逐个把字符移到左侧，更新两边合计得分。"
+  ],
+  "pitfalls": [
+    "初始位置和最后一位之后都会使一边为空，不能计分。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "从所有 1 都在右侧开始，逐个把字符移到左侧，更新两边合计得分。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumScoreAfterSplittingAString(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumScoreAfterSplittingAString(s string) int {\n\ttrace(\"开始：从所有 1 都在右侧开始，逐个把字符移到左侧，更新两边合计得分。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tscore := strings.Count(s, \"1\")\n\t\tans := 0\n\t\tfor i := 0; i < len(s)-1; i++ {\n\t\t\tif s[i] == '0' {\n\t\t\t\tscore++\n\t\t\t} else {\n\t\t\t\tscore--\n\t\t\t}\n\t\t\tans = max(ans, score)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，分数 = %v，答案 = %v\", i, score, ans), map[string]any{\"variables\": map[string]any{\"i\": i, \"score\": score, \"ans\": ans}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：跨过一个 0 会多一分，跨过一个 1 会少一分，其余字符贡献不变。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumScoreAfterSplittingAString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "011101"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "011101"
+      },
+      "expected": 5,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "00111"
+      },
+      "expected": 5,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "1111"
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "10"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "s": "00"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 score 的值是多少？",
+    "options": [
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "跨过一个 0 会多一分，跨过一个 1 会少一分，其余字符贡献不变。前一步 score = 4，这一步 ans = 5，i = 2，score = 3。"
+  }
+}

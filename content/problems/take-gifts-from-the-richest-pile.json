@@ -1,0 +1,142 @@
+{
+  "id": "take-gifts-from-the-richest-pile",
+  "number": 2558,
+  "title": "从数量最多的堆取走礼物",
+  "englishTitle": "Take Gifts From the Richest Pile",
+  "topic": "heap",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12558,
+  "description": "每秒选礼物最多的堆，使其只剩原数量平方根向下取整。k 秒后还剩多少？每堆至多十亿，n 和 k 均不超过 1000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 gifts = [25,64,9,4,100]，k = 4 开始。每次选择之前，最需要知道的候选是谁？",
+  "intuition": "每轮扫描找到当前最大值并原地替换，最后累加。",
+  "invariant": "规则强制选择最大堆，数量相同时选任意一个都产生相同的数量集合。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "gifts = [25,64,9,4,100]，k = 4。每轮扫描找到当前最大值并原地替换，最后累加。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "规则强制选择最大堆，数量相同时选任意一个都产生相同的数量集合。第 3 步结束时，gifts[i] = 8，i = 1，step = 1。先推算 step，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 29。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "gifts = [1,1]，k = 2 时，答案为 2。留下的是平方根，取走的是其余部分。"
+    }
+  ],
+  "hints": [
+    "每次选择之前，最需要知道的候选是谁？",
+    "每轮扫描找到当前最大值并原地替换，最后累加。"
+  ],
+  "pitfalls": [
+    "留下的是平方根，取走的是其余部分。"
+  ],
+  "complexity": {
+    "time": "O(nk)",
+    "space": "O(1)",
+    "explanation": "每轮扫描找到当前最大值并原地替换，最后累加。按这一路径，时间为 O(nk)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func takeGiftsFromTheRichestPile(gifts []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func takeGiftsFromTheRichestPile(gifts []int, k int) int {\n\ttrace(\"开始：每轮扫描找到当前最大值并原地替换，最后累加。\", map[string]any{\"array\": gifts})\n\tanswer := func() int {\n\t\tfor step := 0; step < k; step++ {\n\t\t\ti := 0\n\t\t\tfor j := range gifts {\n\t\t\t\tx := gifts[j]\n\t\t\t\tif x > gifts[i] {\n\t\t\t\t\ti = j\n\t\t\t\t}\n\t\t\t}\n\t\t\tgifts[i] = int(math.Sqrt(float64(gifts[i])))\n\t\t\ttrace(fmt.Sprintf(\"步数 = %v，下标 i = %v，gifts[i] = %v\", step, i, gifts[i]), map[string]any{\"variables\": map[string]any{\"step\": step, \"i\": i, \"gifts[i]\": gifts[i]}, \"array\": gifts})\n\t\t}\n\t\ts := 0\n\t\tfor _, x := range gifts {\n\t\t\ts += x\n\t\t}\n\t\treturn s\n\t}()\n\ttrace(\"完成：规则强制选择最大堆，数量相同时选任意一个都产生相同的数量集合。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "takeGiftsFromTheRichestPile",
+  "parameters": [
+    {
+      "name": "gifts",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "gifts": [
+      25,
+      64,
+      9,
+      4,
+      100
+    ],
+    "k": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "gifts": [
+          25,
+          64,
+          9,
+          4,
+          100
+        ],
+        "k": 4
+      },
+      "expected": 29,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "gifts": [
+          1,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "gifts": [
+          8
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "gifts": [
+          4,
+          4
+        ],
+        "k": 1
+      },
+      "expected": 6,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "gifts": [
+          9,
+          1
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 step 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "规则强制选择最大堆，数量相同时选任意一个都产生相同的数量集合。前一步 step = 1，这一步 gifts[i] = 5，i = 0，step = 2。"
+  }
+}

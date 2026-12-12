@@ -1,0 +1,142 @@
+{
+  "id": "time-needed-to-buy-tickets",
+  "number": 2073,
+  "title": "买票需要的时间",
+  "englishTitle": "Time Needed to Buy Tickets",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12073,
+  "description": "每人需要正整数张票，每秒队首买一张，未完成就回队尾。求下标 k 的人买完票时经过几秒。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 tickets = [2,3,2]，k = 2 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "计算每个人在目标完成时最多经历的轮数。",
+  "invariant": "目标及前面的人最多参加目标票数轮，后面的人少一轮。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "tickets = [2,3,2]，k = 2。计算每个人在目标完成时最多经历的轮数。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "目标及前面的人最多参加目标票数轮，后面的人少一轮。第 2 步结束时，i = 0，rounds = 2，time = 2。先推算 time，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "tickets = [5,1,1,1]，k = 0 时，答案为 8。提前离开者只贡献自己的实际票数。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "计算每个人在目标完成时最多经历的轮数。"
+  ],
+  "pitfalls": [
+    "提前离开者只贡献自己的实际票数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "计算每个人在目标完成时最多经历的轮数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func timeNeededToBuyTickets(tickets []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func timeNeededToBuyTickets(tickets []int, k int) int {\n\ttrace(\"开始：计算每个人在目标完成时最多经历的轮数。\", map[string]any{\"array\": tickets})\n\tanswer := func() int {\n\t\ttime := 0\n\t\tfor i := range tickets {\n\t\t\tx := tickets[i]\n\t\t\trounds := tickets[k]\n\t\t\tif i > k {\n\t\t\t\trounds--\n\t\t\t}\n\t\t\ttime += min(x, rounds)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，rounds = %v，time = %v\", i, rounds, time), map[string]any{\"variables\": map[string]any{\"i\": i, \"rounds\": rounds, \"time\": time}, \"array\": tickets, \"active\": []int{i}})\n\t\t}\n\t\treturn time\n\t}()\n\ttrace(\"完成：目标及前面的人最多参加目标票数轮，后面的人少一轮。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "timeNeededToBuyTickets",
+  "parameters": [
+    {
+      "name": "tickets",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "tickets": [
+      2,
+      3,
+      2
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "tickets": [
+          2,
+          3,
+          2
+        ],
+        "k": 2
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "tickets": [
+          5,
+          1,
+          1,
+          1
+        ],
+        "k": 0
+      },
+      "expected": 8,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "tickets": [
+          1
+        ],
+        "k": 0
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "tickets": [
+          1,
+          1,
+          1
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "tickets": [
+          3,
+          3,
+          3
+        ],
+        "k": 1
+      },
+      "expected": 8,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 time 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "目标及前面的人最多参加目标票数轮，后面的人少一轮。前一步 time = 2，这一步 i = 1，rounds = 2，time = 4。"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "maximal-rectangle",
+  "number": 85,
+  "title": "最大矩形",
+  "englishTitle": "Maximal Rectangle",
+  "topic": "stack",
+  "difficulty": "hard",
+  "order": 585,
+  "minutes": 55,
+  "description": "在只含0和1的矩形网格中，返回全1轴对齐矩形的最大面积。",
+  "constraints": [
+    "matrix为矩形，元素仅0或1；可为空。"
+  ],
+  "story": "把每一行当作地面，向上连续的1叠成柱子，再找最大的柱状矩形。",
+  "intuition": "每个全1矩形都有一条底边，枚举底边即可覆盖全部候选。",
+  "invariant": "处理完当前行后，heights[c]等于该列以当前行结尾的连续1数量。",
+  "walkthrough": [
+    {
+      "title": "累积高度",
+      "text": "当前格为1则高度加一，为0则清零。"
+    },
+    {
+      "title": "结算底边",
+      "text": "对这一行高度数组运行单调栈最大矩形。"
+    },
+    {
+      "title": "保留全局最大",
+      "text": "比较所有底边的答案。"
+    }
+  ],
+  "hints": [
+    "当前格为1则高度加一，为0则清零。",
+    "对这一行高度数组运行单调栈最大矩形。"
+  ],
+  "pitfalls": [
+    "遇到0必须将该列清零。",
+    "不同底边的高度不能随意混用。"
+  ],
+  "complexity": {
+    "time": "O(rows×cols)",
+    "space": "O(cols)",
+    "explanation": "每行直方图线性处理，只保存一行高度与栈。"
+  },
+  "functionName": "exercise85",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise85(matrix [][]int) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise85(matrix [][]int) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"matrix\": matrix})\n\tanswer := solve(matrix)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(matrix [][]int) int {\n\tif len(matrix) == 0 {\n\t\treturn 0\n\t}\n\theights := make([]int, len(matrix[0]))\n\tbest := 0\n\tfor r := range matrix {\n\t\tfor c, v := range matrix[r] {\n\t\t\tif v == 1 {\n\t\t\t\theights[c]++\n\t\t\t} else {\n\t\t\t\theights[c] = 0\n\t\t\t}\n\t\t}\n\t\tarea := histogram(heights)\n\t\tif area > best {\n\t\t\tbest = area\n\t\t}\n\t\ttrace(\"以这一行为底边的矩形已结算\", map[string]any{\"matrix\": matrix, \"auxiliary\": heights, \"variables\": map[string]any{\"row\": r, \"best\": best}})\n\t}\n\treturn best\n}\n\nfunc histogram(h []int) int {\n\tstack := []int{}\n\tbest := 0\n\tfor i := 0; i <= len(h); i++ {\n\t\tcur := 0\n\t\tif i < len(h) {\n\t\t\tcur = h[i]\n\t\t}\n\t\tfor len(stack) > 0 && h[stack[len(stack)-1]] > cur {\n\t\t\tj := stack[len(stack)-1]\n\t\t\tstack = stack[:len(stack)-1]\n\t\t\tleft := -1\n\t\t\tif len(stack) > 0 {\n\t\t\t\tleft = stack[len(stack)-1]\n\t\t\t}\n\t\t\tarea := h[j] * (i - left - 1)\n\t\t\tif area > best {\n\t\t\t\tbest = area\n\t\t\t}\n\t\t\ttrace(\"较矮柱出现，确定弹出柱的最大宽度\", map[string]any{\"array\": h, \"stack\": stack, \"variables\": map[string]any{\"height\": h[j], \"width\": i - left - 1, \"best\": best}})\n\t\t}\n\t\tstack = append(stack, i)\n\t}\n\treturn best\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 8,
+      "name": "两行完整矩形"
+    },
+    {
+      "input": {
+        "matrix": []
+      },
+      "expected": 0,
+      "name": "空矩阵"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零格"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单格"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "L形不算满矩形"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "遇到0必须将该列清零。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "处理完当前行后，heights[c]等于该列以当前行结尾的连续1数量。"
+    ],
+    "answer": 2,
+    "explanation": "每个全1矩形都有一条底边，枚举底边即可覆盖全部候选。 处理完当前行后，heights[c]等于该列以当前行结尾的连续1数量。"
+  }
+}

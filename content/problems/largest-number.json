@@ -1,0 +1,133 @@
+{
+  "id": "largest-number",
+  "number": 179,
+  "title": "最大数",
+  "englishTitle": "Largest Number",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10179,
+  "description": "把非空非负整数数组中的每个数当作一整块，重新排列并拼成最大的十进制数，返回字符串。L 为最长数字长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,30,34,5,9] 开始。尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+  "intuition": "比较两块 x、y 时直接比较 xy 与 yx 哪个更大。",
+  "invariant": "交换相邻两块不会改变其余位，排除所有逆序就能保住最大拼接。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,30,34,5,9]。比较两块 x、y 时直接比较 xy 与 yx 哪个更大。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "交换相邻两块不会改变其余位，排除所有逆序就能保住最大拼接。第 3 步结束时，a[i] = \"30\"，i = 1。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 \"9534330\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [10,2] 时，答案为 \"210\"。若排好后首块是零，返回单个零。"
+    }
+  ],
+  "hints": [
+    "尝试先做另一个选择，想想它能否换回当前选择而不吃亏。",
+    "比较两块 x、y 时直接比较 xy 与 yx 哪个更大。"
+  ],
+  "pitfalls": [
+    "若排好后首块是零，返回单个零。"
+  ],
+  "complexity": {
+    "time": "O(n log n·L)",
+    "space": "O(nL)",
+    "explanation": "比较两块 x、y 时直接比较 xy 与 yx 哪个更大。按这一路径，时间为 O(n log n·L)，辅助空间为 O(nL)。"
+  },
+  "starterCode": "func largestNumber(nums []int) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func largestNumber(nums []int) string {\n\ttrace(\"开始：比较两块 x、y 时直接比较 xy 与 yx 哪个更大。\", map[string]any{\"array\": nums})\n\tanswer := func() string {\n\t\ta := make([]string, len(nums))\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\ta[i] = strconv.Itoa(x)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，a[i] = %v\", i, a[i]), map[string]any{\"variables\": map[string]any{\"i\": i, \"a[i]\": a[i]}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\tsort.Slice(a, func(i, j int) bool { return a[i]+a[j] > a[j]+a[i] })\n\t\tif len(a) == 0 || a[0] == \"0\" {\n\t\t\treturn \"0\"\n\t\t}\n\t\treturn strings.Join(a, \"\")\n\t}()\n\ttrace(\"完成：交换相邻两块不会改变其余位，排除所有逆序就能保住最大拼接。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "largestNumber",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      30,
+      34,
+      5,
+      9
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          30,
+          34,
+          5,
+          9
+        ]
+      },
+      "expected": "9534330",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          10,
+          2
+        ]
+      },
+      "expected": "210",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": "0",
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          121,
+          12
+        ]
+      },
+      "expected": "12121",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          12,
+          1212
+        ]
+      },
+      "expected": "121212",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 i 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "交换相邻两块不会改变其余位，排除所有逆序就能保住最大拼接。前一步 i = 1，这一步 a[i] = \"34\"，i = 2。"
+  }
+}

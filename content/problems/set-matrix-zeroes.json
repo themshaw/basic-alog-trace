@@ -1,0 +1,205 @@
+{
+  "id": "set-matrix-zeroes",
+  "number": 73,
+  "title": "矩阵置零",
+  "englishTitle": "Set Matrix Zeroes",
+  "topic": "array",
+  "difficulty": "medium",
+  "order": 1073,
+  "minutes": 30,
+  "description": "如果矩阵某格原本为0，把该格所在整行和整列置0。必须根据修改前的0决定影响范围，原地修改并返回矩阵。",
+  "story": "发现某个房间报警，就给它所在整行整列挂标记，但不能让新挂的标记继续触发报警。",
+  "intuition": "用第一行和第一列充当标记表，另存两者原本是否含0。",
+  "invariant": "标记阶段只记录原始0的影响，执行阶段才修改内部值。",
+  "walkthrough": [
+    {
+      "title": "保存边界状态",
+      "text": "记第一行、第一列是否原本含0。"
+    },
+    {
+      "title": "在边界做标记",
+      "text": "内部零把对应首行首列置0。"
+    },
+    {
+      "title": "按标记清零",
+      "text": "先内部，最后处理首行首列。"
+    }
+  ],
+  "pitfalls": [
+    "发现0立即把整行列改0，会把新零误当原始零继续扩散。"
+  ],
+  "hints": [
+    "记第一行、第一列是否原本含0。",
+    "用第一行和第一列充当标记表，另存两者原本是否含0。"
+  ],
+  "quiz": {
+    "question": "为什么第一行第一列要最后处理？",
+    "options": [
+      "它们不属于矩阵",
+      "它们总是非零",
+      "它们还保存着其他行列的清零标记"
+    ],
+    "answer": 2,
+    "explanation": "它们还保存着其他行列的清零标记。标记阶段只记录原始0的影响，执行阶段才修改内部值。"
+  },
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "常数轮扫描，首行首列复用为标记。"
+  },
+  "constraints": [
+    "matrix为矩形，最多100×100，可为空。"
+  ],
+  "functionName": "setMatrixZeroes",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func setMatrixZeroes(matrix [][]int) [][]int {\n    // 先定义状态的含义，再写更新步骤。\n    return [][]int{}\n}",
+  "referenceCode": "func setMatrixZeroes(matrix [][]int) [][]int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"matrix\": matrix})\n\tanswer := func() [][]int {\n\t\tif len(matrix) == 0 || len(matrix[0]) == 0 {\n\t\t\ttrace(\"空矩阵无需修改\", map[string]any{\"matrix\": matrix})\n\t\t\treturn matrix\n\t\t}\n\t\tm, n := len(matrix), len(matrix[0])\n\t\trowZero, colZero := false, false\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif matrix[0][c] == 0 {\n\t\t\t\trowZero = true\n\t\t\t}\n\t\t}\n\t\tfor r := 0; r < m; r++ {\n\t\t\tif matrix[r][0] == 0 {\n\t\t\t\tcolZero = true\n\t\t\t}\n\t\t}\n\t\tfor r := 1; r < m; r++ {\n\t\t\tfor c := 1; c < n; c++ {\n\t\t\t\tif matrix[r][c] == 0 {\n\t\t\t\t\tmatrix[r][0] = 0\n\t\t\t\t\tmatrix[0][c] = 0\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\ttrace(\"用第一行与第一列记录原始零的影响\", map[string]any{\"matrix\": matrix, \"variables\": map[string]any{\"firstRow\": rowZero, \"firstColumn\": colZero}})\n\n\t\tfor r := 1; r < m; r++ {\n\t\t\tfor c := 1; c < n; c++ {\n\t\t\t\tif matrix[r][0] == 0 || matrix[0][c] == 0 {\n\t\t\t\t\tmatrix[r][c] = 0\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif rowZero {\n\t\t\tfor c := 0; c < n; c++ {\n\t\t\t\tmatrix[0][c] = 0\n\t\t\t}\n\t\t}\n\t\tif colZero {\n\t\t\tfor r := 0; r < m; r++ {\n\t\t\t\tmatrix[r][0] = 0\n\t\t\t}\n\t\t}\n\n\t\ttrace(\"按标记完成清零\", map[string]any{\"matrix\": matrix})\n\n\t\treturn matrix\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "matrix",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "name": "内部零",
+      "input": {
+        "matrix": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "左上零",
+      "input": {
+        "matrix": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "无零",
+      "input": {
+        "matrix": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "单行",
+      "input": {
+        "matrix": [
+          [
+            1,
+            0,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "空矩阵",
+      "input": {
+        "matrix": []
+      },
+      "expected": []
+    }
+  ]
+}

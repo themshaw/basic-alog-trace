@@ -1,0 +1,109 @@
+{
+  "id": "unique-paths",
+  "number": 62,
+  "title": "不同路径",
+  "englishTitle": "Unique Paths",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 5,
+  "minutes": 35,
+  "description": "机器人从 m×n 网格左上角走到右下角，每步只能向右或向下，求不同路径数量。\n\n题号参考：https://leetcode.com/problems/unique-paths/",
+  "constraints": [
+    "1 ≤ m,n ≤ 15，结果在 Go int 范围内。"
+  ],
+  "story": "要进入一个街口，只能从上面的街口南下或从左边的街口东行。两类来路最后一步不同，计数可以直接相加。",
+  "intuition": "dp[r][c] 表示到达该格的路径数；第一行和第一列都只有一条沿边直走的路径。 内部格子的方案数等于上方 dp[r-1][c] 加左方 dp[r][c-1]。 从上到下、从左到右，保证依赖已经计算，最后读取右下格。",
+  "invariant": "填当前格时，上方和左方都已包含到达它们的完整路径计数。",
+  "walkthrough": [
+    {
+      "title": "定义格子方案数",
+      "text": "dp[r][c] 表示到达该格的路径数；第一行和第一列都只有一条沿边直走的路径。"
+    },
+    {
+      "title": "合并两种来源",
+      "text": "内部格子的方案数等于上方 dp[r-1][c] 加左方 dp[r][c-1]。"
+    },
+    {
+      "title": "按行填表",
+      "text": "从上到下、从左到右，保证依赖已经计算，最后读取右下格。"
+    }
+  ],
+  "hints": [
+    "dp[r][c] 表示到达该格的路径数；第一行和第一列都只有一条沿边直走的路径。",
+    "内部格子的方案数等于上方 dp[r-1][c] 加左方 dp[r][c-1]。",
+    "填当前格时，上方和左方都已包含到达它们的完整路径计数。"
+  ],
+  "pitfalls": [
+    "把上和左取最大值是在求最优值，本题要统计所有路径，应相加。",
+    "起点也有一种空移动路径。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每个格子一次加法，保留二维表展示来源。"
+  },
+  "functionName": "uniquePaths",
+  "parameters": [
+    {
+      "name": "m",
+      "goType": "int"
+    },
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func uniquePaths(m int, n int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func uniquePaths(m int, n int) int {\n\ttrace(\"开始：dp[r][c] 表示到达该格的路径数；第一行和第一列都只有一条沿边直走的路径。\", map[string]any{\"variables\": map[string]any{\"m\": m, \"n\": n}})\n\tanswer := solve(m, n)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"m\": m, \"n\": n}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(m, n int) int {\n\tdp := make([][]int, m)\n\tfor r := range dp {\n\t\tdp[r] = make([]int, n)\n\t}\n\tfor r := 0; r < m; r++ {\n\t\tfor c := 0; c < n; c++ {\n\t\t\tif r == 0 || c == 0 {\n\t\t\t\tdp[r][c] = 1\n\t\t\t} else {\n\t\t\t\tdp[r][c] = dp[r-1][c] + dp[r][c-1]\n\t\t\t}\n\t\t\ttrace(\"边界只有一种走法，内部合并上方与左方\", map[string]any{\"matrix\": dp, \"cell\": [2]int{r, c}})\n\t\t}\n\t}\n\treturn dp[m-1][n-1]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "m": 3,
+    "n": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "m": 3,
+        "n": 4
+      },
+      "expected": 10,
+      "name": "三行四列"
+    },
+    {
+      "input": {
+        "m": 1,
+        "n": 5
+      },
+      "expected": 1,
+      "name": "只有一行"
+    },
+    {
+      "input": {
+        "m": 4,
+        "n": 1
+      },
+      "expected": 1,
+      "name": "只有一列"
+    },
+    {
+      "input": {
+        "m": 2,
+        "n": 2
+      },
+      "expected": 2,
+      "name": "两种顺序"
+    }
+  ],
+  "quiz": {
+    "question": "某格上方有 3 条路径、左方有 4 条，当前格有几条？",
+    "options": [
+      "4",
+      "12",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "最后一步从上或从左互不重叠，因此直接相加。"
+  }
+}

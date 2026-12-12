@@ -1,0 +1,127 @@
+{
+  "id": "eating-speed",
+  "number": 875,
+  "title": "爱吃香蕉的速度",
+  "englishTitle": "Koko Eating Bananas",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "order": 12,
+  "minutes": 25,
+  "description": "每小时只处理一堆香蕉，以速度 k 吃至多 k 根，该堆吃完后本小时不换堆。求在 h 小时内吃完的最小正整数速度。",
+  "constraints": [
+    "piles 非空，每堆正数；h>=len(piles)",
+    "每堆及 h 不超过 1000000000",
+    "piles 的元素/节点数不超过 1000"
+  ],
+  "story": "给打包工人定最慢但仍能按时交工的处理速度，一小时只能处理一个箱子。",
+  "intuition": "速度增大不会增加总耗时。能按时完成的速度形成后缀，所以二分第一个可行速度。",
+  "invariant": "left 左侧速度都已证明过慢；right 始终是可行速度。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 找上限",
+      "text": "最大一堆的数量作为速度，一堆最多用一小时。"
+    },
+    {
+      "title": "第2步 · 计算耗时",
+      "text": "每堆用 (pile+k-1)/k 小时，向上取整。"
+    },
+    {
+      "title": "第3步 · 寻找最慢可行",
+      "text": "可行保留 k 为右端，过慢则移到 k+1。"
+    }
+  ],
+  "hints": [
+    "最大一堆的数量作为速度，一堆最多用一小时。",
+    "速度增大不会增加总耗时。能按时完成的速度形成后缀，所以二分第一个可行速度。"
+  ],
+  "pitfalls": [
+    "总量除以速度忽略了每堆独立取整。",
+    "可行时不能马上返回，还可能有更慢的可行速度。"
+  ],
+  "quiz": {
+    "question": "为什么每堆耗时要向上取整？",
+    "options": [
+      "可以在同一小时换堆",
+      "最后不足 k 根也占用一整小时",
+      "必须总是多加一小时"
+    ],
+    "answer": 1,
+    "explanation": "处理未满一小时也不能去另一堆，因此余数意味着额外一小时。"
+  },
+  "complexity": {
+    "time": "O(n log M)",
+    "space": "O(1)",
+    "explanation": "M 为最大堆，每次验证速度需遍历 n 堆。"
+  },
+  "functionName": "eatingSpeed",
+  "parameters": [
+    {
+      "name": "piles",
+      "goType": "[]int"
+    },
+    {
+      "name": "h",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func eatingSpeed(piles []int, h int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func eatingSpeed(piles []int, h int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": piles})\n\tleft, right := 1, 0\n\tfor _, p := range piles {\n\t\tif p > right {\n\t\t\tright = p\n\t\t}\n\t}\n\tfor left < right {\n\t\tmid := left + (right-left)/2\n\t\thours := int64(0)\n\t\tfor _, p := range piles {\n\t\t\thours += int64((p-1)/mid + 1)\n\t\t}\n\t\tif hours <= int64(h) {\n\t\t\tright = mid\n\t\t} else {\n\t\t\tleft = mid + 1\n\t\t}\n\t\ttrace(\"用总耗时判断速度是否足够\", map[string]any{\"array\": piles, \"variables\": map[string]any{\"speed\": mid, \"hours\": hours, \"deadline\": h, \"left\": left, \"right\": right}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": left})\n\treturn left\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "piles": [
+      4,
+      8,
+      9
+    ],
+    "h": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "piles": [
+          4,
+          8,
+          9
+        ],
+        "h": 6
+      },
+      "expected": 4,
+      "name": "需要取整"
+    },
+    {
+      "input": {
+        "piles": [
+          3,
+          6
+        ],
+        "h": 2
+      },
+      "expected": 6,
+      "name": "每堆一小时"
+    },
+    {
+      "input": {
+        "piles": [
+          10
+        ],
+        "h": 5
+      },
+      "expected": 2,
+      "name": "一堆"
+    },
+    {
+      "input": {
+        "piles": [
+          1,
+          1,
+          1
+        ],
+        "h": 8
+      },
+      "expected": 1,
+      "name": "最低速度"
+    }
+  ]
+}

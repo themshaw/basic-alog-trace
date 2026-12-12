@@ -1,0 +1,109 @@
+{
+  "id": "binary-number-with-alternating-bits",
+  "number": 693,
+  "title": "交替位二进制数",
+  "englishTitle": "Binary Number with Alternating Bits",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10693,
+  "description": "判断正的 32 位整数的有效二进制位中，每一对相邻位是否都不相同。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "把 n 与右移一位后的自己异或，检查所得二进制数是否全是一。",
+  "invariant": "相邻位不同时异或结果为一，最高有效位与零异或后仍为一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5。把 n 与右移一位后的自己异或，检查所得二进制数是否全是一。"
+    },
+    {
+      "title": "停在第 1 步",
+      "text": "相邻位不同时异或结果为一，最高有效位与零异或后仍为一。第 1 步结束时，n = 5。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 3 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 7 时，答案为 false。连续全一的数加一会进位到新的最高位，与原数按位与后为零。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "把 n 与右移一位后的自己异或，检查所得二进制数是否全是一。"
+  ],
+  "pitfalls": [
+    "连续全一的数加一会进位到新的最高位，与原数按位与后为零。"
+  ],
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "把 n 与右移一位后的自己异或，检查所得二进制数是否全是一。按这一路径，时间为 O(1)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func hasAlternatingBits(n int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func hasAlternatingBits(n int) bool {\n\ttrace(\"开始：把 n 与右移一位后的自己异或，检查所得二进制数是否全是一。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tx := n ^ (n >> 1)\n\t\tv := x & (x + 1)\n\t\ttrace(fmt.Sprintf(\"规模 = %v，当前值 = %v，当前值 = %v\", n, x, v), map[string]any{\"variables\": map[string]any{\"n\": n, \"x\": x, \"v\": v}})\n\t\treturn v == 0\n\t}()\n\ttrace(\"完成：相邻位不同时异或结果为一，最高有效位与零异或后仍为一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "hasAlternatingBits",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 7
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 10
+      },
+      "expected": true,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": true,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": false,
+      "name": "否定分支 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 2 步。此时 x 的值是多少？",
+    "options": [
+      "7",
+      "8",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "相邻位不同时异或结果为一，最高有效位与零异或后仍为一。这一步 n = 5，v = 0，x = 7。"
+  }
+}

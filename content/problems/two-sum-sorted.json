@@ -1,0 +1,135 @@
+{
+  "id": "two-sum-sorted",
+  "number": 167,
+  "title": "两数之和：有序数组",
+  "englishTitle": "Two Sum II - Input Array Is Sorted",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 47,
+  "minutes": 25,
+  "description": "在非递减数组中找两个不同位置的数，使和为 target，返回从 1 开始的两个下标，并按下标升序排列。保证至多一组解，本练习无解返回空数组。",
+  "constraints": [
+    "numbers 非递减，可为空；至多一组解；返回1基下标",
+    "numbers 的元素/节点数不超过 1000"
+  ],
+  "story": "两人从号码队伍两头靠近，和太小就让小的一端换大一点，和太大就让大的一端换小一点。",
+  "intuition": "和太小时固定左值配任何更小右值都不够，所以可排除左端；和太大同理排除右端。",
+  "invariant": "若答案存在，其两个位置都在 [left,right] 内。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 两端起步",
+      "text": "left=0，right=n-1。"
+    },
+    {
+      "title": "第2步 · 比较两数和",
+      "text": "相等则返回1基下标。"
+    },
+    {
+      "title": "第3步 · 排除端点",
+      "text": "和小移动left，和大移动right。"
+    }
+  ],
+  "hints": [
+    "left=0，right=n-1。",
+    "和太小时固定左值配任何更小右值都不够，所以可排除左端；和太大同理排除右端。"
+  ],
+  "pitfalls": [
+    "下标要求从1开始。",
+    "left<right 保证不用同一个元素两次。"
+  ],
+  "quiz": {
+    "question": "和太小时为什么可排除左端？",
+    "options": [
+      "右端一定是答案",
+      "它与当前最大右端相加都不够，换更小右端更不够",
+      "它一定是负数"
+    ],
+    "answer": 1,
+    "explanation": "有序性证明固定左端不可能凑够目标，因此整个左端候选可排除。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每轮至少移动一个端点，移动总量不超过 n。"
+  },
+  "functionName": "twoSumSorted",
+  "parameters": [
+    {
+      "name": "numbers",
+      "goType": "[]int"
+    },
+    {
+      "name": "target",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func twoSumSorted(numbers []int, target int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func twoSumSorted(numbers []int, target int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": numbers})\n\tleft, right := 0, len(numbers)-1\n\tfor left < right {\n\t\tsum := numbers[left] + numbers[right]\n\t\ttrace(\"比较两端之和，决定排除哪一端\", map[string]any{\"array\": numbers, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"target\": target}})\n\t\tif sum == target {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": []int{left + 1, right + 1}})\n\t\t\treturn []int{left + 1, right + 1}\n\t\t}\n\t\tif sum < target {\n\t\t\tleft++\n\t\t} else {\n\t\t\tright--\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": []int{}})\n\treturn []int{}\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "numbers": [
+      1,
+      3,
+      6,
+      9
+    ],
+    "target": 9
+  },
+  "tests": [
+    {
+      "input": {
+        "numbers": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "target": 9
+      },
+      "expected": [
+        2,
+        3
+      ],
+      "name": "中间答案"
+    },
+    {
+      "input": {
+        "numbers": [
+          2,
+          2
+        ],
+        "target": 4
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "相同值不同位置"
+    },
+    {
+      "input": {
+        "numbers": [
+          -3,
+          0,
+          5
+        ],
+        "target": 2
+      },
+      "expected": [
+        1,
+        3
+      ],
+      "name": "负数"
+    },
+    {
+      "input": {
+        "numbers": [],
+        "target": 1
+      },
+      "expected": [],
+      "name": "空"
+    }
+  ]
+}

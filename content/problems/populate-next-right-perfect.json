@@ -1,0 +1,166 @@
+{
+  "id": "populate-next-right-perfect",
+  "number": 116,
+  "title": "填充完美二叉树的右侧指针",
+  "englishTitle": "Populating Next Right Pointers",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 616,
+  "minutes": 40,
+  "description": "输入保证为完美二叉树，每个非叶节点都有两个孩子且叶子同深。给每个节点增加指向同层右邻居的Next，最右节点为nil。本地适配建立带Next节点；输出沿Next链读取的各层值。",
+  "constraints": [
+    "根以层序含null表示。树必须完美。"
+  ],
+  "story": "把同排座位串成横向通道，然后沿上一排的通道为下一排搭桥。",
+  "intuition": "已经建立的Next能遍历整层，因此无需额外队列。同父兄弟直接接，跨父连接到右邻父的左孩子。",
+  "invariant": "处理某层时，该层Next链已经完整；新建立的链只包含下一层节点。",
+  "walkthrough": [
+    {
+      "title": "利用上一层",
+      "text": "从层头沿Next前进。"
+    },
+    {
+      "title": "连接下一层",
+      "text": "同父与跨父分别连接。"
+    },
+    {
+      "title": "更换层头",
+      "text": "移动到下一层首节点，直到无孩子。"
+    }
+  ],
+  "hints": [
+    "从层头沿Next前进。",
+    "同父与跨父分别连接。"
+  ],
+  "pitfalls": [
+    "不能把Next误当成树的Right。",
+    "算法依赖完美树条件，不能套到缺孩子的树。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) 连接算法辅助空间",
+    "explanation": "本地输入适配和返回各层数值额外O(n)；连接循环不使用队列。"
+  },
+  "functionName": "exercise116",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise116(root *TreeNode) [][]int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise116(root *TreeNode) [][]int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": treeView(root)})\n\tanswer := solve(root)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(root *TreeNode) [][]int {\n\tstart := cloneNext(root)\n\tfor level := start; level != nil && level.Left != nil; level = level.Left {\n\t\tfor cur := level; cur != nil; cur = cur.Next {\n\t\t\tcur.Left.Next = cur.Right\n\t\t\tif cur.Next != nil {\n\t\t\t\tcur.Right.Next = cur.Next.Left\n\t\t\t}\n\t\t}\n\t\ttrace(\"借助上一层Next连接下一层\", map[string]any{\"array\": treeView(root), \"result\": nextLevels(start)})\n\t}\n\treturn nextLevels(start)\n}\n\ntype NextNode struct {\n\tVal               int\n\tLeft, Right, Next *NextNode\n}\n\nfunc cloneNext(n *TreeNode) *NextNode {\n\tif n == nil {\n\t\treturn nil\n\t}\n\treturn &NextNode{Val: n.Val, Left: cloneNext(n.Left), Right: cloneNext(n.Right)}\n}\nfunc nextLevels(root *NextNode) [][]int {\n\tans := [][]int{}\n\tfor root != nil {\n\t\trow := []int{}\n\t\tvar next *NextNode\n\t\tfor n := root; n != nil; n = n.Next {\n\t\t\trow = append(row, n.Val)\n\t\t\tif next == nil {\n\t\t\t\tif n.Left != nil {\n\t\t\t\t\tnext = n.Left\n\t\t\t\t} else if n.Right != nil {\n\t\t\t\t\tnext = n.Right\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tans = append(ans, row)\n\t\troot = next\n\t}\n\treturn ans\n}\n\nfunc treeView(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}\n",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "name": "跨父节点连接"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "name": "两层"
+    },
+    {
+      "input": {
+        "root": [
+          0,
+          -1,
+          2
+        ]
+      },
+      "expected": [
+        [
+          0
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "name": "任意值"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "处理某层时，该层Next链已经完整；新建立的链只包含下一层节点。",
+      "不能把Next误当成树的Right。"
+    ],
+    "answer": 1,
+    "explanation": "已经建立的Next能遍历整层，因此无需额外队列。同父兄弟直接接，跨父连接到右邻父的左孩子。 处理某层时，该层Next链已经完整；新建立的链只包含下一层节点。"
+  }
+}

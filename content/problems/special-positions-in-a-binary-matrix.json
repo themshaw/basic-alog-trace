@@ -1,0 +1,163 @@
+{
+  "id": "special-positions-in-a-binary-matrix",
+  "number": 1582,
+  "title": "二进制矩阵中的特殊位置",
+  "englishTitle": "Special Positions in a Binary Matrix",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11582,
+  "description": "统计非空二进制矩阵里为 1 且同行同列再没有其他 1 的格子数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 mat = [[1,0,0],[0,0,1],[1,0,0]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "先分别统计各行、各列的 1 数，再逐格检查。",
+  "invariant": "格子为 1 时，行列计数都为 1 就证明它独占这两条线。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "mat = [[1,0,0],[0,0,1],[1,0,0]]。先分别统计各行、各列的 1 数，再逐格检查。"
+    },
+    {
+      "title": "停在第 6 步",
+      "text": "格子为 1 时，行列计数都为 1 就证明它独占这两条线。第 6 步结束时，ans = 0，i = 1，j = 1，x = 0。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 1。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "mat = [[0]] 时，答案为 0。行列和都为 1 的零格不能算。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "先分别统计各行、各列的 1 数，再逐格检查。"
+  ],
+  "pitfalls": [
+    "行列和都为 1 的零格不能算。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(m+n)",
+    "explanation": "先分别统计各行、各列的 1 数，再逐格检查。按这一路径，时间为 O(mn)，辅助空间为 O(m+n)。"
+  },
+  "starterCode": "func specialPositionsInABinaryMatrix(mat [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func specialPositionsInABinaryMatrix(mat [][]int) int {\n\ttrace(\"开始：先分别统计各行、各列的 1 数，再逐格检查。\", map[string]any{\"matrix\": mat})\n\tanswer := func() int {\n\t\tr, c := make([]int, len(mat)), make([]int, len(mat[0]))\n\t\tfor i := range mat {\n\t\t\trow := mat[i]\n\t\t\tfor j, x := range row {\n\t\t\t\tr[i] += x\n\t\t\t\tc[j] += x\n\t\t\t}\n\t\t}\n\t\tans := 0\n\t\tfor i := range mat {\n\t\t\trow := mat[i]\n\t\t\tfor j, x := range row {\n\t\t\t\tif x == 1 && r[i] == 1 && c[j] == 1 {\n\t\t\t\t\tans++\n\t\t\t\t}\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，当前值 = %v\", i, j, x), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"x\": x, \"ans\": ans}, \"matrix\": mat, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：格子为 1 时，行列计数都为 1 就证明它独占这两条线。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "specialPositionsInABinaryMatrix",
+  "parameters": [
+    {
+      "name": "mat",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "mat": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 7 步。此时 ans 的值是多少？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "格子为 1 时，行列计数都为 1 就证明它独占这两条线。前一步 ans = 0，这一步 i = 1，j = 2，x = 1，ans = 1。"
+  }
+}

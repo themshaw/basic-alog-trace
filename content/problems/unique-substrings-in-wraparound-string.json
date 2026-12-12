@@ -1,0 +1,110 @@
+{
+  "id": "unique-substrings-in-wraparound-string",
+  "number": 467,
+  "title": "环绕字符串中唯一的子字符串",
+  "englishTitle": "Unique Substrings in Wraparound String",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10467,
+  "description": "无限串按 a 到 z 反复循环。给小写串 s，求 s 有多少个互不相同的非空连续子串也出现在无限串中。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"zab\" 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "统计每个结尾字母对应的最长环绕连续段，再把这些长度相加。",
+  "invariant": "结尾字母和长度能唯一确定一个环绕串，更短的合法段都是最长段的后缀。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"zab\"。统计每个结尾字母对应的最长环绕连续段，再把这些长度相加。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "结尾字母和长度能唯一确定一个环绕串，更短的合法段都是最长段的后缀。第 2 步结束时，best[k] = 1，i = 0，run = 1。先推算 run，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"a\" 时，答案为 1。从 z 转到 a 也连续。重复出现同一结尾只更新最大长度。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "统计每个结尾字母对应的最长环绕连续段，再把这些长度相加。"
+  ],
+  "pitfalls": [
+    "从 z 转到 a 也连续。重复出现同一结尾只更新最大长度。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "统计每个结尾字母对应的最长环绕连续段，再把这些长度相加。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findSubstringInWraproundString(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findSubstringInWraproundString(s string) int {\n\ttrace(\"开始：统计每个结尾字母对应的最长环绕连续段，再把这些长度相加。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tvar best [26]int\n\t\trun := 0\n\t\tfor i := range s {\n\t\t\tif i > 0 && (int(s[i])-int(s[i-1])+26)%26 == 1 {\n\t\t\t\trun++\n\t\t\t} else {\n\t\t\t\trun = 1\n\t\t\t}\n\t\t\tk := s[i] - 97\n\t\t\tbest[k] = max(best[k], run)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，run = %v，best[k] = %v\", i, run, best[k]), map[string]any{\"variables\": map[string]any{\"i\": i, \"run\": run, \"best[k]\": best[k]}, \"array\": strings.Split(s, \"\"), \"active\": []int{i}})\n\t\t}\n\t\tans := 0\n\t\tfor _, x := range best {\n\t\t\tans += x\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：结尾字母和长度能唯一确定一个环绕串，更短的合法段都是最长段的后缀。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findSubstringInWraproundString",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "zab"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "zab"
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "cac"
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "abcabc"
+      },
+      "expected": 6,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "zz"
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 run 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "结尾字母和长度能唯一确定一个环绕串，更短的合法段都是最长段的后缀。前一步 run = 1，这一步 best[k] = 2，i = 1，run = 2。"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "intersection-of-two-linked-lists",
+  "number": 160,
+  "title": "相交链表",
+  "englishTitle": "Intersection of Two Linked Lists",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "order": 660,
+  "minutes": 25,
+  "description": "用prefixA、prefixB分别构造独立前缀，再让它们连接同一个shared尾链。返回相交节点的值；shared为空返回-1。节点值非负。查找过程仅用头指针，不读取shared。",
+  "constraints": [
+    "三个数组的值均非负；各长度不超过1000。"
+  ],
+  "story": "两位行者走完自己的道路后换到对方道路，总里程相同后会在共有路段同步。",
+  "intuition": "各走一遍A再B或B再A，就抵消了前缀长度差。",
+  "invariant": "两个指针分别遍历A+B和B+A，总步数一致，最终相遇于交点或nil。",
+  "walkthrough": [
+    {
+      "title": "建立共享尾",
+      "text": "两个前缀必须指向同一批尾节点。"
+    },
+    {
+      "title": "双指针走路",
+      "text": "走到nil后切换到另一链的头。"
+    },
+    {
+      "title": "比较身份",
+      "text": "指针相同则结束；值相同不够。"
+    }
+  ],
+  "hints": [
+    "两个前缀必须指向同一批尾节点。",
+    "走到nil后切换到另一链的头。"
+  ],
+  "pitfalls": [
+    "比较节点值会把两个独立同值节点误判为相交。",
+    "切换头时不能只重置到自己的头。"
+  ],
+  "complexity": {
+    "time": "O(m+n)",
+    "space": "O(1) 算法辅助空间",
+    "explanation": "本地构造链表需要O(m+n)空间；查找本身只用两个指针。"
+  },
+  "functionName": "exercise160",
+  "parameters": [
+    {
+      "name": "prefixA",
+      "goType": "[]int"
+    },
+    {
+      "name": "prefixB",
+      "goType": "[]int"
+    },
+    {
+      "name": "shared",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise160(prefixA []int, prefixB []int, shared []int) int {\n // 先明确结构的不变量，再实现更新步骤。\n return 0\n}",
+  "referenceCode": "func exercise160(prefixA []int, prefixB []int, shared []int) int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"array\": prefixA})\n\tanswer := solve(prefixA, prefixB, shared)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(prefixA []int, prefixB []int, shared []int) int {\n\tmakeList := func(values []int, tail *ListNode) *ListNode {\n\t\tfor i := len(values) - 1; i >= 0; i-- {\n\t\t\ttail = &ListNode{Val: values[i], Next: tail}\n\t\t}\n\t\treturn tail\n\t}\n\ttail := makeList(shared, nil)\n\ta, b := makeList(prefixA, tail), makeList(prefixB, tail)\n\tx, y := a, b\n\tsteps := 0\n\tfor x != y {\n\t\tif x == nil {\n\t\t\tx = b\n\t\t} else {\n\t\t\tx = x.Next\n\t\t}\n\t\tif y == nil {\n\t\t\ty = a\n\t\t} else {\n\t\t\ty = y.Next\n\t\t}\n\t\tsteps++\n\t\ttrace(\"走到链尾后切换另一条链\", map[string]any{\"array\": prefixA, \"auxiliary\": prefixB, \"variables\": map[string]any{\"steps\": steps, \"sameNode\": x == y}})\n\t}\n\tif x == nil {\n\t\treturn -1\n\t}\n\treturn x.Val\n}\n",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "prefixA": [
+      4,
+      1
+    ],
+    "prefixB": [
+      5,
+      6,
+      1
+    ],
+    "shared": [
+      8,
+      4,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "prefixA": [
+          4,
+          1
+        ],
+        "prefixB": [
+          5,
+          6,
+          1
+        ],
+        "shared": [
+          8,
+          4,
+          5
+        ]
+      },
+      "expected": 8,
+      "name": "不同前缀共享尾"
+    },
+    {
+      "input": {
+        "prefixA": [],
+        "prefixB": [],
+        "shared": []
+      },
+      "expected": -1,
+      "name": "均空"
+    },
+    {
+      "input": {
+        "prefixA": [
+          1
+        ],
+        "prefixB": [
+          1
+        ],
+        "shared": []
+      },
+      "expected": -1,
+      "name": "值相同未相交"
+    },
+    {
+      "input": {
+        "prefixA": [],
+        "prefixB": [
+          2
+        ],
+        "shared": [
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "一链从交点开始"
+    },
+    {
+      "input": {
+        "prefixA": [
+          1,
+          2
+        ],
+        "prefixB": [],
+        "shared": [
+          7
+        ]
+      },
+      "expected": 7,
+      "name": "另一链从交点开始"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "比较节点值会把两个独立同值节点误判为相交。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "两个指针分别遍历A+B和B+A，总步数一致，最终相遇于交点或nil。"
+    ],
+    "answer": 2,
+    "explanation": "各走一遍A再B或B再A，就抵消了前缀长度差。 两个指针分别遍历A+B和B+A，总步数一致，最终相遇于交点或nil。"
+  }
+}

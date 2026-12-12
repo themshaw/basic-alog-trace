@@ -1,0 +1,218 @@
+{
+  "id": "number-of-flowers-in-full-bloom",
+  "number": 2251,
+  "title": "花期内花的数目",
+  "englishTitle": "Number of Flowers in Full Bloom",
+  "topic": "binary-search",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 12251,
+  "description": "n 朵花各有一个闭区间花期 [开始,结束]。给定 q 个到访时间，按原顺序返回每次可以看到的花数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 flowers = [[1,6],[3,7],[9,12],[4,13]]，people = [2,3,7,11] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "把开花日和结束日分别排序，对每次到访二分统计。",
+  "invariant": "已经开过的花数减去已过花期的花数，等于仍在开放的花数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "flowers = [[1,6],[3,7],[9,12],[4,13]]，people = [2,3,7,11]。把开花日和结束日分别排序，对每次到访二分统计。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "已经开过的花数减去已过花期的花数，等于仍在开放的花数。第 3 步结束时，closed = 0，opened = 2，t = 3。先推算 t，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [1,2,2,2]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "flowers = [[1,1]]，people = [1,2] 时，答案为 [1,0]。结束当天依然能看到花，所以只能扣除严格更早结束的。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "把开花日和结束日分别排序，对每次到访二分统计。"
+  ],
+  "pitfalls": [
+    "结束当天依然能看到花，所以只能扣除严格更早结束的。"
+  ],
+  "complexity": {
+    "time": "O(n log n+q log n)",
+    "space": "O(n)",
+    "explanation": "把开花日和结束日分别排序，对每次到访二分统计。按这一路径，时间为 O(n log n+q log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfFlowersInFullBloom(flowers [][]int, people []int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func numberOfFlowersInFullBloom(flowers [][]int, people []int) []int {\n\ttrace(\"开始：把开花日和结束日分别排序，对每次到访二分统计。\", map[string]any{\"matrix\": flowers})\n\tanswer := func() []int {\n\t\tstarts, ends := []int{}, []int{}\n\t\tfor _, r := range flowers {\n\t\t\tstarts = append(starts, r[0])\n\t\t\tends = append(ends, r[1])\n\t\t}\n\t\tsort.Ints(starts)\n\t\tsort.Ints(ends)\n\t\tans := []int{}\n\t\tfor _, t := range people {\n\t\t\topened := sort.Search(len(starts), func(j int) bool { return starts[j] > t })\n\t\t\tclosed := sort.SearchInts(ends, t)\n\t\t\tans = append(ans, opened-closed)\n\t\t\ttrace(fmt.Sprintf(\"t = %v，opened = %v，closed = %v\", t, opened, closed), map[string]any{\"variables\": map[string]any{\"t\": t, \"opened\": opened, \"closed\": closed}, \"matrix\": flowers})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：已经开过的花数减去已过花期的花数，等于仍在开放的花数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfFlowersInFullBloom",
+  "parameters": [
+    {
+      "name": "flowers",
+      "goType": "[][]int"
+    },
+    {
+      "name": "people",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "flowers": [
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        4,
+        13
+      ]
+    ],
+    "people": [
+      2,
+      3,
+      7,
+      11
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "flowers": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            4,
+            13
+          ]
+        ],
+        "people": [
+          2,
+          3,
+          7,
+          11
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "flowers": [
+          [
+            1,
+            1
+          ]
+        ],
+        "people": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        1,
+        0
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "flowers": [
+          [
+            2,
+            3
+          ]
+        ],
+        "people": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "flowers": [
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "people": [
+          5,
+          1
+        ]
+      },
+      "expected": [
+        2,
+        2
+      ],
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "flowers": [
+          [
+            3,
+            5
+          ]
+        ],
+        "people": [
+          8
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 t 的值是多少？",
+    "options": [
+      "3",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "已经开过的花数减去已过花期的花数，等于仍在开放的花数。前一步 t = 3，这一步 closed = 1，opened = 3，t = 7。"
+  }
+}

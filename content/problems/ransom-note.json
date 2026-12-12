@@ -1,0 +1,115 @@
+{
+  "id": "ransom-note",
+  "number": 383,
+  "title": "赎金信",
+  "englishTitle": "Ransom Note",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 1383,
+  "minutes": 18,
+  "description": "判断能否从magazine中取出字符拼成ransomNote，每个字符最多用一次。输入只含小写英文字母。",
+  "story": "从一盒字母磁贴中拿出所需字母，每拿一次库存减一。",
+  "intuition": "先数库存，再逐个消耗请求；任何一种库存不足即失败。",
+  "invariant": "库存等于杂志字母总量减去已使用的字母数量。",
+  "walkthrough": [
+    {
+      "title": "统计库存",
+      "text": "为26种字母累加数量。"
+    },
+    {
+      "title": "消耗请求",
+      "text": "每个所需字母扣掉一个。"
+    },
+    {
+      "title": "判断不足",
+      "text": "库存变负说明无法拼成。"
+    }
+  ],
+  "pitfalls": [
+    "字母存在并不代表重复数量够用。"
+  ],
+  "hints": [
+    "为26种字母累加数量。",
+    "先数库存，再逐个消耗请求；任何一种库存不足即失败。"
+  ],
+  "quiz": {
+    "question": "magazine只有一个a，能拼aa吗？",
+    "options": [
+      "只要长度允许就能",
+      "不能，同一字符不能使用两次",
+      "能，因为包含a"
+    ],
+    "answer": 1,
+    "explanation": "不能，同一字符不能使用两次。库存等于杂志字母总量减去已使用的字母数量。"
+  },
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "两个字符串各扫描一次，计数表固定26格。"
+  },
+  "constraints": [
+    "两个字符串只含小写英文字母，长度不超过10000。"
+  ],
+  "functionName": "ransomNote",
+  "parameters": [
+    {
+      "name": "ransomNote",
+      "goType": "string"
+    },
+    {
+      "name": "magazine",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func ransomNote(ransomNote string, magazine string) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func ransomNote(ransomNote string, magazine string) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(ransomNote, \"\")})\n\tanswer := func() bool {\n\t\tcount := make([]int, 26)\n\t\tfor i := 0; i < len(magazine); i++ {\n\t\t\tcount[magazine[i]-'a']++\n\t\t}\n\t\tfor i := 0; i < len(ransomNote); i++ {\n\t\t\tk := ransomNote[i] - 'a'\n\t\t\tcount[k]--\n\n\t\t\ttrace(\"从字母库存中消耗一个字符\", map[string]any{\"array\": count, \"active\": []int{int(k)}, \"variables\": map[string]any{\"needed\": string(ransomNote[i])}})\n\n\t\t\tif count[k] < 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\treturn true\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "ransomNote": "aa",
+    "magazine": "aab"
+  },
+  "tests": [
+    {
+      "name": "库存充足",
+      "input": {
+        "ransomNote": "aa",
+        "magazine": "aab"
+      },
+      "expected": true
+    },
+    {
+      "name": "缺字母",
+      "input": {
+        "ransomNote": "a",
+        "magazine": "b"
+      },
+      "expected": false
+    },
+    {
+      "name": "次数不足",
+      "input": {
+        "ransomNote": "aa",
+        "magazine": "ab"
+      },
+      "expected": false
+    },
+    {
+      "name": "空请求",
+      "input": {
+        "ransomNote": "",
+        "magazine": "abc"
+      },
+      "expected": true
+    },
+    {
+      "name": "顺序不重要",
+      "input": {
+        "ransomNote": "abc",
+        "magazine": "cba"
+      },
+      "expected": true
+    }
+  ]
+}

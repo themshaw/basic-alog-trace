@@ -1,0 +1,177 @@
+{
+  "id": "reshape-matrix",
+  "number": 566,
+  "title": "重塑矩阵",
+  "englishTitle": "Reshape the Matrix",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 34,
+  "minutes": 15,
+  "description": "保持逐行读取的元素顺序，把矩形矩阵改成 r 行 c 列。元素总数不相同则返回原矩阵。",
+  "constraints": [
+    "mat 为非空矩形，每行非空；r、c 为正整数",
+    "mat 的总元素数不超过 1000，且最多 100 行"
+  ],
+  "story": "把同一串珠子装入不同宽度的盒子，顺序不变，只改变换行位置。",
+  "intuition": "先把每个元素看成一维序号 k，再用除法和余数分别定位旧矩阵与新矩阵。",
+  "invariant": "已写入的新矩阵前缀与原矩阵逐行展开的相同长度前缀一致。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 核对容量",
+      "text": "旧行数乘列数必须等于 r*c。"
+    },
+    {
+      "title": "第2步 · 分配新盒",
+      "text": "每行独立创建 c 个格子。"
+    },
+    {
+      "title": "第3步 · 按序搬运",
+      "text": "旧坐标 k/oldCols,k%oldCols；新坐标 k/c,k%c。"
+    }
+  ],
+  "hints": [
+    "旧行数乘列数必须等于 r*c。",
+    "先把每个元素看成一维序号 k，再用除法和余数分别定位旧矩阵与新矩阵。"
+  ],
+  "pitfalls": [
+    "容量不匹配时不能截断或补零。",
+    "除法负责行，取余负责列，分母必须是对应矩阵列数。"
+  ],
+  "quiz": {
+    "question": "一维序号 k 在列数 c 的矩阵中如何定位？",
+    "options": [
+      "行 k*r，列 k*c",
+      "行 k/c，列 k%c",
+      "行 k%c，列 k/c"
+    ],
+    "answer": 1,
+    "explanation": "每满 c 个元素换到下一行，剩余数量就是列下标。"
+  },
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "每个元素搬一次，新矩阵存放全部元素。"
+  },
+  "functionName": "reshapeMatrix",
+  "parameters": [
+    {
+      "name": "mat",
+      "goType": "[][]int"
+    },
+    {
+      "name": "r",
+      "goType": "int"
+    },
+    {
+      "name": "c",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func reshapeMatrix(mat [][]int, r int, c int) [][]int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn [][]int{}\n}",
+  "referenceCode": "func reshapeMatrix(mat [][]int, r int, c int) [][]int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"matrix\": mat})\n\trows, cols := len(mat), len(mat[0])\n\tif rows*cols != r*c {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": mat})\n\t\treturn mat\n\t}\n\tout := make([][]int, r)\n\tfor i := range out {\n\t\tout[i] = make([]int, c)\n\t}\n\tfor k := 0; k < rows*cols; k++ {\n\t\tout[k/c][k%c] = mat[k/cols][k%cols]\n\t\ttrace(\"保持线性序号，把元素放入新行列\", map[string]any{\"matrix\": out, \"cell\": []int{k / c, k % c}, \"variables\": map[string]any{\"linearIndex\": k, \"sourceRow\": k / cols, \"sourceColumn\": k % cols}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": out})\n\treturn out\n}",
+  "visualization": "matrix",
+  "defaultInput": {
+    "mat": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "r": 1,
+    "c": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "r": 1,
+        "c": 4
+      },
+      "expected": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "name": "变一行"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2
+          ]
+        ],
+        "r": 3,
+        "c": 1
+      },
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "name": "容量不匹配"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            8
+          ]
+        ],
+        "r": 1,
+        "c": 1
+      },
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "name": "单格"
+    },
+    {
+      "input": {
+        "mat": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "r": 2,
+        "c": 2
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "name": "换行"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "hamming-distance",
+  "number": 461,
+  "title": "汉明距离",
+  "englishTitle": "Hamming Distance",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1461,
+  "minutes": 18,
+  "description": "返回两个非负整数二进制表示中对应位置不同的位数。短的一侧用前导零补齐。",
+  "story": "比较两排灯，只有一亮一灭的位置需要计数。",
+  "intuition": "异或把不同位变成1，再统计异或结果中的1。",
+  "invariant": "xor中剩余的1对应尚未计数的不同位置。",
+  "walkthrough": [
+    {
+      "title": "标记差异",
+      "text": "计算x^y。"
+    },
+    {
+      "title": "逐个清除",
+      "text": "每次清掉最低一个1。"
+    },
+    {
+      "title": "返回次数",
+      "text": "清除次数就是距离。"
+    }
+  ],
+  "pitfalls": [
+    "数值差的绝对值与汉明距离不同。"
+  ],
+  "hints": [
+    "计算x^y。",
+    "异或把不同位变成1，再统计异或结果中的1。"
+  ],
+  "quiz": {
+    "question": "为什么先做异或？",
+    "options": [
+      "异或会把所有位都变1",
+      "异或在且仅在两位不同的时候为1",
+      "异或计算十进制差"
+    ],
+    "answer": 1,
+    "explanation": "异或在且仅在两位不同的时候为1。xor中剩余的1对应尚未计数的不同位置。"
+  },
+  "complexity": {
+    "time": "O(k)",
+    "space": "O(1)",
+    "explanation": "k为不同位数量，最多31位。"
+  },
+  "constraints": [
+    "0 <= x,y <= 2147483647。"
+  ],
+  "functionName": "hammingDistance",
+  "parameters": [
+    {
+      "name": "x",
+      "goType": "int"
+    },
+    {
+      "name": "y",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func hammingDistance(x int, y int) int {\n    // 先定义状态的含义，再写更新步骤。\n    return 0\n}",
+  "referenceCode": "func hammingDistance(x int, y int) int {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"x\": x, \"y\": y}})\n\tanswer := func() int {\n\t\tdiff := x ^ y\n\t\tcount := 0\n\t\tfor diff != 0 {\n\t\t\tdiff &= diff - 1\n\t\t\tcount++\n\n\t\t\ttrace(\"清除一个不同位并计数\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%032b\", diff), \"\"), \"variables\": map[string]any{\"distance\": count}})\n\n\t\t}\n\t\treturn count\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "x": 1,
+    "y": 4
+  },
+  "tests": [
+    {
+      "name": "两处不同",
+      "input": {
+        "x": 1,
+        "y": 4
+      },
+      "expected": 2
+    },
+    {
+      "name": "一处不同",
+      "input": {
+        "x": 3,
+        "y": 1
+      },
+      "expected": 1
+    },
+    {
+      "name": "相同",
+      "input": {
+        "x": 0,
+        "y": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "三个1",
+      "input": {
+        "x": 7,
+        "y": 0
+      },
+      "expected": 3
+    },
+    {
+      "name": "跨位不同",
+      "input": {
+        "x": 8,
+        "y": 7
+      },
+      "expected": 4
+    }
+  ]
+}

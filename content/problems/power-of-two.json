@@ -1,0 +1,105 @@
+{
+  "id": "power-of-two",
+  "number": 231,
+  "title": "2的幂",
+  "englishTitle": "Power of Two",
+  "topic": "bit",
+  "difficulty": "easy",
+  "order": 1231,
+  "minutes": 18,
+  "description": "判断n是否等于2的某个非负整数次幂。负数和0返回false，1=2^0返回true。",
+  "story": "二进制里2的幂是一盏独亮的灯，其余灯都熄灭。",
+  "intuition": "正数且仅有一个1，清除最低1后就变为0。",
+  "invariant": "n&(n-1)删除最低1后，剩余是否为0决定是否只有一个1。",
+  "walkthrough": [
+    {
+      "title": "排除非正数",
+      "text": "幂值必须大于0。"
+    },
+    {
+      "title": "清除最低1",
+      "text": "计算n&(n-1)。"
+    },
+    {
+      "title": "判断是否归零",
+      "text": "无其他1则是2的幂。"
+    }
+  ],
+  "pitfalls": [
+    "0也满足0&(0-1)==0，必须额外排除。"
+  ],
+  "hints": [
+    "幂值必须大于0。",
+    "正数且仅有一个1，清除最低1后就变为0。"
+  ],
+  "quiz": {
+    "question": "为什么0不能用位公式直接通过？",
+    "options": [
+      "2的非负整数次幂始终为正数",
+      "0有32个1",
+      "公式只能用于偶数"
+    ],
+    "answer": 0,
+    "explanation": "2的非负整数次幂始终为正数。n&(n-1)删除最低1后，剩余是否为0决定是否只有一个1。"
+  },
+  "complexity": {
+    "time": "O(1)",
+    "space": "O(1)",
+    "explanation": "固定次数位操作。"
+  },
+  "constraints": [
+    "n为32位有符号整数。"
+  ],
+  "functionName": "powerOfTwo",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func powerOfTwo(n int) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func powerOfTwo(n int) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() bool {\n\t\tremaining := n & (n - 1)\n\n\t\ttrace(\"清除最低的1，检查是否还剩其他1\", map[string]any{\"array\": strings.Split(fmt.Sprintf(\"%032b\", uint32(n)), \"\"), \"auxiliary\": strings.Split(fmt.Sprintf(\"%032b\", uint32(remaining)), \"\"), \"variables\": map[string]any{\"n\": n, \"remaining\": remaining, \"positive\": n > 0, \"width\": 32}})\n\n\t\treturn n > 0 && remaining == 0\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "n": 16
+  },
+  "tests": [
+    {
+      "name": "单个1",
+      "input": {
+        "n": 16
+      },
+      "expected": true
+    },
+    {
+      "name": "零次幂",
+      "input": {
+        "n": 1
+      },
+      "expected": true
+    },
+    {
+      "name": "两个1",
+      "input": {
+        "n": 3
+      },
+      "expected": false
+    },
+    {
+      "name": "零",
+      "input": {
+        "n": 0
+      },
+      "expected": false
+    },
+    {
+      "name": "负数",
+      "input": {
+        "n": -8
+      },
+      "expected": false
+    }
+  ]
+}

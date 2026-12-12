@@ -1,0 +1,147 @@
+{
+  "id": "top-k-frequent-words",
+  "number": 692,
+  "title": "前 K 个高频单词",
+  "englishTitle": "Top K Frequent Words",
+  "topic": "heap",
+  "difficulty": "medium",
+  "order": 7,
+  "minutes": 35,
+  "description": "返回频率最高的 k 个单词，按频率降序；同频率按字典序升序。单词只含小写 ASCII 英文字母。\n\n题号参考：https://leetcode.com/problems/top-k-frequent-words/",
+  "constraints": [
+    "1 ≤ k ≤ 不同单词数；words 不为空。",
+    "单词仅含小写 ASCII 字母。"
+  ],
+  "story": "给热词榜的每个词配两把排序尺：首先看热度，热度一样再看字典位置。堆顶始终是下一名应该展示的词。",
+  "intuition": "计数表把每个单词压缩为一个候选，避免重复入榜。 大频率优先；频率相同，小字典序优先，把这条规则写入堆的 Less。 从堆顶弹出 k 次就是最终有序榜单。",
+  "invariant": "每次弹出前，堆顶是尚未输出单词中频率最高且同频字典序最小的词。",
+  "walkthrough": [
+    {
+      "title": "汇总词频",
+      "text": "计数表把每个单词压缩为一个候选，避免重复入榜。"
+    },
+    {
+      "title": "定义双重优先级",
+      "text": "大频率优先；频率相同，小字典序优先，把这条规则写入堆的 Less。"
+    },
+    {
+      "title": "连续取榜首",
+      "text": "从堆顶弹出 k 次就是最终有序榜单。"
+    }
+  ],
+  "hints": [
+    "计数表把每个单词压缩为一个候选，避免重复入榜。",
+    "大频率优先；频率相同，小字典序优先，把这条规则写入堆的 Less。",
+    "每次弹出前，堆顶是尚未输出单词中频率最高且同频字典序最小的词。"
+  ],
+  "pitfalls": [
+    "只按频率排序会使并列结果不确定。",
+    "哈希表遍历顺序不代表任何排名。"
+  ],
+  "complexity": {
+    "time": "O(n+u+k log u)",
+    "space": "O(u)",
+    "explanation": "建堆 O(u)，随后取 k 次；词长比较成本视作单次比较成本。"
+  },
+  "functionName": "topKFrequentWords",
+  "parameters": [
+    {
+      "name": "words",
+      "goType": "[]string"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]string",
+  "judgeMode": "exact",
+  "starterCode": "func topKFrequentWords(words []string, k int) []string {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func topKFrequentWords(words []string, k int) []string {\n\ttrace(\"开始：计数表把每个单词压缩为一个候选，避免重复入榜。\", map[string]any{\"array\": words})\n\tanswer := solve(words, k)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": words, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(words []string, k int) []string {\n\tf := map[string]int{}\n\tfor _, w := range words {\n\t\tf[w]++\n\t}\n\th := &wordHeap{freq: f}\n\tfor w := range f {\n\t\th.words = append(h.words, w)\n\t}\n\theap.Init(h)\n\tans := []string{}\n\tfor len(ans) < k {\n\t\tw := heap.Pop(h).(string)\n\t\tans = append(ans, w)\n\t\ttrace(\"取出下一名高频单词\", map[string]any{\"array\": h.words, \"variables\": map[string]any{\"word\": w, \"frequency\": f[w]}, \"result\": ans})\n\t}\n\treturn ans\n}\n\ntype wordHeap struct {\n\twords []string\n\tfreq  map[string]int\n}\n\nfunc (h wordHeap) Len() int { return len(h.words) }\nfunc (h wordHeap) Less(i, j int) bool {\n\ta, b := h.words[i], h.words[j]\n\tif h.freq[a] != h.freq[b] {\n\t\treturn h.freq[a] > h.freq[b]\n\t}\n\treturn a < b\n}\nfunc (h wordHeap) Swap(i, j int) { h.words[i], h.words[j] = h.words[j], h.words[i] }\nfunc (h *wordHeap) Push(x any)   { h.words = append(h.words, x.(string)) }\nfunc (h *wordHeap) Pop() any     { n := len(h.words); x := h.words[n-1]; h.words = h.words[:n-1]; return x }",
+  "visualization": "array",
+  "defaultInput": {
+    "words": [
+      "go",
+      "code",
+      "go",
+      "learn",
+      "code",
+      "go"
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "words": [
+          "go",
+          "code",
+          "go",
+          "learn",
+          "code",
+          "go"
+        ],
+        "k": 2
+      },
+      "expected": [
+        "go",
+        "code"
+      ],
+      "name": "按频率降序"
+    },
+    {
+      "input": {
+        "words": [
+          "b",
+          "a"
+        ],
+        "k": 2
+      },
+      "expected": [
+        "a",
+        "b"
+      ],
+      "name": "并列字典序"
+    },
+    {
+      "input": {
+        "words": [
+          "x",
+          "x"
+        ],
+        "k": 1
+      },
+      "expected": [
+        "x"
+      ],
+      "name": "一个单词"
+    },
+    {
+      "input": {
+        "words": [
+          "b",
+          "b",
+          "a",
+          "a",
+          "c"
+        ],
+        "k": 2
+      },
+      "expected": [
+        "a",
+        "b"
+      ],
+      "name": "高频并列"
+    }
+  ],
+  "quiz": {
+    "question": "\"go\" 和 \"code\" 都出现 3 次，哪一个排名在前？",
+    "options": [
+      "go",
+      "按输入先后决定",
+      "code"
+    ],
+    "answer": 2,
+    "explanation": "同频词按字典序升序，c 在 g 之前。"
+  }
+}

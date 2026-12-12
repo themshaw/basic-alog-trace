@@ -1,0 +1,167 @@
+{
+  "id": "smallest-subtree-with-all-the-deepest-nodes",
+  "number": 865,
+  "title": "具有所有最深节点的最小子树",
+  "englishTitle": "Smallest Subtree with all the Deepest Nodes",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10865,
+  "description": "给定节点值互异的非空二叉树。返回包含全部最深节点、节点数最少的那棵完整子树，以层序展示。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [3,5,1,6,2,0,8,null,null,7,4] 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "递归同时交回子树高度和汇集该子树所有最深节点的最低祖先。",
+  "invariant": "两侧同高时两边都需要，当前根才是答案；不等高时只继承更高一侧的答案。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [3,5,1,6,2,0,8,null,null,7,4]。递归同时交回子树高度和汇集该子树所有最深节点的最低祖先。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "两侧同高时两边都需要，当前根才是答案；不等高时只继承更高一侧的答案。第 5 步结束时，a = 1，ans.Val = 2，b = 1，p.Val = 2。先推算 p.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 [2,7,4]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [1] 时，答案为 [1]。叶子左右都为空，同高规则应把叶子本身交回。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "递归同时交回子树高度和汇集该子树所有最深节点的最低祖先。"
+  ],
+  "pitfalls": [
+    "叶子左右都为空，同高规则应把叶子本身交回。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "递归同时交回子树高度和汇集该子树所有最深节点的最低祖先。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func smallestSubtreeWithAllTheDeepestNodes(root *TreeNode) *TreeNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func smallestSubtreeWithAllTheDeepestNodes(root *TreeNode) *TreeNode {\n\ttrace(\"开始：递归同时交回子树高度和汇集该子树所有最深节点的最低祖先。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() *TreeNode {\n\t\tvar dfs func(*TreeNode) (int, *TreeNode)\n\t\tdfs = func(p *TreeNode) (int, *TreeNode) {\n\t\t\tif p == nil {\n\t\t\t\treturn 0, nil\n\t\t\t}\n\t\t\ta, x := dfs(p.Left)\n\t\t\tb, y := dfs(p.Right)\n\t\t\tans := p\n\t\t\tif a > b {\n\t\t\t\tans = x\n\t\t\t} else if a < b {\n\t\t\t\tans = y\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"p.Val = %v，a = %v，b = %v\", p.Val, a, b), map[string]any{\"variables\": map[string]any{\"p.Val\": p.Val, \"a\": a, \"b\": b, \"ans.Val\": ans.Val}, \"array\": encodeTree(root)})\n\t\t\treturn max(a, b) + 1, ans\n\t\t}\n\t\t_, root = dfs(root)\n\t\treturn root\n\t}()\n\ttrace(\"完成：两侧同高时两边都需要，当前根才是答案；不等高时只继承更高一侧的答案。\", map[string]any{\"result\": encodeTree(answer), \"array\": encodeTree(answer)})\n\treturn answer\n}",
+  "functionName": "smallestSubtreeWithAllTheDeepestNodes",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      3,
+      5,
+      1,
+      6,
+      2,
+      0,
+      8,
+      null,
+      null,
+      7,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8,
+          null,
+          null,
+          7,
+          4
+        ]
+      },
+      "expected": [
+        2,
+        7,
+        4
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": [
+        3
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          4,
+          null,
+          6,
+          5,
+          7
+        ]
+      },
+      "expected": [
+        6,
+        5,
+        7
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 p.Val 的值是多少？",
+    "options": [
+      "2",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "两侧同高时两边都需要，当前根才是答案；不等高时只继承更高一侧的答案。前一步 p.Val = 2，这一步 a = 1，ans.Val = 2，b = 2，p.Val = 5。"
+  }
+}

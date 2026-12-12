@@ -1,0 +1,138 @@
+{
+  "id": "kth-smallest-element-in-a-bst",
+  "number": 230,
+  "title": "二叉搜索树中第 K 小的元素",
+  "englishTitle": "Kth Smallest Element in a BST",
+  "topic": "tree",
+  "difficulty": "medium",
+  "order": 15,
+  "minutes": 35,
+  "description": "输入是一棵节点值互异的二叉搜索树，左子树值小于根，右子树值大于根。返回第 k 小的节点值。\n\n题号参考：https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+  "constraints": [
+    "输入为非空、值互异的合法二叉搜索树；节点数 1..200。",
+    "1 ≤ k ≤ 节点数，节点值 -1000..1000。"
+  ],
+  "story": "二叉搜索树把较小值放在左侧。按左、根、右走访，就像沿已经排好序的货架取第 k 本书。",
+  "intuition": "从根开始持续把左孩子链压栈，找到当前尚未处理的最小节点。 弹出栈顶就是中序的下一项，计数减一；减到 0 即返回。 处理该节点后转入右子树，再重复左链入栈过程。",
+  "invariant": "每次出栈得到的节点值都严格大于此前出栈的值，出栈次数就是升序名次。",
+  "walkthrough": [
+    {
+      "title": "沿左路入栈",
+      "text": "从根开始持续把左孩子链压栈，找到当前尚未处理的最小节点。"
+    },
+    {
+      "title": "弹出并计数",
+      "text": "弹出栈顶就是中序的下一项，计数减一；减到 0 即返回。"
+    },
+    {
+      "title": "转向右子树",
+      "text": "处理该节点后转入右子树，再重复左链入栈过程。"
+    }
+  ],
+  "hints": [
+    "从根开始持续把左孩子链压栈，找到当前尚未处理的最小节点。",
+    "弹出栈顶就是中序的下一项，计数减一；减到 0 即返回。",
+    "每次出栈得到的节点值都严格大于此前出栈的值，出栈次数就是升序名次。"
+  ],
+  "pitfalls": [
+    "普通二叉树不具备搜索树顺序，不能直接套用这一排名。",
+    "k 计数应在出栈访问时变化，不能在压栈时变化。"
+  ],
+  "complexity": {
+    "time": "O(h+k)",
+    "space": "O(h)",
+    "explanation": "先沿路径到最小值，再访问 k 个中序节点；栈最多 O(h)。"
+  },
+  "functionName": "kthSmallestElementInABst",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func kthSmallestElementInABst(root *TreeNode, k int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func kthSmallestElementInABst(root *TreeNode, k int) int {\n\ttrace(\"开始：从根开始持续把左孩子链压栈，找到当前尚未处理的最小节点。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root, k)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": answer})\n\treturn answer\n}\n\nfunc solve(root *TreeNode, k int) int {\n\tstack := []*TreeNode{}\n\tcur := root\n\tfor cur != nil || len(stack) > 0 {\n\t\tfor cur != nil {\n\t\t\tstack = append(stack, cur)\n\t\t\tcur = cur.Left\n\t\t}\n\t\tcur = stack[len(stack)-1]\n\t\tstack = stack[:len(stack)-1]\n\t\tk--\n\t\tvals := []int{}\n\t\tfor _, n := range stack {\n\t\t\tvals = append(vals, n.Val)\n\t\t}\n\t\ttrace(\"取出中序下一项，剩余名次减一\", map[string]any{\"array\": treeValues(root), \"stack\": vals, \"variables\": map[string]any{\"value\": cur.Val, \"remainingRank\": k}})\n\t\tif k == 0 {\n\t\t\treturn cur.Val\n\t\t}\n\t\tcur = cur.Right\n\t}\n\treturn 0\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      5,
+      3,
+      7,
+      2,
+      4,
+      6,
+      8
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          3,
+          7,
+          2,
+          4,
+          6,
+          8
+        ],
+        "k": 3
+      },
+      "expected": 4,
+      "name": "第三个中序节点"
+    },
+    {
+      "input": {
+        "root": [
+          2
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "name": "只有根"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          1,
+          4,
+          null,
+          2
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "最小值在左侧"
+    },
+    {
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "name": "最大名次"
+    }
+  ],
+  "quiz": {
+    "question": "二叉搜索树中序依次得到 2、4、7，k=2 应在哪次出栈返回？",
+    "options": [
+      "第 1 次，返回 2",
+      "第 3 次，返回 7",
+      "第 2 次，返回 4"
+    ],
+    "answer": 2,
+    "explanation": "中序出栈顺序就是升序名次。"
+  }
+}

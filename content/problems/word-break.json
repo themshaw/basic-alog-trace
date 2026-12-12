@@ -1,0 +1,126 @@
+{
+  "id": "word-break",
+  "number": 139,
+  "title": "单词拆分",
+  "englishTitle": "Word Break",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 14,
+  "minutes": 35,
+  "description": "判断字符串 s 能否完整拆成词典中的若干单词，词可重复使用。s 和词典仅含 ASCII 小写字母，词典单词非空。\n\n题号参考：https://leetcode.com/problems/word-break/",
+  "constraints": [
+    "s 长度 0..200，词典 0..200 个非空词；均为小写 ASCII 字母。"
+  ],
+  "story": "给一条无空格句子寻找合法落脚点。只有前面已经能切好的位置，才有资格作为下一个词的起点。",
+  "intuition": "dp[i] 表示 s 的前 i 个字符能完整拆分；dp[0]=true 是空前缀起点。 对每个终点 i 检查切点 j<i；若 dp[j] 为真且 s[j:i] 在词典中，dp[i] 就为真。 最终只看 dp[len(s)]，中途出现词典词并不足以证明整串可拆。",
+  "invariant": "dp[i] 为真当且仅当存在一个可拆前缀和一个词典单词拼成 s[:i]。",
+  "walkthrough": [
+    {
+      "title": "定义前缀可拆分",
+      "text": "dp[i] 表示 s 的前 i 个字符能完整拆分；dp[0]=true 是空前缀起点。"
+    },
+    {
+      "title": "枚举最后一个词",
+      "text": "对每个终点 i 检查切点 j<i；若 dp[j] 为真且 s[j:i] 在词典中，dp[i] 就为真。"
+    },
+    {
+      "title": "必须覆盖全串",
+      "text": "最终只看 dp[len(s)]，中途出现词典词并不足以证明整串可拆。"
+    }
+  ],
+  "hints": [
+    "dp[i] 表示 s 的前 i 个字符能完整拆分；dp[0]=true 是空前缀起点。",
+    "对每个终点 i 检查切点 j<i；若 dp[j] 为真且 s[j:i] 在词典中，dp[i] 就为真。",
+    "dp[i] 为真当且仅当存在一个可拆前缀和一个词典单词拼成 s[:i]。"
+  ],
+  "pitfalls": [
+    "只从左到右贪心选最长单词可能堵住后续。",
+    "dp[0] 必须为真，否则第一个单词无法接入。"
+  ],
+  "complexity": {
+    "time": "O(n³)",
+    "space": "O(n+d)",
+    "explanation": "枚举 O(n²) 个切点组合；Go 字符串哈希最坏需 O(n)，故给出 O(n³) 上界，d 是词典存储。"
+  },
+  "functionName": "wordBreak",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "wordDict",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func wordBreak(s string, wordDict []string) bool {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn false\n}",
+  "referenceCode": "func wordBreak(s string, wordDict []string) bool {\n\ttrace(\"开始：dp[i] 表示 s 的前 i 个字符能完整拆分；dp[0]=true 是空前缀起点。\", map[string]any{\"variables\": map[string]any{\"s\": s, \"wordDict\": wordDict}})\n\tanswer := solve(s, wordDict)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"s\": s, \"wordDict\": wordDict}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(s string, wordDict []string) bool {\n\tdict := map[string]bool{}\n\tfor _, w := range wordDict {\n\t\tdict[w] = true\n\t}\n\tdp := make([]int, len(s)+1)\n\tdp[0] = 1\n\tfor i := 1; i <= len(s); i++ {\n\t\tfor j := 0; j < i; j++ {\n\t\t\tif dp[j] == 1 && dict[s[j:i]] {\n\t\t\t\tdp[i] = 1\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\ttrace(\"尝试最后一个词，标记此前缀能否完整拆分\", map[string]any{\"array\": dp, \"active\": []int{i}, \"variables\": map[string]any{\"prefix\": s[:i]}})\n\t}\n\treturn dp[len(s)] == 1\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "s": "applepenapple",
+    "wordDict": [
+      "apple",
+      "pen"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "applepenapple",
+        "wordDict": [
+          "apple",
+          "pen"
+        ]
+      },
+      "expected": true,
+      "name": "词可重复使用"
+    },
+    {
+      "input": {
+        "s": "catsandog",
+        "wordDict": [
+          "cats",
+          "dog",
+          "sand",
+          "and",
+          "cat"
+        ]
+      },
+      "expected": false,
+      "name": "中间切分失败"
+    },
+    {
+      "input": {
+        "s": "",
+        "wordDict": [
+          "a"
+        ]
+      },
+      "expected": true,
+      "name": "空串可用零个词"
+    },
+    {
+      "input": {
+        "s": "ab",
+        "wordDict": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": true,
+      "name": "单字组合"
+    }
+  ],
+  "quiz": {
+    "question": "dp[0] 为什么应为 true？",
+    "options": [
+      "任何字符串都能拆分",
+      "空前缀可由零个词组成",
+      "空字符串必须在词典里"
+    ],
+    "answer": 1,
+    "explanation": "它是第一个词的合法来源，并不要求词典包含空词。"
+  }
+}

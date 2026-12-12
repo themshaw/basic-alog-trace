@@ -1,0 +1,169 @@
+{
+  "id": "grid-game",
+  "number": 2017,
+  "title": "网格游戏",
+  "englishTitle": "Grid Game",
+  "topic": "prefix-sum",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12017,
+  "description": "两台机器人先后从正整数 2×n 网格左上走到右下，只能向右或向下。第一台清空沿途分值并想压低第二台得分，第二台想尽量多拿。求最优得分。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[2,5,4],[1,5,1]] 开始。先给边界编号，再看区间里的贡献如何相抵。",
+  "intuition": "枚举第一台换行的位置，用两个滚动和维护右上残段和左下残段。",
+  "invariant": "第二台无法同时走过这两个残段，只能取较大的一个，第一台要最小化这个最大值。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[2,5,4],[1,5,1]]。枚举第一台换行的位置，用两个滚动和维护右上残段和左下残段。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "第二台无法同时走过这两个残段，只能取较大的一个，第一台要最小化这个最大值。第 2 步结束时，best = 9，bottom = 0，j = 0，top = 9。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[3,3,1],[8,5,2]] 时，答案为 4。换行列的上下两格都被清空，两个残段都不含该列。"
+    }
+  ],
+  "hints": [
+    "先给边界编号，再看区间里的贡献如何相抵。",
+    "枚举第一台换行的位置，用两个滚动和维护右上残段和左下残段。"
+  ],
+  "pitfalls": [
+    "换行列的上下两格都被清空，两个残段都不含该列。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "枚举第一台换行的位置，用两个滚动和维护右上残段和左下残段。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func gridGame(grid [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func gridGame(grid [][]int) int {\n\ttrace(\"开始：枚举第一台换行的位置，用两个滚动和维护右上残段和左下残段。\", map[string]any{\"matrix\": grid})\n\tanswer := func() int {\n\t\ttop, bottom, best := 0, 0, math.MaxInt\n\t\tfor _, v := range grid[0] {\n\t\t\ttop += v\n\t\t}\n\t\tfor j, x := range grid[0] {\n\t\t\ttop -= x\n\t\t\tbest = min(best, max(top, bottom))\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，top = %v，bottom = %v\", j, top, bottom), map[string]any{\"variables\": map[string]any{\"j\": j, \"top\": top, \"bottom\": bottom, \"best\": best}, \"matrix\": grid})\n\t\t\tbottom += grid[1][j]\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：第二台无法同时走过这两个残段，只能取较大的一个，第一台要最小化这个最大值。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "gridGame",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        1,
+        5,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            2,
+            5,
+            4
+          ],
+          [
+            1,
+            5,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            8,
+            5,
+            2
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "expected": 0,
+      "name": "零值结果 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 best 的值是多少？",
+    "options": [
+      "9",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "第二台无法同时走过这两个残段，只能取较大的一个，第一台要最小化这个最大值。前一步 best = 9，这一步 bottom = 1，j = 1，top = 4，best = 4。"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "kth-largest-stream",
+  "number": 703,
+  "title": "数据流中的第 K 大元素",
+  "englishTitle": "Kth Largest Element in a Stream",
+  "topic": "heap",
+  "difficulty": "easy",
+  "order": 1203,
+  "minutes": 25,
+  "description": "先读initial，再依次加入adds，每次返回当前第k大，重复值分别计数。保证每次查询时至少k个元素。",
+  "constraints": [
+    "k≥1；len(initial)+1≥k或adds为空；每次查询有至少k个元素。"
+  ],
+  "story": "只留最大的k张卡片，其中最小的一张就是第k名。",
+  "intuition": "容量k的最小堆保存前k大，较小新值进入后会从堆顶淘汰。",
+  "invariant": "堆包含目前最大的min(k,总数)个值，堆顶是其中最小值。",
+  "walkthrough": [
+    {
+      "title": "初始化堆",
+      "text": "逐个插入初始数据，超k就弹顶。"
+    },
+    {
+      "title": "追加新值",
+      "text": "沿同一规则更新。"
+    },
+    {
+      "title": "读取第k大",
+      "text": "元素足够时堆顶直接给答案。"
+    }
+  ],
+  "hints": [
+    "逐个插入初始数据，超k就弹顶。",
+    "沿同一规则更新。"
+  ],
+  "pitfalls": [
+    "应使用最小堆维护最大的k个。",
+    "题目不是第k种不同数。"
+  ],
+  "complexity": {
+    "time": "每次 O(log k)",
+    "space": "O(k)",
+    "explanation": "堆大小不超过k。"
+  },
+  "functionName": "exercise703",
+  "parameters": [
+    {
+      "name": "k",
+      "goType": "int"
+    },
+    {
+      "name": "initial",
+      "goType": "[]int"
+    },
+    {
+      "name": "adds",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func exercise703(k int, initial []int, adds []int) []int {\n // 先明确结构的不变量，再实现更新步骤。\n return nil\n}",
+  "referenceCode": "func exercise703(k int, initial []int, adds []int) []int {\n\ttrace(\"读入数据，明确待维护的结构\", map[string]any{\"variables\": map[string]any{\"k\": k, \"initial\": initial, \"adds\": adds}})\n\tanswer := solve(k, initial, adds)\n\ttrace(\"汇总结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(k int, initial []int, adds []int) []int {\n\th := &NumHeap{}\n\tpush := func(v int) {\n\t\theap.Push(h, v)\n\t\tif h.Len() > k {\n\t\t\theap.Pop(h)\n\t\t}\n\t}\n\tfor _, v := range initial {\n\t\tpush(v)\n\t}\n\tout := []int{}\n\tfor _, v := range adds {\n\t\tpush(v)\n\t\tout = append(out, h.A[0])\n\t\ttrace(\"只保留最大的k个值，堆顶是第k大\", map[string]any{\"array\": h.A, \"variables\": map[string]any{\"k\": k, \"answer\": h.A[0]}, \"result\": out})\n\t}\n\treturn out\n}\n\ntype NumHeap struct {\n\tA   []int\n\tMax bool\n}\n\nfunc (h NumHeap) Len() int { return len(h.A) }\nfunc (h NumHeap) Less(i, j int) bool {\n\tif h.Max {\n\t\treturn h.A[i] > h.A[j]\n\t}\n\treturn h.A[i] < h.A[j]\n}\nfunc (h NumHeap) Swap(i, j int) { h.A[i], h.A[j] = h.A[j], h.A[i] }\nfunc (h *NumHeap) Push(x any)   { h.A = append(h.A, x.(int)) }\nfunc (h *NumHeap) Pop() any     { n := len(h.A); v := h.A[n-1]; h.A = h.A[:n-1]; return v }\n",
+  "visualization": "array",
+  "defaultInput": {
+    "k": 3,
+    "initial": [
+      4,
+      5,
+      8,
+      2
+    ],
+    "adds": [
+      3,
+      5,
+      10,
+      9,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "k": 3,
+        "initial": [
+          4,
+          5,
+          8,
+          2
+        ],
+        "adds": [
+          3,
+          5,
+          10,
+          9,
+          4
+        ]
+      },
+      "expected": [
+        4,
+        5,
+        5,
+        8,
+        8
+      ],
+      "name": "只保留最大的三项"
+    },
+    {
+      "input": {
+        "k": 1,
+        "initial": [],
+        "adds": [
+          5,
+          2,
+          8
+        ]
+      },
+      "expected": [
+        5,
+        5,
+        8
+      ],
+      "name": "第一大"
+    },
+    {
+      "input": {
+        "k": 2,
+        "initial": [
+          1
+        ],
+        "adds": [
+          1,
+          1
+        ]
+      },
+      "expected": [
+        1,
+        1
+      ],
+      "name": "重复也计数"
+    },
+    {
+      "input": {
+        "k": 2,
+        "initial": [
+          -3
+        ],
+        "adds": [
+          -2,
+          -1
+        ]
+      },
+      "expected": [
+        -3,
+        -2
+      ],
+      "name": "负数"
+    },
+    {
+      "input": {
+        "k": 1,
+        "initial": [
+          9
+        ],
+        "adds": []
+      },
+      "expected": [],
+      "name": "不追加"
+    }
+  ],
+  "quiz": {
+    "question": "这个算法能够持续正确处理后续数据，依靠哪条性质？",
+    "options": [
+      "应使用最小堆维护最大的k个。",
+      "忽略输入结构，从头重复扫描所有已处理元素",
+      "堆包含目前最大的min(k,总数)个值，堆顶是其中最小值。"
+    ],
+    "answer": 2,
+    "explanation": "容量k的最小堆保存前k大，较小新值进入后会从堆顶淘汰。 堆包含目前最大的min(k,总数)个值，堆顶是其中最小值。"
+  }
+}

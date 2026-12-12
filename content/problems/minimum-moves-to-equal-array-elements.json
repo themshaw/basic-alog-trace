@@ -1,0 +1,131 @@
+{
+  "id": "minimum-moves-to-equal-array-elements",
+  "number": 453,
+  "title": "最小操作次数使数组元素相等",
+  "englishTitle": "Minimum Moves to Equal Array Elements",
+  "topic": "math",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10453,
+  "description": "每次给非空数组中除某一项外的所有数加一。求让所有数相同的最少操作次数。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,2,3] 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "只看相对差距，每轮给 n−1 项加一等价于把剩下的一项减一。",
+  "invariant": "等价操作只能降低数值，因此都降到原最小值时付出的步数最少。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,2,3]。只看相对差距，每轮给 n−1 项加一等价于把剩下的一项减一。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "等价操作只能降低数值，因此都降到原最小值时付出的步数最少。第 2 步结束时，ans = 0，lo = 1，x = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,1,1] 时，答案为 0。最后真实到达的公共值与用来计算差距的最小值不同。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "只看相对差距，每轮给 n−1 项加一等价于把剩下的一项减一。"
+  ],
+  "pitfalls": [
+    "最后真实到达的公共值与用来计算差距的最小值不同。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只看相对差距，每轮给 n−1 项加一等价于把剩下的一项减一。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minMoves(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minMoves(nums []int) int {\n\ttrace(\"开始：只看相对差距，每轮给 n−1 项加一等价于把剩下的一项减一。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tlo := nums[0]\n\t\tfor _, x := range nums {\n\t\t\tlo = min(lo, x)\n\t\t}\n\t\tans := 0\n\t\tfor _, x := range nums {\n\t\t\tans += x - lo\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，lo = %v，答案 = %v\", x, lo, ans), map[string]any{\"variables\": map[string]any{\"x\": x, \"lo\": lo, \"ans\": ans}, \"array\": nums})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：等价操作只能降低数值，因此都降到原最小值时付出的步数最少。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minMoves",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      2,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          5
+        ]
+      },
+      "expected": 0,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          2,
+          2,
+          4
+        ]
+      },
+      "expected": 3,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "等价操作只能降低数值，因此都降到原最小值时付出的步数最少。前一步 ans = 0，这一步 lo = 1，x = 2，ans = 1。"
+  }
+}

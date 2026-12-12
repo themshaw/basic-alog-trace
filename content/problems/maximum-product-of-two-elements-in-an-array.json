@@ -1,0 +1,134 @@
+{
+  "id": "maximum-product-of-two-elements-in-an-array",
+  "number": 1464,
+  "title": "数组中两元素的最大乘积",
+  "englishTitle": "Maximum Product of Two Elements in an Array",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11464,
+  "description": "给定至少两个正整数，选两个不同下标 i、j，求 (nums[i]−1)×(nums[j]−1) 的最大值。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [3,4,5,2] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "扫描一次，同时维护最大值与第二大值。",
+  "invariant": "各因子均非负，任意一个数增大都不会让乘积变小，选最大的两项即可。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [3,4,5,2]。扫描一次，同时维护最大值与第二大值。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "各因子均非负，任意一个数增大都不会让乘积变小，选最大的两项即可。第 3 步结束时，a = 4，b = 3，x = 4。先推算 b，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 12。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,5,4,5] 时，答案为 16。最大值可能重复出现，两个不同位置允许数值相等。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "扫描一次，同时维护最大值与第二大值。"
+  ],
+  "pitfalls": [
+    "最大值可能重复出现，两个不同位置允许数值相等。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "扫描一次，同时维护最大值与第二大值。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumProductOfTwoElementsInAnArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumProductOfTwoElementsInAnArray(nums []int) int {\n\ttrace(\"开始：扫描一次，同时维护最大值与第二大值。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\ta, b := 0, 0\n\t\tfor _, x := range nums {\n\t\t\tif x >= a {\n\t\t\t\ta, b = x, a\n\t\t\t} else if x > b {\n\t\t\t\tb = x\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，a = %v，b = %v\", x, a, b), map[string]any{\"variables\": map[string]any{\"x\": x, \"a\": a, \"b\": b}, \"array\": nums})\n\t\t}\n\t\treturn (a - 1) * (b - 1)\n\t}()\n\ttrace(\"完成：各因子均非负，任意一个数增大都不会让乘积变小，选最大的两项即可。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumProductOfTwoElementsInAnArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      3,
+      4,
+      5,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          4,
+          5,
+          2
+        ]
+      },
+      "expected": 12,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          5,
+          4,
+          5
+        ]
+      },
+      "expected": 16,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          3,
+          7
+        ]
+      },
+      "expected": 12,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          9,
+          1,
+          8
+        ]
+      },
+      "expected": 56,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 b 的值是多少？",
+    "options": [
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "各因子均非负，任意一个数增大都不会让乘积变小，选最大的两项即可。前一步 b = 3，这一步 a = 5，x = 5，b = 4。"
+  }
+}

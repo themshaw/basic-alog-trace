@@ -1,0 +1,140 @@
+{
+  "id": "count-number-of-special-subsequences",
+  "number": 1955,
+  "title": "统计特殊子序列的数目",
+  "englishTitle": "Count Number of Special Subsequences",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 11955,
+  "description": "数组只含 0、1、2。统计先若干个 0、再若干个 1、最后若干个 2 的子序列数，每段非空，按下标区分，模 1000000007。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [0,1,2,2] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "分别记录已完成一段、两段、三段的方案数。",
+  "invariant": "遇到当前段的数字时，旧方案可选可不选它，还能从前一阶段新开此段。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [0,1,2,2]。分别记录已完成一段、两段、三段的方案数。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "遇到当前段的数字时，旧方案可选可不选它，还能从前一阶段新开此段。第 3 步结束时，a = 1，b = 1，c = 0，i = 1。先推算 c，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [2,1,0] 时，答案为 0。开始零段时存在一种空起点，开始其他段则必须有上一段。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "分别记录已完成一段、两段、三段的方案数。"
+  ],
+  "pitfalls": [
+    "开始零段时存在一种空起点，开始其他段则必须有上一段。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "分别记录已完成一段、两段、三段的方案数。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countNumberOfSpecialSubsequences(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countNumberOfSpecialSubsequences(nums []int) int {\n\ttrace(\"开始：分别记录已完成一段、两段、三段的方案数。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\ta, b, c := 0, 0, 0\n\t\tfor i := range nums {\n\t\t\tv := nums[i]\n\t\t\tswitch v {\n\t\t\tcase 0:\n\t\t\t\ta = (2*a + 1) % 1000000007\n\t\t\tcase 1:\n\t\t\t\tb = (2*b + a) % 1000000007\n\t\t\tcase 2:\n\t\t\t\tc = (2*c + b) % 1000000007\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，a = %v，b = %v\", i, a, b), map[string]any{\"variables\": map[string]any{\"i\": i, \"a\": a, \"b\": b, \"c\": c}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn c\n\t}()\n\ttrace(\"完成：遇到当前段的数字时，旧方案可选可不选它，还能从前一阶段新开此段。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countNumberOfSpecialSubsequences",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      0,
+      1,
+      2,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          2,
+          1,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ]
+      },
+      "expected": 9,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ]
+      },
+      "expected": 7,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 c 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "遇到当前段的数字时，旧方案可选可不选它，还能从前一阶段新开此段。前一步 c = 0，这一步 a = 1，b = 1，i = 2，c = 1。"
+  }
+}

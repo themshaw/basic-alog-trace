@@ -1,0 +1,153 @@
+{
+  "id": "richest-customer-wealth",
+  "number": 1672,
+  "title": "最富有客户的资产总量",
+  "englishTitle": "Richest Customer Wealth",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11672,
+  "description": "矩阵每行是一位客户在各银行的非负存款，求最富客户的总存款。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 accounts = [[2,3],[1,5]] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "每行单独累加再比较。",
+  "invariant": "扫完一行，best 覆盖所有已统计客户。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "accounts = [[2,3],[1,5]]。每行单独累加再比较。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "扫完一行，best 覆盖所有已统计客户。第 2 步结束时，best = 5，total = 5。先推算 total，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "accounts = [[7]] 时，答案为 7。换客户要清零当前金额。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "每行单独累加再比较。"
+  ],
+  "pitfalls": [
+    "换客户要清零当前金额。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "每行单独累加再比较。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func richestCustomerWealth(accounts [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func richestCustomerWealth(accounts [][]int) int {\n\ttrace(\"开始：每行单独累加再比较。\", map[string]any{\"matrix\": accounts})\n\tanswer := func() int {\n\t\tbest := 0\n\t\tfor _, row := range accounts {\n\t\t\ttotal := 0\n\t\t\tfor _, v := range row {\n\t\t\t\ttotal += v\n\t\t\t}\n\t\t\tbest = max(best, total)\n\t\t\ttrace(fmt.Sprintf(\"累计值 = %v，当前最优 = %v\", total, best), map[string]any{\"variables\": map[string]any{\"total\": total, \"best\": best}, \"matrix\": accounts})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：扫完一行，best 覆盖所有已统计客户。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "richestCustomerWealth",
+  "parameters": [
+    {
+      "name": "accounts",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "accounts": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "accounts": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            7
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            4
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "accounts": [
+          [
+            5,
+            6,
+            1
+          ]
+        ]
+      },
+      "expected": 12,
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 total 的值是多少？",
+    "options": [
+      "5",
+      "7",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "扫完一行，best 覆盖所有已统计客户。前一步 total = 5，这一步 best = 6，total = 6。"
+  }
+}

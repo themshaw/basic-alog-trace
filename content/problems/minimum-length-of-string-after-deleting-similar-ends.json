@@ -1,0 +1,110 @@
+{
+  "id": "minimum-length-of-string-after-deleting-similar-ends",
+  "number": 1750,
+  "title": "删除字符串两端相同字符后的最短长度",
+  "englishTitle": "Minimum Length of String After Deleting Similar Ends",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11750,
+  "description": "每次可从字符串两端同时删去一段，要求两段非空、不重叠且所有字符相同。求最短剩余长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"cabaabac\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "首尾相同时将两头该字符的连续段一起剥掉。",
+  "invariant": "只删一边的部分会让两端不同而停止，完整剥去两段才可能继续。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"cabaabac\"。首尾相同时将两头该字符的连续段一起剥掉。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "只删一边的部分会让两端不同而停止，完整剥去两段才可能继续。第 3 步结束时，l = 2，r = 5，string(x) = \"a\"。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 0。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"ca\" 时，答案为 2。若全段相同且至少两位，能分两段全部删掉。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "首尾相同时将两头该字符的连续段一起剥掉。"
+  ],
+  "pitfalls": [
+    "若全段相同且至少两位，能分两段全部删掉。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "首尾相同时将两头该字符的连续段一起剥掉。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumLengthOfStringAfterDeletingSimilarEnds(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumLengthOfStringAfterDeletingSimilarEnds(s string) int {\n\ttrace(\"开始：首尾相同时将两头该字符的连续段一起剥掉。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tl, r := 0, len(s)-1\n\t\tfor l < r && s[l] == s[r] {\n\t\t\tx := s[l]\n\t\t\tfor l <= r && s[l] == x {\n\t\t\t\tl++\n\t\t\t}\n\t\t\tfor l <= r && s[r] == x {\n\t\t\t\tr--\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，string(x) = %v\", l, r, string(x)), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"string(x)\": string(x)}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\treturn r - l + 1\n\t}()\n\ttrace(\"完成：只删一边的部分会让两端不同而停止，完整剥去两段才可能继续。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumLengthOfStringAfterDeletingSimilarEnds",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "cabaabac"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "cabaabac"
+      },
+      "expected": 0,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "ca"
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "aaaa"
+      },
+      "expected": 0,
+      "name": "零值结果 · 4"
+    },
+    {
+      "input": {
+        "s": "abbaaaab"
+      },
+      "expected": 8,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 r 的值是多少？",
+    "options": [
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "只删一边的部分会让两端不同而停止，完整剥去两段才可能继续。前一步 r = 5，这一步 l = 3，string(x) = \"b\"，r = 4。"
+  }
+}

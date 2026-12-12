@@ -1,0 +1,120 @@
+{
+  "id": "find-the-difference",
+  "number": 389,
+  "title": "找不同",
+  "englishTitle": "Find the Difference",
+  "topic": "bit",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10389,
+  "description": "t 是将小写串 s 打乱后额外加入一个字母的结果。本地返回新增字母构成的单字符字符串。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"abcd\"，t = \"abcde\" 开始。把数字写成二进制，从最低位开始对齐比较。",
+  "intuition": "把两个串所有字节一起异或。",
+  "invariant": "每一对原字符异或后都抵消，剩下的就是新增字符的编码。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"abcd\"，t = \"abcde\"。把两个串所有字节一起异或。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每一对原字符异或后都抵消，剩下的就是新增字符的编码。第 3 步结束时，j = 1，x = 7。先推算 x，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 \"e\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"\"，t = \"y\" 时，答案为 \"y\"。异或得到字节数值，最后要转成字符而非十进制文本。"
+    }
+  ],
+  "hints": [
+    "把数字写成二进制，从最低位开始对齐比较。",
+    "把两个串所有字节一起异或。"
+  ],
+  "pitfalls": [
+    "异或得到字节数值，最后要转成字符而非十进制文本。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "把两个串所有字节一起异或。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func findTheDifference(s string, t string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func findTheDifference(s string, t string) string {\n\ttrace(\"开始：把两个串所有字节一起异或。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\tvar x byte\n\t\tfor i := range s {\n\t\t\tx ^= s[i]\n\t\t}\n\t\tfor j := range t {\n\t\t\tx ^= t[j]\n\t\t\ttrace(fmt.Sprintf(\"下标 j = %v，当前值 = %v\", j, x), map[string]any{\"variables\": map[string]any{\"j\": j, \"x\": x}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\treturn string([]byte{x})\n\t}()\n\ttrace(\"完成：每一对原字符异或后都抵消，剩下的就是新增字符的编码。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheDifference",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    },
+    {
+      "name": "t",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "abcd",
+    "t": "abcde"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abcd",
+        "t": "abcde"
+      },
+      "expected": "e",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "",
+        "t": "y"
+      },
+      "expected": "y",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "aa",
+        "t": "aaa"
+      },
+      "expected": "a",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "xy",
+        "t": "zyx"
+      },
+      "expected": "z",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "abc",
+        "t": "bbca"
+      },
+      "expected": "b",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 x 的值是多少？",
+    "options": [
+      "101",
+      "100",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "每一对原字符异或后都抵消，剩下的就是新增字符的编码。前一步 x = 7，这一步 j = 2，x = 100。"
+  }
+}

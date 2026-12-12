@@ -1,0 +1,140 @@
+{
+  "id": "minimum-time-to-repair-cars",
+  "number": 2594,
+  "title": "修车的最少时间",
+  "englishTitle": "Minimum Time to Repair Cars",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 12594,
+  "description": "能力值 r 的工人修 c 辆车要 r×c² 分钟。并行修完 cars 辆车最少几分钟？r 为 1 至 100，车数 1 至一百万。U 是单人耗时上界。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 ranks = [4,2,3,1]，cars = 10 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分时间上限，累加每位工人在该时间内能修的整车数。",
+  "invariant": "时间越长总容量不会下降，首个容量足够的时刻就是答案。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "ranks = [4,2,3,1]，cars = 10。二分时间上限，累加每位工人在该时间内能修的整车数。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "时间越长总容量不会下降，首个容量足够的时刻就是答案。第 5 步结束时，c = 12，l = 0，mid = 25，r = 50。先推算 r，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 16。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "ranks = [5,1,8]，cars = 6 时，答案为 16。每位工人的容量要单独向下取整。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分时间上限，累加每位工人在该时间内能修的整车数。"
+  ],
+  "pitfalls": [
+    "每位工人的容量要单独向下取整。"
+  ],
+  "complexity": {
+    "time": "O(n log(U+1))",
+    "space": "O(1)",
+    "explanation": "二分时间上限，累加每位工人在该时间内能修的整车数。按这一路径，时间为 O(n log(U+1))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func minimumTimeToRepairCars(ranks []int, cars int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func minimumTimeToRepairCars(ranks []int, cars int) int {\n\ttrace(\"开始：二分时间上限，累加每位工人在该时间内能修的整车数。\", map[string]any{\"array\": ranks})\n\tanswer := func() int {\n\t\tl, r := 0, ranks[0]*cars*cars\n\t\tfor l < r {\n\t\t\tmid := (l + r) / 2\n\t\t\tc := 0\n\t\t\tfor _, rank := range ranks {\n\t\t\t\tc += int(math.Sqrt(float64(mid / rank)))\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"左界 = %v，右界 = %v，中点 = %v\", l, r, mid), map[string]any{\"variables\": map[string]any{\"l\": l, \"r\": r, \"mid\": mid, \"c\": c}, \"array\": ranks})\n\t\t\tif c >= cars {\n\t\t\t\tr = mid\n\t\t\t} else {\n\t\t\t\tl = mid + 1\n\t\t\t}\n\t\t}\n\t\treturn l\n\t}()\n\ttrace(\"完成：时间越长总容量不会下降，首个容量足够的时刻就是答案。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "minimumTimeToRepairCars",
+  "parameters": [
+    {
+      "name": "ranks",
+      "goType": "[]int"
+    },
+    {
+      "name": "cars",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "ranks": [
+      4,
+      2,
+      3,
+      1
+    ],
+    "cars": 10
+  },
+  "tests": [
+    {
+      "input": {
+        "ranks": [
+          4,
+          2,
+          3,
+          1
+        ],
+        "cars": 10
+      },
+      "expected": 16,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "ranks": [
+          5,
+          1,
+          8
+        ],
+        "cars": 6
+      },
+      "expected": 16,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "ranks": [
+          1
+        ],
+        "cars": 1
+      },
+      "expected": 1,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "ranks": [
+          10
+        ],
+        "cars": 3
+      },
+      "expected": 90,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "ranks": [
+          1,
+          1
+        ],
+        "cars": 3
+      },
+      "expected": 4,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 r 的值是多少？",
+    "options": [
+      "26",
+      "25",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "时间越长总容量不会下降，首个容量足够的时刻就是答案。前一步 r = 50，这一步 c = 8，l = 0，mid = 12，r = 25。"
+  }
+}

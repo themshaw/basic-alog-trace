@@ -1,0 +1,110 @@
+{
+  "id": "maximum-nesting-depth-of-the-parentheses",
+  "number": 1614,
+  "title": "括号的最大嵌套深度",
+  "englishTitle": "Maximum Nesting Depth of the Parentheses",
+  "topic": "stack",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11614,
+  "description": "求合法括号表达式的最大圆括号嵌套深度。数字和运算符不计。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 s = \"(1+(2*(3)))\" 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "把左括号看作上楼，右括号看作下楼，记录最高层。",
+  "invariant": "当前楼层就是还没有闭合的左括号个数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "s = \"(1+(2*(3)))\"。把左括号看作上楼，右括号看作下楼，记录最高层。"
+    },
+    {
+      "title": "停在第 7 步",
+      "text": "当前楼层就是还没有闭合的左括号个数。第 7 步结束时，best = 2，depth = 2，string(ch) = \"*\"。先推算 best，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 13 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "s = \"8\" 时，答案为 0。相邻两组括号的深度不能相加。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "把左括号看作上楼，右括号看作下楼，记录最高层。"
+  ],
+  "pitfalls": [
+    "相邻两组括号的深度不能相加。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "把左括号看作上楼，右括号看作下楼，记录最高层。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumNestingDepthOfTheParentheses(s string) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumNestingDepthOfTheParentheses(s string) int {\n\ttrace(\"开始：把左括号看作上楼，右括号看作下楼，记录最高层。\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() int {\n\t\tdepth, best := 0, 0\n\t\tfor _, ch := range s {\n\t\t\tif ch == 40 {\n\t\t\t\tdepth++\n\t\t\t} else if ch == 41 {\n\t\t\t\tdepth--\n\t\t\t}\n\t\t\tbest = max(best, depth)\n\t\t\ttrace(fmt.Sprintf(\"string(ch) = %v，depth = %v，当前最优 = %v\", string(ch), depth, best), map[string]any{\"variables\": map[string]any{\"string(ch)\": string(ch), \"depth\": depth, \"best\": best}, \"array\": strings.Split(s, \"\")})\n\t\t}\n\t\treturn best\n\t}()\n\ttrace(\"完成：当前楼层就是还没有闭合的左括号个数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumNestingDepthOfTheParentheses",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "s": "(1+(2*(3)))"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "(1+(2*(3)))"
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "s": "8"
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "s": "()"
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "s": "()()"
+      },
+      "expected": 1,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "s": "((2)+3)"
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 8 步。此时 best 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "当前楼层就是还没有闭合的左括号个数。前一步 best = 2，这一步 depth = 3，string(ch) = \"(\"，best = 3。"
+  }
+}

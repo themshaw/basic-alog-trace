@@ -1,0 +1,159 @@
+{
+  "id": "subsets",
+  "number": 78,
+  "title": "子集",
+  "englishTitle": "Subsets",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 1,
+  "minutes": 35,
+  "description": "给定互不相同的整数，返回所有子集，必须包含空集和全集。子集内部及子集列表的顺序均不限。\n\n题号参考：https://leetcode.com/problems/subsets/",
+  "constraints": [
+    "0 ≤ nums.length ≤ 12，元素互不相同。"
+  ],
+  "story": "收拾旅行背包时，每件物品都能选择带或不带。这里在每个阶段都拍一张当前背包照片，再继续添加后面的物品。",
+  "intuition": "进入递归立即复制 path 到答案，包括最初的空路径。 从 start 开始尝试下标 i，追加 nums[i] 后递归 i+1，避免改变同一子集的顺序。 子分支返回时弹出末项，恢复本层背包；没有候选时自然返回。",
+  "invariant": "path 对应严格递增的输入下标序列，每个子集恰好出现一次。",
+  "walkthrough": [
+    {
+      "title": "每个节点就是子集",
+      "text": "进入递归立即复制 path 到答案，包括最初的空路径。"
+    },
+    {
+      "title": "只加后面的元素",
+      "text": "从 start 开始尝试下标 i，追加 nums[i] 后递归 i+1，避免改变同一子集的顺序。"
+    },
+    {
+      "title": "撤销添加",
+      "text": "子分支返回时弹出末项，恢复本层背包；没有候选时自然返回。"
+    }
+  ],
+  "hints": [
+    "进入递归立即复制 path 到答案，包括最初的空路径。",
+    "从 start 开始尝试下标 i，追加 nums[i] 后递归 i+1，避免改变同一子集的顺序。",
+    "path 对应严格递增的输入下标序列，每个子集恰好出现一次。"
+  ],
+  "pitfalls": [
+    "只在长度等于 n 时收集会只得到全集。",
+    "空路径也是合法子集，不能漏掉。"
+  ],
+  "complexity": {
+    "time": "O(n·2^n)",
+    "space": "O(n)",
+    "explanation": "共 2^n 个子集，复制成本至多 n；不计答案的路径和栈 O(n)。"
+  },
+  "functionName": "subsets",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "unorderedNested",
+  "starterCode": "func subsets(nums []int) [][]int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func subsets(nums []int) [][]int {\n\ttrace(\"开始：进入递归立即复制 path 到答案，包括最初的空路径。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": nums, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(nums []int) [][]int {\n\tans := [][]int{}\n\tpath := []int{}\n\tvar dfs func(int)\n\tdfs = func(start int) {\n\t\tans = append(ans, append([]int{}, path...))\n\t\tfor i := start; i < len(nums); i++ {\n\t\t\tpath = append(path, nums[i])\n\t\t\ttrace(\"加入一个后续元素，形成新的子集\", map[string]any{\"array\": nums, \"path\": path, \"variables\": map[string]any{\"nextIndex\": i + 1}})\n\t\t\tdfs(i + 1)\n\t\t\tpath = path[:len(path)-1]\n\t\t\ttrace(\"撤销加入，保留本层已有前缀\", map[string]any{\"array\": nums, \"path\": path})\n\t\t}\n\t}\n\tdfs(0)\n\treturn ans\n}",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "nums": [
+      1,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "name": "两个元素四个子集"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": [
+        []
+      ],
+      "name": "空集也有一个子集"
+    },
+    {
+      "input": {
+        "nums": [
+          7
+        ]
+      },
+      "expected": [
+        [],
+        [
+          7
+        ]
+      ],
+      "name": "一个元素"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          0,
+          2
+        ]
+      },
+      "expected": [
+        [],
+        [
+          -1
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -1,
+          0,
+          2
+        ]
+      ],
+      "name": "三个不同元素"
+    }
+  ],
+  "quiz": {
+    "question": "两个不同元素一共能组成几个子集？",
+    "options": [
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "分别是空集、两个单元素子集和全集。"
+  }
+}

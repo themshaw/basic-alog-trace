@@ -1,0 +1,165 @@
+{
+  "id": "where-will-the-ball-fall",
+  "number": 1706,
+  "title": "球会落何处",
+  "englishTitle": "Where Will the Ball Fall",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11706,
+  "description": "非空矩阵中 1 导向右下，−1 导向左下。每列上方各放一球，遇墙或与相邻板构成 V 则卡住。返回各球的出口列或 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 grid = [[1,1,-1],[-1,-1,1]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "分别按行推演每颗球，检查横向下一格的挡板方向。",
+  "invariant": "每成功越过一行，球的列号恰好改变一格。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "grid = [[1,1,-1],[-1,-1,1]]。分别按行推演每颗球，检查横向下一格的挡板方向。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每成功越过一行，球的列号恰好改变一格。第 3 步结束时，i = 1，j = 1，next = 0。先推算 next，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [0,-1,-1]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "grid = [[1]] 时，答案为 [-1]。检查相邻格是否越界必须先于读取方向。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "分别按行推演每颗球，检查横向下一格的挡板方向。"
+  ],
+  "pitfalls": [
+    "检查相邻格是否越界必须先于读取方向。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(1)",
+    "explanation": "分别按行推演每颗球，检查横向下一格的挡板方向。按这一路径，时间为 O(mn)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func whereWillTheBallFall(grid [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func whereWillTheBallFall(grid [][]int) []int {\n\ttrace(\"开始：分别按行推演每颗球，检查横向下一格的挡板方向。\", map[string]any{\"matrix\": grid})\n\tanswer := func() []int {\n\t\tn := len(grid[0])\n\t\tans := make([]int, n)\n\t\tfor start := range ans {\n\t\t\tj := start\n\t\t\tfor i := range grid {\n\t\t\t\trow := grid[i]\n\t\t\t\tnext := j + row[j]\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，next = %v\", i, j, next), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"next\": next}, \"matrix\": grid, \"cell\": []int{i, j}})\n\t\t\t\tif next < 0 || next >= n || row[next] != row[j] {\n\t\t\t\t\tj = -1\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t\tj = next\n\t\t\t}\n\t\t\tans[start] = j\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：每成功越过一行，球的列号恰好改变一格。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "whereWillTheBallFall",
+  "parameters": [
+    {
+      "name": "grid",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "grid": [
+      [
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        -1,
+        -1
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        -1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        -1
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            -1,
+            -1
+          ]
+        ]
+      },
+      "expected": [
+        -1,
+        0
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "grid": [
+          [
+            1,
+            -1
+          ]
+        ]
+      },
+      "expected": [
+        -1,
+        -1
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 next 的值是多少？",
+    "options": [
+      "3",
+      "2",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "每成功越过一行，球的列号恰好改变一格。前一步 next = 0，这一步 i = 0，j = 1，next = 2。"
+  }
+}

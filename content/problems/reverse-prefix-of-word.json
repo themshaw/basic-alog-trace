@@ -1,0 +1,120 @@
+{
+  "id": "reverse-prefix-of-word",
+  "number": 2000,
+  "title": "反转单词前缀",
+  "englishTitle": "Reverse Prefix of Word",
+  "topic": "two-pointers",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12000,
+  "description": "将小写串从开头到字符 ch 第一次出现处的闭区间反转，字符不存在则保持原串。ch 是单个小写字母。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 word = \"abcdefd\"，ch = \"d\" 开始。移动端点之前，先说出会跳过哪些候选。",
+  "intuition": "先定位右端，再从前缀两侧向内交换。",
+  "invariant": "两指针外的前缀字符已经到达镜像位置。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "word = \"abcdefd\"，ch = \"d\"。先定位右端，再从前缀两侧向内交换。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "两指针外的前缀字符已经到达镜像位置。第 2 步结束时，i = 0，j = 3，string(a) = \"dbcaefd\"。先推算 j，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 \"dcbaefd\"。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "word = \"a\"，ch = \"a\" 时，答案为 \"a\"。第一次出现本身也参与反转。"
+    }
+  ],
+  "hints": [
+    "移动端点之前，先说出会跳过哪些候选。",
+    "先定位右端，再从前缀两侧向内交换。"
+  ],
+  "pitfalls": [
+    "第一次出现本身也参与反转。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "先定位右端，再从前缀两侧向内交换。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func reversePrefixOfWord(word string, ch string) string {\n    // 先想清楚每一步需要保留什么。\n    return \"\"\n}",
+  "referenceCode": "func reversePrefixOfWord(word string, ch string) string {\n\ttrace(\"开始：先定位右端，再从前缀两侧向内交换。\", map[string]any{\"array\": strings.Split(word, \"\")})\n\tanswer := func() string {\n\t\ta := []byte(word)\n\t\tend := strings.Index(word, ch)\n\t\tfor i, j := 0, end; i < j; i, j = i+1, j-1 {\n\t\t\ta[i], a[j] = a[j], a[i]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，string(a) = %v\", i, j, string(a)), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"string(a)\": string(a)}, \"array\": strings.Split(word, \"\"), \"active\": []int{i}})\n\t\t}\n\t\treturn string(a)\n\t}()\n\ttrace(\"完成：两指针外的前缀字符已经到达镜像位置。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "reversePrefixOfWord",
+  "parameters": [
+    {
+      "name": "word",
+      "goType": "string"
+    },
+    {
+      "name": "ch",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "word": "abcdefd",
+    "ch": "d"
+  },
+  "tests": [
+    {
+      "input": {
+        "word": "abcdefd",
+        "ch": "d"
+      },
+      "expected": "dcbaefd",
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "word": "a",
+        "ch": "a"
+      },
+      "expected": "a",
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "word": "xy",
+        "ch": "z"
+      },
+      "expected": "xy",
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "word": "abc",
+        "ch": "c"
+      },
+      "expected": "cba",
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "word": "abac",
+        "ch": "b"
+      },
+      "expected": "baac",
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 j 的值是多少？",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "两指针外的前缀字符已经到达镜像位置。前一步 j = 3，这一步 i = 1，string(a) = \"dcbaefd\"，j = 2。"
+  }
+}

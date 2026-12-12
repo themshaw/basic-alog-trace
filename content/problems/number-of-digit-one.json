@@ -1,0 +1,116 @@
+{
+  "id": "number-of-digit-one",
+  "number": 233,
+  "title": "数字 1 的个数",
+  "englishTitle": "Number of Digit One",
+  "topic": "math",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10233,
+  "description": "统计从零到 n（含 n）的所有十进制表示中字符 1 的总出现次数。0≤n≤十亿。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 13 开始。先手算一个最小例子，给每一步的量标清单位。",
+  "intuition": "对每个数位，将前面的完整周期和最后一个残缺周期分开计算。",
+  "invariant": "位权为 p 时，每连续 10p 个数中恰有 p 个数的该位是一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 13。对每个数位，将前面的完整周期和最后一个残缺周期分开计算。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "位权为 p 时，每连续 10p 个数中恰有 p 个数的该位是一。第 2 步结束时，ans = 2，cur = 3，hi = 1，lo = 0，p = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 6。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 0 时，答案为 0。若当前位正好是一，残缺周期中还需计入低位数值加一。"
+    }
+  ],
+  "hints": [
+    "先手算一个最小例子，给每一步的量标清单位。",
+    "对每个数位，将前面的完整周期和最后一个残缺周期分开计算。"
+  ],
+  "pitfalls": [
+    "若当前位正好是一，残缺周期中还需计入低位数值加一。"
+  ],
+  "complexity": {
+    "time": "O(log(n+1))",
+    "space": "O(1)",
+    "explanation": "对每个数位，将前面的完整周期和最后一个残缺周期分开计算。按这一路径，时间为 O(log(n+1))，辅助空间为 O(1)。"
+  },
+  "starterCode": "func countDigitOne(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func countDigitOne(n int) int {\n\ttrace(\"开始：对每个数位，将前面的完整周期和最后一个残缺周期分开计算。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\tans := 0\n\t\tfor p := 1; p <= n; p *= 10 {\n\t\t\thi, cur, lo := n/(p*10), n/p%10, n%p\n\t\t\tans += hi * p\n\t\t\tif cur == 1 {\n\t\t\t\tans += lo + 1\n\t\t\t} else if cur > 1 {\n\t\t\t\tans += p\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"p = %v，hi = %v，当前项 = %v\", p, hi, cur), map[string]any{\"variables\": map[string]any{\"p\": p, \"hi\": hi, \"cur\": cur, \"lo\": lo, \"ans\": ans}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：位权为 p 时，每连续 10p 个数中恰有 p 个数的该位是一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "countDigitOne",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 13
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 13
+      },
+      "expected": 6,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 0
+      },
+      "expected": 0,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 99
+      },
+      "expected": 20,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 100
+      },
+      "expected": 21,
+      "name": "独立检验 · 5"
+    },
+    {
+      "input": {
+        "n": 111
+      },
+      "expected": 36,
+      "name": "独立检验 · 6"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "7",
+      "6",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "位权为 p 时，每连续 10p 个数中恰有 p 个数的该位是一。前一步 ans = 2，这一步 cur = 1，hi = 0，lo = 3，p = 10，ans = 6。"
+  }
+}

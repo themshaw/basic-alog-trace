@@ -1,0 +1,162 @@
+{
+  "id": "defuse-the-bomb",
+  "number": 1652,
+  "title": "拆炸弹",
+  "englishTitle": "Defuse the Bomb",
+  "topic": "sliding-window",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 11652,
+  "description": "循环整数数组中，k 正时用其后 k 项之和替换每一项；负时取之前 |k| 项的和，零时全置零。|k| 小于数组长度。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 code = [5,7,1,4]，k = 3 开始。右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+  "intuition": "确定第一个窗口后，随目标位置右移，减掉旧左端，加上新右端。",
+  "invariant": "每次写出的和只包含原数组中恰好 |k| 个邻居。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "code = [5,7,1,4]，k = 3。确定第一个窗口后，随目标位置右移，减掉旧左端，加上新右端。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "每次写出的和只包含原数组中恰好 |k| 个邻居。第 3 步结束时，i = 1，l = 2，r = 4，sum = 10。先推算 sum，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [12,10,16,13]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "code = [2,4,9,3]，k = -2 时，答案为 [12,5,6,13]。向前取值时先加一圈，避免负下标。"
+    }
+  ],
+  "hints": [
+    "右侧加进来什么？左侧离开时，对应的贡献能消掉吗？",
+    "确定第一个窗口后，随目标位置右移，减掉旧左端，加上新右端。"
+  ],
+  "pitfalls": [
+    "向前取值时先加一圈，避免负下标。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "确定第一个窗口后，随目标位置右移，减掉旧左端，加上新右端。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func defuseTheBomb(code []int, k int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func defuseTheBomb(code []int, k int) []int {\n\ttrace(\"开始：确定第一个窗口后，随目标位置右移，减掉旧左端，加上新右端。\", map[string]any{\"array\": code})\n\tanswer := func() []int {\n\t\tn := len(code)\n\t\tout := make([]int, n)\n\t\tif k == 0 {\n\t\t\treturn out\n\t\t}\n\t\tl, r := 1, k\n\t\tif k < 0 {\n\t\t\tl, r = n+k, n-1\n\t\t}\n\t\tsum := 0\n\t\tfor j := l; j <= r; j++ {\n\t\t\tsum += code[j]\n\t\t}\n\t\tfor i := range code {\n\t\t\tout[i] = sum\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，左界 = %v，右界 = %v\", i, l, r), map[string]any{\"variables\": map[string]any{\"i\": i, \"l\": l, \"r\": r, \"sum\": sum}, \"array\": code, \"active\": []int{i}})\n\t\t\tr++\n\t\t\tsum += code[r%n] - code[l%n]\n\t\t\tl++\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：每次写出的和只包含原数组中恰好 |k| 个邻居。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "defuseTheBomb",
+  "parameters": [
+    {
+      "name": "code",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "code": [
+      5,
+      7,
+      1,
+      4
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "code": [
+          5,
+          7,
+          1,
+          4
+        ],
+        "k": 3
+      },
+      "expected": [
+        12,
+        10,
+        16,
+        13
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "code": [
+          2,
+          4,
+          9,
+          3
+        ],
+        "k": -2
+      },
+      "expected": [
+        12,
+        5,
+        6,
+        13
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "code": [
+          1
+        ],
+        "k": 0
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "code": [
+          1,
+          2
+        ],
+        "k": 1
+      },
+      "expected": [
+        2,
+        1
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "code": [
+          1,
+          2,
+          3
+        ],
+        "k": -1
+      },
+      "expected": [
+        3,
+        1,
+        2
+      ],
+      "name": "负值边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 sum 的值是多少？",
+    "options": [
+      "17",
+      "16",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "每次写出的和只包含原数组中恰好 |k| 个邻居。前一步 sum = 10，这一步 i = 2，l = 3，r = 5，sum = 16。"
+  }
+}

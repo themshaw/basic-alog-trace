@@ -1,0 +1,125 @@
+{
+  "id": "coin-change-ii",
+  "number": 518,
+  "title": "零钱兑换 II",
+  "englishTitle": "Coin Change II",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 11,
+  "minutes": 35,
+  "description": "各面额硬币可无限使用，返回凑成 amount 的不同组合数。相同硬币数量但拿取顺序不同视为同一个组合。面额互不相同。\n\n题号参考：https://leetcode.com/problems/coin-change-ii/",
+  "constraints": [
+    "0 ≤ amount ≤ 100；coins 是 0..20 个互异正整数。",
+    "保证组合数量在 Go int 范围内。"
+  ],
+  "story": "按面额依次开放硬币柜，处理完某个柜后，表里只包含已经开放的面额组合。这样每个组合都有唯一的面额处理次序。",
+  "intuition": "dp[a] 表示用已处理面额凑出金额 a 的组合数，dp[0]=1。 每次加入面额 c，金额从 c 向上更新 dp[a]+=dp[a-c]，正序允许同面额重复使用。 所有 c 处理完后读取 dp[amount]；不要把金额放外层，否则会统计硬币排列。",
+  "invariant": "处理完某个面额后，dp[a] 只包含使用此前及当前面额的组合，每种数量组合计一次。",
+  "walkthrough": [
+    {
+      "title": "定义组合计数",
+      "text": "dp[a] 表示用已处理面额凑出金额 a 的组合数，dp[0]=1。"
+    },
+    {
+      "title": "面额在外层",
+      "text": "每次加入面额 c，金额从 c 向上更新 dp[a]+=dp[a-c]，正序允许同面额重复使用。"
+    },
+    {
+      "title": "顺序由循环固定",
+      "text": "所有 c 处理完后读取 dp[amount]；不要把金额放外层，否则会统计硬币排列。"
+    }
+  ],
+  "hints": [
+    "dp[a] 表示用已处理面额凑出金额 a 的组合数，dp[0]=1。",
+    "每次加入面额 c，金额从 c 向上更新 dp[a]+=dp[a-c]，正序允许同面额重复使用。",
+    "处理完某个面额后，dp[a] 只包含使用此前及当前面额的组合，每种数量组合计一次。"
+  ],
+  "pitfalls": [
+    "外层金额、内层面额会把 1+2 与 2+1 分别计数。",
+    "金额倒序会把每个面额限制为只能用一枚。"
+  ],
+  "complexity": {
+    "time": "O(Ak)",
+    "space": "O(A)",
+    "explanation": "每种面额扫描一遍金额，A 是目标金额，k 是种数。"
+  },
+  "functionName": "coinChangeIi",
+  "parameters": [
+    {
+      "name": "amount",
+      "goType": "int"
+    },
+    {
+      "name": "coins",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func coinChangeIi(amount int, coins []int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func coinChangeIi(amount int, coins []int) int {\n\ttrace(\"开始：dp[a] 表示用已处理面额凑出金额 a 的组合数，dp[0]=1。\", map[string]any{\"array\": coins, \"variables\": map[string]any{\"amount\": amount}})\n\tanswer := solve(amount, coins)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": coins, \"variables\": map[string]any{\"amount\": amount}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(amount int, coins []int) int {\n\tdp := make([]int, amount+1)\n\tdp[0] = 1\n\tfor _, c := range coins {\n\t\tfor a := c; a <= amount; a++ {\n\t\t\tdp[a] += dp[a-c]\n\t\t}\n\t\ttrace(\"加入一种面额，正序更新所有可扩展金额\", map[string]any{\"array\": dp, \"variables\": map[string]any{\"coin\": c, \"amount\": amount}})\n\t}\n\treturn dp[amount]\n}",
+  "visualization": "dp",
+  "defaultInput": {
+    "amount": 5,
+    "coins": [
+      1,
+      2,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "amount": 5,
+        "coins": [
+          1,
+          2,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "组合不计拿取顺序"
+    },
+    {
+      "input": {
+        "amount": 3,
+        "coins": [
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "不可达"
+    },
+    {
+      "input": {
+        "amount": 0,
+        "coins": [
+          2,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "空组合"
+    },
+    {
+      "input": {
+        "amount": 6,
+        "coins": [
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "重复三两次"
+    }
+  ],
+  "quiz": {
+    "question": "硬币 [1,2] 凑 3，按组合计数有几种？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "只有 1+1+1 和 1+2；2+1 与 1+2 属于同一组合。"
+  }
+}

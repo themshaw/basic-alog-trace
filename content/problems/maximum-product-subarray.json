@@ -1,0 +1,133 @@
+{
+  "id": "maximum-product-subarray",
+  "number": 152,
+  "title": "乘积最大子数组",
+  "englishTitle": "Maximum Product Subarray",
+  "topic": "dp",
+  "difficulty": "medium",
+  "order": 1152,
+  "minutes": 30,
+  "description": "在非空整数数组中选连续非空一段，返回最大乘积。测试保证中间乘积可用64位整数表示。",
+  "story": "负号像翻面开关：最差的负积再乘负数，可能立刻变成最好。",
+  "intuition": "同时保留当前位置结尾的最大积与最小积，因为负数会交换两者的角色。",
+  "invariant": "hi与lo分别覆盖以当前位置结尾的所有非空连续段的最大、最小乘积。",
+  "walkthrough": [
+    {
+      "title": "双状态起步",
+      "text": "hi、lo和best均为第一个数。"
+    },
+    {
+      "title": "同时计算新状态",
+      "text": "比较当前数、旧hi乘当前数、旧lo乘当前数。"
+    },
+    {
+      "title": "更新答案",
+      "text": "只用新hi更新全局best。"
+    }
+  ],
+  "hints": [
+    "hi、lo和best均为第一个数。",
+    "同时保留当前位置结尾的最大积与最小积，因为负数会交换两者的角色。"
+  ],
+  "pitfalls": [
+    "只保留最大积会漏掉负负得正。",
+    "先覆盖hi再计算lo会混用新旧状态。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每步比较三个候选；用临时变量保存旧状态。"
+  },
+  "constraints": [
+    "1≤长度≤1000",
+    "元素在-10到10之间；全部连续段乘积不超64位整数"
+  ],
+  "functionName": "maximumProductSubarray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maximumProductSubarray(nums []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func maximumProductSubarray(nums []int) int {\n\ttrace(\"开始：hi、lo和best均为第一个数。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) int {\n\thi, lo, best := nums[0], nums[0], nums[0]\n\tfor i := 1; i < len(nums); i++ {\n\t\tx := nums[i]\n\t\ta, b := hi*x, lo*x\n\t\thi = max(x, max(a, b))\n\t\tlo = min(x, min(a, b))\n\t\tbest = max(best, hi)\n\t\ttrace(\"负数可能交换最好与最差，因此同时保留两端\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"最大结尾积\": hi, \"最小结尾积\": lo, \"最大乘积\": best}})\n\t}\n\treturn best\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "nums": [
+      2,
+      -3,
+      -4,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          -3,
+          -4,
+          1
+        ]
+      },
+      "expected": 24,
+      "name": "两个负数"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          0,
+          -1
+        ]
+      },
+      "expected": 0,
+      "name": "零切断"
+    },
+    {
+      "input": {
+        "nums": [
+          -3
+        ]
+      },
+      "expected": -3,
+      "name": "单负数"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          -3,
+          -4
+        ]
+      },
+      "expected": 12,
+      "name": "奇数个负数"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          2,
+          3,
+          0,
+          -2
+        ]
+      },
+      "expected": 6,
+      "name": "跨零不优"
+    }
+  ],
+  "quiz": {
+    "question": "理解「乘积最大子数组」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "hi与lo分别覆盖以当前位置结尾的所有非空连续段的最大、最小乘积。",
+      "只保留最大积会漏掉负负得正。"
+    ],
+    "answer": 1,
+    "explanation": "同时保留当前位置结尾的最大积与最小积，因为负数会交换两者的角色。 hi与lo分别覆盖以当前位置结尾的所有非空连续段的最大、最小乘积。"
+  }
+}

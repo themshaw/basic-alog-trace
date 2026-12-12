@@ -1,0 +1,169 @@
+{
+  "id": "number-of-provinces",
+  "number": 547,
+  "title": "省份数量",
+  "englishTitle": "Number of Provinces",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 5,
+  "minutes": 35,
+  "description": "对称矩阵中 isConnected[i][j]=1 表示城市直接相连。经若干中间城市连通也属于同一省，返回省份数量。\n\n题号参考：https://leetcode.com/problems/number-of-provinces/",
+  "constraints": [
+    "矩阵为 n×n，1 ≤ n ≤ 200；矩阵对称，对角线均为 1。",
+    "其他元素为 0 或 1。"
+  ],
+  "story": "城市之间搭有道路。一次沿道路旅行会走遍一个省；回到总名单，下一座没去过的城市才意味着发现了新省。",
+  "intuition": "seen[i] 表示城市 i 已被某次搜索归入省份。 第一次遇到未访问城市就省数加一，从它出发递归所有相连未访问城市。 搜索先标记当前城市，才能安全处理无向道路的往返和对角线自连接。",
+  "invariant": "每次外层启动 DFS，都会完整标记一个此前没有被计数的城市连通分量。",
+  "walkthrough": [
+    {
+      "title": "维护城市访问表",
+      "text": "seen[i] 表示城市 i 已被某次搜索归入省份。"
+    },
+    {
+      "title": "搜索整组城市",
+      "text": "第一次遇到未访问城市就省数加一，从它出发递归所有相连未访问城市。"
+    },
+    {
+      "title": "忽略已归属城市",
+      "text": "搜索先标记当前城市，才能安全处理无向道路的往返和对角线自连接。"
+    }
+  ],
+  "hints": [
+    "seen[i] 表示城市 i 已被某次搜索归入省份。",
+    "第一次遇到未访问城市就省数加一，从它出发递归所有相连未访问城市。",
+    "每次外层启动 DFS，都会完整标记一个此前没有被计数的城市连通分量。"
+  ],
+  "pitfalls": [
+    "直接连接不是省份的全部定义，间接连接也必须归为同组。",
+    "无向边可往返，递归前必须标记城市。"
+  ],
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)",
+    "explanation": "每个城市扫描一整行邻接矩阵，访问表和递归栈 O(n)。"
+  },
+  "functionName": "numberOfProvinces",
+  "parameters": [
+    {
+      "name": "isConnected",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func numberOfProvinces(isConnected [][]int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func numberOfProvinces(isConnected [][]int) int {\n\ttrace(\"开始：seen[i] 表示城市 i 已被某次搜索归入省份。\", map[string]any{\"matrix\": isConnected})\n\tanswer := solve(isConnected)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": isConnected, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(isConnected [][]int) int {\n\tn := len(isConnected)\n\tseen := make([]bool, n)\n\tdone := []int{}\n\tvar dfs func(int)\n\tdfs = func(u int) {\n\t\tseen[u] = true\n\t\tdone = append(done, u)\n\t\ttrace(\"把城市归入当前省份，再检查它的道路\", map[string]any{\"matrix\": isConnected, \"active\": []int{u}, \"done\": done})\n\t\tfor v, edge := range isConnected[u] {\n\t\t\tif edge == 1 && !seen[v] {\n\t\t\t\tdfs(v)\n\t\t\t}\n\t\t}\n\t}\n\tcount := 0\n\tfor i := 0; i < n; i++ {\n\t\tif !seen[i] {\n\t\t\tcount++\n\t\t\tdfs(i)\n\t\t}\n\t}\n\treturn count\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "isConnected": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "isConnected": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "两组连通城市"
+    },
+    {
+      "input": {
+        "isConnected": [
+          [
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "一个城市"
+    },
+    {
+      "input": {
+        "isConnected": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "彼此独立"
+    },
+    {
+      "input": {
+        "isConnected": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "经中间城市间接相连"
+    }
+  ],
+  "quiz": {
+    "question": "A 连 B、B 连 C、A 不直接连 C，一共有几个省？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "省份按连通性划分，间接道路同样把城市归入同一分量。"
+  }
+}

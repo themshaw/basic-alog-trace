@@ -1,0 +1,202 @@
+{
+  "id": "clone-graph",
+  "number": 133,
+  "title": "克隆图",
+  "englishTitle": "Clone Graph",
+  "topic": "graph",
+  "difficulty": "medium",
+  "order": 1133,
+  "minutes": 30,
+  "description": "输入无向连通图的邻接表，第i行对应编号i+1的节点。参考实现先建立节点对象，再深拷贝节点与连接，最后按编号序列化。本站函数返回克隆图的邻接表；本地判题只能验证拓扑，不能单凭JSON证明对象与原图不共用。",
+  "story": "复印关系网不能只复制纸面连线：每个旧人物都要对应一个新人物，再把新人物之间的关系接起来。",
+  "intuition": "用旧节点到新节点的映射保证每个节点只创建一次，即使图里有环也不会无限递归。",
+  "invariant": "copies中每个旧节点对应一个独立新节点，复制边只连接新节点对象。",
+  "walkthrough": [
+    {
+      "title": "建立原图对象",
+      "text": "编号映射到节点，邻接表变为指针关系。"
+    },
+    {
+      "title": "BFS创建副本",
+      "text": "遇到未复制邻居就创建并入队，再连接新对象。"
+    },
+    {
+      "title": "序列化新图",
+      "text": "按节点编号输出新对象的邻接关系。"
+    }
+  ],
+  "hints": [
+    "编号映射到节点，邻接表变为指针关系。",
+    "用旧节点到新节点的映射保证每个节点只创建一次，即使图里有环也不会无限递归。"
+  ],
+  "pitfalls": [
+    "直接返回原邻接表虽然JSON相同，却没有实现对象深拷贝。",
+    "只标记访问但不保存映射，会给同一节点创建多个副本。"
+  ],
+  "complexity": {
+    "time": "O(V+E)",
+    "space": "O(V+E)",
+    "explanation": "每个节点和邻接关系复制一次，映射与新图需要线性空间。"
+  },
+  "constraints": [
+    "0≤节点数≤100；非空时所有节点从1号可达",
+    "邻居编号1到n，输入为无向图；各行顺序视为序列化约定"
+  ],
+  "functionName": "cloneGraph",
+  "parameters": [
+    {
+      "name": "adj",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func cloneGraph(adj [][]int) [][]int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn nil\n}\n",
+  "referenceCode": "func cloneGraph(adj [][]int) [][]int {\n\ttrace(\"开始：编号映射到节点，邻接表变为指针关系。\", map[string]any{\"matrix\": adj})\n\tanswer := solve(adj)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(adj [][]int) [][]int {\n\tif len(adj) == 0 {\n\t\treturn [][]int{}\n\t}\n\ttype Node struct {\n\t\tVal       int\n\t\tNeighbors []*Node\n\t}\n\told := make([]*Node, len(adj))\n\tfor i := range old {\n\t\told[i] = &Node{Val: i + 1}\n\t}\n\tfor i := range adj {\n\t\trow := adj[i]\n\t\tfor _, v := range row {\n\t\t\told[i].Neighbors = append(old[i].Neighbors, old[v-1])\n\t\t}\n\t}\n\tcopies := map[*Node]*Node{old[0]: {Val: old[0].Val}}\n\tq := []*Node{old[0]}\n\tnodes := []map[string]any{}\n\tedges := []map[string]any{}\n\tfor h := 0; h < len(q); h++ {\n\t\tu := q[h]\n\t\tfor _, v := range u.Neighbors {\n\t\t\tif copies[v] == nil {\n\t\t\t\tcopies[v] = &Node{Val: v.Val}\n\t\t\t\tq = append(q, v)\n\t\t\t}\n\t\t\tcopies[u].Neighbors = append(copies[u].Neighbors, copies[v])\n\t\t\tedges = append(edges, map[string]any{\"from\": strconv.Itoa(u.Val), \"to\": strconv.Itoa(v.Val)})\n\t\t}\n\t\tnodes = append(nodes, map[string]any{\"id\": strconv.Itoa(u.Val), \"label\": strconv.Itoa(u.Val)})\n\t\ttrace(\"为当前旧节点连接全新的邻居副本\", map[string]any{\"nodes\": nodes, \"edges\": edges, \"variables\": map[string]any{\"已创建副本\": len(copies)}})\n\t}\n\tout := make([][]int, len(adj))\n\tfor i := range old {\n\t\tu := old[i]\n\t\tout[i] = []int{}\n\t\tfor _, v := range copies[u].Neighbors {\n\t\t\tout[i] = append(out[i], v.Val)\n\t\t}\n\t}\n\treturn out\n}\n",
+  "visualization": "graph",
+  "defaultInput": {
+    "adj": [
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "adj": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "name": "四节点环"
+    },
+    {
+      "input": {
+        "adj": []
+      },
+      "expected": [],
+      "name": "空图"
+    },
+    {
+      "input": {
+        "adj": [
+          []
+        ]
+      },
+      "expected": [
+        []
+      ],
+      "name": "孤立节点"
+    },
+    {
+      "input": {
+        "adj": [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "name": "两个节点"
+    },
+    {
+      "input": {
+        "adj": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "name": "三角环"
+    }
+  ],
+  "quiz": {
+    "question": "理解「克隆图」时，哪条性质支撑这套解法？",
+    "options": [
+      "直接返回原邻接表虽然JSON相同，却没有实现对象深拷贝。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "copies中每个旧节点对应一个独立新节点，复制边只连接新节点对象。"
+    ],
+    "answer": 2,
+    "explanation": "用旧节点到新节点的映射保证每个节点只创建一次，即使图里有环也不会无限递归。 copies中每个旧节点对应一个独立新节点，复制边只连接新节点对象。"
+  }
+}

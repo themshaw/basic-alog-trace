@@ -1,0 +1,164 @@
+{
+  "id": "kth-smallest-element-in-a-sorted-matrix",
+  "number": 378,
+  "title": "有序矩阵中第 K 小的元素",
+  "englishTitle": "Kth Smallest Element in a Sorted Matrix",
+  "topic": "heap",
+  "difficulty": "medium",
+  "order": 9,
+  "minutes": 35,
+  "description": "矩阵每行和每列均非递减，返回把全部元素按升序排列后的第 k 项。重复值各占一个名次。\n\n题号参考：https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/",
+  "constraints": [
+    "矩阵非空且为矩形，每行每列非递减。",
+    "1 ≤ k ≤ 所有元素数量。"
+  ],
+  "story": "每行像一条已经排好序的队伍。总接待台只需看每队队首；某队走出一个人后，再请该队下一位补上。",
+  "intuition": "堆记录 [值,行,列]，初始化放每一行的第一个元素。 堆顶一定是所有尚未取出元素中的最小值。弹出后将同一行下一列补入。 第 k 次弹出的值就是答案，重复值不跳过。",
+  "invariant": "每行尚未取出的最左元素都在堆里，其他元素不会小于本行这个候选。",
+  "walkthrough": [
+    {
+      "title": "各行首项入堆",
+      "text": "堆记录 [值,行,列]，初始化放每一行的第一个元素。"
+    },
+    {
+      "title": "弹出全局最小",
+      "text": "堆顶一定是所有尚未取出元素中的最小值。弹出后将同一行下一列补入。"
+    },
+    {
+      "title": "数到第 k 次",
+      "text": "第 k 次弹出的值就是答案，重复值不跳过。"
+    }
+  ],
+  "hints": [
+    "堆记录 [值,行,列]，初始化放每一行的第一个元素。",
+    "堆顶一定是所有尚未取出元素中的最小值。弹出后将同一行下一列补入。",
+    "每行尚未取出的最左元素都在堆里，其他元素不会小于本行这个候选。"
+  ],
+  "pitfalls": [
+    "取完某行元素后不能越界补入。",
+    "对值去重会改变第 k 项的含义。"
+  ],
+  "complexity": {
+    "time": "O(r+k log r)",
+    "space": "O(r)",
+    "explanation": "r 是行数；每行最多一个候选留在堆中。"
+  },
+  "functionName": "kthSmallestElementInASortedMatrix",
+  "parameters": [
+    {
+      "name": "matrix",
+      "goType": "[][]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func kthSmallestElementInASortedMatrix(matrix [][]int, k int) int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn 0\n}",
+  "referenceCode": "func kthSmallestElementInASortedMatrix(matrix [][]int, k int) int {\n\ttrace(\"开始：堆记录 [值,行,列]，初始化放每一行的第一个元素。\", map[string]any{\"matrix\": matrix})\n\tanswer := solve(matrix, k)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": matrix, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(matrix [][]int, k int) int {\n\th := &pairHeap{}\n\tfor r, row := range matrix {\n\t\t*h = append(*h, []int{row[0], r, 0})\n\t}\n\theap.Init(h)\n\tvalue := 0\n\tfor rank := 1; rank <= k; rank++ {\n\t\tp := heap.Pop(h).([]int)\n\t\tvalue = p[0]\n\t\tr, c := p[1], p[2]\n\t\tif c+1 < len(matrix[r]) {\n\t\t\theap.Push(h, []int{matrix[r][c+1], r, c + 1})\n\t\t}\n\t\ttrace(\"取走最小队首，并补入同一行下一项\", map[string]any{\"matrix\": matrix, \"cell\": [2]int{r, c}, \"variables\": map[string]any{\"rank\": rank, \"value\": value, \"heap\": [][]int(*h)}})\n\t}\n\treturn value\n}\n\ntype pairHeap [][]int\n\nfunc (h pairHeap) Len() int { return len(h) }\nfunc (h pairHeap) Less(i, j int) bool {\n\tif h[i][0] != h[j][0] {\n\t\treturn h[i][0] < h[j][0]\n\t}\n\treturn h[i][1] < h[j][1]\n}\nfunc (h pairHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }\nfunc (h *pairHeap) Push(v any)   { *h = append(*h, v.([]int)) }\nfunc (h *pairHeap) Pop() any     { a := *h; v := a[len(a)-1]; *h = a[:len(a)-1]; return v }",
+  "visualization": "array",
+  "defaultInput": {
+    "matrix": [
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        2,
+        5,
+        9
+      ],
+      [
+        3,
+        6,
+        10
+      ]
+    ],
+    "k": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            9
+          ],
+          [
+            3,
+            6,
+            10
+          ]
+        ],
+        "k": 5
+      },
+      "expected": 5,
+      "name": "合并三行"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            8
+          ]
+        ],
+        "k": 1
+      },
+      "expected": 8,
+      "name": "单元素"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "name": "重复值分别计数"
+    },
+    {
+      "input": {
+        "matrix": [
+          [
+            -5,
+            -2
+          ],
+          [
+            -3,
+            0
+          ]
+        ],
+        "k": 4
+      },
+      "expected": 0,
+      "name": "最后一个名次"
+    }
+  ],
+  "quiz": {
+    "question": "一行 [2,5,9] 的 2 刚被弹出，下一候选应放哪个？",
+    "options": [
+      "5",
+      "9",
+      "这一行全部剩余值"
+    ],
+    "answer": 0,
+    "explanation": "每行只保留尚未弹出的队首，下一列是 5。"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "pascal-row",
+  "number": 119,
+  "title": "杨辉三角的一行",
+  "englishTitle": "Pascal Triangle II",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 33,
+  "minutes": 15,
+  "description": "返回杨辉三角第 rowIndex 行，行号从 0 开始。只保留一维工作数组。",
+  "constraints": [
+    "0 <= rowIndex <= 30"
+  ],
+  "story": "在一条可擦写纸带上计算下一层，不能提前擦掉后面还要读的旧数字。",
+  "intuition": "从右往左更新时，左邻居仍是上一行的旧值；因此一个数组就够。",
+  "invariant": "更新第 c 项前，c 及其左边仍保留上一行值，右边已是新行。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 准备纸带",
+      "text": "长度为 rowIndex+1，首项为1。"
+    },
+    {
+      "title": "第2步 · 从右往左",
+      "text": "每轮令 row[c]+=row[c-1]。"
+    },
+    {
+      "title": "第3步 · 推进层数",
+      "text": "重复到目标行，边缘自然生成1。"
+    }
+  ],
+  "hints": [
+    "长度为 rowIndex+1，首项为1。",
+    "从右往左更新时，左邻居仍是上一行的旧值；因此一个数组就够。"
+  ],
+  "pitfalls": [
+    "从左往右会读到本轮刚更新的值，结果变成错误累加。",
+    "第0行也有一个1，不是空数组。"
+  ],
+  "quiz": {
+    "question": "原地更新为何必须从右往左？",
+    "options": [
+      "因为答案必须降序",
+      "保留尚需读取的上一行左邻居",
+      "方便跳过首位"
+    ],
+    "answer": 1,
+    "explanation": "状态依赖旧 row[c-1]，逆序可避免覆盖依赖。"
+  },
+  "complexity": {
+    "time": "O(r²)",
+    "space": "O(r)",
+    "explanation": "逐行计算但只保留长度 r+1 的一行。"
+  },
+  "functionName": "pascalRow",
+  "parameters": [
+    {
+      "name": "rowIndex",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func pascalRow(rowIndex int) []int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn []int{}\n}",
+  "referenceCode": "func pascalRow(rowIndex int) []int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"variables\": map[string]any{\"rowIndex\": rowIndex}})\n\trow := make([]int, rowIndex+1)\n\trow[0] = 1\n\tfor r := 1; r <= rowIndex; r++ {\n\t\tfor c := r; c >= 1; c-- {\n\t\t\trow[c] += row[c-1]\n\t\t\ttrace(\"从右向左更新，保住旧的左邻居\", map[string]any{\"array\": row, \"active\": []int{c}, \"variables\": map[string]any{\"row\": r, \"column\": c}})\n\t\t}\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": row})\n\treturn row\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "rowIndex": 4
+  },
+  "tests": [
+    {
+      "input": {
+        "rowIndex": 4
+      },
+      "expected": [
+        1,
+        4,
+        6,
+        4,
+        1
+      ],
+      "name": "第四行"
+    },
+    {
+      "input": {
+        "rowIndex": 0
+      },
+      "expected": [
+        1
+      ],
+      "name": "零行"
+    },
+    {
+      "input": {
+        "rowIndex": 1
+      },
+      "expected": [
+        1,
+        1
+      ],
+      "name": "第一行"
+    },
+    {
+      "input": {
+        "rowIndex": 3
+      },
+      "expected": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "name": "对称"
+    }
+  ]
+}

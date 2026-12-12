@@ -1,0 +1,143 @@
+{
+  "id": "maximum-running-time-of-n-computers",
+  "number": 2141,
+  "title": "同时运行 N 台电脑的最长时间",
+  "englishTitle": "Maximum Running Time of N Computers",
+  "topic": "binary-search",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 12141,
+  "description": "m 块电池各能供电给一台电脑若干整数分钟。可在整数时刻任意更换电池，m≥n。求 n 台同时运行的最长整分钟数，S 为总电量。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 2，batteries = [3,3,3] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "二分时间 t，一块电池最多贡献其电量与 t 中较小者。",
+  "invariant": "贡献总量够填 n 条长度 t 的时间线即可。将各块串接后按 t 切行，因单块不超过 t，跨行两截不会同时使用。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 2，batteries = [3,3,3]。二分时间 t，一块电池最多贡献其电量与 t 中较小者。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "贡献总量够填 n 条长度 t 的时间线即可。将各块串接后按 t 切行，因单块不超过 t，跨行两截不会同时使用。第 2 步结束时，hi = 4，lo = 2，mid = 2，supply = 6。先推算 supply，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 4。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 2，batteries = [1,1,1,1] 时，答案为 2。一块超大电池无法在同一分钟给多台机器供电。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "二分时间 t，一块电池最多贡献其电量与 t 中较小者。"
+  ],
+  "pitfalls": [
+    "一块超大电池无法在同一分钟给多台机器供电。"
+  ],
+  "complexity": {
+    "time": "O(m log S)",
+    "space": "O(1)",
+    "explanation": "二分时间 t，一块电池最多贡献其电量与 t 中较小者。按这一路径，时间为 O(m log S)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func maximumRunningTimeOfNComputers(n int, batteries []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func maximumRunningTimeOfNComputers(n int, batteries []int) int {\n\ttrace(\"开始：二分时间 t，一块电池最多贡献其电量与 t 中较小者。\", map[string]any{\"array\": batteries})\n\tanswer := func() int {\n\t\tlo, hi := 0, 0\n\t\tfor _, v := range batteries {\n\t\t\thi += v\n\t\t}\n\t\thi /= n\n\t\tfor lo < hi {\n\t\t\tmid := (lo + hi + 1) / 2\n\t\t\tsupply := 0\n\t\t\tfor _, v := range batteries {\n\t\t\t\tsupply += min(mid, v)\n\t\t\t}\n\t\t\tif supply >= n*mid {\n\t\t\t\tlo = mid\n\t\t\t} else {\n\t\t\t\thi = mid - 1\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"中点 = %v，supply = %v，lo = %v\", mid, supply, lo), map[string]any{\"variables\": map[string]any{\"mid\": mid, \"supply\": supply, \"lo\": lo, \"hi\": hi}, \"array\": batteries})\n\t\t}\n\t\treturn lo\n\t}()\n\ttrace(\"完成：贡献总量够填 n 条长度 t 的时间线即可。将各块串接后按 t 切行，因单块不超过 t，跨行两截不会同时使用。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "maximumRunningTimeOfNComputers",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "batteries",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 2,
+    "batteries": [
+      3,
+      3,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 2,
+        "batteries": [
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": 4,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 2,
+        "batteries": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2,
+        "batteries": [
+          1,
+          100
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 1,
+        "batteries": [
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 9,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 3,
+        "batteries": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 2,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 supply 的值是多少？",
+    "options": [
+      "10",
+      "9",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "贡献总量够填 n 条长度 t 的时间线即可。将各块串接后按 t 切行，因单块不超过 t，跨行两截不会同时使用。前一步 supply = 6，这一步 hi = 4，lo = 3，mid = 3，supply = 9。"
+  }
+}

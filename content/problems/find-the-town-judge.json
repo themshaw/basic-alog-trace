@@ -1,0 +1,155 @@
+{
+  "id": "find-the-town-judge",
+  "number": 997,
+  "title": "找到小镇的法官",
+  "englishTitle": "Find the Town Judge",
+  "topic": "graph",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 10997,
+  "description": "n 人编号从 1 开始，m 对互不重复的信任关系 [a,b] 表示 a 信任 b，禁止自环。找出被所有其他人信任且不信任任何人的人，无则返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 3，trust = [[1,3],[2,3]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "用一张积分表记录入度减去出度。",
+  "invariant": "最高入度为 n−1，最低出度为零，差达到 n−1 当且仅当两条条件都满足。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 3，trust = [[1,3],[2,3]]。用一张积分表记录入度减去出度。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "最高入度为 n−1，最低出度为零，差达到 n−1 当且仅当两条条件都满足。第 2 步结束时，a = 1，b = 3，score[b] = 1。先推算 score[b]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 2，trust = [[1,2]] 时，答案为 2。只有一个人且没有边时，他就是法官。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "用一张积分表记录入度减去出度。"
+  ],
+  "pitfalls": [
+    "只有一个人且没有边时，他就是法官。"
+  ],
+  "complexity": {
+    "time": "O(n+m)",
+    "space": "O(n)",
+    "explanation": "用一张积分表记录入度减去出度。按这一路径，时间为 O(n+m)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findTheTownJudge(n int, trust [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func findTheTownJudge(n int, trust [][]int) int {\n\ttrace(\"开始：用一张积分表记录入度减去出度。\", map[string]any{\"matrix\": trust})\n\tanswer := func() int {\n\t\tscore := make([]int, n+1)\n\t\tfor _, e := range trust {\n\t\t\ta, b := e[0], e[1]\n\t\t\tscore[a]--\n\t\t\tscore[b]++\n\t\t\ttrace(fmt.Sprintf(\"a = %v，b = %v，score[b] = %v\", a, b, score[b]), map[string]any{\"variables\": map[string]any{\"a\": a, \"b\": b, \"score[b]\": score[b]}, \"matrix\": trust})\n\t\t}\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tif score[i] == n-1 {\n\t\t\t\treturn i\n\t\t\t}\n\t\t}\n\t\treturn -1\n\t}()\n\ttrace(\"完成：最高入度为 n−1，最低出度为零，差达到 n−1 当且仅当两条条件都满足。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findTheTownJudge",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    },
+    {
+      "name": "trust",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 3,
+    "trust": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 3,
+        "trust": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 2,
+        "trust": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "expected": 2,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 3,
+        "trust": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "n": 1,
+        "trust": []
+      },
+      "expected": 1,
+      "name": "空输入 · 4"
+    },
+    {
+      "input": {
+        "n": 2,
+        "trust": []
+      },
+      "expected": -1,
+      "name": "空输入 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 score[b] 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "最高入度为 n−1，最低出度为零，差达到 n−1 当且仅当两条条件都满足。前一步 score[b] = 1，这一步 a = 2，b = 3，score[b] = 2。"
+  }
+}

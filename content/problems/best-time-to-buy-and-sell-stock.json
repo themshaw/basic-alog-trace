@@ -1,0 +1,129 @@
+{
+  "id": "best-time-to-buy-and-sell-stock",
+  "number": 121,
+  "title": "买卖股票的最佳时机",
+  "englishTitle": "Best Time to Buy and Sell Stock",
+  "topic": "dp",
+  "difficulty": "easy",
+  "order": 1121,
+  "minutes": 20,
+  "description": "给出每日价格，只允许先买入一次再在之后卖出一次，返回最大利润。可以不交易，此时利润为0。",
+  "story": "看过去几天的价签，今天卖出时，只需要知道此前最便宜的一天。",
+  "intuition": "固定卖出日后，最佳买入价一定是此前最低价；扫描一次即可覆盖全部卖出日。",
+  "invariant": "处理完第i天，low是前i天最低价格，best是这段时间内合法单次交易的最大利润。",
+  "walkthrough": [
+    {
+      "title": "保留最低价",
+      "text": "从第一天建立low，利润从0开始。"
+    },
+    {
+      "title": "尝试今天卖出",
+      "text": "用今日价格减此前low更新best。"
+    },
+    {
+      "title": "更新买入机会",
+      "text": "把low缩小到目前见过的最低价。"
+    }
+  ],
+  "hints": [
+    "从第一天建立low，利润从0开始。",
+    "固定卖出日后，最佳买入价一定是此前最低价；扫描一次即可覆盖全部卖出日。"
+  ],
+  "pitfalls": [
+    "用后一天最低价给前一天卖出配对，会违反买在卖之前。",
+    "全下降时返回负数忽略了不交易的选择。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每个价格只访问一次，保存两个整数。"
+  },
+  "constraints": [
+    "0≤天数≤10000",
+    "价格为0到100000的整数"
+  ],
+  "functionName": "bestTimeToBuyAndSellStock",
+  "parameters": [
+    {
+      "name": "prices",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func bestTimeToBuyAndSellStock(prices []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func bestTimeToBuyAndSellStock(prices []int) int {\n\ttrace(\"开始：从第一天建立low，利润从0开始。\", map[string]any{\"array\": prices})\n\tanswer := solve(prices)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(prices []int) int {\n\tif len(prices) == 0 {\n\t\treturn 0\n\t}\n\tlow, best := prices[0], 0\n\tfor i := range prices {\n\t\tp := prices[i]\n\t\tif p-low > best {\n\t\t\tbest = p - low\n\t\t}\n\t\tif p < low {\n\t\t\tlow = p\n\t\t}\n\t\ttrace(\"今天卖出的利润与此前最佳比较，再保留最低买价\", map[string]any{\"array\": prices, \"active\": []int{i}, \"variables\": map[string]any{\"最低买价\": low, \"最大利润\": best}})\n\t}\n\treturn best\n}\n",
+  "visualization": "dp",
+  "defaultInput": {
+    "prices": [
+      7,
+      2,
+      6,
+      1,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "prices": [
+          7,
+          2,
+          6,
+          1,
+          5
+        ]
+      },
+      "expected": 4,
+      "name": "先低买后高卖"
+    },
+    {
+      "input": {
+        "prices": [
+          9,
+          7,
+          4
+        ]
+      },
+      "expected": 0,
+      "name": "持续下降"
+    },
+    {
+      "input": {
+        "prices": [
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "一天"
+    },
+    {
+      "input": {
+        "prices": []
+      },
+      "expected": 0,
+      "name": "空记录"
+    },
+    {
+      "input": {
+        "prices": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": 0,
+      "name": "价格相同"
+    }
+  ],
+  "quiz": {
+    "question": "理解「买卖股票的最佳时机」时，哪条性质支撑这套解法？",
+    "options": [
+      "用后一天最低价给前一天卖出配对，会违反买在卖之前。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "处理完第i天，low是前i天最低价格，best是这段时间内合法单次交易的最大利润。"
+    ],
+    "answer": 2,
+    "explanation": "固定卖出日后，最佳买入价一定是此前最低价；扫描一次即可覆盖全部卖出日。 处理完第i天，low是前i天最低价格，best是这段时间内合法单次交易的最大利润。"
+  }
+}

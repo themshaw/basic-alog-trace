@@ -1,0 +1,142 @@
+{
+  "id": "shortest-subarray-with-sum-at-least-k",
+  "number": 862,
+  "title": "和至少为 K 的最短子数组",
+  "englishTitle": "Shortest Subarray with Sum at Least K",
+  "topic": "stack",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10862,
+  "description": "数组可含负数，求和至少为正整数 k 的最短非空连续段长度，无解返回 −1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [2,-1,2]，k = 3 开始。写下还没解决的项，看看哪一个会最先得到处理。",
+  "intuition": "存前缀和下标的单调双端队列。满足条件时从队首结算，再从队尾删除劣势起点。",
+  "invariant": "更晚且前缀和更小的起点同时缩短长度、增大区间和，旧起点永远无需再选。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [2,-1,2]，k = 3。存前缀和下标的单调双端队列。满足条件时从队首结算，再从队尾删除劣势起点。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "更晚且前缀和更小的起点同时缩短长度、增大区间和，旧起点永远无需再选。第 4 步结束时，ans = 4，len(q) = 2，x = 1。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1]，k = 1 时，答案为 1。负数会破坏普通滑窗单调性，前缀和必须包含零位置。"
+    }
+  ],
+  "hints": [
+    "写下还没解决的项，看看哪一个会最先得到处理。",
+    "存前缀和下标的单调双端队列。满足条件时从队首结算，再从队尾删除劣势起点。"
+  ],
+  "pitfalls": [
+    "负数会破坏普通滑窗单调性，前缀和必须包含零位置。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "存前缀和下标的单调双端队列。满足条件时从队首结算，再从队尾删除劣势起点。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func shortestSubarrayWithSumAtLeastK(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func shortestSubarrayWithSumAtLeastK(nums []int, k int) int {\n\ttrace(\"开始：存前缀和下标的单调双端队列。满足条件时从队首结算，再从队尾删除劣势起点。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tn := len(nums)\n\t\tpre := make([]int, n+1)\n\t\tfor i := range nums {\n\t\t\tx := nums[i]\n\t\t\tpre[i+1] = pre[i] + x\n\t\t}\n\t\tq := []int{}\n\t\tans := n + 1\n\t\tfor i, x := range pre {\n\t\t\tfor len(q) > 0 && x-pre[q[0]] >= k {\n\t\t\t\tans = min(ans, i-q[0])\n\t\t\t\tq = q[1:]\n\t\t\t}\n\t\t\tfor len(q) > 0 && pre[q[len(q)-1]] >= x {\n\t\t\t\tq = q[:len(q)-1]\n\t\t\t}\n\t\t\tq = append(q, i)\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，len(q) = %v，答案 = %v\", x, len(q), ans), map[string]any{\"variables\": map[string]any{\"x\": x, \"len(q)\": len(q), \"ans\": ans}, \"array\": nums})\n\t\t}\n\t\tif ans > n {\n\t\t\treturn -1\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：更晚且前缀和更小的起点同时缩短长度、增大区间和，旧起点永远无需再选。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "shortestSubarrayWithSumAtLeastK",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      2,
+      -1,
+      2
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          2,
+          -1,
+          2
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ],
+        "k": 4
+      },
+      "expected": -1,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          84,
+          -37,
+          32,
+          40,
+          95
+        ],
+        "k": 167
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          5,
+          -2
+        ],
+        "k": 4
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 ans 的值是多少？",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "更晚且前缀和更小的起点同时缩短长度、增大区间和，旧起点永远无需再选。前一步 ans = 4，这一步 len(q) = 2，x = 3，ans = 3。"
+  }
+}

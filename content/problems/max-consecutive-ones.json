@@ -1,0 +1,121 @@
+{
+  "id": "max-consecutive-ones",
+  "number": 485,
+  "title": "最大连续 1 的个数",
+  "englishTitle": "Max Consecutive Ones",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 30,
+  "minutes": 15,
+  "description": "数组只含 0 和 1，返回最长连续 1 段的长度。",
+  "constraints": [
+    "nums 只包含 0、1，可为空",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "记录跑步连续达标的天数，遇到未达标就重新计数。",
+  "intuition": "当前连续长度与历史最长长度是两个不同概念，需要分别保留。",
+  "invariant": "run 是以当前位置结尾的连续 1 长度，best 是已扫描部分的最大长度。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 接续一段",
+      "text": "遇到 1 给 run 加一。"
+    },
+    {
+      "title": "第2步 · 遇零重置",
+      "text": "run 归零，但 best 保留历史。"
+    },
+    {
+      "title": "第3步 · 更新纪录",
+      "text": "每次都用 run 尝试刷新 best。"
+    }
+  ],
+  "hints": [
+    "遇到 1 给 run 加一。",
+    "当前连续长度与历史最长长度是两个不同概念，需要分别保留。"
+  ],
+  "pitfalls": [
+    "遇到 0 时不能把历史最佳也清零。",
+    "最后一段可能最长，不能只在遇到 0 时结算。"
+  ],
+  "quiz": {
+    "question": "run 与 best 的区别是什么？",
+    "options": [
+      "best 只记录零的数量",
+      "run 看当前位置结尾，best 看所有已扫描段",
+      "两者永远相同"
+    ],
+    "answer": 1,
+    "explanation": "当前段可能比曾经的最长段短，因此需要保存历史最大值。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "单次扫描，保留两个长度。"
+  },
+  "functionName": "maxConsecutiveOnes",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func maxConsecutiveOnes(nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func maxConsecutiveOnes(nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\trun, best := 0, 0\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tif x == 1 {\n\t\t\trun++\n\t\t} else {\n\t\t\trun = 0\n\t\t}\n\t\tif run > best {\n\t\t\tbest = run\n\t\t}\n\t\ttrace(\"更新当前连续段与历史纪录\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"run\": run, \"best\": best}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "末段最长"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "name": "全零"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 3,
+      "name": "全一"
+    }
+  ]
+}

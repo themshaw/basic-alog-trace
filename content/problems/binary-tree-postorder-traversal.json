@@ -1,0 +1,135 @@
+{
+  "id": "binary-tree-postorder-traversal",
+  "number": 145,
+  "title": "二叉树的后序遍历",
+  "englishTitle": "Binary Tree Postorder Traversal",
+  "topic": "tree",
+  "difficulty": "easy",
+  "order": 4,
+  "minutes": 20,
+  "description": "按左→右→根的递归顺序返回节点值；空树返回空数组。\n\n题号参考：https://leetcode.com/problems/binary-tree-postorder-traversal/",
+  "constraints": [
+    "输入为二叉树层序数组，null 表示缺失孩子；[] 表示空树。",
+    "节点数 0..200，节点值 -1000..1000；动画建议 ≤ 15 个节点。"
+  ],
+  "story": "遍历顺序可以理解为：收拾帐篷要先收左右两个小营地，最后收中央营地；父任务等孩子都完成才执行。",
+  "intuition": "递归遇到 nil 立即返回，空子树没有值要输出。 每个非空节点都按 左→右→根 执行；只有根的位置不同，左右子树仍各自遵守同样规则。 访问根时把值追加到同一结果数组；递归返回不删除已访问的值。",
+  "invariant": "递归处理一棵子树后，恰好追加了该子树按 左→右→根 排列的全部节点值。",
+  "walkthrough": [
+    {
+      "title": "明确基例",
+      "text": "递归遇到 nil 立即返回，空子树没有值要输出。"
+    },
+    {
+      "title": "安排访问位置",
+      "text": "每个非空节点都按 左→右→根 执行；只有根的位置不同，左右子树仍各自遵守同样规则。"
+    },
+    {
+      "title": "拼成整棵树顺序",
+      "text": "访问根时把值追加到同一结果数组；递归返回不删除已访问的值。"
+    }
+  ],
+  "hints": [
+    "递归遇到 nil 立即返回，空子树没有值要输出。",
+    "每个非空节点都按 左→右→根 执行；只有根的位置不同，左右子树仍各自遵守同样规则。",
+    "递归处理一棵子树后，恰好追加了该子树按 左→右→根 排列的全部节点值。"
+  ],
+  "pitfalls": [
+    "访问根的位置决定遍历种类，不能随意移动。",
+    "nil 是递归终点，不能读取它的 Val。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "每个节点访问一次；h 是树高，递归栈最坏 O(n)。"
+  },
+  "functionName": "binaryTreePostorderTraversal",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func binaryTreePostorderTraversal(root *TreeNode) []int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func binaryTreePostorderTraversal(root *TreeNode) []int {\n\ttrace(\"开始：递归遇到 nil 立即返回，空子树没有值要输出。\", map[string]any{\"array\": treeValues(root)})\n\tanswer := solve(root)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"array\": treeValues(root), \"result\": answer})\n\treturn answer\n}\n\nfunc solve(root *TreeNode) []int {\n\tans := []int{}\n\tvar dfs func(*TreeNode)\n\tdfs = func(node *TreeNode) {\n\t\tif node == nil {\n\t\t\treturn\n\t\t}\n\t\tdfs(node.Left)\n\t\tdfs(node.Right)\n\t\tans = append(ans, node.Val)\n\t\ttrace(\"访问当前节点并记录值\", map[string]any{\"array\": treeValues(root), \"variables\": map[string]any{\"value\": node.Val, \"order\": \"左→右→根\"}, \"result\": ans})\n\t}\n\tdfs(root)\n\treturn ans\n}\n\nfunc treeValues(root *TreeNode) []string {\n\tout := []string{}\n\tif root == nil {\n\t\treturn out\n\t}\n\tq := []*TreeNode{root}\n\tfor len(q) > 0 {\n\t\tn := q[0]\n\t\tq = q[1:]\n\t\tif n == nil {\n\t\t\tout = append(out, \"∅\")\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, strconv.Itoa(n.Val))\n\t\tq = append(q, n.Left, n.Right)\n\t}\n\tfor len(out) > 0 && out[len(out)-1] == \"∅\" {\n\t\tout = out[:len(out)-1]\n\t}\n\treturn out\n}",
+  "visualization": "tree",
+  "defaultInput": {
+    "root": [
+      5,
+      2,
+      8,
+      null,
+      3,
+      7
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          5,
+          2,
+          8,
+          null,
+          3,
+          7
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        7,
+        8,
+        5
+      ],
+      "name": "非完全二叉树"
+    },
+    {
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "name": "空树"
+    },
+    {
+      "input": {
+        "root": [
+          6
+        ]
+      },
+      "expected": [
+        6
+      ],
+      "name": "单节点"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        1
+      ],
+      "name": "右链"
+    }
+  ],
+  "quiz": {
+    "question": "根 2，左孩子 1，右孩子 3，后序最后访问谁？",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "后序先完成左右子树，再访问根。"
+  }
+}

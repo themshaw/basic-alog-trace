@@ -1,0 +1,110 @@
+{
+  "id": "partition-labels",
+  "number": 763,
+  "title": "划分字母区间",
+  "englishTitle": "Partition Labels",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 5,
+  "minutes": 35,
+  "description": "把字符串划分成尽可能多的连续段，使每种字母只出现在其中一段，返回各段长度。本练习只含小写 ASCII 字母。\n\n题号参考：https://leetcode.com/problems/partition-labels/",
+  "constraints": [
+    "s 只含小写 ASCII 英文字母，长度 0..1000。"
+  ],
+  "story": "每遇到一个字母，就收到它最后一次出现位置的“必须等到这里”的承诺。直到当前段所有承诺都兑现，才能关门切下一段。",
+  "intuition": "先扫描一遍，last[c] 是该字母最后出现下标。 再次扫描，end=max(end,last[s[i]])，确保当前段出现过的字母不会留到下一段。 当 i==end，当前段可安全结束且已经最短，记录 i-start+1 并移动 start。",
+  "invariant": "end 始终是当前段所有已见字母最后出现位置的最大值。",
+  "walkthrough": [
+    {
+      "title": "记录字母最后位置",
+      "text": "先扫描一遍，last[c] 是该字母最后出现下标。"
+    },
+    {
+      "title": "扩大当前段边界",
+      "text": "再次扫描，end=max(end,last[s[i]])，确保当前段出现过的字母不会留到下一段。"
+    },
+    {
+      "title": "刚好兑现时切段",
+      "text": "当 i==end，当前段可安全结束且已经最短，记录 i-start+1 并移动 start。"
+    }
+  ],
+  "hints": [
+    "先扫描一遍，last[c] 是该字母最后出现下标。",
+    "再次扫描，end=max(end,last[s[i]])，确保当前段出现过的字母不会留到下一段。",
+    "end 始终是当前段所有已见字母最后出现位置的最大值。"
+  ],
+  "pitfalls": [
+    "只看当前字母的最后位置，忽略之前字母承诺，会过早切段。",
+    "段长度为 end-start+1，不能漏掉起点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) 额外状态",
+    "explanation": "两次扫描，26 个最后位置；结果数组另计。"
+  },
+  "functionName": "partitionLabels",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "starterCode": "func partitionLabels(s string) []int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func partitionLabels(s string) []int {\n\ttrace(\"开始：先扫描一遍，last[c] 是该字母最后出现下标。\", map[string]any{\"variables\": map[string]any{\"s\": s}})\n\tanswer := solve(s)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"variables\": map[string]any{\"s\": s}, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(s string) []int {\n\tlast := [26]int{}\n\tfor i := 0; i < len(s); i++ {\n\t\tlast[s[i]-'a'] = i\n\t}\n\tans := []int{}\n\tstart, end := 0, 0\n\tfor i := 0; i < len(s); i++ {\n\t\tif last[s[i]-'a'] > end {\n\t\t\tend = last[s[i]-'a']\n\t\t}\n\t\tif i == end {\n\t\t\tans = append(ans, i-start+1)\n\t\t\tstart = i + 1\n\t\t}\n\t\ttrace(\"更新当前段必须覆盖的最远位置，承诺兑现即可切分\", map[string]any{\"array\": strings.Split(s, \"\"), \"active\": []int{i}, \"variables\": map[string]any{\"nextStart\": start, \"requiredEnd\": end}, \"result\": ans})\n\t}\n\treturn ans\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "ababcbacadefegdehijhklij"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "ababcbacadefegdehijhklij"
+      },
+      "expected": [
+        9,
+        7,
+        8
+      ],
+      "name": "三个尽量短的封闭区间"
+    },
+    {
+      "input": {
+        "s": "eccbbbbdec"
+      },
+      "expected": [
+        10
+      ],
+      "name": "全部相互牵连"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": [],
+      "name": "空串"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "name": "每字只出现一次"
+    }
+  ],
+  "quiz": {
+    "question": "字符串 \"abac\" 最多能划成哪几段？",
+    "options": [
+      "\"ab\" 和 \"ac\"",
+      "\"aba\" 和 \"c\"",
+      "\"a\"、\"b\"、\"a\"、\"c\""
+    ],
+    "answer": 1,
+    "explanation": "两个 a 必须在同一段；切到第三位后所有字母承诺才兑现。"
+  }
+}

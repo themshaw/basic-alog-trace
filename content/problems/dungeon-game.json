@@ -1,0 +1,163 @@
+{
+  "id": "dungeon-game",
+  "number": 174,
+  "title": "地下城游戏",
+  "englishTitle": "Dungeon Game",
+  "topic": "dp",
+  "difficulty": "hard",
+  "minutes": 45,
+  "order": 10174,
+  "description": "从非空 m 行 n 列网格左上走到右下，只许向右或向下。进入每格时生命加上该格整数，任何时刻都须为正。最少初始生命是多少？",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]] 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "倒着走，每个格子记录进入它之前至少要有多少生命才能活着到达终点。",
+  "invariant": "选择后续要求更低的方向，再减去本格补给。进入前的生命下限始终为一。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]]。倒着走，每个格子记录进入它之前至少要有多少生命才能活着到达终点。"
+    },
+    {
+      "title": "停在第 5 步",
+      "text": "选择后续要求更低的方向，再减去本格补给。进入前的生命下限始终为一。第 5 步结束时，dp[j] = 5，i = 1，j = 2。先推算 dp[j]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 11 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "dungeon = [[7]] 时，答案为 1。终点也有伤害或补给，先把走出终点后的生命要求设为一。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "倒着走，每个格子记录进入它之前至少要有多少生命才能活着到达终点。"
+  ],
+  "pitfalls": [
+    "终点也有伤害或补给，先把走出终点后的生命要求设为一。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(n)",
+    "explanation": "倒着走，每个格子记录进入它之前至少要有多少生命才能活着到达终点。按这一路径，时间为 O(mn)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func calculateMinimumHP(dungeon [][]int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func calculateMinimumHP(dungeon [][]int) int {\n\ttrace(\"开始：倒着走，每个格子记录进入它之前至少要有多少生命才能活着到达终点。\", map[string]any{\"matrix\": dungeon})\n\tanswer := func() int {\n\t\tm, n := len(dungeon), len(dungeon[0])\n\t\tdp := make([]int, n+1)\n\t\tfor j := range dp {\n\t\t\tdp[j] = 1 << 60\n\t\t}\n\t\tdp[n-1] = 1\n\t\tfor i := m - 1; i >= 0; i-- {\n\t\t\tfor j := n - 1; j >= 0; j-- {\n\t\t\t\tdp[j] = max(1, min(dp[j], dp[j+1])-dungeon[i][j])\n\t\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，下标 j = %v，dp[j] = %v\", i, j, dp[j]), map[string]any{\"variables\": map[string]any{\"i\": i, \"j\": j, \"dp[j]\": dp[j]}, \"matrix\": dungeon, \"cell\": []int{i, j}})\n\t\t\t}\n\t\t}\n\t\treturn dp[0]\n\t}()\n\ttrace(\"完成：选择后续要求更低的方向，再减去本格补给。进入前的生命下限始终为一。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "calculateMinimumHP",
+  "parameters": [
+    {
+      "name": "dungeon",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "dungeon": [
+      [
+        -2,
+        -3,
+        3
+      ],
+      [
+        -5,
+        -10,
+        1
+      ],
+      [
+        10,
+        30,
+        -5
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "dungeon": [
+          [
+            -2,
+            -3,
+            3
+          ],
+          [
+            -5,
+            -10,
+            1
+          ],
+          [
+            10,
+            30,
+            -5
+          ]
+        ]
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "dungeon": [
+          [
+            7
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "dungeon": [
+          [
+            -3
+          ]
+        ]
+      },
+      "expected": 4,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "dungeon": [
+          [
+            -2,
+            -3
+          ]
+        ]
+      },
+      "expected": 6,
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "dungeon": [
+          [
+            1,
+            -4
+          ],
+          [
+            2,
+            -2
+          ]
+        ]
+      },
+      "expected": 1,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 6 步。此时 dp[j] 的值是多少？",
+    "options": [
+      "11",
+      "5",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "选择后续要求更低的方向，再减去本格补给。进入前的生命下限始终为一。前一步 dp[j] = 5，这一步 i = 1，j = 1，dp[j] = 11。"
+  }
+}

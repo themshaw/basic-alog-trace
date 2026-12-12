@@ -1,0 +1,105 @@
+{
+  "id": "reverse-words",
+  "number": 151,
+  "title": "反转字符串中的单词",
+  "englishTitle": "Reverse Words in a String",
+  "topic": "two-pointers",
+  "difficulty": "medium",
+  "order": 1151,
+  "minutes": 30,
+  "description": "按单词逆序输出，删除前后空格，把多个单词间空格归一成一个空格。字母在单词内部的顺序不变。",
+  "story": "把句子的每个单词写成一张卡，只交换卡片位置，不把卡片上的字倒过来。",
+  "intuition": "先提取非空单词，再双指针交换两端单词。",
+  "invariant": "区间外的词已经在最终位置，区间内仍待反转。",
+  "walkthrough": [
+    {
+      "title": "识别单词",
+      "text": "忽略连续空格，提取非空词。"
+    },
+    {
+      "title": "交换两端",
+      "text": "左端和右端词互换并向中间移动。"
+    },
+    {
+      "title": "单空格连接",
+      "text": "避免保留多余空白。"
+    }
+  ],
+  "pitfalls": [
+    "反转整串会把单词内部字母也反过来。"
+  ],
+  "hints": [
+    "忽略连续空格，提取非空词。",
+    "先提取非空单词，再双指针交换两端单词。"
+  ],
+  "quiz": {
+    "question": "应该反转什么？",
+    "options": [
+      "每个字母",
+      "仅交换第一和最后一个字母",
+      "单词的排列顺序，而非每个单词内部字母"
+    ],
+    "answer": 2,
+    "explanation": "单词的排列顺序，而非每个单词内部字母。区间外的词已经在最终位置，区间内仍待反转。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "提取和拼接都线性，保存单词与输出。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "reverseWords",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func reverseWords(s string) string {\n    // 先定义状态的含义，再写更新步骤。\n    return \"\"\n}",
+  "referenceCode": "func reverseWords(s string) string {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() string {\n\t\twords := strings.Fields(s)\n\t\tfor l, r := 0, len(words)-1; l < r; l, r = l+1, r-1 {\n\t\t\twords[l], words[r] = words[r], words[l]\n\n\t\t\ttrace(\"交换两端完整单词\", map[string]any{\"array\": words, \"pointers\": map[string]int{\"left\": l, \"right\": r}})\n\n\t\t}\n\n\t\ttrace(\"所有词已经归位，使用单空格连接\", map[string]any{\"array\": words})\n\n\t\treturn strings.Join(words, \" \")\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "the sky is blue"
+  },
+  "tests": [
+    {
+      "name": "多词",
+      "input": {
+        "s": "the sky is blue"
+      },
+      "expected": "blue is sky the"
+    },
+    {
+      "name": "两侧空格",
+      "input": {
+        "s": "  hello world  "
+      },
+      "expected": "world hello"
+    },
+    {
+      "name": "中间多空格",
+      "input": {
+        "s": "a good   example"
+      },
+      "expected": "example good a"
+    },
+    {
+      "name": "单词",
+      "input": {
+        "s": "one"
+      },
+      "expected": "one"
+    },
+    {
+      "name": "全空格",
+      "input": {
+        "s": "   "
+      },
+      "expected": ""
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "matchsticks-to-square",
+  "number": 473,
+  "title": "火柴拼正方形",
+  "englishTitle": "Matchsticks to Square",
+  "topic": "backtracking",
+  "difficulty": "medium",
+  "order": 1473,
+  "minutes": 30,
+  "description": "使用全部火柴，不能折断，可以首尾连接，判断能否拼成四边等长的正方形。",
+  "story": "四条边就是四个容量相同的容器，火柴不可切割，因此要搜索每根分配到哪条边。",
+  "intuition": "先确认周长可被4整除，再用降序和对称剪枝搜索四个边长。",
+  "invariant": "每根处理过的火柴只属于一条边，边长始终不超过周长四分之一。",
+  "walkthrough": [
+    {
+      "title": "确定目标边长",
+      "text": "总长度除4，检查最大火柴。"
+    },
+    {
+      "title": "优先处理长火柴",
+      "text": "越长越容易限制后续选择。"
+    },
+    {
+      "title": "回溯分配四边",
+      "text": "相同已用长度的边只尝试一次。"
+    }
+  ],
+  "hints": [
+    "总长度除4，检查最大火柴。",
+    "先确认周长可被4整除，再用降序和对称剪枝搜索四个边长。"
+  ],
+  "pitfalls": [
+    "只看总长度能被4整除，不能保证火柴能无切割分配。",
+    "试错后忘记减回边长会误判。"
+  ],
+  "complexity": {
+    "time": "O(4ⁿ)",
+    "space": "O(n)",
+    "explanation": "最坏枚举四边分配，递归深度n；边长状态只有4项。"
+  },
+  "constraints": [
+    "1≤火柴数≤15；长度均为正整数且≤100000"
+  ],
+  "functionName": "matchsticksToSquare",
+  "parameters": [
+    {
+      "name": "matchsticks",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func matchsticksToSquare(matchsticks []int) bool {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn false\n}\n",
+  "referenceCode": "func matchsticksToSquare(matchsticks []int) bool {\n\ttrace(\"开始：总长度除4，检查最大火柴。\", map[string]any{\"array\": matchsticks})\n\tanswer := solve(matchsticks)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(matchsticks []int) bool {\n\tif len(matchsticks) < 4 {\n\t\treturn false\n\t}\n\tsum := 0\n\tfor _, v := range matchsticks {\n\t\tsum += v\n\t}\n\tif sum%4 != 0 {\n\t\treturn false\n\t}\n\ttarget := sum / 4\n\tsort.Sort(sort.Reverse(sort.IntSlice(matchsticks)))\n\tif matchsticks[0] > target {\n\t\treturn false\n\t}\n\tsides := make([]int, 4)\n\tvar dfs func(int) bool\n\tdfs = func(i int) bool {\n\t\tif i == len(matchsticks) {\n\t\t\treturn true\n\t\t}\n\t\tseen := map[int]bool{}\n\t\tfor side := 0; side < 4; side++ {\n\t\t\tif seen[sides[side]] || sides[side]+matchsticks[i] > target {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tseen[sides[side]] = true\n\t\t\tsides[side] += matchsticks[i]\n\t\t\ttrace(\"把火柴接到一条边，检查是否还能延伸\", map[string]any{\"array\": matchsticks, \"active\": []int{i}, \"auxiliary\": sides, \"variables\": map[string]any{\"目标边长\": target}})\n\t\t\tif dfs(i + 1) {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tsides[side] -= matchsticks[i]\n\t\t}\n\t\treturn false\n\t}\n\treturn dfs(0)\n}\n",
+  "visualization": "backtracking",
+  "defaultInput": {
+    "matchsticks": [
+      1,
+      1,
+      2,
+      2,
+      2
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "matchsticks": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": true,
+      "name": "两根短火柴合并"
+    },
+    {
+      "input": {
+        "matchsticks": [
+          3,
+          3,
+          3,
+          3,
+          4
+        ]
+      },
+      "expected": false,
+      "name": "无法均分"
+    },
+    {
+      "input": {
+        "matchsticks": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "四条边"
+    },
+    {
+      "input": {
+        "matchsticks": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": false,
+      "name": "不足四根"
+    },
+    {
+      "input": {
+        "matchsticks": [
+          2,
+          2,
+          2,
+          2,
+          4,
+          4
+        ]
+      },
+      "expected": true,
+      "name": "组合成四边"
+    }
+  ],
+  "quiz": {
+    "question": "理解「火柴拼正方形」时，哪条性质支撑这套解法？",
+    "options": [
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "每根处理过的火柴只属于一条边，边长始终不超过周长四分之一。",
+      "只看总长度能被4整除，不能保证火柴能无切割分配。"
+    ],
+    "answer": 1,
+    "explanation": "先确认周长可被4整除，再用降序和对称剪枝搜索四个边长。 每根处理过的火柴只属于一条边，边长始终不超过周长四分之一。"
+  }
+}

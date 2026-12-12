@@ -1,0 +1,134 @@
+{
+  "id": "find-subarrays-with-equal-sum",
+  "number": 2395,
+  "title": "和相等的子数组",
+  "englishTitle": "Find Subarrays With Equal Sum",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12395,
+  "description": "判断是否存在两个不同起点的长度为二的连续段，段和相同。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [4,2,4] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "记录此前出现的相邻和。",
+  "invariant": "命中相同的和说明已存在另一个起点。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [4,2,4]。记录此前出现的相邻和。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "命中相同的和说明已存在另一个起点。第 2 步结束时，i = 1，s = 6，seen[s] = false。先推算 i，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 true。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2] 时，答案为 false。两个连续段允许重叠。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "记录此前出现的相邻和。"
+  ],
+  "pitfalls": [
+    "两个连续段允许重叠。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "记录此前出现的相邻和。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func findSubarraysWithEqualSum(nums []int) bool {\n    // 先想清楚每一步需要保留什么。\n    return false\n}",
+  "referenceCode": "func findSubarraysWithEqualSum(nums []int) bool {\n\ttrace(\"开始：记录此前出现的相邻和。\", map[string]any{\"array\": nums})\n\tanswer := func() bool {\n\t\tseen := map[int]bool{}\n\t\tfor i := 1; i < len(nums); i++ {\n\t\t\ts := nums[i-1] + nums[i]\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，s = %v，seen[s] = %v\", i, s, seen[s]), map[string]any{\"variables\": map[string]any{\"i\": i, \"s\": s, \"seen[s]\": seen[s]}, \"array\": nums, \"active\": []int{i}})\n\t\t\tif seen[s] {\n\t\t\t\treturn true\n\t\t\t}\n\t\t\tseen[s] = true\n\t\t}\n\t\treturn false\n\t}()\n\ttrace(\"完成：命中相同的和说明已存在另一个起点。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findSubarraysWithEqualSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      4,
+      2,
+      4
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          2,
+          4
+        ]
+      },
+      "expected": true,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "expected": false,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": false,
+      "name": "否定分支 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": true,
+      "name": "重复元素 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          -1,
+          2,
+          0,
+          1
+        ]
+      },
+      "expected": true,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 i 的值是多少？",
+    "options": [
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "命中相同的和说明已存在另一个起点。前一步 i = 1，这一步 s = 6，seen[s] = true，i = 2。"
+  }
+}

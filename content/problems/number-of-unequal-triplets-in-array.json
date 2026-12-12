@@ -1,0 +1,141 @@
+{
+  "id": "number-of-unequal-triplets-in-array",
+  "number": 2475,
+  "title": "数组中不等三元组的数目",
+  "englishTitle": "Number of Unequal Triplets in Array",
+  "topic": "array",
+  "difficulty": "easy",
+  "minutes": 15,
+  "order": 12475,
+  "description": "统计下标递增、三个值两两不同的三元组数目。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [4,4,2,4,3] 开始。哪些值必须记住，哪些可以用完就丢？",
+  "intuition": "按数值分组，枚举中间组，乘上之前与之后的元素数量。",
+  "invariant": "按组排序后每组三个不同值有唯一中间组；选好元素可按原下标重排。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [4,4,2,4,3]。按数值分组，枚举中间组，乘上之前与之后的元素数量。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "按组排序后每组三个不同值有唯一中间组；选好元素可按原下标重排。第 2 步结束时，ans = 0，l = 0，r = 2，x = 4。先推算 ans，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 3。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [1,2,3] 时，答案为 1。每一组的出现次数都要参与乘法。"
+    }
+  ],
+  "hints": [
+    "哪些值必须记住，哪些可以用完就丢？",
+    "按数值分组，枚举中间组，乘上之前与之后的元素数量。"
+  ],
+  "pitfalls": [
+    "每一组的出现次数都要参与乘法。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "按数值分组，枚举中间组，乘上之前与之后的元素数量。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func numberOfUnequalTripletsInArray(nums []int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func numberOfUnequalTripletsInArray(nums []int) int {\n\ttrace(\"开始：按数值分组，枚举中间组，乘上之前与之后的元素数量。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tcnt := map[int]int{}\n\t\tkeys := []int{}\n\t\tfor _, v := range nums {\n\t\t\tif cnt[v] == 0 {\n\t\t\t\tkeys = append(keys, v)\n\t\t\t}\n\t\t\tcnt[v]++\n\t\t}\n\t\tl, ans := 0, 0\n\t\tfor _, x := range keys {\n\t\t\tr := len(nums) - l - cnt[x]\n\t\t\tans += l * cnt[x] * r\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，左界 = %v，右界 = %v\", x, l, r), map[string]any{\"variables\": map[string]any{\"x\": x, \"l\": l, \"r\": r, \"ans\": ans}, \"array\": nums})\n\t\t\tl += cnt[x]\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：按组排序后每组三个不同值有唯一中间组；选好元素可按原下标重排。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "numberOfUnequalTripletsInArray",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      4,
+      4,
+      2,
+      4,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          4,
+          4,
+          2,
+          4,
+          3
+        ]
+      },
+      "expected": 3,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 0,
+      "name": "重复元素 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": 4,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "expected": 8,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans 的值是多少？",
+    "options": [
+      "3",
+      "0",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "按组排序后每组三个不同值有唯一中间组；选好元素可按原下标重排。前一步 ans = 0，这一步 l = 3，r = 1，x = 2，ans = 3。"
+  }
+}

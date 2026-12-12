@@ -1,0 +1,115 @@
+{
+  "id": "contains-duplicate",
+  "number": 217,
+  "title": "存在重复元素",
+  "englishTitle": "Contains Duplicate",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 22,
+  "minutes": 15,
+  "description": "判断数组是否有某个值出现至少两次。",
+  "constraints": [
+    "允许空数组与负数",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "门口登记来宾编号，出现已登记的编号就说明有人重复签到。",
+  "intuition": "是否出现过比出现几次更简单，集合已经足够。",
+  "invariant": "集合恰好记录已扫描前缀中的不同值。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 建立集合",
+      "text": "开始还没看过任何数。"
+    },
+    {
+      "title": "第2步 · 检查登记",
+      "text": "若当前数已在集合中，重复已经被证实。"
+    },
+    {
+      "title": "第3步 · 记录新数",
+      "text": "没有见过就加入；扫完仍没有命中则无重复。"
+    }
+  ],
+  "hints": [
+    "开始还没看过任何数。",
+    "是否出现过比出现几次更简单，集合已经足够。"
+  ],
+  "pitfalls": [
+    "需要比较值，不是下标是否相同。",
+    "空数组没有重复，应返回 false。"
+  ],
+  "quiz": {
+    "question": "集合中需要保存什么？",
+    "options": [
+      "所有元素的下标",
+      "尚未访问的数",
+      "已经出现的数值"
+    ],
+    "answer": 2,
+    "explanation": "问题只关心某个值是否出现，值集合是足够的信息。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个值做一次平均常数时间的集合操作。"
+  },
+  "functionName": "containsDuplicate",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func containsDuplicate(nums []int) bool {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn false\n}",
+  "referenceCode": "func containsDuplicate(nums []int) bool {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": nums})\n\tseen := map[int]bool{}\n\tfor i := range nums {\n\t\tx := nums[i]\n\n\t\tduplicate := seen[x]\n\t\ttrace(\"核对当前编号是否已登记\", map[string]any{\"array\": nums, \"active\": []int{i}, \"variables\": map[string]any{\"value\": x, \"duplicate\": duplicate}})\n\t\tif duplicate {\n\t\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": true})\n\t\t\treturn true\n\t\t}\n\t\tseen[x] = true\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": false})\n\treturn false\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      3,
+      7,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          3,
+          7,
+          3
+        ]
+      },
+      "expected": true,
+      "name": "间隔重复"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": false,
+      "name": "空"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": false,
+      "name": "全不同"
+    },
+    {
+      "input": {
+        "nums": [
+          -2,
+          -2
+        ]
+      },
+      "expected": true,
+      "name": "负数重复"
+    }
+  ]
+}

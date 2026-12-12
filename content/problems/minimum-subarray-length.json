@@ -1,0 +1,129 @@
+{
+  "id": "minimum-subarray-length",
+  "number": 209,
+  "title": "长度最小的子数组",
+  "englishTitle": "Minimum Size Subarray Sum",
+  "topic": "sliding-window",
+  "difficulty": "medium",
+  "order": 72,
+  "minutes": 25,
+  "description": "找和至少为 target 的最短非空连续子数组长度；不存在则返回0。",
+  "constraints": [
+    "target>0；nums 每项为正整数，可为空",
+    "nums 的元素/节点数不超过 1000"
+  ],
+  "story": "用连续几天的销售额达成目标，达标后尝试删掉最早一天，让计划尽可能短。",
+  "intuition": "正数保证扩窗只会增加和，缩窗只会减少和；达标时不断缩左端直到刚好失效。",
+  "invariant": "每次外循环完成后窗口和低于 target，所有刚刚达标的左端选择已被结算。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 右端进货",
+      "text": "把新数加入 sum。"
+    },
+    {
+      "title": "第2步 · 达标就缩",
+      "text": "记录长度后移除最左项，反复尝试更短。"
+    },
+    {
+      "title": "第3步 · 处理无解",
+      "text": "最佳值未更新则返回0。"
+    }
+  ],
+  "hints": [
+    "把新数加入 sum。",
+    "正数保证扩窗只会增加和，缩窗只会减少和；达标时不断缩左端直到刚好失效。"
+  ],
+  "pitfalls": [
+    "必须是正数；带负数时缩窗的单调性失效。",
+    "达标后用 for 收缩，不是只缩一次。"
+  ],
+  "quiz": {
+    "question": "为什么达到目标后要持续缩左端？",
+    "options": [
+      "因为只能记录最后一个窗口",
+      "同一右端可能还有更短的达标窗口",
+      "为了让窗口一定为空"
+    ],
+    "answer": 1,
+    "explanation": "所有当前达标窗口都要比较，直到和跌破目标才停止。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "每项进窗和出窗各最多一次。"
+  },
+  "functionName": "minimumSubarrayLength",
+  "parameters": [
+    {
+      "name": "target",
+      "goType": "int"
+    },
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func minimumSubarrayLength(target int, nums []int) int {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn 0\n}",
+  "referenceCode": "func minimumSubarrayLength(target int, nums []int) int {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"variables\": map[string]any{\"target\": target, \"nums\": nums}})\n\tleft, sum, best := 0, 0, len(nums)+1\n\tfor right := range nums {\n\t\tx := nums[right]\n\n\t\tsum += x\n\t\ttrace(\"扩展右端，累计窗口和\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"target\": target}})\n\t\tfor sum >= target {\n\t\t\tif right-left+1 < best {\n\t\t\t\tbest = right - left + 1\n\t\t\t}\n\t\t\tsum -= nums[left]\n\t\t\tleft++\n\t\t\ttrace(\"已经达标，移除左端寻找更短窗口\", map[string]any{\"array\": nums, \"pointers\": map[string]int{\"left\": left, \"right\": right}, \"variables\": map[string]any{\"sum\": sum, \"best\": best}})\n\t\t}\n\t}\n\tif best == len(nums)+1 {\n\t\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": 0})\n\t\treturn 0\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": best})\n\treturn best\n}",
+  "visualization": "array",
+  "defaultInput": {
+    "target": 7,
+    "nums": [
+      2,
+      3,
+      1,
+      2,
+      4,
+      3
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "target": 7,
+        "nums": [
+          2,
+          3,
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      "expected": 2,
+      "name": "需反复收缩"
+    },
+    {
+      "input": {
+        "target": 8,
+        "nums": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 0,
+      "name": "无解"
+    },
+    {
+      "input": {
+        "target": 4,
+        "nums": [
+          4
+        ]
+      },
+      "expected": 1,
+      "name": "单个达标"
+    },
+    {
+      "input": {
+        "target": 5,
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空"
+    }
+  ]
+}

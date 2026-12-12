@@ -1,0 +1,100 @@
+{
+  "id": "remove-adjacent-duplicates",
+  "number": 1047,
+  "title": "删除字符串中相邻重复项",
+  "englishTitle": "Remove All Adjacent Duplicates In String",
+  "topic": "stack",
+  "difficulty": "easy",
+  "order": 117,
+  "minutes": 15,
+  "description": "反复删除相邻且相同的两个字母，直到无法继续，返回最终字符串。",
+  "constraints": [
+    "s 只含ASCII小写字母，可为空",
+    "s 不超过 1000 个 Unicode 码点；字符种类按上面的专属约定"
+  ],
+  "story": "相同颜色的两张相邻卡片会抵消，抵消后原本隔开的两边可能再次碰到一起。",
+  "intuition": "栈保存已经完全消除相邻重复的前缀，新字符只可能与栈顶产生新的抵消。",
+  "invariant": "栈代表当前已读前缀的最终简化结果，内部没有相邻相同字符。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 检查栈顶",
+      "text": "与新字符相同就弹出。"
+    },
+    {
+      "title": "第2步 · 保留不同",
+      "text": "空栈或不同就入栈。"
+    },
+    {
+      "title": "第3步 · 读出结果",
+      "text": "一次扫描就完成所有连锁消除。"
+    }
+  ],
+  "hints": [
+    "与新字符相同就弹出。",
+    "栈保存已经完全消除相邻重复的前缀，新字符只可能与栈顶产生新的抵消。"
+  ],
+  "pitfalls": [
+    "只做一轮原字符串相邻删除会漏掉连锁反应。",
+    "每次删除两个，不是把整段重复只保留一个。"
+  ],
+  "quiz": {
+    "question": "abbaca 中删除 bb 后为什么还要删除 aa？",
+    "options": [
+      "删除让两侧a变成相邻",
+      "所有a都必须删除",
+      "因为结果必须只含不同字母"
+    ],
+    "answer": 0,
+    "explanation": "新产生的相邻关系需要继续处理，栈顶比较自然实现连锁反应。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "每个字节入栈或抵消一次。"
+  },
+  "functionName": "removeAdjacentDuplicates",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "string",
+  "judgeMode": "exact",
+  "starterCode": "func removeAdjacentDuplicates(s string) string {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn \"\"\n}",
+  "referenceCode": "func removeAdjacentDuplicates(s string) string {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tstack := []byte{}\n\tfor i := 0; i < len(s); i++ {\n\t\tremoved := len(stack) > 0 && stack[len(stack)-1] == s[i]\n\t\tif removed {\n\t\t\tstack = stack[:len(stack)-1]\n\t\t} else {\n\t\t\tstack = append(stack, s[i])\n\t\t}\n\t\ttrace(\"新字符只与已简化前缀的栈顶相遇\", map[string]any{\"array\": strings.Split(s, \"\"), \"stack\": strings.Split(string(stack), \"\"), \"pointers\": map[string]int{\"current\": i}, \"variables\": map[string]any{\"cancelledPair\": removed}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"result\": string(stack)})\n\treturn string(stack)\n}",
+  "visualization": "stack",
+  "defaultInput": {
+    "s": "abbaca"
+  },
+  "tests": [
+    {
+      "input": {
+        "s": "abbaca"
+      },
+      "expected": "ca",
+      "name": "连锁抵消"
+    },
+    {
+      "input": {
+        "s": ""
+      },
+      "expected": "",
+      "name": "空"
+    },
+    {
+      "input": {
+        "s": "aaaa"
+      },
+      "expected": "",
+      "name": "全部成对"
+    },
+    {
+      "input": {
+        "s": "abc"
+      },
+      "expected": "abc",
+      "name": "无抵消"
+    }
+  ]
+}

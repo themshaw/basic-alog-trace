@@ -1,0 +1,150 @@
+{
+  "id": "jump-game-vi",
+  "number": 1696,
+  "title": "跳跃游戏 VI",
+  "englishTitle": "Jump Game VI",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11696,
+  "description": "从非空数组第一个位置出发，每次向右跳 1 到 k 格到达末尾。累加经过的元素含起终点，求最大得分，k≥1。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 nums = [1,-1,-2,4,-7,3]，k = 2 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "单调队列存能跳过来的位置，队首给出最佳前驱。",
+  "invariant": "后来的位置若得分更高且更晚过期，就完全替代较早位置。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "nums = [1,-1,-2,4,-7,3]，k = 2。单调队列存能跳过来的位置，队首给出最佳前驱。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "后来的位置若得分更高且更晚过期，就完全替代较早位置。第 3 步结束时，dp[i] = -1，i = 2，q = [0,1,2]。先推算 dp[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 7 步，函数返回 7。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "nums = [10,-5,-2,4,0,3]，k = 3 时，答案为 17。要先移除距离超过 k 的队首，负分也不得跳过终点。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "单调队列存能跳过来的位置，队首给出最佳前驱。"
+  ],
+  "pitfalls": [
+    "要先移除距离超过 k 的队首，负分也不得跳过终点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "单调队列存能跳过来的位置，队首给出最佳前驱。按这一路径，时间为 O(n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func jumpGameVi(nums []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func jumpGameVi(nums []int, k int) int {\n\ttrace(\"开始：单调队列存能跳过来的位置，队首给出最佳前驱。\", map[string]any{\"array\": nums})\n\tanswer := func() int {\n\t\tdp := make([]int, len(nums))\n\t\tdp[0] = nums[0]\n\t\tq := []int{0}\n\t\tfor i := 1; i < len(nums); i++ {\n\t\t\tfor q[0] < i-k {\n\t\t\t\tq = q[1:]\n\t\t\t}\n\t\t\tdp[i] = nums[i] + dp[q[0]]\n\t\t\tfor len(q) > 0 && dp[q[len(q)-1]] <= dp[i] {\n\t\t\t\tq = q[:len(q)-1]\n\t\t\t}\n\t\t\tq = append(q, i)\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，dp[i] = %v，q = %v\", i, dp[i], q), map[string]any{\"variables\": map[string]any{\"i\": i, \"dp[i]\": dp[i], \"q\": q}, \"array\": nums, \"active\": []int{i}})\n\t\t}\n\t\treturn dp[len(nums)-1]\n\t}()\n\ttrace(\"完成：后来的位置若得分更高且更晚过期，就完全替代较早位置。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "jumpGameVi",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "nums": [
+      1,
+      -1,
+      -2,
+      4,
+      -7,
+      3
+    ],
+    "k": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          -1,
+          -2,
+          4,
+          -7,
+          3
+        ],
+        "k": 2
+      },
+      "expected": 7,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "nums": [
+          10,
+          -5,
+          -2,
+          4,
+          0,
+          3
+        ],
+        "k": 3
+      },
+      "expected": 17,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "nums": [
+          -2
+        ],
+        "k": 1
+      },
+      "expected": -2,
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          -2,
+          4
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "nums": [
+          5,
+          -9,
+          -3
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 dp[i] 的值是多少？",
+    "options": [
+      "-1",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "后来的位置若得分更高且更晚过期，就完全替代较早位置。前一步 dp[i] = -1，这一步 i = 3，q = [3]，dp[i] = 4。"
+  }
+}

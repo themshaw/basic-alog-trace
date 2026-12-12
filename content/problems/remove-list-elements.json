@@ -1,0 +1,133 @@
+{
+  "id": "remove-list-elements",
+  "number": 203,
+  "title": "移除链表元素",
+  "englishTitle": "Remove Linked List Elements",
+  "topic": "linked-list",
+  "difficulty": "easy",
+  "order": 94,
+  "minutes": 15,
+  "description": "删除链表中所有值等于 val 的节点，保留其余节点顺序，返回新头。",
+  "constraints": [
+    "无环链表，允许空，允许连续多个待删节点",
+    "head 的元素/节点数不超过 1000"
+  ],
+  "story": "从车厢串中拆掉指定颜色的车厢，站在前一节上改挂钩最方便。",
+  "intuition": "哨兵作为头节点的前驱，使删除首节点与删除中间节点用同一条规则。",
+  "invariant": "prev 前方所有节点已处理；prev.Next 是下一个待检查节点。",
+  "walkthrough": [
+    {
+      "title": "第1步 · 添加哨兵",
+      "text": "dummy.Next=head，prev从dummy开始。"
+    },
+    {
+      "title": "第2步 · 检查后继",
+      "text": "命中则 prev.Next=prev.Next.Next。"
+    },
+    {
+      "title": "第3步 · 只在保留时前进",
+      "text": "删除后继续检查新的后继。"
+    }
+  ],
+  "hints": [
+    "dummy.Next=head，prev从dummy开始。",
+    "哨兵作为头节点的前驱，使删除首节点与删除中间节点用同一条规则。"
+  ],
+  "pitfalls": [
+    "删除后也前进 prev 会跳过连续待删节点。",
+    "头可能被删除，最后要返回 dummy.Next。"
+  ],
+  "quiz": {
+    "question": "哨兵解决了什么特殊情况？",
+    "options": [
+      "循环链表检测的问题",
+      "删除头节点时缺少前驱的问题",
+      "链表值不能重复的问题"
+    ],
+    "answer": 1,
+    "explanation": "统一让每个待删节点都有一个可修改Next的前驱。"
+  },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "一次遍历，使用一个哨兵和前驱指针。"
+  },
+  "functionName": "removeListElements",
+  "parameters": [
+    {
+      "name": "head",
+      "goType": "*ListNode"
+    },
+    {
+      "name": "val",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*ListNode",
+  "judgeMode": "exact",
+  "starterCode": "func removeListElements(head *ListNode, val int) *ListNode {\n\t// 从题意出发，先说清每个变量代表什么。\n\treturn nil\n}",
+  "referenceCode": "func removeListElements(head *ListNode, val int) *ListNode {\n\ttrace(\"初始：读取输入，建立要维护的状态\", map[string]any{\"array\": listValues(head)})\n\tdummy := &ListNode{Next: head}\n\tprev := dummy\n\tposition := -1\n\tfor prev.Next != nil {\n\t\tremoved := prev.Next.Val == val\n\t\tif removed {\n\t\t\tprev.Next = prev.Next.Next\n\t\t} else {\n\t\t\tprev = prev.Next\n\t\t\tposition++\n\t\t}\n\t\ttrace(\"检查前驱的后继，删除后前驱保持不动\", map[string]any{\"array\": listValues(dummy.Next), \"pointers\": map[string]int{\"previous\": position}, \"variables\": map[string]any{\"removed\": removed, \"target\": val}})\n\t}\n\ttrace(\"完成：得到本题结果\", map[string]any{\"array\": listValues(dummy.Next), \"result\": listValues(dummy.Next)})\n\treturn dummy.Next\n}\n\nfunc listValues(node *ListNode) []int {\n\tout := []int{}\n\tfor node != nil {\n\t\tout = append(out, node.Val)\n\t\tnode = node.Next\n\t}\n\treturn out\n}",
+  "visualization": "linked-list",
+  "defaultInput": {
+    "head": [
+      6,
+      1,
+      6,
+      2,
+      6
+    ],
+    "val": 6
+  },
+  "tests": [
+    {
+      "input": {
+        "head": [
+          6,
+          1,
+          6,
+          2,
+          6
+        ],
+        "val": 6
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "头中尾删除"
+    },
+    {
+      "input": {
+        "head": [
+          3,
+          3
+        ],
+        "val": 3
+      },
+      "expected": [],
+      "name": "全部删除"
+    },
+    {
+      "input": {
+        "head": [],
+        "val": 1
+      },
+      "expected": [],
+      "name": "空"
+    },
+    {
+      "input": {
+        "head": [
+          1,
+          2
+        ],
+        "val": 8
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "未命中"
+    }
+  ]
+}

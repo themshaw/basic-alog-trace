@@ -1,0 +1,168 @@
+{
+  "id": "trim-a-binary-search-tree",
+  "number": 669,
+  "title": "修剪二叉搜索树",
+  "englishTitle": "Trim a Binary Search Tree",
+  "topic": "tree",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10669,
+  "description": "保留严格二叉搜索树中值在闭区间 [low,high] 内的节点，保持剩余节点原有的祖先关系，返回新根。h 是树高。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "树采用层序数组，null 表示缺少子节点。"
+  ],
+  "story": "从 root = [1,0,2]，low = 1，high = 2 开始。把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+  "intuition": "若根低于下界，只递归处理右子树；若高于上界，只处理左子树。合格时接回修剪过的左右子树。",
+  "invariant": "搜索树的有序性保证不合格方向的整棵子树都处于范围之外。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "root = [1,0,2]，low = 1，high = 2。若根低于下界，只递归处理右子树；若高于上界，只处理左子树。合格时接回修剪过的左右子树。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "搜索树的有序性保证不合格方向的整棵子树都处于范围之外。第 2 步结束时，high = 2，low = 1，t.Val = 1。先推算 t.Val，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 [1,null,2]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "root = [3,0,4,null,2,null,null,1]，low = 1，high = 3 时，答案为 [3,2,null,1]。旧根可能被删除，必须接收递归返回的新根。"
+    }
+  ],
+  "hints": [
+    "把一棵子树当作一个小问题，它需要从上面接收什么，向上返回什么？",
+    "若根低于下界，只递归处理右子树；若高于上界，只处理左子树。合格时接回修剪过的左右子树。"
+  ],
+  "pitfalls": [
+    "旧根可能被删除，必须接收递归返回的新根。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)",
+    "explanation": "若根低于下界，只递归处理右子树；若高于上界，只处理左子树。合格时接回修剪过的左右子树。按这一路径，时间为 O(n)，辅助空间为 O(h)。"
+  },
+  "starterCode": "func trimBST(root *TreeNode, low int, high int) *TreeNode {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func trimBST(root *TreeNode, low int, high int) *TreeNode {\n\ttrace(\"开始：若根低于下界，只递归处理右子树；若高于上界，只处理左子树。合格时接回修剪过的左右子树。\", map[string]any{\"array\": encodeTree(root)})\n\tanswer := func() *TreeNode {\n\t\tvar trim func(*TreeNode) *TreeNode\n\t\ttrim = func(t *TreeNode) *TreeNode {\n\t\t\tif t == nil {\n\t\t\t\treturn nil\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"t.Val = %v，low = %v，high = %v\", t.Val, low, high), map[string]any{\"variables\": map[string]any{\"t.Val\": t.Val, \"low\": low, \"high\": high}, \"array\": encodeTree(root)})\n\t\t\tif t.Val < low {\n\t\t\t\treturn trim(t.Right)\n\t\t\t}\n\t\t\tif t.Val > high {\n\t\t\t\treturn trim(t.Left)\n\t\t\t}\n\t\t\tt.Left = trim(t.Left)\n\t\t\tt.Right = trim(t.Right)\n\t\t\treturn t\n\t\t}\n\t\treturn trim(root)\n\t}()\n\ttrace(\"完成：搜索树的有序性保证不合格方向的整棵子树都处于范围之外。\", map[string]any{\"result\": encodeTree(answer), \"array\": encodeTree(answer)})\n\treturn answer\n}",
+  "functionName": "trimBST",
+  "parameters": [
+    {
+      "name": "root",
+      "goType": "*TreeNode"
+    },
+    {
+      "name": "low",
+      "goType": "int"
+    },
+    {
+      "name": "high",
+      "goType": "int"
+    }
+  ],
+  "returnType": "*TreeNode",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "root": [
+      1,
+      0,
+      2
+    ],
+    "low": 1,
+    "high": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "root": [
+          1,
+          0,
+          2
+        ],
+        "low": 1,
+        "high": 2
+      },
+      "expected": [
+        1,
+        null,
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "root": [
+          3,
+          0,
+          4,
+          null,
+          2,
+          null,
+          null,
+          1
+        ],
+        "low": 1,
+        "high": 3
+      },
+      "expected": [
+        3,
+        2,
+        null,
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "low": 2,
+        "high": 3
+      },
+      "expected": [],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "root": [
+          1
+        ],
+        "low": 1,
+        "high": 1
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "root": [
+          1,
+          null,
+          2
+        ],
+        "low": 2,
+        "high": 2
+      },
+      "expected": [
+        2
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "tree",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 t.Val 的值是多少？",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "搜索树的有序性保证不合格方向的整棵子树都处于范围之外。前一步 t.Val = 1，这一步 high = 2，low = 1，t.Val = 0。"
+  }
+}

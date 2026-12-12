@@ -1,0 +1,132 @@
+{
+  "id": "wiggle-subsequence",
+  "number": 376,
+  "title": "摆动序列",
+  "englishTitle": "Wiggle Subsequence",
+  "topic": "greedy",
+  "difficulty": "medium",
+  "order": 1376,
+  "minutes": 30,
+  "description": "选出保持相对顺序的最长子序列，使相邻差值正负交替，差值不能为0。返回其长度。",
+  "story": "上坡时只需要保留更高的峰，下坡时只保留更低的谷；真正增加长度的是方向反转。",
+  "intuition": "用up与down表示最后一步向上或向下的最佳长度，遇相反方向时从另一状态加1。",
+  "invariant": "up和down分别保留已处理前缀内以正差、负差结束的最长摆动长度。",
+  "walkthrough": [
+    {
+      "title": "单元素起步",
+      "text": "非空时两种状态都记1。"
+    },
+    {
+      "title": "上升更新up",
+      "text": "接在之前下降结束的序列后。"
+    },
+    {
+      "title": "下降更新down",
+      "text": "接在之前上升结束的序列后，相等不更新。"
+    }
+  ],
+  "hints": [
+    "非空时两种状态都记1。",
+    "用up与down表示最后一步向上或向下的最佳长度，遇相反方向时从另一状态加1。"
+  ],
+  "pitfalls": [
+    "相等的差值不能作为摆动方向。",
+    "累计每个升降动作会在连续同向时过度计数。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "只扫描相邻关系并维护两个长度。"
+  },
+  "constraints": [
+    "0≤数组长度≤10000；元素绝对值≤100000"
+  ],
+  "functionName": "wiggleSubsequence",
+  "parameters": [
+    {
+      "name": "nums",
+      "goType": "[]int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "starterCode": "func wiggleSubsequence(nums []int) int {\n\t// 先明确状态含义，再实现转移和边界。\n\treturn 0\n}\n",
+  "referenceCode": "func wiggleSubsequence(nums []int) int {\n\ttrace(\"开始：非空时两种状态都记1。\", map[string]any{\"array\": nums})\n\tanswer := solve(nums)\n\ttrace(\"完成：汇总本题结果\", map[string]any{\"result\": answer})\n\treturn answer\n}\nfunc solve(nums []int) int {\n\tif len(nums) == 0 {\n\t\treturn 0\n\t}\n\tup, down := 1, 1\n\tfor i := 1; i < len(nums); i++ {\n\t\tif nums[i] > nums[i-1] {\n\t\t\tup = down + 1\n\t\t} else if nums[i] < nums[i-1] {\n\t\t\tdown = up + 1\n\t\t}\n\t\ttrace(\"只有转向才增加有效的峰谷数量，相等时保持状态\", map[string]any{\"array\": nums, \"active\": []int{i - 1, i}, \"variables\": map[string]any{\"向上结尾\": up, \"向下结尾\": down}})\n\t}\n\treturn max(up, down)\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "nums": [
+      1,
+      7,
+      4,
+      9,
+      2,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "nums": [
+          1,
+          7,
+          4,
+          9,
+          2,
+          5
+        ]
+      },
+      "expected": 6,
+      "name": "连续交替"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 2,
+      "name": "单调只有两端"
+    },
+    {
+      "input": {
+        "nums": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "name": "相等不形成方向"
+    },
+    {
+      "input": {
+        "nums": []
+      },
+      "expected": 0,
+      "name": "空序列"
+    },
+    {
+      "input": {
+        "nums": [
+          3
+        ]
+      },
+      "expected": 1,
+      "name": "单元素"
+    }
+  ],
+  "quiz": {
+    "question": "理解「摆动序列」时，哪条性质支撑这套解法？",
+    "options": [
+      "相等的差值不能作为摆动方向。",
+      "只要当前示例正确，就可以忽略其他输入和边界条件",
+      "up和down分别保留已处理前缀内以正差、负差结束的最长摆动长度。"
+    ],
+    "answer": 2,
+    "explanation": "用up与down表示最后一步向上或向下的最佳长度，遇相反方向时从另一状态加1。 up和down分别保留已处理前缀内以正差、负差结束的最长摆动长度。"
+  }
+}

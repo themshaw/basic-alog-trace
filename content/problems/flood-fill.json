@@ -1,0 +1,212 @@
+{
+  "id": "flood-fill",
+  "number": 733,
+  "title": "图像渲染",
+  "englishTitle": "Flood Fill",
+  "topic": "graph",
+  "difficulty": "easy",
+  "order": 1,
+  "minutes": 20,
+  "description": "从 (sr,sc) 开始，把与起点原颜色相同且上下左右连通的像素改成 color，返回整张图。\n\n题号参考：https://leetcode.com/problems/flood-fill/",
+  "constraints": [
+    "image 是非空矩形，行列数各 1..100；sr、sc 是有效位置。",
+    "颜色为 0..1000 的整数。"
+  ],
+  "story": "油漆桶工具只沿相同底色流动，碰到不同颜色就止步。已经涂过的地方用新颜色做标记。",
+  "intuition": "读取起点颜色；若与新颜色相同直接返回，避免标记失效引起重复递归。 越界或当前像素不是原颜色时停止。 把当前像素改为新色，然后递归四个方向；新色同时表示已访问。",
+  "invariant": "所有被修改的像素都与起点存在一条原颜色路径，并且每个像素只修改一次。",
+  "walkthrough": [
+    {
+      "title": "记住原颜色",
+      "text": "读取起点颜色；若与新颜色相同直接返回，避免标记失效引起重复递归。"
+    },
+    {
+      "title": "检查递归入口",
+      "text": "越界或当前像素不是原颜色时停止。"
+    },
+    {
+      "title": "先染色再扩展",
+      "text": "把当前像素改为新色，然后递归四个方向；新色同时表示已访问。"
+    }
+  ],
+  "hints": [
+    "读取起点颜色；若与新颜色相同直接返回，避免标记失效引起重复递归。",
+    "越界或当前像素不是原颜色时停止。",
+    "所有被修改的像素都与起点存在一条原颜色路径，并且每个像素只修改一次。"
+  ],
+  "pitfalls": [
+    "新旧颜色相同时继续递归，颜色就无法充当访问标记。",
+    "不能把所有相同颜色的像素都改掉，只修改起点所在连通块。"
+  ],
+  "complexity": {
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "explanation": "最坏整图同色，递归栈也可能达到网格大小。"
+  },
+  "functionName": "floodFill",
+  "parameters": [
+    {
+      "name": "image",
+      "goType": "[][]int"
+    },
+    {
+      "name": "sr",
+      "goType": "int"
+    },
+    {
+      "name": "sc",
+      "goType": "int"
+    },
+    {
+      "name": "color",
+      "goType": "int"
+    }
+  ],
+  "returnType": "[][]int",
+  "judgeMode": "exact",
+  "starterCode": "func floodFill(image [][]int, sr int, sc int, color int) [][]int {\n\t// 在这里实现；先想清楚输入和返回值。\n\treturn nil\n}",
+  "referenceCode": "func floodFill(image [][]int, sr int, sc int, color int) [][]int {\n\ttrace(\"开始：读取起点颜色；若与新颜色相同直接返回，避免标记失效引起重复递归。\", map[string]any{\"matrix\": image})\n\tanswer := solve(image, sr, sc, color)\n\ttrace(\"完成：汇总本次输入的答案\", map[string]any{\"matrix\": image, \"result\": answer})\n\treturn answer\n}\n\nfunc solve(image [][]int, sr, sc, color int) [][]int {\n\told := image[sr][sc]\n\tif old == color {\n\t\treturn image\n\t}\n\tm, n := len(image), len(image[0])\n\tvar fill func(int, int)\n\tfill = func(r, c int) {\n\t\tif r < 0 || r >= m || c < 0 || c >= n || image[r][c] != old {\n\t\t\treturn\n\t\t}\n\t\timage[r][c] = color\n\t\ttrace(\"染色当前像素，再尝试四邻居\", map[string]any{\"matrix\": image, \"cell\": [2]int{r, c}, \"variables\": map[string]any{\"oldColor\": old, \"newColor\": color}})\n\t\tfill(r-1, c)\n\t\tfill(r+1, c)\n\t\tfill(r, c-1)\n\t\tfill(r, c+1)\n\t}\n\tfill(sr, sc)\n\treturn image\n}",
+  "visualization": "graph",
+  "defaultInput": {
+    "image": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "sr": 1,
+    "sc": 1,
+    "color": 2
+  },
+  "tests": [
+    {
+      "input": {
+        "image": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "sr": 1,
+        "sc": 1,
+        "color": 2
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "name": "仅染连通同色区域"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            0,
+            0
+          ]
+        ],
+        "sr": 0,
+        "sc": 0,
+        "color": 0
+      },
+      "expected": [
+        [
+          0,
+          0
+        ]
+      ],
+      "name": "新旧颜色相同"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            7
+          ]
+        ],
+        "sr": 0,
+        "sc": 0,
+        "color": 3
+      },
+      "expected": [
+        [
+          3
+        ]
+      ],
+      "name": "单像素"
+    },
+    {
+      "input": {
+        "image": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "sr": 0,
+        "sc": 0,
+        "color": 5
+      },
+      "expected": [
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "name": "对角线不联通"
+    }
+  ],
+  "quiz": {
+    "question": "起点原色与目标色相同时，最安全的处理是什么？",
+    "options": [
+      "把起点临时清零后停止",
+      "直接返回原图",
+      "继续靠颜色变化标记访问"
+    ],
+    "answer": 1,
+    "explanation": "颜色不会发生变化，继续用颜色作为访问标记会造成重复递归。"
+  }
+}

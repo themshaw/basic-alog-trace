@@ -1,0 +1,165 @@
+{
+  "id": "compare-strings-by-frequency-of-the-smallest-character",
+  "number": 1170,
+  "title": "比较字符串最小字母出现频次",
+  "englishTitle": "Compare Strings by Frequency of the Smallest Character",
+  "topic": "binary-search",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11170,
+  "description": "定义 f(s) 为非空小写串中字典序最小字母的出现次数。对 m 个查询分别计算 n 个词中有多少个 f 值严格更大。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。",
+    "字符按 ASCII 处理，字符集合见题意。"
+  ],
+  "story": "从 queries = [\"bbb\",\"cc\"]，words = [\"a\",\"aa\",\"aaa\",\"aaaa\"] 开始。先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+  "intuition": "将词库的 f 值排序，再为每个查询找第一个严格更大的位置。",
+  "invariant": "排序后符合条件的数恰好位于分界点之后连续的一段，L 为输入总字符数。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "queries = [\"bbb\",\"cc\"]，words = [\"a\",\"aa\",\"aaa\",\"aaaa\"]。将词库的 f 值排序，再为每个查询找第一个严格更大的位置。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "排序后符合条件的数恰好位于分界点之后连续的一段，L 为输入总字符数。第 2 步结束时，ans[i] = 1，i = 0，j = 3，x = 3。先推算 ans[i]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 4 步，函数返回 [1,2]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "queries = [\"cbd\"]，words = [\"zaaaz\"] 时，答案为 [1]。最小字母的频率与出现最少的字母是两个概念。"
+    }
+  ],
+  "hints": [
+    "先标出答案可能落在哪段，再看下一次比较排除了哪一侧。",
+    "将词库的 f 值排序，再为每个查询找第一个严格更大的位置。"
+  ],
+  "pitfalls": [
+    "最小字母的频率与出现最少的字母是两个概念。"
+  ],
+  "complexity": {
+    "time": "O(L+n log n+m log n)",
+    "space": "O(n)",
+    "explanation": "将词库的 f 值排序，再为每个查询找第一个严格更大的位置。按这一路径，时间为 O(L+n log n+m log n)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func compareStringsByFrequencyOfTheSmallestCharacter(queries []string, words []string) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func compareStringsByFrequencyOfTheSmallestCharacter(queries []string, words []string) []int {\n\ttrace(\"开始：将词库的 f 值排序，再为每个查询找第一个严格更大的位置。\", map[string]any{\"array\": queries})\n\tanswer := func() []int {\n\t\tf := func(s string) int {\n\t\t\tlow, count := s[0], 0\n\t\t\tfor i := range s {\n\t\t\t\tif s[i] < low {\n\t\t\t\t\tlow = s[i]\n\t\t\t\t\tcount = 0\n\t\t\t\t}\n\t\t\t\tif s[i] == low {\n\t\t\t\t\tcount++\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn count\n\t\t}\n\t\ta := make([]int, len(words))\n\t\tfor i := range words {\n\t\t\tw := words[i]\n\t\t\ta[i] = f(w)\n\t\t}\n\t\tsort.Ints(a)\n\t\tans := make([]int, len(queries))\n\t\tfor i := range queries {\n\t\t\ts := queries[i]\n\t\t\tx := f(s)\n\t\t\tj := sort.SearchInts(a, x+1)\n\t\t\tans[i] = len(a) - j\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，当前值 = %v，下标 j = %v\", i, x, j), map[string]any{\"variables\": map[string]any{\"i\": i, \"x\": x, \"j\": j, \"ans[i]\": ans[i]}, \"array\": queries, \"active\": []int{i}})\n\t\t}\n\t\treturn ans\n\t}()\n\ttrace(\"完成：排序后符合条件的数恰好位于分界点之后连续的一段，L 为输入总字符数。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "compareStringsByFrequencyOfTheSmallestCharacter",
+  "parameters": [
+    {
+      "name": "queries",
+      "goType": "[]string"
+    },
+    {
+      "name": "words",
+      "goType": "[]string"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "queries": [
+      "bbb",
+      "cc"
+    ],
+    "words": [
+      "a",
+      "aa",
+      "aaa",
+      "aaaa"
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "queries": [
+          "bbb",
+          "cc"
+        ],
+        "words": [
+          "a",
+          "aa",
+          "aaa",
+          "aaaa"
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "queries": [
+          "cbd"
+        ],
+        "words": [
+          "zaaaz"
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "queries": [
+          "a"
+        ],
+        "words": [
+          "a"
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "queries": [
+          "zzza"
+        ],
+        "words": [
+          "bb",
+          "cc"
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "单项边界 · 4"
+    },
+    {
+      "input": {
+        "queries": [
+          "aaaz"
+        ],
+        "words": [
+          "bbbb",
+          "ab"
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "name": "单项边界 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 ans[i] 的值是多少？",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "排序后符合条件的数恰好位于分界点之后连续的一段，L 为输入总字符数。前一步 ans[i] = 1，这一步 i = 1，j = 2，x = 2，ans[i] = 2。"
+  }
+}

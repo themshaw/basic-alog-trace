@@ -1,0 +1,109 @@
+{
+  "id": "domino-and-tromino-tiling",
+  "number": 790,
+  "title": "多米诺和托米诺平铺",
+  "englishTitle": "Domino and Tromino Tiling",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10790,
+  "description": "用可旋转的两格长条和 L 形三格块铺满 2×n 的矩形。求不同铺法数模 1000000007，1≤n≤1000。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 n = 5 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "按最后一个不可竖直分开的块分组。宽一、二各一型，更宽时上下镜像各一型。",
+  "invariant": "宽至少三的尾块贡献为更短前缀铺法的两倍之和；相邻两式相减得 f(i)=2f(i−1)+f(i−3)。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "n = 5。按最后一个不可竖直分开的块分组。宽一、二各一型，更宽时上下镜像各一型。"
+    },
+    {
+      "title": "停在第 2 步",
+      "text": "宽至少三的尾块贡献为更短前缀铺法的两倍之和；相邻两式相减得 f(i)=2f(i−1)+f(i−3)。第 2 步结束时，a = 1，b = 2，c = 5，i = 3。先推算 c，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 5 步，函数返回 24。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "n = 1 时，答案为 1。空棋盘有一种铺法，作为拼接时的起点。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "按最后一个不可竖直分开的块分组。宽一、二各一型，更宽时上下镜像各一型。"
+  ],
+  "pitfalls": [
+    "空棋盘有一种铺法，作为拼接时的起点。"
+  ],
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "按最后一个不可竖直分开的块分组。宽一、二各一型，更宽时上下镜像各一型。按这一路径，时间为 O(n)，辅助空间为 O(1)。"
+  },
+  "starterCode": "func dominoAndTrominoTiling(n int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func dominoAndTrominoTiling(n int) int {\n\ttrace(\"开始：按最后一个不可竖直分开的块分组。宽一、二各一型，更宽时上下镜像各一型。\", map[string]any{\"variables\": map[string]any{\"n\": n}})\n\tanswer := func() int {\n\t\ta, b, c := 1, 1, 2\n\t\tif n == 1 {\n\t\t\treturn b\n\t\t}\n\t\tfor i := 3; i <= n; i++ {\n\t\t\ta, b, c = b, c, (2*c+a)%1000000007\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，a = %v，b = %v\", i, a, b), map[string]any{\"variables\": map[string]any{\"i\": i, \"a\": a, \"b\": b, \"c\": c}})\n\t\t}\n\t\treturn c\n\t}()\n\ttrace(\"完成：宽至少三的尾块贡献为更短前缀铺法的两倍之和；相邻两式相减得 f(i)=2f(i−1)+f(i−3)。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "dominoAndTrominoTiling",
+  "parameters": [
+    {
+      "name": "n",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "n": 5
+  },
+  "tests": [
+    {
+      "input": {
+        "n": 5
+      },
+      "expected": 24,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "n": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "n": 2
+      },
+      "expected": 2,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "n": 3
+      },
+      "expected": 5,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "n": 4
+      },
+      "expected": 11,
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 3 步。此时 c 的值是多少？",
+    "options": [
+      "5",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "宽至少三的尾块贡献为更短前缀铺法的两倍之和；相邻两式相减得 f(i)=2f(i−1)+f(i−3)。前一步 c = 5，这一步 a = 2，b = 5，i = 4，c = 11。"
+  }
+}

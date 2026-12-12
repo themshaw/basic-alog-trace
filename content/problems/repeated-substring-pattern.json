@@ -1,0 +1,112 @@
+{
+  "id": "repeated-substring-pattern",
+  "number": 459,
+  "title": "重复的子字符串",
+  "englishTitle": "Repeated Substring Pattern",
+  "topic": "array",
+  "difficulty": "easy",
+  "order": 1459,
+  "minutes": 18,
+  "description": "判断非空字符串能否由某个更短的非空字符串重复至少两次组成。空串返回false。",
+  "story": "看一圈壁纸是不是由同一块花纹不断平铺，接缝移开后仍能找到原花纹。",
+  "intuition": "把s复制两遍，去掉首尾字符；如果还能找到s，就存在非平凡的循环位移周期。",
+  "invariant": "合法重复意味着存在小于长度的循环位移后字符串不变。",
+  "walkthrough": [
+    {
+      "title": "组成双倍串",
+      "text": "把两份s首尾相接。"
+    },
+    {
+      "title": "排除原位置",
+      "text": "去掉最外两端字符，避免平凡匹配。"
+    },
+    {
+      "title": "寻找完整串",
+      "text": "仍能匹配说明存在更短周期。"
+    }
+  ],
+  "pitfalls": [
+    "必须去掉首尾，否则任何串都能在双倍串开头匹配。"
+  ],
+  "hints": [
+    "把两份s首尾相接。",
+    "把s复制两遍，去掉首尾字符；如果还能找到s，就存在非平凡的循环位移周期。"
+  ],
+  "quiz": {
+    "question": "为什么需要排除双倍串首尾？",
+    "options": [
+      "去掉不代表重复的原始起点匹配",
+      "为了把字符串排序",
+      "避免所有字符被删除"
+    ],
+    "answer": 0,
+    "explanation": "去掉不代表重复的原始起点匹配。合法重复意味着存在小于长度的循环位移后字符串不变。"
+  },
+  "complexity": {
+    "time": "O(n²) 上界",
+    "space": "O(n)",
+    "explanation": "拼接占线性空间；按一般子串查找给出保守二次上界，库实现可能更快。"
+  },
+  "constraints": [
+    "s为ASCII字符串，长度0到2000。"
+  ],
+  "functionName": "repeatedSubstringPattern",
+  "parameters": [
+    {
+      "name": "s",
+      "goType": "string"
+    }
+  ],
+  "returnType": "bool",
+  "judgeMode": "exact",
+  "starterCode": "func repeatedSubstringPattern(s string) bool {\n    // 先定义状态的含义，再写更新步骤。\n    return false\n}",
+  "referenceCode": "func repeatedSubstringPattern(s string) bool {\n\ttrace(\"建立输入状态，先看要处理的数据\", map[string]any{\"array\": strings.Split(s, \"\")})\n\tanswer := func() bool {\n\t\tif len(s) == 0 {\n\t\t\ttrace(\"空串不含非空周期\", map[string]any{\"result\": false})\n\t\t\treturn false\n\t\t}\n\t\tdoubled := s + s\n\t\tmiddle := doubled[1 : len(doubled)-1]\n\n\t\ttrace(\"排除原始起点，只保留非平凡循环位移\", map[string]any{\"array\": strings.Split(middle, \"\"), \"variables\": map[string]any{\"pattern\": s}})\n\n\t\treturn strings.Contains(middle, s)\n\t}()\n\ttrace(\"完成：输出经过上述步骤得到的答案\", map[string]any{\"result\": answer})\n\treturn answer\n}\n",
+  "visualization": "array",
+  "defaultInput": {
+    "s": "abab"
+  },
+  "tests": [
+    {
+      "name": "两次重复",
+      "input": {
+        "s": "abab"
+      },
+      "expected": true
+    },
+    {
+      "name": "无周期",
+      "input": {
+        "s": "aba"
+      },
+      "expected": false
+    },
+    {
+      "name": "三次重复",
+      "input": {
+        "s": "abcabcabc"
+      },
+      "expected": true
+    },
+    {
+      "name": "单字符",
+      "input": {
+        "s": "a"
+      },
+      "expected": false
+    },
+    {
+      "name": "单字符周期",
+      "input": {
+        "s": "aaaa"
+      },
+      "expected": true
+    },
+    {
+      "name": "空串",
+      "input": {
+        "s": ""
+      },
+      "expected": false
+    }
+  ]
+}

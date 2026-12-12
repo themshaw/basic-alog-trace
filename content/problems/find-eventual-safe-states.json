@@ -1,0 +1,184 @@
+{
+  "id": "find-eventual-safe-states",
+  "number": 802,
+  "title": "找到最终的安全状态",
+  "englishTitle": "Find Eventual Safe States",
+  "topic": "graph",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 10802,
+  "description": "有向图按邻接表给出，编号从 0 开始。从某点出发无论沿哪条路径走都最终停在无出边点，称为安全。按升序返回安全点。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 graph = [[1,2],[2,3],[5],[0],[5],[],[]] 开始。画出一次允许的移动，再判断哪几个位置可以互相到达。",
+  "intuition": "反向建边。从原图出度为零的节点开始，逐层消去通往安全点的边。",
+  "invariant": "剩余出度代表尚未确认安全的选择。只有所有出边都被消去，当前点才能确定安全。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]。反向建边。从原图出度为零的节点开始，逐层消去通往安全点的边。"
+    },
+    {
+      "title": "停在第 3 步",
+      "text": "剩余出度代表尚未确认安全的选择。只有所有出边都被消去，当前点才能确定安全。第 3 步结束时，deg = [2,2,0,1,0,0,0]，len(q) = 4，v = 6。先推算 v，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 6 步，函数返回 [2,4,5,6]。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "graph = [[0]] 时，答案为 []。队列弹出次序不保证升序，最后按编号扫描。"
+    }
+  ],
+  "hints": [
+    "画出一次允许的移动，再判断哪几个位置可以互相到达。",
+    "反向建边。从原图出度为零的节点开始，逐层消去通往安全点的边。"
+  ],
+  "pitfalls": [
+    "队列弹出次序不保证升序，最后按编号扫描。"
+  ],
+  "complexity": {
+    "time": "O(V+E)",
+    "space": "O(V+E)",
+    "explanation": "反向建边。从原图出度为零的节点开始，逐层消去通往安全点的边。按这一路径，时间为 O(V+E)，辅助空间为 O(V+E)。"
+  },
+  "starterCode": "func findEventualSafeStates(graph [][]int) []int {\n    // 先想清楚每一步需要保留什么。\n    return nil\n}",
+  "referenceCode": "func findEventualSafeStates(graph [][]int) []int {\n\ttrace(\"开始：反向建边。从原图出度为零的节点开始，逐层消去通往安全点的边。\", map[string]any{\"matrix\": graph})\n\tanswer := func() []int {\n\t\tn := len(graph)\n\t\trev := make([][]int, n)\n\t\tdeg := make([]int, n)\n\t\tq := []int{}\n\t\tfor i := range graph {\n\t\t\trow := graph[i]\n\t\t\tdeg[i] = len(row)\n\t\t\tif len(row) == 0 {\n\t\t\t\tq = append(q, i)\n\t\t\t}\n\t\t\tfor _, j := range row {\n\t\t\t\trev[j] = append(rev[j], i)\n\t\t\t}\n\t\t}\n\t\tfor h := 0; h < len(q); h++ {\n\t\t\tv := q[h]\n\t\t\tfor _, p := range rev[v] {\n\t\t\t\tdeg[p]--\n\t\t\t\tif deg[p] == 0 {\n\t\t\t\t\tq = append(q, p)\n\t\t\t\t}\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"当前值 = %v，len(q) = %v，deg = %v\", v, len(q), deg), map[string]any{\"variables\": map[string]any{\"v\": v, \"len(q)\": len(q), \"deg\": deg}, \"matrix\": graph})\n\t\t}\n\t\tout := []int{}\n\t\tfor i, d := range deg {\n\t\t\tif d == 0 {\n\t\t\t\tout = append(out, i)\n\t\t\t}\n\t\t}\n\t\treturn out\n\t}()\n\ttrace(\"完成：剩余出度代表尚未确认安全的选择。只有所有出边都被消去，当前点才能确定安全。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "findEventualSafeStates",
+  "parameters": [
+    {
+      "name": "graph",
+      "goType": "[][]int"
+    }
+  ],
+  "returnType": "[]int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "graph": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        5
+      ],
+      [
+        0
+      ],
+      [
+        5
+      ],
+      [],
+      []
+    ]
+  },
+  "tests": [
+    {
+      "input": {
+        "graph": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5
+          ],
+          [
+            0
+          ],
+          [
+            5
+          ],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "graph": [
+          [
+            0
+          ]
+        ]
+      },
+      "expected": [],
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "graph": [
+          []
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "name": "单项边界 · 3"
+    },
+    {
+      "input": {
+        "graph": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          []
+        ]
+      },
+      "expected": [
+        2
+      ],
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "graph": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          []
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "name": "独立检验 · 5"
+    }
+  ],
+  "visualization": "matrix",
+  "quiz": {
+    "question": "用默认输入推演到动画第 4 步。此时 v 的值是多少？",
+    "options": [
+      "6",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "剩余出度代表尚未确认安全的选择。只有所有出边都被消去，当前点才能确定安全。前一步 v = 6，这一步 deg = [1,1,0,1,0,0,0]，len(q) = 4，v = 2。"
+  }
+}

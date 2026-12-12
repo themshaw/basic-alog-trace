@@ -1,0 +1,149 @@
+{
+  "id": "partition-array-for-maximum-sum",
+  "number": 1043,
+  "title": "分隔数组以得到最大和",
+  "englishTitle": "Partition Array for Maximum Sum",
+  "topic": "dp",
+  "difficulty": "medium",
+  "minutes": 28,
+  "order": 11043,
+  "description": "将非负整数数组切成若干长度至多为 k 的连续段，把每段所有值改为该段最大值，求变换后的最大总和。k 为正。",
+  "constraints": [
+    "下标从 0 开始。动画输入的总规模不超过 400，练习输入不超过 64 KB。"
+  ],
+  "story": "从 arr = [1,15,7,9,2,5,10]，k = 3 开始。试着给每个状态补上一句完整的定义，再写出它的依赖。",
+  "intuition": "把视角放在最后一段，向前尝试每个可能的段长，同时更新段内最大值。",
+  "invariant": "若最后一段长度为 j，贡献就是 j 乘段内最大值，前面的部分应独立取最优。",
+  "walkthrough": [
+    {
+      "title": "拆开这组输入",
+      "text": "arr = [1,15,7,9,2,5,10]，k = 3。把视角放在最后一段，向前尝试每个可能的段长，同时更新段内最大值。"
+    },
+    {
+      "title": "停在第 4 步",
+      "text": "若最后一段长度为 j，贡献就是 j 乘段内最大值，前面的部分应独立取最优。第 4 步结束时，dp[i+1] = 45，hi = 15，i = 2。先推算 dp[i+1]，再单步播放核对。"
+    },
+    {
+      "title": "核对返回值",
+      "text": "沿着同一规则推到第 9 步，函数返回 84。"
+    },
+    {
+      "title": "换一个例子检验",
+      "text": "arr = [1]，k = 1 时，答案为 1。长度不能超过当前前缀元素个数，也不能超过 k。"
+    }
+  ],
+  "hints": [
+    "试着给每个状态补上一句完整的定义，再写出它的依赖。",
+    "把视角放在最后一段，向前尝试每个可能的段长，同时更新段内最大值。"
+  ],
+  "pitfalls": [
+    "长度不能超过当前前缀元素个数，也不能超过 k。"
+  ],
+  "complexity": {
+    "time": "O(nk)",
+    "space": "O(n)",
+    "explanation": "把视角放在最后一段，向前尝试每个可能的段长，同时更新段内最大值。按这一路径，时间为 O(nk)，辅助空间为 O(n)。"
+  },
+  "starterCode": "func partitionArrayForMaximumSum(arr []int, k int) int {\n    // 先想清楚每一步需要保留什么。\n    return 0\n}",
+  "referenceCode": "func partitionArrayForMaximumSum(arr []int, k int) int {\n\ttrace(\"开始：把视角放在最后一段，向前尝试每个可能的段长，同时更新段内最大值。\", map[string]any{\"array\": arr})\n\tanswer := func() int {\n\t\tdp := make([]int, len(arr)+1)\n\t\tfor i := range arr {\n\t\t\thi := 0\n\t\t\tfor j := 1; j <= min(i+1, k); j++ {\n\t\t\t\thi = max(hi, arr[i+1-j])\n\t\t\t\tdp[i+1] = max(dp[i+1], dp[i+1-j]+j*hi)\n\t\t\t}\n\t\t\ttrace(fmt.Sprintf(\"下标 i = %v，hi = %v，dp[i+1] = %v\", i, hi, dp[i+1]), map[string]any{\"variables\": map[string]any{\"i\": i, \"hi\": hi, \"dp[i+1]\": dp[i+1]}, \"array\": arr, \"active\": []int{i}})\n\t\t}\n\t\treturn dp[len(arr)]\n\t}()\n\ttrace(\"完成：若最后一段长度为 j，贡献就是 j 乘段内最大值，前面的部分应独立取最优。\", map[string]any{\"result\": answer})\n\treturn answer\n}",
+  "functionName": "partitionArrayForMaximumSum",
+  "parameters": [
+    {
+      "name": "arr",
+      "goType": "[]int"
+    },
+    {
+      "name": "k",
+      "goType": "int"
+    }
+  ],
+  "returnType": "int",
+  "judgeMode": "exact",
+  "defaultInput": {
+    "arr": [
+      1,
+      15,
+      7,
+      9,
+      2,
+      5,
+      10
+    ],
+    "k": 3
+  },
+  "tests": [
+    {
+      "input": {
+        "arr": [
+          1,
+          15,
+          7,
+          9,
+          2,
+          5,
+          10
+        ],
+        "k": 3
+      },
+      "expected": 84,
+      "name": "跟着动画推演"
+    },
+    {
+      "input": {
+        "arr": [
+          1
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "name": "换一组输入"
+    },
+    {
+      "input": {
+        "arr": [
+          2,
+          1,
+          3
+        ],
+        "k": 1
+      },
+      "expected": 6,
+      "name": "独立检验 · 3"
+    },
+    {
+      "input": {
+        "arr": [
+          3,
+          2,
+          1
+        ],
+        "k": 3
+      },
+      "expected": 9,
+      "name": "独立检验 · 4"
+    },
+    {
+      "input": {
+        "arr": [
+          0,
+          2,
+          0
+        ],
+        "k": 2
+      },
+      "expected": 4,
+      "name": "重复元素 · 5"
+    }
+  ],
+  "visualization": "array",
+  "quiz": {
+    "question": "用默认输入推演到动画第 5 步。此时 dp[i+1] 的值是多少？",
+    "options": [
+      "55",
+      "54",
+      "45"
+    ],
+    "answer": 1,
+    "explanation": "若最后一段长度为 j，贡献就是 j 乘段内最大值，前面的部分应独立取最优。前一步 dp[i+1] = 45，这一步 hi = 15，i = 3，dp[i+1] = 54。"
+  }
+}
